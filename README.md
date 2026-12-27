@@ -51,5 +51,6 @@ files, updating, Windows, and common problems.
 | All others | Almost empty until the plan is approved |
 
 ## Licence
+this code is meant to be mostly open source atleast the first iteration and we are looking at apache 2 but this is still tentative 
 
 Apache-2.0 is chosen for our code, and the licence file comes later. See the [decision](docs/decisions/0001-open-source-licence.md).
