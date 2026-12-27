@@ -1,5 +1,31 @@
 # Project The Matrix
 
+## What this project is
+
+An open-source desktop platform for simulating any robot in any environment: geometry,
+meshing, flexible multibody FEA, fluids, heat, sound, light, sensors, actuators, and
+custom PDEs and ODEs. It has a GUI, CLI, and Python interface, and runs on a laptop or a
+cluster. It is offline simulation, not real time, and does not use MuJoCo-style models.
+
+Clone's robot is the first use case, not the limit. Keep every design general.
+
+## Current stage: planning
+
+- Do not write product code until the project owner approves the plan.
+- Check proposals against the coverage list in `docs/PLAN.md`. Do not drop or narrow an
+  item without asking.
+- The GUI is a native desktop application, not a browser application.
+
+## Where to look
+
+Read only what the task needs.
+
+- Scope, folder layout, or stages: `docs/PLAN.md`
+- An external tool: its page in `docs/tools/`
+- A part we build: its page in `docs/components/`
+- GUI, CLI, Python, or configuration: `docs/interfaces/`, with mockups in `design/gui/`
+- Why something was chosen: `docs/decisions/`
+
 ## Who this is for
 
 Our primary customer is Clone Robotics, which develops humanoid robots with a
