@@ -21,6 +21,7 @@
 | 0015 | [GPU optional, CPU always supported](0015-gpu-optional.md) | proposed |
 | 0016 | [Human-like body and muscles first](0016-human-first.md) | accepted |
 | 0017 | [Tests are agreed before building](0017-tests-first.md) | proposed |
+| 0018 | [World view inside our own program](0018-world-view.md) | proposed |
 
 ```{toctree}
 :hidden:

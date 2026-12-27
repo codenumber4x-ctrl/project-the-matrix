@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_2650">
+<layout class="QVBoxLayout" name="layout_2902">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>

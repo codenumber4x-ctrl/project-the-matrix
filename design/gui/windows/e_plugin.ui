@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4625">
+<layout class="QVBoxLayout" name="layout_4878">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4619">
+<widget class="QLabel" name="label_4872">
 <property name="text"><string>✕ A plugin stopped working</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4620">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4873">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4614">
-<layout class="QVBoxLayout" name="layout_4613">
+<widget class="QWidget" name="widget_4867">
+<layout class="QVBoxLayout" name="layout_4866">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4607">
+<widget class="QLabel" name="label_4860">
 <property name="text"><string>grip-rule 0.3 ended while the study was running. The study is paused at 0.31 s.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4608">
+<widget class="QLabel" name="label_4861">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4609">
+<widget class="QPushButton" name="pushbutton_4862">
 <property name="text"><string>Open the rule</string>
 </property>
 <property name="opens" stdset="0"><string>controller</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4610">
+<widget class="QPushButton" name="pushbutton_4863">
 <property name="text"><string>Use the last command and continue</string>
 </property>
 <property name="opens" stdset="0"><string>monitor</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4611">
+<widget class="QPushButton" name="pushbutton_4864">
 <property name="text"><string>Turn the plugin off</string>
 </property>
 <property name="opens" stdset="0"><string>plugins</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4612">
+<item><spacer name="space_4865">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4618">
-<layout class="QVBoxLayout" name="layout_4617">
+<widget class="QWidget" name="widget_4871">
+<layout class="QVBoxLayout" name="layout_4870">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4615">
+<widget class="QLabel" name="label_4868">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4616">
+<widget class="QPlainTextEdit" name="plaintextedit_4869">
 <property name="plainText"><string>Traceback (most recent call last):
   File "rules/grip.py", line 5, in grip
     state.drive += 0.02 * error * state.dt
@@ -230,7 +230,7 @@ engine: output 'finger_flexor' is nan at 0.310 s</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4624">
+<layout class="QHBoxLayout" name="layout_4877">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -242,20 +242,20 @@ engine: output 'finger_flexor' is nan at 0.310 s</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4621">
+<widget class="QPushButton" name="pushbutton_4874">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4622">
+<widget class="QPushButton" name="pushbutton_4875">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4623">
+<item><spacer name="space_4876">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

@@ -40,6 +40,9 @@ will look. It does not prove that it works, which is the job of the [tests](../t
 | REQ-VIEW-002 What the robot hears can be played | Results page: Sound in the room. Render page: Working view. Windows: Sound at the ears |
 | REQ-VIEW-003 What the robot sees can be rendered | Render page. Windows: Camera and lens |
 | REQ-VIEW-004 Realistic images can be rendered | Render page. Windows: Mitsuba: scene.xml, Light |
+| REQ-WLD-001 The robot can be stepped through a realistic place | World page |
+| REQ-WLD-002 The robot reacts to what it senses | World page. Windows: Computation and commands |
+| REQ-WLD-003 Rooms and streets can be large | World page: Robot in a room, Robot in a street |
 | REQ-FIT-001 Runs can be compared | Results page. Windows: Compare runs |
 | REQ-FIT-002 Parameters can be fitted to data | Results page. Windows: Fit to measurement |
 | REQ-FIT-003 Unreliable fits are flagged | Windows: The data cannot decide this value, Fit to measurement |
@@ -57,7 +60,8 @@ will look. It does not prove that it works, which is the job of the [tests](../t
 | Physics | Lift: holds and load, Contact: hand on table, No physics yet, Reading a feature list, Units do not agree, FEBio not installed |
 | Devices | Touch skin, Touch nerves in the hand, From touch to muscle, Eyes and ears, No devices yet, Calculating spikes, Sensor with nothing to measure, TouchSim not installed |
 | Study | Steps as a list, Steps as a diagram, No study yet, Running, Solver stopped, PFFDTD not installed |
-| Results | Muscle stress, Pressure on the table, Heat in body and air, Air and dust, Sound in the room, Natural vibration, Nerve activity, Four views at once, No results yet, Loading a large result, Result file damaged, Result from a missing tool |
+| Results | Muscle stress, Pressure in a fingertip, Heat in body and air, Air and dust, Sound in the room, Natural vibration, Nerve activity, Four views at once, No results yet, Loading a large result, Result file damaged, Result from a missing tool |
+| World | Robot in a room, Robot in a street, Going back and trying again, No world yet, Working out one step, Rule gave an impossible command, Robot cannot see |
 | Render | Working view, Finished picture, What the robot sees, No camera yet, Rendering, Material not converted, Mitsuba cannot start |
 
 ## Windows

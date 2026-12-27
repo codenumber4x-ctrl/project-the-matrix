@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4739">
+<layout class="QVBoxLayout" name="layout_4992">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4733">
+<widget class="QLabel" name="label_4986">
 <property name="text"><string>✕ The tool was not installed</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4734">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4987">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4728">
-<layout class="QVBoxLayout" name="layout_4727">
+<widget class="QWidget" name="widget_4981">
+<layout class="QVBoxLayout" name="layout_4980">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4721">
+<widget class="QLabel" name="label_4974">
 <property name="text"><string>OpenFOAM's download did not match its published fingerprint. It was deleted, and nothing was changed.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4722">
+<widget class="QLabel" name="label_4975">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4723">
+<widget class="QPushButton" name="pushbutton_4976">
 <property name="text"><string>Download again</string>
 </property>
 <property name="opens" stdset="0"><string>installing</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4724">
+<widget class="QPushButton" name="pushbutton_4977">
 <property name="text"><string>Use a copy already on this computer</string>
 </property>
 <property name="opens" stdset="0"><string>tools</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4725">
+<widget class="QPushButton" name="pushbutton_4978">
 <property name="text"><string>Install from a file</string>
 </property>
 <property name="opens" stdset="0"><string>tools</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4726">
+<item><spacer name="space_4979">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4732">
-<layout class="QVBoxLayout" name="layout_4731">
+<widget class="QWidget" name="widget_4985">
+<layout class="QVBoxLayout" name="layout_4984">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4729">
+<widget class="QLabel" name="label_4982">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4730">
+<widget class="QPlainTextEdit" name="plaintextedit_4983">
 <property name="plainText"><string>sha256 expected 9f2c...41aa
 sha256 found    03be...7d10
 download removed, previous version kept</string>
@@ -229,7 +229,7 @@ download removed, previous version kept</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4738">
+<layout class="QHBoxLayout" name="layout_4991">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -241,20 +241,20 @@ download removed, previous version kept</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4735">
+<widget class="QPushButton" name="pushbutton_4988">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4736">
+<widget class="QPushButton" name="pushbutton_4989">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4737">
+<item><spacer name="space_4990">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

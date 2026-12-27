@@ -1,6 +1,6 @@
 # Test plan
 
-This page gives the levels, tools, and groups. [189 single tests](cases/index.md) give the
+This page gives the levels, tools, and groups. [201 single tests](cases/index.md) give the
 method, the answer to compare with, and the limit.
 
 ## Levels
@@ -258,6 +258,15 @@ The Turek and Hron problem passes. Force, heat, and mass balance at each exchang
 
 Every adapter passes the eight steps above. A private plugin never appears in an export
 unless chosen.
+```
+
+```{test} Robot in a realistic place
+:id: TST-WLD-001
+:status: planned
+:links: DES-WLD-001, DES-WLD-002, DES-WLD-003, DES-WLD-004, DES-WLD-005
+
+The robot reacts to light, sound, and touch at the right time, in a room and in a street, and
+a run can be continued from any saved moment.
 ```
 
 ```{test} Results, comparison, and export

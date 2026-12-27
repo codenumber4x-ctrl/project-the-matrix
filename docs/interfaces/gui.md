@@ -50,6 +50,7 @@ has its own shape, not only a colour.
 | Devices | Place sensors and actuators, circuit editor, nerve input and output, computation | Our device library, SUNDIALS, TouchSim |
 | Study | Steps, coupling, solver settings, resources, run | Engine, all solvers |
 | Results | Filters, plots, signals, comparison, fitting, reports | ParaView, PyMC |
+| World | Step the robot through a room or street, watch its eyes, ears, and body, change and continue | Our engine, ParaView, Mitsuba 3 |
 | Render | Cameras, lights, materials, image and film settings, sound playback | Mitsuba 3, Optiland |
 
 Users may move between pages freely. Pages are not forced steps.
@@ -129,7 +130,7 @@ requirement.
 
 ## What the mockup must contain
 
-Start screen, all seven pages, every menu, the five editors, tool manager, cluster
+Start screen, all eight pages, every menu, the five editors, tool manager, cluster
 settings, and jobs. Each is shown empty, in normal use, busy, with an error, and with a
 missing tool, in both themes, on a laptop and a large screen.
 
@@ -146,7 +147,7 @@ true menus, docking, and text size, which a drawing cannot.
 :status: proposed
 :links: REQ-START-001, REQ-START-002
 
-One window with seven pages, a shared outline, 3D view, details panel, and lower tabs.
+One window with eight pages, a shared outline, 3D view, details panel, and lower tabs.
 ```
 
 ```{spec} Forms built from the catalogue

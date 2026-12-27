@@ -28,6 +28,8 @@ Nothing leaves this list without the project owner's decision.
 13. Plugins, bundling, licences, builds, containers
 14. Testing, CI/CD, traceability, documentation
 15. Case studies and references
+16. World view: the robot steps through a realistic room or street, sees, hears, feels, and
+    reacts
 
 **Current focus:** a human-like body with human-like muscles, so results can be compared
 with the many published human measurements. Motors, batteries, and ROS come later. See
@@ -62,9 +64,10 @@ separate packages and listed in [external tools](tools/index.md).
 | 8 Environment | Builds a room, loads sounds and lights | Gives surfaces physical properties | OpenUSD | [Sound](components/acoustics.md), [light](components/light-and-rendering.md) |
 | 9 Run | Chooses laptop or cluster | Checks resources, runs, saves progress | preCICE, Slurm | [Jobs](architecture/jobs-and-clusters.md) |
 | 10 Explore | Views, plots, listens | Shows results and balance checks | ParaView | [Results](components/visualisation.md) |
-| 11 Render | Sets cameras and light | Makes realistic images from the results | Mitsuba 3 | [Light](components/light-and-rendering.md) |
-| 12 Fit | Loads measurements | Finds parameters and their uncertainty | PyMC | [Equations](components/equations-and-fitting.md) |
-| 13 Export | Shares results or the project | Records how each result was made | HDF5 | [Results](components/visualisation.md) |
+| 11 World | Steps the robot through a room or street | Moves body, senses, and commands together | Our engine, ParaView, Mitsuba 3 | [World view](components/world-view.md) |
+| 12 Render | Sets cameras and light | Makes realistic images from the results | Mitsuba 3 | [Light](components/light-and-rendering.md) |
+| 13 Fit | Loads measurements | Finds parameters and their uncertainty | PyMC | [Equations](components/equations-and-fitting.md) |
+| 14 Export | Shares results or the project | Records how each result was made | HDF5 | [Results](components/visualisation.md) |
 
 ## Where each subject is planned
 
@@ -87,6 +90,7 @@ separate packages and listed in [external tools](tools/index.md).
 | Slurm and GPUs | [Slurm and GPU support](architecture/slurm-and-gpu.md) |
 | Scenes and OpenUSD | [Scenes](components/scene-openusd.md) |
 | Room acoustics and robot hearing | [Sound](components/acoustics.md) |
+| Robot in a room or street, seeing and reacting | [World view](components/world-view.md) |
 | Realistic images and robot cameras | [Light and rendering](components/light-and-rendering.md) |
 | Materials, muscle fatigue, wear | [Materials](components/materials.md) |
 | Security and privacy | [Security](architecture/security.md) |
@@ -119,6 +123,7 @@ separate packages and listed in [external tools](tools/index.md).
 | 13 | Adapters and plugins; security; build and release |
 | 14 | Test plan; build and release |
 | 15 | Case studies; references |
+| 16 | World view |
 
 ## Decisions that need the owner
 

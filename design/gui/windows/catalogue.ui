@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3105">
+<layout class="QVBoxLayout" name="layout_3358">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3087">
+<widget class="QLabel" name="label_3340">
 <property name="text"><string>Add physics</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3091">
+<layout class="QHBoxLayout" name="layout_3344">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,13 +79,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLineEdit" name="lineedit_3088">
+<widget class="QLineEdit" name="lineedit_3341">
 <property name="text"><string>active</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_3089">
+<widget class="QComboBox" name="combobox_3342">
 <item>
 <property name="text"><string>All tools</string>
 </property>
@@ -109,7 +109,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_3090">
+<widget class="QComboBox" name="combobox_3343">
 <property name="toolTip"><string>Available: can be used. Tested: passes our tests. Validated: matches an experiment.</string>
 </property>
 <property name="uses" stdset="0"><string>Feature list</string>
@@ -135,7 +135,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_3098">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_3351">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -241,8 +241,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_3097">
-<layout class="QVBoxLayout" name="layout_3096">
+<widget class="QWidget" name="widget_3350">
+<layout class="QVBoxLayout" name="layout_3349">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -254,7 +254,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3092">
+<widget class="QLabel" name="label_3345">
 <property name="text"><string>active fiber stress</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -262,7 +262,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3093">
+<widget class="QLabel" name="label_3346">
 <property name="text"><string>FEBio 4.13, material. State: Tested</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -270,7 +270,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_3094">
+<widget class="QTableWidget" name="tablewidget_3347">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -384,7 +384,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3095">
+<widget class="QLabel" name="label_3348">
 <property name="text"><string>▲ In our test FEBio accepted stv but ignored it. Our plugin adds the effect of speed.</string>
 </property>
 <property name="role" stdset="0"><string>warn</string>
@@ -403,7 +403,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3102">
+<layout class="QHBoxLayout" name="layout_3355">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -415,7 +415,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_3099">
+<widget class="QPushButton" name="pushbutton_3352">
 <property name="text"><string>Add to biceps</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
@@ -423,14 +423,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3100">
+<widget class="QPushButton" name="pushbutton_3353">
 <property name="text"><string>Read its page</string>
 </property>
 <property name="opens" stdset="0"><string>h_reference</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_3101">
+<item><spacer name="space_3354">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -439,7 +439,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3104">
+<layout class="QHBoxLayout" name="layout_3357">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -450,7 +450,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3103">
+<item><spacer name="space_3356">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4644">
+<layout class="QVBoxLayout" name="layout_4897">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4638">
+<widget class="QLabel" name="label_4891">
 <property name="text"><string>✕ The equation cannot be solved yet</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4639">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4892">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4633">
-<layout class="QVBoxLayout" name="layout_4632">
+<widget class="QWidget" name="widget_4886">
+<layout class="QVBoxLayout" name="layout_4885">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4626">
+<widget class="QLabel" name="label_4879">
 <property name="text"><string>The units of two terms do not agree, and one condition is missing.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4627">
+<widget class="QLabel" name="label_4880">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4628">
+<widget class="QPushButton" name="pushbutton_4881">
 <property name="text"><string>Divide by the muscle volume</string>
 </property>
 <property name="opens" stdset="0"><string>equation</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4629">
+<widget class="QPushButton" name="pushbutton_4882">
 <property name="text"><string>Add a condition on the surface</string>
 </property>
 <property name="opens" stdset="0"><string>equation</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4630">
+<widget class="QPushButton" name="pushbutton_4883">
 <property name="text"><string>Read about units</string>
 </property>
 <property name="opens" stdset="0"><string>h_guide</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4631">
+<item><spacer name="space_4884">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4637">
-<layout class="QVBoxLayout" name="layout_4636">
+<widget class="QWidget" name="widget_4890">
+<layout class="QVBoxLayout" name="layout_4889">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4634">
+<widget class="QLabel" name="label_4887">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4635">
+<widget class="QPlainTextEdit" name="plaintextedit_4888">
 <property name="plainText"><string>rho * c * dt(T)     W/m^3
 div(k * grad(T))    W/m^3
 q_muscle            W        &lt;- differs
@@ -230,7 +230,7 @@ region 'skin': no condition for T</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4643">
+<layout class="QHBoxLayout" name="layout_4896">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -242,20 +242,20 @@ region 'skin': no condition for T</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4640">
+<widget class="QPushButton" name="pushbutton_4893">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4641">
+<widget class="QPushButton" name="pushbutton_4894">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4642">
+<item><spacer name="space_4895">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

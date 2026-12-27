@@ -32,6 +32,7 @@ reason for each choice is in `decisions/`.
 | 25 | Mockup content | One normal state of ten windows | Owner: show everything, including errors, solvers, files, and help | 54 page views and 115 windows |
 | 26 | Command line | About 15 commands | Owner: cover it as ANSYS does. ANSYS records and runs scripts without a window | Recorded scripts first, with a command for each common task as well |
 | 27 | Mockup result pictures | Drawn, mostly as flat slices | Owner: they looked 2D | Small real 3D runs. Every other picture is marked as a sample |
+| 28 | World view | Scenes, eyes, ears, and nerves planned apart | Owner: step the robot through a near real place | One loop and one page that join them, for rooms and streets |
 
 ## Lessons for later work
 

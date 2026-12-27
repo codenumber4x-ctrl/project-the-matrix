@@ -460,6 +460,75 @@
    ]
   },
   {
+   "key": "world",
+   "name": "World",
+   "views": [
+    {
+     "key": "normal",
+     "name": "Robot in a room",
+     "file": "pages/world-normal.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "room",
+     "status": "Office, 1.24 s, about 6 min for each simulated second"
+    },
+    {
+     "key": "street",
+     "name": "Robot in a street",
+     "file": "pages/world-street.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "street",
+     "status": "Street, 0.80 s, on cluster: lab"
+    },
+    {
+     "key": "branch",
+     "name": "Going back and trying again",
+     "file": "pages/world-branch.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "room",
+     "status": "Showing run 14 from 1.24 s"
+    },
+    {
+     "key": "empty",
+     "name": "No world yet",
+     "file": "pages/world-empty.ui",
+     "lower": "empty",
+     "tab": 0,
+     "outline": "new",
+     "status": "No world yet"
+    },
+    {
+     "key": "busy",
+     "name": "Working out one step",
+     "file": "pages/world-busy.ui",
+     "lower": "busy",
+     "tab": 1,
+     "outline": "room",
+     "status": "Step 32 of 75, about 4 min left"
+    },
+    {
+     "key": "error",
+     "name": "Rule gave an impossible command",
+     "file": "pages/world-error.ui",
+     "lower": "error",
+     "tab": 0,
+     "outline": "room",
+     "status": "Paused at 1.24 s"
+    },
+    {
+     "key": "missing",
+     "name": "Robot cannot see",
+     "file": "pages/world-missing.ui",
+     "lower": "missing",
+     "tab": 0,
+     "outline": "room",
+     "status": "1 tool missing"
+    }
+   ]
+  },
+  {
    "key": "render",
    "name": "Render",
    "views": [

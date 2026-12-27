@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4987">
+<layout class="QVBoxLayout" name="layout_5240">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4974">
+<widget class="QLabel" name="label_5227">
 <property name="text"><string>Tools</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4975">
+<widget class="QLabel" name="label_5228">
 <property name="text"><string>Install only what you need. Each group keeps its own environment, so versions do not clash.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -75,7 +75,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_4976">
+<widget class="QTableWidget" name="tablewidget_5229">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -343,7 +343,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4984">
+<layout class="QHBoxLayout" name="layout_5237">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -355,7 +355,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4977">
+<widget class="QPushButton" name="pushbutton_5230">
 <property name="text"><string>Install selected</string>
 </property>
 <property name="toolTip"><string>Same as the command: matrix install &lt;tool&gt;.</string>
@@ -369,7 +369,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4978">
+<widget class="QPushButton" name="pushbutton_5231">
 <property name="text"><string>Test</string>
 </property>
 <property name="toolTip"><string>Runs a small problem with a known answer.</string>
@@ -379,7 +379,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4979">
+<widget class="QPushButton" name="pushbutton_5232">
 <property name="text"><string>Use my own copy...</string>
 </property>
 <property name="toolTip"><string>Same as: matrix tools link openfoam /opt/openfoam.</string>
@@ -389,13 +389,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4980">
+<widget class="QPushButton" name="pushbutton_5233">
 <property name="text"><string>Remove</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4981">
+<widget class="QPushButton" name="pushbutton_5234">
 <property name="text"><string>Install from file...</string>
 </property>
 <property name="toolTip"><string>For computers without internet.</string>
@@ -406,14 +406,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_4982">
+<item><spacer name="space_5235">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QLabel" name="label_4983">
+<widget class="QLabel" name="label_5236">
 <property name="text"><string>Free disk space: 212 GB</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -423,7 +423,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4986">
+<layout class="QHBoxLayout" name="layout_5239">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -434,7 +434,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_4985">
+<item><spacer name="space_5238">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

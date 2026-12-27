@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3374">
+<layout class="QVBoxLayout" name="layout_3627">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3367">
+<widget class="QLabel" name="label_3620">
 <property name="text"><string>Touch sensor circuit</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_3370">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_3623">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,7 +79,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QListWidget" name="listwidget_3368">
+<widget class="QListWidget" name="listwidget_3621">
 <property name="maximumSize"><size><width>180</width><height>16777215</height></size>
 </property>
 <property name="toolTip"><string>Drag parts onto the drawing.</string>
@@ -129,7 +129,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3369">
+<widget class="QLabel" name="label_3622">
 <property name="pixmap"><pixmap>images/circuit.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -149,7 +149,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_3371">
+<widget class="QLabel" name="label_3624">
 <property name="pixmap"><pixmap>images/plot_circuit.png</pixmap>
 </property>
 <property name="toolTip"><string>Output for a press at 4 ms.</string>
@@ -159,7 +159,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3373">
+<layout class="QHBoxLayout" name="layout_3626">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -170,7 +170,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3372">
+<item><spacer name="space_3625">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

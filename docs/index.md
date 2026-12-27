@@ -44,6 +44,7 @@ components/devices
 components/nerves
 components/equations-and-fitting
 components/visualisation
+components/world-view
 components/adapters-and-plugins
 ```
 

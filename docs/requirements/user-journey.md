@@ -3,7 +3,7 @@
 Status: **draft for review**. This is the first requirements page. It follows one engineer
 from opening the platform to sharing a result. It says what the platform must do, not how.
 
-Each requirement has an ID, a coverage item from `PLAN.md` (`C1` to `C15`), and a check
+Each requirement has an ID, a coverage item from `PLAN.md` (`C1` to `C16`), and a check
 that shows it works. To add or edit one, see `planning-tools.md`.
 
 ## Who uses it
@@ -416,6 +416,42 @@ Trace light through the camera's lens to its sensor, and show how changes to the
 Render the scene with control of cameras, lights, and materials.
 
 **Check:** a finished study renders without rebuilding the scene.
+```
+
+### Step through the world
+
+**The user:** Watches the robot move through a room or street, one step at a time, and changes something to see how it reacts.
+
+**What can go wrong:** The robot reacts to a picture that a real eye could not have seen yet, or the scene is too large to solve.
+
+```{req} The robot can be stepped through a realistic place
+:id: REQ-WLD-001
+:status: proposed
+:tags: C1, C10, C16
+
+Step forward, run until something happens, go back to a saved moment, and continue differently. Show the place realistically, and the inside of the body at the same moment.
+
+**Check:** a run continued from a saved moment equals the run without a stop.
+```
+
+```{req} The robot reacts to what it senses
+:id: REQ-WLD-002
+:status: proposed
+:tags: C5, C6, C16
+
+Let the user's rule use sight, hearing, touch, and muscle senses while the simulation runs, each with its true delay.
+
+**Check:** a reaction to light starts after the sum of the known delays.
+```
+
+```{req} Rooms and streets can be large
+:id: REQ-WLD-003
+:status: proposed
+:tags: C1, C12, C16
+
+Use full detail near the robot and less far away, and show which is used where.
+
+**Check:** full and mixed detail agree within a stated limit.
 ```
 
 ## 10. Compare and fit

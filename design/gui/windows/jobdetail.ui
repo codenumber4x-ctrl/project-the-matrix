@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3960">
+<layout class="QVBoxLayout" name="layout_4213">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3943">
+<widget class="QLabel" name="label_4196">
 <property name="text"><string>Skin sweep, 14 of 40</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_3951">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_4204">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,10 +79,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_3946">
+<widget class="QWidget" name="widget_4199">
 <property name="minimumSize"><size><width>420</width><height>0</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_3945">
+<layout class="QVBoxLayout" name="layout_4198">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -94,7 +94,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_3944">
+<widget class="QTableWidget" name="tablewidget_4197">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_3950">
-<layout class="QVBoxLayout" name="layout_3949">
+<widget class="QWidget" name="widget_4203">
+<layout class="QVBoxLayout" name="layout_4202">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3947">
+<widget class="QLabel" name="label_4200">
 <property name="text"><string>Output</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_3948">
+<widget class="QPlainTextEdit" name="plaintextedit_4201">
 <property name="plainText"><string>srun: job 48211 step 14 started on node017
 matrix job: febio 4.13.0, 16 threads
 matrix job: time 0.215 s saved
@@ -228,7 +228,7 @@ matrix job: results copied to scratch</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3957">
+<layout class="QHBoxLayout" name="layout_4210">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -240,7 +240,7 @@ matrix job: results copied to scratch</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_3952">
+<widget class="QPushButton" name="pushbutton_4205">
 <property name="text"><string>Continue with smaller steps</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
@@ -248,13 +248,13 @@ matrix job: results copied to scratch</string>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3953">
+<widget class="QPushButton" name="pushbutton_4206">
 <property name="text"><string>Repeat on 32 cores</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3954">
+<widget class="QPushButton" name="pushbutton_4207">
 <property name="text"><string>Job script</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_slurm</string>
@@ -262,12 +262,12 @@ matrix job: results copied to scratch</string>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3955">
+<widget class="QPushButton" name="pushbutton_4208">
 <property name="text"><string>Copy results here, 210 MB</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_3956">
+<item><spacer name="space_4209">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -276,7 +276,7 @@ matrix job: results copied to scratch</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3959">
+<layout class="QHBoxLayout" name="layout_4212">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -287,7 +287,7 @@ matrix job: results copied to scratch</string>
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3958">
+<item><spacer name="space_4211">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

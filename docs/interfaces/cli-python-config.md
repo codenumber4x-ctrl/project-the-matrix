@@ -41,7 +41,7 @@ because they do not change the project.
 | Project | `new`, `info`, `set`, `history`, `undo`, `package` |
 | Shapes and mesh | `import`, `repair`, `mesh` |
 | Physics and devices | `material`, `physics`, `device` |
-| Run | `check`, `run`, `sweep`, `status`, `watch`, `logs`, `stop`, `continue` |
+| Run | `check`, `run`, `world`, `sweep`, `status`, `watch`, `logs`, `stop`, `continue` |
 | Results | `results`, `plot`, `compare`, `fit`, `render`, `export`, `report` |
 | Clusters | `cluster add`, `cluster test`, `fetch` |
 | Tools | `tools`, `tools link`, `install`, `update`, `remove`, `plugin` |
