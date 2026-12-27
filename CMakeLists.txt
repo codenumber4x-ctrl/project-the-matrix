@@ -15,5 +15,10 @@ add_subdirectory(engine)
 add_subdirectory(adapters)
 add_subdirectory(python)
 
+option(MATRIX_WINDOW "Build the window. Needs the pixi environment \"window\"" OFF)
+if(MATRIX_WINDOW)
+  add_subdirectory(apps/desktop)
+endif()
+
 enable_testing()
 add_subdirectory(tests)

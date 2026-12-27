@@ -7,12 +7,11 @@ find_package(nanobind CONFIG REQUIRED)
 # Our warnings are for our own code, not for nanobind's.
 get_directory_property(our_options COMPILE_OPTIONS)
 set_directory_properties(PROPERTIES COMPILE_OPTIONS "")
-nanobind_add_module(_core bindings/_core.cpp)
+file(GLOB bindings CONFIGURE_DEPENDS bindings/*.cpp)
+nanobind_add_module(_core ${bindings})
 target_compile_options(_core PRIVATE ${our_options})
 target_compile_definitions(_core PRIVATE MATRIX_VERSION="${PROJECT_VERSION}")
 target_link_libraries(_core PRIVATE matrix_adapters)
-set_target_properties(matrix_core matrix_geometry_lib matrix_engine matrix_adapters
-  PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
 set(package ${CMAKE_CURRENT_BINARY_DIR}/matrix)
 file(MAKE_DIRECTORY ${package})

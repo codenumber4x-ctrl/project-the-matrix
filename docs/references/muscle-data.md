@@ -5,8 +5,8 @@ on 27 December 2026.
 
 This page is a reference. The owner did not take the gracilis as the [first
 muscle](../decisions/0019-gracilis-first.md) and starts with the [whole
-body](../decisions/0020-whole-body-first.md). Which muscle's measurements judge the model is still
-open.
+body](../decisions/0020-whole-body-first.md). The owner
+allows its measurements as test data only, to judge the model.
 
 ## The muscle: gracilis
 

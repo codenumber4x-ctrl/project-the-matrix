@@ -69,8 +69,8 @@ The [muscle tests](testing/cases/muscle.md) give the method for each. The full f
 [68 tests](testing/cases/index.md), including saving, meshes, errors, and the window.
 
 The limits are approved and fixed. Published data is split: one part sets the material, and
-another part judges it. Which muscle's measurements judge the model is still open. The published
-measurements we have are for the [gracilis](references/muscle-data.md).
+another part judges it. The model is judged by the published
+measurements of the [gracilis](references/muscle-data.md), used as test data only.
 
 ### Included and left out
 

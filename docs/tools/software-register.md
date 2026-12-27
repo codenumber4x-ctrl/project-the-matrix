@@ -57,7 +57,9 @@ Code has begun, so some tools are now in use. Most entries are still plans.
 | CMake, older | Only for building FEBio and fTetWild, whose files do not work with 4.5 | 3.29.6 | BSD-3 | In use | No |
 | Python | Scripts, devices, fitting | 3.13 | PSF | In use | Yes |
 | nanobind | Joins C++ and Python | 3.1.0 | BSD-3 | In use | Yes |
-| gRPC | Window and engine talk | 1.86.1 | Apache-2.0 | Planned | Yes |
+| gRPC | Window and engine talk | 1.86.1 | Apache-2.0 | In use | Yes |
+| yaml-cpp | Reads settings files in C++ | 0.8.0 | MIT | In use | Yes |
+| nlohmann/json | Inputs and answers of commands | 3.12.0 | MIT | In use | Yes |
 | Typer | Command line | 0.30.1 | MIT | In use | Yes |
 | Pydantic | Settings | 2.14.4 | MIT | Planned | Yes |
 | Podman or Docker, Apptainer | Containers | System, 1.6.1 | Apache-2.0, BSD-3 | Planned | Apptainer image |

@@ -1,17 +1,16 @@
-add_library(matrix_core STATIC
-  units/parse.cpp
-  files/atomic_write.cpp
-  files/scratch.cpp)
-target_include_directories(matrix_core PUBLIC ${PROJECT_SOURCE_DIR})
-
+# Every library is shared, so that the window and `import matrix` inside it use the same open project.
+find_package(nlohmann_json 3 REQUIRED)
+find_package(yaml-cpp REQUIRED)
 find_package(Eigen3 REQUIRED)
-add_library(matrix_geometry_lib STATIC
-  geometry/import/surface.cpp
-  geometry/repair/find.cpp
-  geometry/repair/measure.cpp
-  geometry/mesh/quality.cpp
-  geometry/mesh/store.cpp
-  geometry/mesh/select.cpp
-  geometry/mesh/fibres.cpp
-  geometry/single_file.cpp)
+
+file(GLOB_RECURSE files CONFIGURE_DEPENDS *.cpp)
+set(geometry_files ${files})
+list(FILTER files EXCLUDE REGEX "/core/geometry/")
+list(FILTER geometry_files INCLUDE REGEX "/core/geometry/")
+
+add_library(matrix_core SHARED ${files})
+target_include_directories(matrix_core PUBLIC ${PROJECT_SOURCE_DIR})
+target_link_libraries(matrix_core PUBLIC nlohmann_json::nlohmann_json PRIVATE yaml-cpp::yaml-cpp)
+
+add_library(matrix_geometry_lib SHARED ${geometry_files})
 target_link_libraries(matrix_geometry_lib PUBLIC matrix_core PRIVATE Threads::Threads Eigen3::Eigen)

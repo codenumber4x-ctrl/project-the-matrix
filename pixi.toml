@@ -19,6 +19,12 @@ pytest = "*"
 pyyaml = "*"
 typer = "*"
 eigen = "5.*"
+yaml-cpp = "*"
+nlohmann_json = "3.*"
+libgrpc = "*"
+grpcio = "*"
+grpcio-tools = "*"
+occt = { version = "8.0.*", build = "novtk*" }
 
 [tasks]
 configure = "cmake --preset release"
@@ -55,5 +61,14 @@ _openmp_mutex = { version = "*", build = "*_llvm" }
 ftetwild = "bash packaging/ftetwild/build.sh"
 febio = "bash packaging/febio/build.sh"
 
+# The window, and everything ParaView can read, filter, and write. Without it, all commands still work on a
+# computer that has no screen.
+[feature.window.dependencies]
+paraview = "6.2.1.*"
+qt6-main = "6.12.1.*"
+libprotobuf = "*"
+libboost-devel = "*"
+
 [environments]
+window = { features = ["window"] }
 tools = { features = ["tools"], no-default-feature = true }

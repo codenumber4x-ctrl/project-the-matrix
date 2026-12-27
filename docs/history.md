@@ -46,6 +46,9 @@ reason for each choice is in `decisions/`.
 | 39 | Settings format | TOML on the page about languages, YAML everywhere else | Decision 0012 says YAML and is now accepted | YAML. The page is corrected |
 | 40 | Tests with an exact answer | A block, a beam, a membrane, a ball, and a straight muscle | Owner: use real bones and muscles for these too | Six tests reworded, every limit unchanged. Later tests follow before their deliverable |
 | 41 | First version, reviewed | Study files and checks in C++; a shape with holes only gave a warning | Owner: yes to all three suggestions | Python for now, [moved to C++ with projects](decisions/0024-checks-in-python-first.md). [Holes stop a run](decisions/0025-holes-stop-a-run.md) unless allowed |
+| 42 | Laptop, first computer, imports | Open questions | Owner answered | Windows with WSL2 first. Up to 200,000 elements on a laptop. STEP, meshes, and scenes each come with a test |
+| 43 | Measurements that judge the muscle model | Open since the gracilis was refused as first muscle | Owner: as test data only | [Gracilis data](references/muscle-data.md) judges the model. The work stays the whole body |
+| 44 | Base of the window | Trial T1 pending | The trial passed | [ParaView](decisions/0006-paraview-foundation.md) confirmed |
 
 ## Lessons for later work
 

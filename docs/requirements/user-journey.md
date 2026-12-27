@@ -747,9 +747,10 @@ nothing is sent to others without a clear choice.
 
 Still open. The answers can change the requirements.
 
-1. How large must a study be on a laptop, and how large on a cluster?
+1. How large must a study be on a cluster? On a laptop, up to 200,000 elements.
 2. How accurate must each kind of physics be, and against which measurements?
-3. Which file formats must the first version import?
+3. Which file formats must the first version import? Answered: STL and OBJ now. STEP, ready-made
+   meshes, and scenes (OpenUSD, glTF) follow, each with its own test when it is built.
 4. Is it enough for controllers to be recorded commands, Python, and C++? ROS comes later.
 5. Is anyone missing from the list of users?
 

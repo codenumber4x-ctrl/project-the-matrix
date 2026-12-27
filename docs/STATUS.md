@@ -18,7 +18,7 @@ Green is done, yellow is in progress, and grey is not started.
 flowchart TD
   S0["0 Requirements<br/>approved, five questions open"]:::now
   S1["1 Design<br/>approved as a starting point"]:::now
-  S2["2 Trials: 0 of 13 finished,<br/>T1 and T2 partly answered"]:::now
+  S2["2 Trials: 1 of 13 finished,<br/>T2 partly answered"]:::now
   S3["3 Foundation<br/>begun"]:::now
   S4["4 Geometry and mesh<br/>first code"]:::now
   S5["5 First physics: tissue<br/>first code"]:::now
@@ -123,15 +123,15 @@ Every requirement has a design, and every design has a planned test. The
 2. The whole body loaded and meshed, with a list of the parts that fail.
 3. Muscles move bones, with Project Chrono.
 4. Heat, touch, and surroundings.
-5. Beside these: trials T3 and T5, and trial T1 before the window is started. Bring the remaining
+5. Beside these: trials T3 and T5. Bring the remaining
    "Written" designs to "Detailed", starting with meshing, mechanics, and flow.
 
 **The owner decides:**
 
 1. The new wording of the [first deliverable](first-deliverable.md).
-2. Whose measurements judge the muscle model. The papers and raw data still missing for the
-   gracilis are listed in [muscle data](references/muscle-data.md).
-3. The five questions in the [user journey](requirements/user-journey.md).
+2. The papers and raw data still missing for the gracilis, listed in [muscle
+   data](references/muscle-data.md). Its measurements judge the muscle model, and nothing more.
+3. The open questions in the [user journey](requirements/user-journey.md).
 
 ## Keeping this page honest
 

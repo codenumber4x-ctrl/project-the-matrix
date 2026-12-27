@@ -7,6 +7,7 @@
     },
     { "name": "release", "inherits": "base",
       "cacheVariables": { "CMAKE_CXX_FLAGS_RELEASE": "-O2 -g -DNDEBUG", "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "window", "inherits": "release", "cacheVariables": { "MATRIX_WINDOW": "ON" } },
     { "name": "debug", "inherits": "base",
       "cacheVariables": { "CMAKE_CXX_FLAGS_DEBUG": "-O0 -g", "CMAKE_BUILD_TYPE": "Debug" } },
     { "name": "sanitize", "inherits": "base",
@@ -14,12 +15,14 @@
   ],
   "buildPresets": [
     { "name": "release", "configurePreset": "release" },
+    { "name": "window", "configurePreset": "window" },
     { "name": "debug", "configurePreset": "debug" },
     { "name": "sanitize", "configurePreset": "sanitize" }
   ],
   "testPresets": [
     { "name": "base", "hidden": true, "output": { "outputOnFailure": true }, "execution": { "noTestsAction": "error" } },
     { "name": "release", "inherits": "base", "configurePreset": "release" },
+    { "name": "window", "inherits": "base", "configurePreset": "window" },
     { "name": "debug", "inherits": "base", "configurePreset": "debug" },
     { "name": "sanitize", "inherits": "base", "configurePreset": "sanitize" }
   ]

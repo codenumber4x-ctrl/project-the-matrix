@@ -19,6 +19,7 @@
 #include "core/geometry/mesh/fibres.hpp"
 #include "core/geometry/mesh/select.hpp"
 #include "core/geometry/single_file.hpp"
+#include "python/bindings/bindings.hpp"
 
 namespace nb = nanobind;
 using namespace nb::literals;
@@ -369,4 +370,7 @@ NB_MODULE(_core, m) {
     bind_geometry(m);
     bind_single_files(m);
     bind_febio(m.def_submodule("febio", "The FEBio adapter"));
+    bind_session(m);
+    bind_studies(m);
+    bind_tools(m);
 }

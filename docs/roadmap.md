@@ -59,8 +59,8 @@ Small throwaway tests. They answer questions that reading could not.
 | T12 | Can body, eye, and ear step together in a small street? | Reaction delays are right, and the time per step is known | Fewer pictures, sound worked out beforehand, or a cluster only |
 | T13 | Does a rebuilt room corner match its photograph? | The [realism limits](components/light-and-rendering.md) are met | Find whether shape, material, or light is at fault, then improve that |
 
-**Early answers:** T1 is partly answered: a C++ window with Qt, ParaView's core, and Open CASCADE
-built and ran, but no ParaView view was embedded in it. T2 is answered with limits: all 1,429
+**Early answers:** T1 passed on 27 December 2026: our own C++ window showed our menu and outline, a
+ParaView view with a solved thigh bone, all ParaView filters, and its Python shell. T2 is answered with limits: all 1,429
 FEBio features and 3,011 settings are [listed](inventories/febio-materials.md), 653 carry units,
 and 182 have no real default, so our adapter must always write them.
 

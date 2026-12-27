@@ -2,7 +2,7 @@
 # Builds FEBio 4.13 (MIT), our solver for soft tissue and contact.
 # Run with `pixi run -e tools febio`. The program lands in .tools/febio/bin.
 set -euo pipefail
-commit=32ae206ff
+commit=32ae206ff4881dfb54f62296cd1558e58ed9fcc6
 root=$(cd "$(dirname "$0")/../.." && pwd)
 target="$root/.tools/febio"
 [ "$(cat "$target/commit" 2>/dev/null)" = "$commit" ] && { echo "FEBio is already built"; exit 0; }
