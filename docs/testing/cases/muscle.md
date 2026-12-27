@@ -11,7 +11,7 @@ The first deliverable is finished when these pass.
 
 ```{test} Known answer: stretched block
 :id: TST-MUS-101
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-PLAN-001, TST-MECH-001, REQ-PHY-001
 
@@ -24,7 +24,7 @@ The first deliverable is finished when these pass.
 
 ```{test} Active block at fixed length
 :id: TST-MUS-102
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-PLAN-001, TST-MECH-002, REQ-PHY-001
 
@@ -37,7 +37,7 @@ The first deliverable is finished when these pass.
 
 ```{test} Passive stretch
 :id: TST-MUS-103
-:status: planned
+:status: approved
 :tags: validation, D1
 :links: TST-PLAN-001, TST-MECH-002, REQ-PHY-001
 
@@ -51,7 +51,7 @@ material.
 
 ```{test} Force at fixed lengths
 :id: TST-MUS-104
-:status: planned
+:status: approved
 :tags: validation, D1
 :links: TST-PLAN-001, TST-MECH-002, REQ-PHY-001
 
@@ -64,7 +64,7 @@ material.
 
 ```{test} Force at fixed loads
 :id: TST-MUS-105
-:status: planned
+:status: approved
 :tags: validation, D1
 :links: TST-PLAN-001, TST-MECH-002, REQ-PHY-001
 
@@ -77,7 +77,7 @@ material.
 
 ```{test} Twitch
 :id: TST-MUS-106
-:status: planned
+:status: approved
 :tags: validation, D1
 :links: TST-PLAN-001, TST-MECH-002, REQ-PHY-001
 
@@ -90,7 +90,7 @@ material.
 
 ```{test} Fatigue in a held contraction
 :id: TST-MUS-107
-:status: planned
+:status: approved
 :tags: validation, D1
 :links: TST-PLAN-001, TST-MAT-001, REQ-PHY-001
 
@@ -103,7 +103,7 @@ material.
 
 ```{test} Fatigue groups add up
 :id: TST-MUS-108
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-PLAN-001, TST-MAT-001
 
@@ -116,7 +116,7 @@ material.
 
 ```{test} Finer mesh
 :id: TST-MUS-109
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-PLAN-001, TST-MESH-001, REQ-MESH-003
 
@@ -129,7 +129,7 @@ material.
 
 ```{test} Energy balance
 :id: TST-MUS-110
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-PLAN-001, TST-MECH-001
 
@@ -143,7 +143,7 @@ energy.
 
 ```{test} Three interfaces, one answer
 :id: TST-MUS-111
-:status: planned
+:status: approved
 :tags: end to end, D1
 :links: TST-PLAN-001, TST-CORE-001, REQ-START-001
 
@@ -156,7 +156,7 @@ energy.
 
 ```{test} Compare with data and report
 :id: TST-MUS-112
-:status: planned
+:status: approved
 :tags: end to end, D1
 :links: TST-PLAN-001, TST-VIS-001, REQ-FIT-001, REQ-OUT-001
 

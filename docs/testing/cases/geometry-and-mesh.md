@@ -11,7 +11,7 @@ Shapes must stay true, and bad meshes must be stopped.
 
 ```{test} STEP there and back
 :id: TST-GEO-101
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-GEO-001, REQ-IMP-002
 
@@ -24,7 +24,7 @@ Shapes must stay true, and bad meshes must be stopped.
 
 ```{test} Closed surface with units asked
 :id: TST-GEO-102
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-GEO-001, REQ-IMP-001
 
@@ -37,7 +37,7 @@ Shapes must stay true, and bad meshes must be stopped.
 
 ```{test} Original stays the same
 :id: TST-GEO-103
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-GEO-001, REQ-IMP-003
 
@@ -115,7 +115,7 @@ Shapes must stay true, and bad meshes must be stopped.
 
 ```{test} Touching parts share faces
 :id: TST-GEO-109
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-GEO-001, TST-MESH-001, REQ-MESH-001
 
@@ -141,7 +141,7 @@ Shapes must stay true, and bad meshes must be stopped.
 
 ```{test} Fibre directions
 :id: TST-GEO-111
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-GEO-002, REQ-MESH-001
 
@@ -154,7 +154,7 @@ Shapes must stay true, and bad meshes must be stopped.
 
 ```{test} Inside-out element stops the run
 :id: TST-MESH-101
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-MESH-001, REQ-MESH-002
 
@@ -167,7 +167,7 @@ Shapes must stay true, and bad meshes must be stopped.
 
 ```{test} Element point order
 :id: TST-MESH-102
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-MESH-001, REQ-MESH-002
 
@@ -180,7 +180,7 @@ Shapes must stay true, and bad meshes must be stopped.
 
 ```{test} Expected error reduction
 :id: TST-MESH-103
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-MESH-001, REQ-MESH-003
 
@@ -206,7 +206,7 @@ Shapes must stay true, and bad meshes must be stopped.
 
 ```{test} Same input, same mesh
 :id: TST-MESH-105
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-MESH-001, REQ-OUT-001
 

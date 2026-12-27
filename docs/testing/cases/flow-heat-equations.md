@@ -180,7 +180,7 @@ Temperature, air, dust, and users' own equations.
 
 ```{test} System of ODEs
 :id: TST-EQN-103
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-EQN-001, REQ-PHY-004
 

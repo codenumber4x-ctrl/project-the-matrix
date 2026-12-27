@@ -13,7 +13,7 @@ checks](../../tool-checks/index.md).
 
 ```{test} Feature list is complete
 :id: TST-ADP-101
-:status: planned
+:status: approved
 :tags: contract, D1
 :links: TST-ADP-001, REQ-PHY-002
 
@@ -26,7 +26,7 @@ checks](../../tool-checks/index.md).
 
 ```{test} Every setting can be reached
 :id: TST-ADP-102
-:status: planned
+:status: approved
 :tags: contract, D1
 :links: TST-ADP-001, REQ-PHY-002
 
@@ -39,7 +39,7 @@ checks](../../tool-checks/index.md).
 
 ```{test} Changes by hand are kept
 :id: TST-ADP-103
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-ADP-001, REQ-PHY-002
 
@@ -52,7 +52,7 @@ checks](../../tool-checks/index.md).
 
 ```{test} FEBio: effect of speed
 :id: TST-ADP-104
-:status: planned
+:status: approved
 :tags: contract, D1
 :links: TST-ADP-001, REQ-PHY-001
 
@@ -78,7 +78,7 @@ checks](../../tool-checks/index.md).
 
 ```{test} FEBio: threads are set
 :id: TST-ADP-106
-:status: planned
+:status: approved
 :tags: contract, D1
 :links: TST-ADP-001, REQ-RUN-002
 
@@ -117,7 +117,7 @@ checks](../../tool-checks/index.md).
 
 ```{test} fTetWild: element order
 :id: TST-ADP-109
-:status: planned
+:status: approved
 :tags: contract, D1
 :links: TST-ADP-001, REQ-MESH-002
 
@@ -195,7 +195,7 @@ checks](../../tool-checks/index.md).
 
 ```{test} ParaView: result formats
 :id: TST-ADP-115
-:status: planned
+:status: approved
 :tags: contract, D1
 :links: TST-ADP-001, REQ-VIEW-001
 

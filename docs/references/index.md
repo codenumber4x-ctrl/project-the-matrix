@@ -2,11 +2,18 @@
 
 Links to tools are on their own pages in `tools/`.
 
+```{toctree}
+:hidden:
+
+muscle-data
+```
+
 ## Models and data
 
 | Subject | Source |
 |---|---|
 | Reference anatomy, CC BY-SA 4.0 | [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) |
+| Human muscle measurements for the first deliverable | [Chosen data](muscle-data.md) |
 | Muscle model comparison, with code and data | [Millard et al., 2013](https://pubmed.ncbi.nlm.nih.gov/23445050/), [data](https://simtk.org/projects/opensim_muscle) |
 | Muscle in crash simulation | [Extended Hill model in LS-DYNA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5581498/) |
 | 3D muscle on Z-Anatomy | [Z-Twin preprint](https://arxiv.org/abs/2612.05768) |

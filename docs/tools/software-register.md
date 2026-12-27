@@ -106,7 +106,7 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | Z-Anatomy | Reference body | CC BY-SA 4.0 | Credit it, and keep it and its copies outside our code. No inner-ear or kidney models |
 | Poly Haven, ambientCG | Starter library: shapes, textures, light | CC0 | Check each item. Record its source |
 | RGL materials, refractiveindex.info | Optical values | CC0, unless noted | Record the source with each value |
-| Published muscle data | Judging the first deliverable | Per paper | Record the source with each value |
+| [Published muscle data](../references/muscle-data.md) | Judging the first deliverable | Per paper | Record the source with each value |
 
 ## Small libraries found while testing
 

@@ -11,7 +11,7 @@ Tissue, joints, and touch must follow known mechanics.
 
 ```{test} Patch test
 :id: TST-MECH-101
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-MECH-001, REQ-PHY-001
 
@@ -24,7 +24,7 @@ Tissue, joints, and touch must follow known mechanics.
 
 ```{test} Bending beam
 :id: TST-MECH-102
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-MECH-001, REQ-PHY-001
 
@@ -37,7 +37,7 @@ Tissue, joints, and touch must follow known mechanics.
 
 ```{test} Nearly incompressible block
 :id: TST-MECH-103
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-MECH-001, REQ-PHY-001
 
@@ -193,7 +193,7 @@ Tissue, joints, and touch must follow known mechanics.
 
 ```{test} Material limits
 :id: TST-MAT-101
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-MAT-001, REQ-ENV-002
 
@@ -206,7 +206,7 @@ Tissue, joints, and touch must follow known mechanics.
 
 ```{test} Stable material curves
 :id: TST-MAT-102
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-MAT-001, REQ-PHY-001
 

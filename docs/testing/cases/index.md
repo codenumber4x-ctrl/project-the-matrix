@@ -1,7 +1,8 @@
 # Planned tests in detail
 
-210 tests, each with its method, what it is compared with, and its limit. All are proposals
-until the project owner approves them. None is written as code yet.
+210 tests, each with its method, what it is compared with, and its limit. The 68
+for deliverable 1 were approved by the project owner on 27 December 2026. The others are
+proposals. None is written as code yet.
 
 ```{toctree}
 :maxdepth: 1
@@ -32,8 +33,9 @@ full-studies
 
 ## The first set: tests for deliverable 1
 
-These come first. Product code starts only after the owner approves this set, following
-[decision 0017](../../decisions/0017-tests-first.md).
+These come first, and are approved. A limit changes only with a written reason and the owner's
+agreement, following [decision 0017](../../decisions/0017-tests-first.md). Product code still
+waits for approval of the whole plan.
 
 ```{needtable}
 :filter: type == "test" and "D1" in tags
@@ -61,8 +63,7 @@ licence, and the part kept back for judging are recorded in
 
 | Data | Needed by |
 |---|---|
-| Human muscle: passive stretch, force and length, force and speed, twitch | TST-MUS-103 to 106 |
-| Endurance times | TST-MUS-107 |
+| Human muscle: [sources proposed](../../references/muscle-data.md), full papers still to read | TST-MUS-103 to 107 |
 | Fingertip contact size and force | TST-MECH-107 |
 | Nerve recordings from touch | TST-NRV-105 |
 | Muscle warming | TST-FLOW-104 |

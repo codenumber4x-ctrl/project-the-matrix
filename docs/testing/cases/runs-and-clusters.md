@@ -11,7 +11,7 @@ Studies must finish, continue, or explain why not.
 
 ```{test} Refuse what does not fit
 :id: TST-RUN-101
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-RUN-001, REQ-RUN-002
 
@@ -24,7 +24,7 @@ Studies must finish, continue, or explain why not.
 
 ```{test} Estimates are honest
 :id: TST-RUN-102
-:status: planned
+:status: approved
 :tags: performance, D1
 :links: TST-RUN-001, REQ-RUN-002
 
@@ -37,7 +37,7 @@ Studies must finish, continue, or explain why not.
 
 ```{test} Stop and continue
 :id: TST-RUN-103
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-RUN-001, REQ-RUN-004
 
@@ -50,7 +50,7 @@ Studies must finish, continue, or explain why not.
 
 ```{test} Cancel
 :id: TST-RUN-104
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-RUN-001, REQ-RUN-004
 
@@ -63,7 +63,7 @@ Studies must finish, continue, or explain why not.
 
 ```{test} Solver does not settle
 :id: TST-RUN-105
-:status: planned
+:status: approved
 :tags: failure, D1
 :links: TST-RUN-001, REQ-RUN-005
 
@@ -76,7 +76,7 @@ Studies must finish, continue, or explain why not.
 
 ```{test} Solver is killed
 :id: TST-RUN-106
-:status: planned
+:status: approved
 :tags: failure, D1
 :links: TST-RUN-001, REQ-RUN-005
 
@@ -89,7 +89,7 @@ Studies must finish, continue, or explain why not.
 
 ```{test} Disk fills up
 :id: TST-RUN-107
-:status: planned
+:status: approved
 :tags: failure, D1
 :links: TST-RUN-001, REQ-RUN-005
 

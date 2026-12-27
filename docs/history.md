@@ -34,6 +34,7 @@ reason for each choice is in `decisions/`.
 | 27 | Mockup result pictures | Drawn, mostly as flat slices | Owner: they looked 2D | Small real 3D runs. Every other picture is marked as a sample |
 | 28 | World view | Scenes, eyes, ears, and nerves planned apart | Owner: step the robot through a near real place | One loop and one page that join them, for rooms and streets |
 | 29 | Realistic scenes | Users bring their own, and realism is judged by eye | Owner: near real scenes are needed | A starter library with physical values, and a measured comparison with photographs |
+| 30 | First tests and muscle | 68 tests proposed, muscle not chosen | Owner approved the tests. One muscle has direct human measurements | Tests fixed. Gracilis proposed, with its data and weak spots |
 
 ## Lessons for later work
 

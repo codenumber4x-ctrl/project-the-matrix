@@ -62,7 +62,8 @@ the input, and explains problems. See [external tools](tools/index.md).
 ## How we know it is right
 
 Tests are agreed before any code is written. Each has a method, something to compare with, and
-a limit. Of the [210 planned tests](testing/cases/index.md), 68 belong to the first deliverable.
+a limit. Of the [210 planned tests](testing/cases/index.md), 68 belong to the first deliverable
+and are approved.
 
 ## Where we are
 
@@ -70,7 +71,8 @@ Planning. No product code exists. The [status page](STATUS.md) shows what is don
 
 ## What the project owner decides next
 
-1. The 68 [tests for the first deliverable](testing/cases/index.md).
+1. The [first muscle](decisions/0019-gracilis-first.md), and its
+   [human data](references/muscle-data.md).
 2. The nine [proposed decisions](decisions/index.md).
 3. Five questions in the [user journey](requirements/user-journey.md).
 

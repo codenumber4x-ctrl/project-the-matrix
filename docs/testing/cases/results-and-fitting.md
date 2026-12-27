@@ -11,7 +11,7 @@ Numbers shown must be the numbers calculated.
 
 ```{test} Read a known value
 :id: TST-VIS-101
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-VIS-001, REQ-VIEW-001
 
@@ -24,7 +24,7 @@ Numbers shown must be the numbers calculated.
 
 ```{test} Value along a line and in time
 :id: TST-VIS-102
-:status: planned
+:status: approved
 :tags: verification, D1
 :links: TST-VIS-001, REQ-VIEW-001
 
@@ -37,7 +37,7 @@ Numbers shown must be the numbers calculated.
 
 ```{test} Saved file is complete
 :id: TST-VIS-103
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-VIS-001, REQ-OUT-001
 
@@ -76,7 +76,7 @@ Numbers shown must be the numbers calculated.
 
 ```{test} Differences between runs
 :id: TST-VIS-106
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-VIS-001, REQ-FIT-001
 
@@ -102,7 +102,7 @@ Numbers shown must be the numbers calculated.
 
 ```{test} Repeat from a package
 :id: TST-VIS-108
-:status: planned
+:status: approved
 :tags: end to end, D1
 :links: TST-VIS-001, REQ-OUT-001
 
@@ -115,7 +115,7 @@ Numbers shown must be the numbers calculated.
 
 ```{test} Private items stay out
 :id: TST-VIS-109
-:status: planned
+:status: approved
 :tags: security, D1
 :links: TST-VIS-001, REQ-OUT-002
 

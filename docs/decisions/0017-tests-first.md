@@ -1,6 +1,6 @@
 # 0017. Tests are agreed before building
 
-**Status:** proposed
+**Status:** accepted. The owner approved the 68 tests of deliverable 1 on 27 December 2026.
 
 **Problem:** How we know that a part is right, and who decides it.
 

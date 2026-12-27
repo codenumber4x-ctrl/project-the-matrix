@@ -54,8 +54,8 @@ muscle has published data to judge it by. Everything later is built from it.
 The [muscle tests](testing/cases/muscle.md) give the method for each. The full first set has
 [68 tests](testing/cases/index.md), including saving, meshes, errors, and the window.
 
-The limits are proposals. They are fixed before any test runs, and published data is split:
-one part sets the material, and another part judges it.
+The limits are approved and fixed. Published data is split: one part sets the material, and
+another part judges it. The [muscle data page](references/muscle-data.md) names each source.
 
 ### Included and left out
 

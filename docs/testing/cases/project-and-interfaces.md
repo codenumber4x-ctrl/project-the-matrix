@@ -11,7 +11,7 @@ The base that every other part stands on.
 
 ```{test} Create, save, and open
 :id: TST-CORE-101
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-CORE-001, REQ-START-001
 
@@ -24,7 +24,7 @@ The base that every other part stands on.
 
 ```{test} Every value keeps its unit
 :id: TST-CORE-102
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-CORE-002, REQ-IMP-001
 
@@ -37,7 +37,7 @@ The base that every other part stands on.
 
 ```{test} Stop while saving
 :id: TST-CORE-103
-:status: planned
+:status: approved
 :tags: failure, D1
 :links: TST-CORE-002, REQ-START-003
 
@@ -50,7 +50,7 @@ The base that every other part stands on.
 
 ```{test} Undo everything
 :id: TST-CORE-104
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-CORE-001, REQ-START-003
 
@@ -63,7 +63,7 @@ The base that every other part stands on.
 
 ```{test} Missing tool
 :id: TST-CORE-105
-:status: planned
+:status: approved
 :tags: failure, D1
 :links: TST-CORE-002, REQ-START-002
 
@@ -89,7 +89,7 @@ The base that every other part stands on.
 
 ```{test} Mistakes in settings files
 :id: TST-CORE-107
-:status: planned
+:status: approved
 :tags: unit, D1
 :links: TST-CORE-010, REQ-RUN-005
 
@@ -102,7 +102,7 @@ The base that every other part stands on.
 
 ```{test} Start-up with something broken
 :id: TST-CORE-108
-:status: planned
+:status: approved
 :tags: failure, D1
 :links: TST-CORE-010, REQ-START-002
 
@@ -115,7 +115,7 @@ The base that every other part stands on.
 
 ```{test} Same 18 steps
 :id: TST-CORE-109
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-CORE-010, REQ-START-001
 
@@ -128,7 +128,7 @@ The base that every other part stands on.
 
 ```{test} Record and replay
 :id: TST-CORE-110
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-CORE-011, REQ-OUT-001
 
@@ -141,7 +141,7 @@ The base that every other part stands on.
 
 ```{test} Every function in every interface
 :id: TST-CORE-111
-:status: planned
+:status: approved
 :tags: contract, D1
 :links: TST-CORE-011, REQ-START-001
 
@@ -154,7 +154,7 @@ The base that every other part stands on.
 
 ```{test} Whole study from a terminal
 :id: TST-CORE-112
-:status: planned
+:status: approved
 :tags: integration, D1
 :links: TST-CORE-011, REQ-START-001
 
@@ -167,7 +167,7 @@ The base that every other part stands on.
 
 ```{test} Computer without a screen
 :id: TST-CORE-113
-:status: planned
+:status: approved
 :tags: failure, D1
 :links: TST-CORE-011, REQ-START-002
 
@@ -180,7 +180,7 @@ The base that every other part stands on.
 
 ```{test} Exit codes
 :id: TST-CORE-114
-:status: planned
+:status: approved
 :tags: failure, D1
 :links: TST-CORE-011, REQ-RUN-005
 
@@ -193,7 +193,7 @@ The base that every other part stands on.
 
 ```{test} Every screen in the mockup exists
 :id: TST-GUI-101
-:status: planned
+:status: approved
 :tags: GUI, D1
 :links: TST-GUI-001, TST-CORE-001, REQ-START-001
 
@@ -206,7 +206,7 @@ The base that every other part stands on.
 
 ```{test} Empty, busy, error, and missing states
 :id: TST-GUI-102
-:status: planned
+:status: approved
 :tags: GUI, D1
 :links: TST-GUI-001, TST-ADP-001, REQ-RUN-005
 
@@ -219,7 +219,7 @@ The base that every other part stands on.
 
 ```{test} Window stays usable
 :id: TST-GUI-103
-:status: planned
+:status: approved
 :tags: performance, D1
 :links: TST-CORE-010, REQ-START-001
 
@@ -232,7 +232,7 @@ The base that every other part stands on.
 
 ```{test} Keyboard only
 :id: TST-GUI-104
-:status: planned
+:status: approved
 :tags: GUI, D1
 :links: TST-GUI-001, REQ-START-004
 
@@ -245,7 +245,7 @@ The base that every other part stands on.
 
 ```{test} Large text and colour blindness
 :id: TST-GUI-105
-:status: planned
+:status: approved
 :tags: GUI, D1
 :links: TST-GUI-001, REQ-START-004
 
@@ -258,7 +258,7 @@ The base that every other part stands on.
 
 ```{test} Several screen sizes
 :id: TST-GUI-106
-:status: planned
+:status: approved
 :tags: GUI, D1
 :links: TST-GUI-001, REQ-START-004
 
@@ -271,7 +271,7 @@ The base that every other part stands on.
 
 ```{test} Unknown project runs nothing
 :id: TST-SEC-101
-:status: planned
+:status: approved
 :tags: security, D1
 :links: TST-SEC-001, REQ-OUT-004
 
@@ -297,7 +297,7 @@ The base that every other part stands on.
 
 ```{test} No silent network use
 :id: TST-SEC-103
-:status: planned
+:status: approved
 :tags: security, D1
 :links: TST-SEC-001, REQ-OUT-002
 

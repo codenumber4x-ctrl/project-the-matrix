@@ -90,8 +90,8 @@ still needs to reach that depth.
 |---|---|
 | Requirements | 45 proposed, 0 approved |
 | Designs | 83 proposed, 0 approved |
-| Planned tests | 210 in 31 groups. 68 belong to deliverable 1. 0 written as code |
-| Decisions | 9 accepted, 9 proposed |
+| Planned tests | 210 in 31 groups. 68 belong to deliverable 1 and are approved. 0 written as code |
+| Decisions | 10 accepted, 9 proposed |
 | Tools documented | 31 |
 | File formats documented | 32 |
 | FEBio features listed | 1,429, with 3,011 settings |
@@ -103,14 +103,13 @@ Every requirement has a design, and every design has a planned test. The
 
 ## Next
 
-1. Owner approves or changes the [first set of tests](testing/cases/index.md), under
-   [decision 0017](decisions/0017-tests-first.md).
-2. Owner reviews the [mockup](interfaces/gui.md) and the other proposed decisions, and answers
+1. Owner reviews the [mockup](interfaces/gui.md) and the other proposed decisions, and answers
    the five questions in the [user journey](requirements/user-journey.md).
-3. Choose published muscle data for the first tests, with licences.
-4. Bring the remaining "Written" designs to "Detailed", starting with meshing, mechanics,
+2. Owner approves or changes the [first muscle](decisions/0019-gracilis-first.md), and helps to get
+   the papers and raw data listed in [muscle data](references/muscle-data.md).
+3. Bring the remaining "Written" designs to "Detailed", starting with meshing, mechanics,
    and flow.
-5. Run trials T1, T3, and T5.
+4. Run trials T1, T3, and T5.
 
 ## Keeping this page honest
 
