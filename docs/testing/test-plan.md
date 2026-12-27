@@ -1,5 +1,8 @@
 # Test plan
 
+This page gives the levels, tools, and groups. [183 single tests](cases/index.md) give the
+method, the answer to compare with, and the limit.
+
 ## Levels
 
 | Level | Question | When it runs |
@@ -11,6 +14,7 @@
 | Integration | Do two parts work together? | Pull request and nightly |
 | Coupling | Are force, heat, and mass conserved? | Nightly |
 | GUI | Can a user complete the task? | Pull request |
+| Security | Can someone else's file or plugin do harm? | Pull request and nightly |
 | Performance | Has it become slower or larger? | Weekly |
 | Failure | What happens when something breaks? | Weekly |
 | Validation | Does it match real measurements? | Weekly and before release |
@@ -57,6 +61,7 @@ We start without it.
 | Sound | Sound in a closed box, one reflection, edge diffraction | Exact values, BRAS data |
 | Light | White furnace test, known lamp and surface, lens focus | Exact values |
 | Devices | RC circuit, activation ODE | Exact values |
+| Nerves | Vibration, steady tendon force, motor neuron pool | TouchSim, published formulas and worked examples |
 | Custom PDE | Made-up exact solution on finer and finer meshes | Expected error reduction |
 | Fitting | Recover known parameters from artificial noisy data | The known values |
 
@@ -87,6 +92,7 @@ Every adapter must pass the same list:
 | E5: Dust and wind | Air, particles, deposits on skin |
 | E6: Oil through a joint | Internal flow with moving walls |
 | E7: Fit a material | Data, fit, uncertainty, check on unused data |
+| E8: Hold and feel | Touch nerves, a user's rule, motor neurons, grip |
 
 Before E2, the [first deliverable](../first-deliverable.md) tests one muscle alone. A robot
 without muscles is tested later, under [decision 0016](../decisions/0016-human-first.md).
@@ -115,7 +121,9 @@ A failing test is never removed to make a build pass.
 GitHub's own machines run small CPU tests. GPU and Slurm tests need machines we provide.
 Those must never run code from unknown contributors.
 
-## Planned tests
+## Groups of planned tests
+
+Each group has single tests, numbered from 101, in the [detailed pages](cases/index.md).
 
 ```{test} Same project from three interfaces
 :id: TST-CORE-001
@@ -311,4 +319,45 @@ The eight tests of the [first deliverable](../first-deliverable.md) pass within 
 
 One study run from each interface leaves the same record of the 18 steps. Each failure in the
 table on the program flow page is caused on purpose, and the stated message appears.
+```
+
+```{test} Nerves, computation, and motor neurons
+:id: TST-NRV-001
+:status: planned
+:links: DES-NRV-001
+
+Touch fibres answer as TouchSim and published recordings say, with stress from FEBio.
+```
+
+```{test} Muscle and tendon senses
+:id: TST-NRV-002
+:status: planned
+:links: DES-NRV-002
+
+Spike rates follow the published models for given length, speed, and force.
+```
+
+```{test} Computation in the loop
+:id: TST-NRV-003
+:status: planned
+:links: DES-NRV-003
+
+Every kind of rule gives the same commands at the right time, and a private rule never
+appears in an export.
+```
+
+```{test} Motor neuron pool
+:id: TST-NRV-004
+:status: planned
+:links: DES-NRV-004
+
+Order, firing rate, tiring, and holding time match the published paper.
+```
+
+```{test} Full studies
+:id: TST-STUDY-001
+:status: planned
+:links: DES-PLAN-001, DES-RUN-001, DES-CORE-010
+
+Studies E1 to E8 run from all three interfaces and meet their limits.
 ```

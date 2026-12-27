@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Planned version | v2612 |
+| Planned version | v2606. v2612 was announced, but its files could not be downloaded on 27 December 2026 |
 | Licence | GPL-3 |
 | Official links | [source](https://www.openfoam.com/), [documentation](https://doc.openfoam.com/), [releases](https://www.openfoam.com/news/main-news/openfoam-v2612) |
 | Delivered in | GPL pack |

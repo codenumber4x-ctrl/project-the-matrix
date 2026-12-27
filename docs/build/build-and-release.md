@@ -44,7 +44,7 @@ Versions are updated as one set twice a year, never one at a time.
 | GPL | OpenFOAM, Gmsh, Blender | On request, separate download |
 | Private | A company's own plugins | From a local file |
 
-FEBio, Kratos, and OpenFOAM v2612 are not on conda-forge in the form we need, so we build
+FEBio, Kratos, and OpenFOAM v2606 are not on conda-forge in the form we need, so we build
 and host packages for them.
 
 ## Developer steps

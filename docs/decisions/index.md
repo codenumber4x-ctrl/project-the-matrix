@@ -20,6 +20,7 @@
 | 0014 | [Plain-text planning tools](0014-documentation-tools.md) | accepted |
 | 0015 | [GPU optional, CPU always supported](0015-gpu-optional.md) | proposed |
 | 0016 | [Human-like body and muscles first](0016-human-first.md) | accepted |
+| 0017 | [Tests are agreed before building](0017-tests-first.md) | proposed |
 
 ```{toctree}
 :hidden:

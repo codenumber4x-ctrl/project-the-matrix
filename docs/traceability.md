@@ -6,7 +6,15 @@ needs a test.
 ## Requirements without a design
 
 ```{needtable}
-:filter: type == "req" and len(links_back) == 0
+:filter: type == "req" and not any(x.startswith("DES") for x in links_back)
+:columns: id;title
+:style: table
+```
+
+## Requirements without a single test
+
+```{needtable}
+:filter: type == "req" and not any(x.startswith("TST") for x in links_back)
 :columns: id;title
 :style: table
 ```

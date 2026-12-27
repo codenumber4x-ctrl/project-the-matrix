@@ -26,6 +26,9 @@ reason for each choice is in `decisions/`.
 | 19 | Qt version | 6.8, from the VFX Reference Platform | ParaView 6.2 needs Qt 6.9 or newer | 6.12.1, tested together with ParaView |
 | 20 | GUI mockup tool | A small Qt program with sample data | Owner: a mockup without coding it | Qt Widgets Designer files, which the real program can load |
 | 21 | First delivery | Elbow lifting a load | It needs four tools at once | One human muscle, compared with published data |
+| 22 | OpenFOAM version | v2612 | Its files were not available when checked | v2606 |
+| 23 | Touch and nerves | Touch skin as a circuit only | Owner: use TouchSim, with nerve input, output, and computation | A nerve loop from public models, with a replaceable rule |
+| 24 | Tests | Groups, with details left for later | Owner: agree on tests before anything else | 183 single tests, with the first 63 agreed before code |
 
 ## Lessons for later work
 

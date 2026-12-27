@@ -25,7 +25,7 @@ flowchart TD
 | 3 Foundation | Build system, project files, commands, tool installer, command line, Python, empty window | A project is created in one interface and opened in the others; TST-CORE pass |
 | 4 Geometry and mesh | Import, repair, regions, meshes, quality, Z-Anatomy arm | TST-GEO and TST-MESH pass |
 | 5 First physics | Adapter contract, catalogue, FEBio, results view, muscle H2 | TST-ADP, TST-VIS, and the tissue part of TST-MECH pass |
-| 6 Body and devices | Chrono, muscle H1, circuits, sensors, controllers, custom PDEs | E2 runs; TST-DEV and TST-EQN (custom equations) pass |
+| 6 Body and devices | Chrono, muscle H1, circuits, sensors, controllers, custom PDEs | E2 runs; TST-DEV, TST-NRV, and TST-EQN (custom equations) pass |
 | 7 Environment | Air, heat, dust, sound, light, camera, realistic images | E3, E4, and E5 run; TST-FLOW, TST-SND, and TST-LGT pass |
 | 8 Coupling and cluster | preCICE, internal flow, Slurm, containers, restart, large results | E1 and E6 run on a laptop and a cluster; TST-RUN pass |
 | 9 Release | Fitting, plugins, large pack, installers, user guides | E7 runs; a new user installs and completes E1 on a clean computer |

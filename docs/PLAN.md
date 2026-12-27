@@ -42,7 +42,7 @@ with the many published human measurements. Motors, batteries, and ROS come late
 | Core | Project data, commands, units, validation |
 | Engine | Studies, jobs, coupling, preflight checks |
 | Adapters | Connect each external tool and expose all its features |
-| Devices | Sensors, actuators, circuits |
+| Devices | Sensors, actuators, circuits, touch and motor nerves, user computation between them |
 | Plugins | Extensions, including private ones |
 
 We build these parts. Solvers, meshers, and renderers are existing tools, installed as
@@ -58,7 +58,7 @@ separate packages and listed in [external tools](tools/index.md).
 | 4 Mesh | Chooses detail | Makes a mesh for each physics, checks quality | fTetWild, Netgen | [Geometry](components/geometry-and-meshing.md) |
 | 5 Physics | Assigns materials and conditions | Shows every feature of each solver | FEBio, Chrono, Kratos, OpenFOAM | [Mechanics](components/mechanics.md), [flow and heat](components/flow-heat-particles.md) |
 | 6 Own equations | Writes a PDE or ODE | Checks and solves it | FEniCSx, SUNDIALS | [Equations](components/equations-and-fitting.md) |
-| 7 Devices | Places sensors and actuators | Models field to signal, and command to force | SUNDIALS, FMI | [Devices](components/devices.md) |
+| 7 Devices | Places sensors and actuators | Models field to signal, and command to force | SUNDIALS, FMI, TouchSim | [Devices](components/devices.md), [nerves](components/nerves.md) |
 | 8 Environment | Builds a room, loads sounds and lights | Gives surfaces physical properties | OpenUSD | [Sound](components/acoustics.md), [light](components/light-and-rendering.md) |
 | 9 Run | Chooses laptop or cluster | Checks resources, runs, saves progress | preCICE, Slurm | [Jobs](architecture/jobs-and-clusters.md) |
 | 10 Explore | Views, plots, listens | Shows results and balance checks | ParaView | [Results](components/visualisation.md) |
@@ -161,7 +161,7 @@ devices/              sensors, actuators, circuits
 python/               Python interface
 plugins/              example plugins
 packaging/            installers and containers
-tests/                unit, tools, integration, end-to-end
+tests/                one folder per kind of test; planned tests are in docs/testing/cases/
 examples/             sample projects
 ```
 

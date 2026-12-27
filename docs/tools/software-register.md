@@ -76,13 +76,15 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | preCICE | Joins solvers | 3.4.0 | LGPL-3 | Planned | Standard pack |
 | SUNDIALS | Circuits, activation, fatigue | 7.9.0 | BSD-3 | Planned | Core |
 | PETSc | Large equation systems | 3.25.6 | BSD-2 | Planned | Standard pack |
+| TouchSim | Touch nerves | 0.1.2, fixed commit | MIT | Planned | Standard pack |
+| NEURON | Networks of model neurons | 9.0.2 | BSD-3 | Candidate | Optional |
 | Pyroomacoustics, PFFDTD | Sound | 0.11.1, fixed commit | MIT | Planned | Standard pack |
 | Mitsuba 3, Optiland | Images, lenses | 3.10.0, 0.7.1 | BSD-3, MIT | Planned | Standard pack |
 | PyMC | Fitting | 6.5.1 | Apache-2.0 | Planned | Standard pack |
 | Kratos | Structures, flow with structures | 10.4.4 | BSD-4 | Planned | Large pack |
 | MFEM | Large PDEs | 4.8 | BSD-3 | Planned | Large pack |
 | MOOSE | Contact on clusters | Set in T5 | LGPL-2.1 | Candidate | Large pack |
-| OpenFOAM | Air, heat, dust | 2412, then v2612 | GPL-3 | Planned | GPL pack |
+| OpenFOAM | Air, heat, dust | v2606 | GPL-3 | Planned | GPL pack |
 | Blender | Reads Z-Anatomy | 5.3 | GPL-3 | Planned | GPL pack |
 | Steam Audio, IPC Toolkit | Sound rays, contact | 4.8.1, 1.6.2 | Apache-2.0, MIT | Candidate | Not decided |
 

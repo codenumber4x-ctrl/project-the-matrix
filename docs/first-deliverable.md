@@ -51,6 +51,9 @@ muscle has published data to judge it by. Everything later is built from it.
 | Known answer | Simple stretch of one block | Exact equation | Within 0.1% |
 | Three interfaces | Window, command line, Python | Each other | Identical input files and results |
 
+The [muscle tests](testing/cases/muscle.md) give the method for each. The full first set has
+[63 tests](testing/cases/index.md), including saving, meshes, errors, and the window.
+
 The limits are proposals. They are fixed before any test runs, and published data is split:
 one part sets the material, and another part judges it.
 
@@ -88,7 +91,7 @@ flowchart LR
 |---|---|---|---|
 | 1 | Force of one muscle beside human data | FEBio, ParaView | One muscle |
 | 2 | Elbow angle and joint force while lifting | Project Chrono, preCICE, Z-Anatomy arm | E2 |
-| 3 | Pressure and voltage from touching an object | SUNDIALS, contact | E1, without heat |
+| 3 | Pressure, voltage, and touch nerve spikes, and a grip that reacts to them | SUNDIALS, contact, TouchSim | E1, without heat, and E8 |
 | 4 | Temperature and loss of force over time | FEniCSx | E1, with heat |
 | 5 | What the robot hears and sees | OpenFOAM, PFFDTD, Pyroomacoustics, Mitsuba 3 | E3, E4, E5 |
 | 6 | Whole-body movement with one detailed region | Slurm, Apptainer, MOOSE or Kratos | E1 and E6 on a cluster |

@@ -28,7 +28,8 @@ Read only what the task needs.
 - What the software must do, and the first deliverable: `docs/first-deliverable.md`
 - Order of work, trials, risks: `docs/roadmap.md`
 - How parts fit, flows, files, jobs: `docs/architecture/`
-- Tests and test tools: `docs/testing/test-plan.md`
+- Tests and test tools: `docs/testing/test-plan.md`. Each planned test, with its limit:
+  `docs/testing/cases/`
 - Versions, packaging, containers, licences: `docs/build/build-and-release.md`
 - What the platform must do: `docs/requirements/`, starting with `user-journey.md`
 - Writing or building documents: `docs/planning-tools.md`

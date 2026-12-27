@@ -41,6 +41,7 @@ components/flow-heat-particles
 components/acoustics
 components/light-and-rendering
 components/devices
+components/nerves
 components/equations-and-fitting
 components/visualisation
 components/adapters-and-plugins
@@ -62,6 +63,7 @@ tools/index
 tools/software-register
 tool-checks/index
 testing/test-plan
+testing/cases/index
 build/build-and-release
 build/language-and-compatibility
 traceability

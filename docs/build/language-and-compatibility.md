@@ -110,7 +110,7 @@ Read from each tool's own build files at the exact release.
 
 | Tool | C++ | Lowest compiler | Lowest CMake | Notes |
 |---|---|---|---|---|
-| FEBio 4.13 | 17 | Not stated | 3.10 | Works without MKL, using a slower solver |
+| FEBio 4.13 | 17 | Not stated | 3.10 | Works without MKL, using a slower solver. It also builds as C++20 with GCC 13.3. Without MKL, both need `-DCMAKE_EXE_LINKER_FLAGS=-fopenmp` |
 | ParaView 6.2.1 | 17, through VTK | GCC 8, Clang 5 | 3.12 | With Qt 6 it needs 6.9 or newer |
 | VTK 9.7 | 17 | GCC 8, Clang 7 | 3.12 | |
 | Open CASCADE 8.0.2 | 17, allows 20 | Not stated | 3.10 | |
@@ -155,4 +155,4 @@ This proves the versions can be installed together, not that they work together.
 | The groups use different MPI kinds | Solvers never share an MPI job. preCICE joins them over sockets |
 | VFX Platform 2027 lists Qt 6.8, but ParaView 6.2 needs 6.9 | Qt 6.12.1, the one ParaView is packaged with |
 | preCICE 3.5.0 and PETSc 3.26 do not install with DOLFINx 0.11 | Use preCICE 3.4.0 and PETSc 3.25.6 until conda-forge catches up |
-| conda-forge has OpenFOAM 2412 and MFEM 4.8, not the newest | Start with those. Build v2612 and 4.10 only if a feature is needed |
+| conda-forge has OpenFOAM 2412 and MFEM 4.8, not the newest | Start with those. Build v2606 and 4.10 only if a feature is needed |

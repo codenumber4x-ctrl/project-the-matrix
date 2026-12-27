@@ -69,6 +69,7 @@ flowchart TD
 | Sound | Written | Detailed | No | T8 | No | Planned |
 | Light and rendering | Written | Detailed | No | T11 | No | Planned |
 | Sensors, actuators, controllers | Written | Written | No | None planned | No | Planned |
+| Nerves and computation | Written | Written | No | None planned | No | Planned |
 | Custom equations and fitting | Written | Written | No | None planned | No | Planned |
 | Materials, fatigue, wear | Written | Written | No | None planned | No | Planned |
 | Results | Written | Written | No | T1 | No | Planned |
@@ -86,10 +87,10 @@ still needs to reach that depth.
 | Item | Count |
 |---|---|
 | Requirements | 40 proposed, 0 approved |
-| Designs | 67 proposed, 0 approved |
-| Planned tests | 23, 0 written |
-| Decisions | 9 accepted, 7 proposed |
-| Tools documented | 30 |
+| Designs | 71 proposed, 0 approved |
+| Planned tests | 183 in 28 groups. 63 belong to deliverable 1. 0 written as code |
+| Decisions | 9 accepted, 8 proposed |
+| Tools documented | 31 |
 | File formats documented | 32 |
 | FEBio features listed | 1,429, with 3,011 settings |
 | ParaView features listed | 242 sources, 277 filters |
