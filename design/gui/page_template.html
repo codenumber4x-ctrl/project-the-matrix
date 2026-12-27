@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Matrix GUI mockup</title>
+<meta name="claude:search" content="Clickable mockup of a desktop simulation program for a human-like, muscle-driven arm. A person clicks real buttons, pages, menus, and windows drawn from Qt Designer files, and reads what each part does and which tool does the work. Also known as a GUI prototype or wireframe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#12161c,#eef1f4);--soft:light-dark(#56606b,#aab3bd);--line:light-dark(#d5dae0,#2c333b);--blue:light-dark(#0a5cff,#6ea5ff);--bar:light-dark(#eef2ff,#171c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,Inter,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1480px;margin:auto;padding:0 16px}
+header{padding-top:18px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end}
+h1{font-size:32px;line-height:1.05;margin:0}header p{margin:0;color:var(--soft);flex:1 1 320px}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--bar);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0e1116)}
+button:focus-visible,.s:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.push{margin-left:auto}
+#frame{overflow:auto;border:1px solid var(--line);border-radius:8px;background:#212428}
+#stage{position:relative;width:100%;container-type:inline-size}#stage.full{width:1440px}
+#stage img{display:block;width:100%;height:100%}
+.layer{position:absolute}.base{position:relative}.roll{position:absolute;overflow-y:auto;scrollbar-width:thin}.roll>div{position:relative}
+.s{position:absolute;padding:0;min-height:0;border:0;border-radius:3px;background:transparent}
+.s.go{cursor:pointer}.s:hover,.s.on{background:rgb(76 155 232/.16);box-shadow:inset 0 0 0 1.5px #5aa9f0}
+.show .s{box-shadow:inset 0 0 0 1px rgb(90 169 240/.75)}
+.shade{position:absolute;inset:0;background:rgb(0 0 0/.5)}
+.win{position:absolute;box-shadow:0 12px 40px rgb(0 0 0/.55);outline:1px solid #596069}
+.cap{position:absolute;left:0;right:0;bottom:100%;background:#17191c;color:#e8eaed;font-size:max(11px,1cqw);padding:.35em .8em}
+#info{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:4px 28px;padding:14px 0 28px;min-height:120px}
+#info h2{font-size:20px;margin:0;grid-column:1/-1}#info p{margin:0}#info span{display:block;color:var(--soft);font-size:14px}
+@media(max-width:700px){#info{grid-template-columns:minmax(0,1fr)}.push{margin-left:0}}
+@media(max-width:800px){nav{flex-wrap:nowrap;overflow-x:auto}nav button{flex:none}}
+</style></head><body>
+<header><h1>The Matrix GUI mockup</h1><p>Drawn by Qt from the design files. Click buttons, pages, menus, and tabs. All values are samples, and nothing is simulated.</p></header>
+<main><nav id="nav" aria-label="Windows"></nav>
+<div id="frame"><div id="stage"></div></div>
+<section id="info" aria-live="polite"></section></main>
+<script>{
+const D=/*DATA*/null;
+const st={page:0,lower:0,menu:-1,win:'',theme:'dark',show:false,full:innerWidth<800};
+const $=i=>document.getElementById(i),el=(t,c)=>{const e=document.createElement(t);if(c)e.className=c;return e};
+const [W,H]=D.size,pc=(v,t)=>100*v/t+'%';
+function place(e,b,w,h){e.style.left=pc(b[0],w);e.style.top=pc(b[1],h);e.style.width=pc(b[2],w);e.style.height=pc(b[3],h)}
+function info(s){const i=$('info');i.replaceChildren();const h=el('h2');h.textContent=s.name;i.append(h);
+ for(const [k,v] of [['What it does',s.tip],['Done by',s.uses],['Requirement',s.req]])if(v){const p=el('p'),l=el('span');l.textContent=k;p.append(l,v);i.append(p)}
+ if(!s.tip&&s.go){const p=el('p');p.textContent=s.go.startsWith('page')?'Opens this page.':s.go.startsWith('open')?'Opens a window.':s.go=='close'?'Closes this window.':'Shows this tab.';i.append(p)}
+ if(!s.tip&&!s.go){const p=el('p');p.textContent='Planned command. Its window is not drawn yet.';i.append(p)}}
+function go(g){const [k,v]=g.split(':');st.menu=-1;
+ if(k=='page'){st.page=+v;st.win=''}else if(k=='lower')st.lower=+v;else if(k=='open')st.win=v=='main'?'':v;else if(k=='close')st.win='';draw()}
+function layer(src,alt,spots,size,cls){const d=el('div',cls),m=el('img');m.src=`screens/${src}-${st.theme}.webp`;m.alt=alt;d.append(m);
+ for(const s of spots){const b=el('button','s'+(s.go?' go':''));place(b,s.box,...size);b.setAttribute('aria-label',s.name||s.tip||'Part');
+  b.onmouseenter=b.onfocus=()=>info(s);b.onclick=e=>{e.stopPropagation();info(s);if(s.go){go(s.go);info(s)}else{document.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));b.classList.add('on')}};d.append(b)}
+ return d}
+function draw(){const old=document.querySelector('.roll')?.scrollTop||0,pg=draw.page;const g=$('stage');g.className=(st.full?'full ':'')+(st.show?'show':'');
+ const p=D.pages[st.page],b=layer('page-'+st.page,p.name+' page',p.spots,[W,H],'base');
+ const r=el('div','roll'),q=p.details;place(r,q.box,W,H);r.tabIndex=0;r.setAttribute('aria-label','Settings panel');r.append(layer('details-'+st.page,p.name+' settings',q.spots,q.size,'in'));b.append(r);
+ const l=D.lower[st.lower],x=layer('lower-'+st.lower,l.name,l.spots,[D.lowerBox[2],D.lowerBox[3]],'layer');place(x,D.lowerBox,W,H);b.append(x);
+ D.menus.forEach((m,i)=>{const t=el('button','s go');place(t,m.at,W,H);t.setAttribute('aria-label',m.name+' menu');t.onclick=e=>{e.stopPropagation();st.menu=st.menu==i?-1:i;draw()};b.append(t);
+  if(st.menu==i){const n=layer('menu-'+i,m.name+' menu',m.spots,m.size,'layer');place(n,[m.at[0],m.at[1]+m.at[3],...m.size],W,H);b.append(n)}});
+ b.onclick=()=>{if(st.menu>=0){st.menu=-1;draw()}};
+ if(st.win){const w=D.dialogs[st.win],s=el('div','shade');s.onclick=()=>go('close');b.append(s);
+  const d=layer(st.win,w.name,w.spots,w.size,'win');place(d,[(W-w.size[0])/2,(H-w.size[1])/2+12,...w.size],W,H);d.onclick=e=>e.stopPropagation();const c=el('div','cap');c.textContent=w.name;d.append(c);b.append(d)}
+ g.replaceChildren(b);if(pg===st.page)document.querySelector('.roll').scrollTop=old;draw.page=st.page;nav()}
+function nav(){const n=$('nav');n.replaceChildren();const add=(t,on,f,c)=>{const b=el('button',c);b.textContent=t;if(on!=null)b.setAttribute('aria-pressed',on);b.onclick=f;n.append(b)};
+ add('Main window',!st.win,()=>go('close'));for(const k in D.dialogs)add(D.dialogs[k].name.split(' - ')[0].replace('The Matrix','Start screen'),st.win==k,()=>{go('open:'+k);info({name:D.dialogs[k].name,tip:'A separate window of the program.'})});
+ add('Outline all parts',st.show,()=>{st.show=!st.show;draw()},'push');add('Actual size',st.full,()=>{st.full=!st.full;draw()});add('Light theme',st.theme=='light',()=>{st.theme=st.theme=='dark'?'light':'dark';draw()})}
+addEventListener('keydown',e=>{if(e.key=='Escape'&&(st.win||st.menu>=0))go('close')});
+draw();info({name:'Build page',tip:'Point at or tap any part to read what it does. The seven pages follow the work from shape to final picture.'});
+}</script></body></html>

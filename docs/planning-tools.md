@@ -10,6 +10,7 @@ Commands are for Linux and WSL2 (Ubuntu). Run them from the repository's main fo
 | GitHub Issues | Task list on the GitHub website | No |
 | Sphinx, Sphinx-Needs | Build one searchable manual and link requirements | Yes, section 1 |
 | LikeC4 | Clickable map of the system | Yes, section 2 |
+| Qt Widgets Designer | Draws the GUI mockup without code | Yes, section 6 |
 
 To only read the documents, install nothing: open them on GitHub.
 
@@ -64,6 +65,13 @@ npx likec4@1.62.0 start docs/architecture
 ```
 
 This opens the map and redraws it as files change. The map is `architecture/matrix.c4`.
+The views named "Flow" play one step at a time: press **Start**.
+
+To make one file that opens without installing anything:
+
+```bash
+npx likec4@1.62.0 build --output-single-file -o map docs/architecture
+```
 
 ## 3. Flow charts: Mermaid
 
@@ -98,8 +106,26 @@ Do not rewrite an accepted decision. Add a new one that replaces it.
 On the repository's GitHub page, choose **Issues**, then **New issue**. Write one task per
 issue and include the requirement ID. Use a **Milestone** for each stage in `PLAN.md`.
 
+## 6. The GUI mockup: Qt Widgets Designer
+
+To only look at it, open `design/gui/index.html` in a browser. To change it, install once:
+
+```bash
+python3 -m venv .venv-gui
+.venv-gui/bin/pip install PySide6==6.12.1 pillow
+sudo apt install libegl1
+```
+
+Then open a window, and rebuild the page after saving:
+
+```bash
+.venv-gui/bin/pyside6-designer design/gui/main_window.ui
+QT_QPA_PLATFORM=offscreen .venv-gui/bin/python design/gui/build_mockup.py
+```
+
 ## Official documentation
 
+- [Qt Widgets Designer](https://doc.qt.io/qt-6/qtdesigner-manual.html)
 - [Markdown on GitHub](https://docs.github.com/en/get-started/writing-on-github)
 - [Mermaid](https://mermaid.js.org/)
 - [Sphinx](https://www.sphinx-doc.org/)

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Planned version | 3.26.2 |
+| Planned version | 3.25.6. 3.26.2 is out, but does not yet install with DOLFINx |
 | Licence | BSD-2 |
 | Official links | [source](https://gitlab.com/petsc/petsc), [documentation](https://petsc.org/release/), [releases](https://petsc.org/release/changes/) |
 | Delivered in | Standard pack |

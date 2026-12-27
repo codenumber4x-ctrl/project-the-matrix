@@ -8,6 +8,7 @@ Start with the [master plan](PLAN.md).
 
 PLAN
 STATUS
+first-deliverable
 roadmap
 requirements/user-journey
 decisions/index
@@ -19,6 +20,7 @@ history
 :maxdepth: 1
 
 architecture/overview
+architecture/program-flow
 architecture/flows
 architecture/data-and-files
 architecture/file-formats
@@ -57,10 +59,23 @@ interfaces/cli-python-config
 :maxdepth: 1
 
 tools/index
+tools/software-register
+tool-checks/index
 testing/test-plan
 build/build-and-release
+build/language-and-compatibility
 traceability
 planning-tools
+```
+
+```{toctree}
+:caption: Full feature lists
+:maxdepth: 1
+
+inventories/febio-materials
+inventories/febio-conditions
+inventories/febio-solving
+inventories/paraview-features
 ```
 
 ```{toctree}

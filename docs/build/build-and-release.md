@@ -10,15 +10,18 @@ that work together, used by graphics software. Our base is its 2027 list.
 
 | Item | Version |
 |---|---|
-| C++ | C++20, GCC 14.2 |
+| C++ | C++20, GCC 14.4 |
 | Python | 3.13 |
 | Lowest glibc | 2.34 |
-| Qt | The one ParaView needs. The list gives 6.8 |
-| CMake, Ninja | 4.5.2, 1.13.2 |
+| Qt | 6.12.1. The list gives 6.8, but ParaView 6.2 needs 6.9 or newer |
+| CMake, Ninja | 4.5.1, 1.13.2 |
 | Pixi | 0.87.0 |
 | nanobind, gRPC | 3.1.0, 1.86.1 |
 | Pydantic, Typer | 2.14.4, 0.30.1 |
-| PETSc, OpenMPI | 3.26.2, 5.0.11 |
+| PETSc, OpenMPI | 3.25.6, 5.0.11, as installed with DOLFINx |
+
+The compiler, build commands, and each tool's needs are in
+[languages and compatibility](language-and-compatibility.md).
 
 Versions are updated as one set twice a year, never one at a time.
 

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Planned version | The version ParaView 6.2 is built with, fixed in T1 |
+| Planned version | 6.12.1, the one conda-forge builds ParaView 6.2.1 with |
 | Licence | LGPL-3 |
 | Official links | [source](https://doc.qt.io/), documentation is in the source page, [releases](https://doc.qt.io/qt-6/whatsnewqt6.html) |
 | Delivered in | Core |

@@ -13,15 +13,15 @@ The packs are explained in [build and release](../build/build-and-release.md).
 | [FEniCSx (DOLFINx)](fenicsx.md) | User-written PDEs and heat | 0.11 | Standard pack |
 | [MFEM](mfem.md) | Large custom PDEs | 4.10 | Large pack |
 | [OpenFOAM (ESI)](openfoam.md) | Air, heat, and particles | v2612 | GPL pack |
-| [preCICE](precice.md) | Coupling separate solvers | 3.5.0 | Standard pack |
+| [preCICE](precice.md) | Coupling separate solvers | 3.4.0 | Standard pack |
 | [SUNDIALS](sundials.md) | ODEs and circuits | 7.9.0 | Core |
-| [PETSc](petsc.md) | Large systems of equations | 3.26.2 | Standard pack |
+| [PETSc](petsc.md) | Large systems of equations | 3.25.6 | Standard pack |
 | [PFFDTD](pffdtd.md) | Sound waves, low frequencies | Fixed commit, chosen in T8 | Standard pack |
 | [Pyroomacoustics](pyroomacoustics.md) | Sound rays, high frequencies | 0.11.1 | Standard pack |
 | [Mitsuba 3](mitsuba.md) | Light and realistic images | 3.10.0 | Standard pack |
 | [Optiland](optiland.md) | Camera lenses | 0.7.1 | Standard pack |
 | [ParaView and VTK](paraview.md) | Results and 3D view | 6.2.1 (VTK 9.7) | Core |
-| [Qt](qt.md) | Desktop windows | The version ParaView 6.2 is built with, fixed in T1 | Core |
+| [Qt](qt.md) | Desktop windows | 6.12.1 | Core |
 | [Open CASCADE](opencascade.md) | CAD | 8.0 | Core |
 | [fTetWild](ftetwild.md) | Volume meshes from imperfect surfaces | Fixed commit, wrapper 0.4.2 | Core |
 | [Netgen](netgen.md) | Volume meshes from clean CAD | 6.2 | Core |

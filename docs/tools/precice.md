@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Planned version | 3.5.0 |
+| Planned version | 3.4.0. 3.5.0 is out, but does not yet install with DOLFINx |
 | Licence | LGPL-3 |
 | Official links | [source](https://github.com/precice/precice), [documentation](https://precice.org/docs.html), [releases](https://github.com/precice/precice/releases) |
 | Delivered in | Standard pack |

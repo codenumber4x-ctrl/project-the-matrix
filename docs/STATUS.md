@@ -11,7 +11,7 @@ Green is done, yellow is in progress or waiting for approval, and grey is not st
 ```mermaid
 flowchart TD
   S0["0 Requirements<br/>written, waiting for approval"]:::now
-  S1["1 Design<br/>documents written, mockup not started"]:::now
+  S1["1 Design<br/>documents and first mockup written"]:::now
   S2["2 Trials: 0 of 11"]:::todo
   S3["3 Foundation"]:::todo
   S4["4 Geometry and mesh"]:::todo
@@ -36,9 +36,12 @@ flowchart TD
   B --> C["3 Requirements and planning tools"]:::done
   C --> D["4 Full first draft"]:::done
   D --> E["5 Deeper designs, formats, links, status"]:::done
-  E --> F["6 GUI mockup"]:::todo
-  F --> G["7 Trials"]:::todo
+  E --> F["6 Human first, program flow,<br/>compiler, feature lists, GUI mockup"]:::done
+  F --> G["7 Tool checks"]:::now
+  G --> H["8 Complete mockup, deeper designs"]:::todo
+  H --> I["9 Trials"]:::todo
   classDef done fill:#b7e4c7,stroke:#2d6a4f,color:#000
+  classDef now fill:#ffe8a3,stroke:#946c00,color:#000
   classDef todo fill:#e5e7eb,stroke:#6b7280,color:#000
 ```
 
@@ -48,14 +51,16 @@ flowchart TD
 | 2 | Coverage list, folder structure, first plan | `cac0ab4` |
 | 3 | User journey with 38 requirements; planning tools chosen and tested | `46cc86f` |
 | 4 | Architecture, designs for every part, 30 tool pages, 15 decisions, tests, build, roadmap | `dd8e9b8` |
-| 5 | Full designs for Slurm and GPU, OpenUSD, sound, and rendering. New pages for materials, security, file formats, links, and status | This update |
+| 5 | Full designs for Slurm and GPU, OpenUSD, sound, and rendering. New pages for materials, security, file formats, links, and status | `11aa313` |
+| 6 | Human-like body and muscles only for now. First deliverable defined. Whole program flow in charts and a stepped map. C++20 and compiler tried on a real window. Every FEBio and ParaView feature listed. First GUI mockup | This update |
+| 7 | Small runs of every tool, in [tool checks](tool-checks/index.md) | In progress |
 
 ## What each part has
 
 | Part | Requirements | Design | Mockup | Trial | Code | Tests |
 |---|---|---|---|---|---|---|
 | Project files and commands | Written | Written | Not needed | None planned | No | Planned |
-| Desktop GUI | Written | Written | No | T1, T9 | No | Planned |
+| Desktop GUI | Written | Written | First version | T1, T9 | No | Planned |
 | Command line and Python | Written | Written | Not needed | None planned | No | Planned |
 | Geometry and meshing | Written | Written | No | T3 | No | Planned |
 | Scenes | Written | Detailed | No | T11 | No | Planned |
@@ -81,11 +86,14 @@ still needs to reach that depth.
 | Item | Count |
 |---|---|
 | Requirements | 40 proposed, 0 approved |
-| Designs | 66 proposed, 0 approved |
-| Planned tests | 21, 0 written |
-| Decisions | 8 accepted, 7 proposed |
+| Designs | 67 proposed, 0 approved |
+| Planned tests | 23, 0 written |
+| Decisions | 9 accepted, 7 proposed |
 | Tools documented | 30 |
 | File formats documented | 32 |
+| FEBio features listed | 1,429, with 3,011 settings |
+| ParaView features listed | 242 sources, 277 filters |
+| Mockup windows | 10, in two themes |
 
 Every requirement has a design, and every design has a planned test. The
 [traceability page](traceability.md) lists any gap.
@@ -96,7 +104,7 @@ Every requirement has a design, and every design has a planned test. The
    and flow.
 2. Owner approves or changes the proposed decisions and answers the five questions in the
    [user journey](requirements/user-journey.md).
-3. Build the GUI mockup.
+3. Owner reviews the [mockup](interfaces/gui.md). Then its missing states are drawn.
 4. Run trials T1, T3, and T5.
 
 ## Keeping this page honest

@@ -14,7 +14,7 @@ joints. Actuators, contact, fluid, and heat all enter through this one equation.
 
 | Level | What it gives | Typical use |
 |---|---|---|
-| Rigid | Motion and total forces | Battery case |
+| Rigid | Motion and total forces | Instrument box |
 | Reduced flexible | Bending and vibration, cheaply | Long bones, frames |
 | Full FEM | Stress and deformation everywhere | Hand, skin, muscle |
 
@@ -45,8 +45,8 @@ H3:  dn/dt + v dn/dx = f(x)(1 - n) - g(x) n
 `fL` and `fV` are the effects of length and speed. In H2, `m0` is the fibre direction and
 `lambda_f` its stretch. H1 and H2 must agree on simple tests.
 
-A private actuator replaces any of these through a plugin. Motors, hydraulics, and other
-actuators are described in [devices](devices.md).
+A private actuator replaces any of these through a plugin. How commands reach the muscle is
+described in [devices](devices.md).
 
 ## Kinds of mechanical study
 

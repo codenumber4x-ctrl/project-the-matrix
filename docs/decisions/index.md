@@ -19,6 +19,7 @@
 | 0013 | [Linux and WSL2 first](0013-linux-first.md) | accepted |
 | 0014 | [Plain-text planning tools](0014-documentation-tools.md) | accepted |
 | 0015 | [GPU optional, CPU always supported](0015-gpu-optional.md) | proposed |
+| 0016 | [Human-like body and muscles first](0016-human-first.md) | accepted |
 
 ```{toctree}
 :hidden:

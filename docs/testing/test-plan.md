@@ -87,7 +87,9 @@ Every adapter must pass the same list:
 | E5: Dust and wind | Air, particles, deposits on skin |
 | E6: Oil through a joint | Internal flow with moving walls |
 | E7: Fit a material | Data, fit, uncertainty, check on unused data |
-| E8: Motor-driven arm | The platform also works without muscles |
+
+Before E2, the [first deliverable](../first-deliverable.md) tests one muscle alone. A robot
+without muscles is tested later, under [decision 0016](../decisions/0016-human-first.md).
 
 Each runs from the GUI, command line, and Python, on a laptop, and from stage 8 on a
 cluster.
@@ -202,7 +204,7 @@ Light is conserved, a lens focuses where optics predicts, and noise matches its 
 ```{test} Devices and controller timing
 :id: TST-DEV-001
 :status: planned
-:links: DES-DEV-001, DES-DEV-002, DES-DEV-003, DES-DEV-004, DES-DEV-005
+:links: DES-DEV-001, DES-DEV-002, DES-DEV-003, DES-DEV-004
 
 Circuits match exact answers, and a controller sees correct timing however slow the solver.
 ```
@@ -292,4 +294,21 @@ connection is made without a user action.
 :links: DES-GUI-004
 
 Complete study E1 by keyboard at 200% size. Automatic checks cover contrast and names.
+```
+
+```{test} One muscle, from file to comparison
+:id: TST-PLAN-001
+:status: planned
+:links: DES-PLAN-001
+
+The eight tests of the [first deliverable](../first-deliverable.md) pass within their limits.
+```
+
+```{test} Every step happens in order
+:id: TST-CORE-010
+:status: planned
+:links: DES-CORE-010
+
+One study run from each interface leaves the same record of the 18 steps. Each failure in the
+table on the program flow page is caused on purpose, and the stated message appears.
 ```

@@ -33,8 +33,10 @@ model {
       jobs -> coupling 'starts when needed'
     }
     geometry = part 'Geometry and meshing'
-    devices = part 'Sensors and actuators'
-    fitting = part 'Parameter fitting'
+    devices = part 'Sensors, muscle commands, controllers' {
+      description 'Runs at the sample rate of real electronics'
+    }
+    fitting = part 'Comparison, fitting, reports'
     adapters = part 'Adapters' {
       catalogue = part 'Capability catalogue'
       tissue = part 'Tissue adapter'
@@ -56,6 +58,12 @@ model {
   acoustic = tool 'PFFDTD and Pyroomacoustics'
   mitsuba = tool 'Mitsuba 3 and Optiland'
   slurm = tool 'Slurm cluster'
+  paraview = tool 'ParaView and VTK'
+  cad = tool 'Open CASCADE and Manifold'
+  mesher = tool 'fTetWild, Netgen, Gmsh'
+  precice = tool 'preCICE'
+  sundials = tool 'SUNDIALS'
+  pymc = tool 'PyMC'
 
   user -> desktop 'uses'
   user -> cli 'uses'
@@ -79,6 +87,18 @@ model {
   adapters -> results 'writes'
   catalogue -> desktop 'builds forms'
   results -> desktop 'shows'
+  desktop -> paraview 'draws with'
+  geometry -> cad 'reads and repairs with'
+  geometry -> mesher 'meshes with'
+  coupling -> precice 'exchanges values with'
+  devices -> sundials 'solves circuits, activation, fatigue with'
+  fitting -> pymc 'fits with'
+  results -> fitting 'gives values'
+  results -> sound 'gives movement'
+  results -> light 'gives movement'
+  coupling -> tissue 'steps'
+  coupling -> pde 'steps'
+  coupling -> devices 'steps'
 }
 
 views {
@@ -101,5 +121,74 @@ views {
   view adapters of matrix.adapters {
     title 'Adapters and external tools'
     include *
+  }
+
+  dynamic view flow1 {
+    title 'Flow 1. From a file to a mesh'
+    user -> desktop 'imports a muscle' {
+      notes 'Why: every study starts from a shape. The original file is kept unchanged.'
+    }
+    desktop -> commands 'import'
+    commands -> geometry 'open in a separate worker' {
+      notes 'Why: a crash in a file reader must not close the window.'
+    }
+    geometry -> cad 'read, find faults, repair'
+    geometry -> mesher 'make elements' {
+      notes 'When: on Create mesh, or when the shape has changed since the last mesh.'
+    }
+    geometry -> project 'mesh, regions, fibre directions, quality'
+  }
+  dynamic view flow2 {
+    title 'Flow 2. Pressing Run'
+    user -> desktop 'Run'
+    desktop -> commands 'run study' {
+      notes 'The command line and Python use this same command.'
+    }
+    commands -> units 'check units and missing facts'
+    commands -> study 'start'
+    study -> preflight 'estimate time and memory' {
+      notes 'Why: stopping here costs seconds. Failing later costs hours.'
+    }
+    preflight -> jobs 'allowed to run'
+    jobs -> slurm 'only when a cluster is chosen'
+    jobs -> adapters 'write input files'
+    tissue -> febio 'start and watch'
+    adapters -> results 'values and saved points'
+    results -> desktop 'progress and newest result'
+  }
+  dynamic view flow3 {
+    title 'Flow 3. One coupling step'
+    jobs -> coupling 'time t'
+    coupling -> devices 'read sensors, get the command' {
+      notes 'When: every sample, for example each 1 ms, with the real delay.'
+    }
+    devices -> sundials 'command becomes activation, then fatigue'
+    coupling -> tissue 'force balance and contact'
+    tissue -> febio 'solve'
+    coupling -> pde 'heat made by the muscle'
+    pde -> fenicsx 'solve temperature'
+    coupling -> precice 'do both sides agree?' {
+      notes 'If not, solve again. If still not, go back to t and halve the step.'
+    }
+    adapters -> results 'save if due'
+  }
+  dynamic view flow4 {
+    title 'Flow 4. What the robot hears and sees'
+    results -> sound 'surface movement'
+    sound -> acoustic 'waves for low sounds, rays for high'
+    results -> light 'shapes, materials, cameras'
+    light -> mitsuba 'trace light through the lens'
+    adapters -> results 'WAV and EXR files'
+    results -> desktop 'play and show'
+  }
+  dynamic view flow5 {
+    title 'Flow 5. Comparing with measurements'
+    user -> desktop 'adds measured data'
+    results -> fitting 'simulated values'
+    fitting -> pymc 'which values explain the data?'
+    fitting -> study 'run again with new values' {
+      notes 'Part of the data is kept back, and judges the final answer.'
+    }
+    results -> desktop 'error, range of values, report'
   }
 }

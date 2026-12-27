@@ -1,3 +1,11 @@
 # Built documentation and its Python environment
 /site/
 /.venv-docs/
+
+# Mesh and model files. Anatomy data has its own licence and is kept elsewhere
+*.stl
+*.obj
+*.msh
+*.vtu
+*.xplt
+*.blend

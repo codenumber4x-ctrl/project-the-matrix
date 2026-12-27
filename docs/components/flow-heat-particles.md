@@ -22,7 +22,7 @@ rho (du/dt + u . grad u) = -grad p + div(2 mu D) + rho g
 rho c dT/dt = div(k grad T) + q
 ```
 
-`q` includes heat from muscles, motors, and friction. Heat also crosses contacts, is
+`q` includes heat from muscles and friction. Heat also crosses contacts, is
 carried by fluids, and radiates between surfaces. The result is temperature over the whole
 body at all times.
 

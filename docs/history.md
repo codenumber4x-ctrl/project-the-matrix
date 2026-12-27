@@ -22,6 +22,10 @@ reason for each choice is in `decisions/`.
 | 15 | Tool features | Selected features | Owner: include all materials and PDEs of each tool | Every feature, read automatically |
 | 16 | Delivery | Three installers | Owner asked whether tools are bundled or installed by command | Both: a core, plus tools added by command |
 | 17 | OpenFOAM version | 2412, the conda-forge version | v2612 is the current release | v2612, packaged by us |
+| 18 | First body | Any robot, with motors, batteries, and ROS 2 in the designs | Owner: human-like body and muscles only for now, to compare with human data | Other actuators and ROS moved to a later list |
+| 19 | Qt version | 6.8, from the VFX Reference Platform | ParaView 6.2 needs Qt 6.9 or newer | 6.12.1, tested together with ParaView |
+| 20 | GUI mockup tool | A small Qt program with sample data | Owner: a mockup without coding it | Qt Widgets Designer files, which the real program can load |
+| 21 | First delivery | Elbow lifting a load | It needs four tools at once | One human muscle, compared with published data |
 
 ## Lessons for later work
 

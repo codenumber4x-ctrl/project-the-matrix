@@ -508,7 +508,7 @@ These change the requirements, so they need an answer before approval.
 1. How large must a study be on a laptop, and how large on a cluster?
 2. How accurate must each kind of physics be, and against which measurements?
 3. Which file formats must the first version import?
-4. Which controllers must connect first: Python, C++, ROS 2, or others?
+4. Is it enough for controllers to be recorded commands, Python, and C++? ROS comes later.
 5. Is anyone missing from the list of users?
 
 ## All requirements

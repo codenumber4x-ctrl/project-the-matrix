@@ -1,7 +1,7 @@
 # Desktop GUI design
 
-This is the written design. The full mockup in `design/gui/` follows it, and both need
-approval before GUI code starts.
+This is the written design. The mockup in `design/gui/` follows it, and both need approval
+before GUI code starts.
 
 ## Ideas taken from other tools
 
@@ -101,6 +101,35 @@ Users may move between pages freely. Pages are not forced steps.
   3D view offers its key values as a table.
 - Movement in the interface can be turned off.
 - All text is kept in translation files, with English first.
+
+## The mockup
+
+The windows are drawn in **Qt Widgets Designer**, with no code. Its `.ui` files can be loaded by
+the finished program, so the work is kept.
+
+| File in `design/gui/` | Shows |
+|---|---|
+| `main_window.ui` | All menus, the outline, seven pages, their settings, and seven lower tabs |
+| `start.ui`, `settings.ui`, `tool_manager.ui`, `jobs_and_clusters.ui` | Start, settings, tools, jobs |
+| `material_editor.ui`, `equation_editor.ui`, `circuit_editor.ui`, `raw_file.ui`, `fitting.ui` | Editors |
+| `index.html` | Clickable page made from the files above. Open it in a browser |
+| `screens/` | Pictures of every window, in the dark and light themes |
+| `build_mockup.py` | Makes the page and pictures again after a change |
+
+**To change it:** open a `.ui` file with `designer`, edit, save, and run `build_mockup.py`.
+Press Ctrl+R in Designer to try the window.
+
+**One to one:** the page is made from pictures of the real Qt windows and the true positions of
+their parts. Each part also stores what it does, which tool does the work, and its
+requirement.
+
+| Still to draw | Now |
+|---|---|
+| Empty, busy, error, and missing-tool versions of each page | One normal state, with sample warnings |
+| Large-screen and laptop layouts | 1440 by 900 only |
+| Windows behind the remaining menu entries, such as Plugins and Import | Named only |
+| Study steps as a connected diagram | List only |
+| Keyboard and screen-reader check | Not done |
 
 ## What the mockup must contain
 

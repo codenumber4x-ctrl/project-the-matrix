@@ -9,6 +9,9 @@ cluster. It is offline simulation, not real time, and does not use MuJoCo-style 
 
 Clone's robot is the first use case, not the limit. Keep every design general.
 
+**Current focus:** a human-like body with human-like muscles only. Leave out motors,
+batteries, hydraulic drives, and ROS until the project owner brings them back.
+
 ## Current stage: planning
 
 - Do not write product code until the project owner approves the plan.
@@ -22,12 +25,17 @@ Read only what the task needs.
 
 - Scope, folder layout, or where a subject is planned: `docs/PLAN.md`
 - What is done and what is next: `docs/STATUS.md`. Update it with every change
+- What the software must do, and the first deliverable: `docs/first-deliverable.md`
 - Order of work, trials, risks: `docs/roadmap.md`
 - How parts fit, flows, files, jobs: `docs/architecture/`
 - Tests and test tools: `docs/testing/test-plan.md`
 - Versions, packaging, containers, licences: `docs/build/build-and-release.md`
 - What the platform must do: `docs/requirements/`, starting with `user-journey.md`
 - Writing or building documents: `docs/planning-tools.md`
+- C++ version, compiler, build scripts: `docs/build/language-and-compatibility.md`
+- Before running or installing a tool: its page in `docs/tool-checks/`
+- Full FEBio and ParaView feature lists: search `docs/inventories/`, do not read whole
+- Any new software, even for documents: add it to `docs/tools/software-register.md`
 - An external tool: its page in `docs/tools/`. All links and versions:
   `docs/tools/links-and-releases.md`
 - A part we build: its page in `docs/components/`

@@ -29,6 +29,10 @@ Nothing leaves this list without the project owner's decision.
 14. Testing, CI/CD, traceability, documentation
 15. Case studies and references
 
+**Current focus:** a human-like body with human-like muscles, so results can be compared
+with the many published human measurements. Motors, batteries, and ROS come later. See
+[decision 0016](decisions/0016-human-first.md).
+
 ## Main parts
 
 | Part | Job |
@@ -67,6 +71,13 @@ separate packages and listed in [external tools](tools/index.md).
 | Subject | Page |
 |---|---|
 | What the platform must do | [User journey](requirements/user-journey.md) |
+| What the software must do, and the first deliverable | [First deliverable](first-deliverable.md) |
+| What happens where, when, and why | [Program flow](architecture/program-flow.md) |
+| Every feature of FEBio | [Materials](inventories/febio-materials.md), [conditions](inventories/febio-conditions.md), [solving and outputs](inventories/febio-solving.md) |
+| Every feature of ParaView | [ParaView features](inventories/paraview-features.md) |
+| C++, compiler, build scripts, what fits together | [Languages and compatibility](build/language-and-compatibility.md) |
+| All software, for any purpose | [Software register](tools/software-register.md) |
+| What happened when we tried each tool | [Tool checks](tool-checks/index.md) |
 | How the parts fit and communicate | [Architecture](architecture/overview.md), [step-by-step flows](architecture/flows.md) |
 | Windows, pages, menus, appearance | [Desktop GUI](interfaces/gui.md) |
 | External tools, versions, licences, links | [Tools](tools/index.md) |
@@ -93,7 +104,7 @@ separate packages and listed in [external tools](tools/index.md).
 
 | Item | Planned in |
 |---|---|
-| 1 | Devices, mechanics, adapters; end-to-end study E8 has no muscles |
+| 1 | Devices, mechanics, adapters. Human-like body and muscles first, others later |
 | 2 | Geometry and meshing |
 | 3 | Mechanics |
 | 4 | Flow, heat, and particles |
@@ -133,12 +144,14 @@ docs/
   decisions/          one file per decision, with the reason
   components/         design of each part we build
   tools/              one page per external tool, with links
+  tool-checks/        results and inputs of small runs of each tool
+  inventories/        every feature of FEBio and ParaView, made from the tools
   interfaces/         GUI, CLI, Python, configuration
   case-studies/       ANSYS, Blender, DaVinci Resolve, Unreal, and others
   testing/            test plans
   build/              Linux, WSL2, containers, releases
   references/         papers, datasets, standards
-design/gui/           GUI mockups
+design/gui/           GUI mockup: Qt files, pictures, clickable page
 apps/desktop/         desktop application
 apps/cli/             command line
 core/                 project data, commands, units
