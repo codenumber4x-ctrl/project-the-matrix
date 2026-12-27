@@ -10,7 +10,7 @@ import matrix as mx. The same functions in scripts, Jupyter, the console, and on
 | Folder | `python/matrix/` |
 | Written in | Python 3.13, nanobind |
 | Modules | 7 |
-| Functions | 33 |
+| Functions | 38 |
 
 (project-api)=
 ## Project objects: `project_api`
@@ -18,7 +18,7 @@ import matrix as mx. The same functions in scripts, Jupyter, the console, and on
 The project as Python objects with units.
 
 **Files:** `project.py`  
-**For:** {need}`REQ-START-001`
+**For:** {need}`REQ-START-001`, {need}`REQ-EDIT-004`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
@@ -28,6 +28,9 @@ The project as Python objects with units.
 | `export_file(item: ItemId, path: Path) -> ExportReport` | Any shape, environment, mesh, result, or solver case | [`commands.execute`](core.md#commands) | E-EXPORT |
 | `part(name: str) -> Part` | arm["biceps"] | [`project.find_item`](core.md#project) |  |
 | `undo(steps: int) -> None` | Goes back | [`commands.undo`](core.md#commands) |  |
+| `save() -> None` | Only needed when automatic saving is off | [`project.save_project`](core.md#project) |  |
+| `parameters() -> dict[str, Parameter]` | project.parameters["hand_load"] = "20 N" | [`parameters.set_parameter`](core.md#parameters) |  |
+| `select(rules: list[SelectRule]) -> Selection` | Same rules as the window | [`selection.select_by_rule`](geometry.md#selection) |  |
 
 **Used by:** [console](desktop.md#console), [script_cmd](cli.md#script-cmd), [verbs](cli.md#verbs)
 
@@ -65,6 +68,7 @@ Checks, runs, and follows studies.
 | `stop(run: RunId) -> None` | Stops after the present step, and saves | [`service.stop_run`](engine.md#service) |  |
 | `resume(run: RunId) -> Run` | Goes on from the last saved point | [`service.resume_run`](engine.md#service) |  |
 | `sweep(study: StudyId, ranges: dict) -> list[Run]` | Repeats with other values | [`service.start_run`](engine.md#service) |  |
+| `live(run: RunId, probes: list[Probe]) -> Iterator[Signal]` | Values while it runs | [`service.watch_values`](engine.md#service) |  |
 
 **Used by:** [verbs](cli.md#verbs)
 
@@ -99,6 +103,7 @@ Values as arrays with units, pictures, and tables.
 | `signal(run: RunId, sensor: SensorId) -> Array` | Sensor output over time | [`reader.read_signal`](results.md#reader) |  |
 | `render(run: RunId, camera: CameraId, time: s) -> Path` | One picture or a film | [`service.start_run`](engine.md#service) |  |
 | `compare(run: RunId, data: DatasetId) -> Comparison` | Error against a measurement | [`compare.compare_run`](analysis.md#compare) |  |
+| `find(run: RunId, name: FieldName, limit: Range) -> list[Found]` | run.find("stress", above="0.2 MPa") | [`reader.find_values`](results.md#reader) |  |
 
 **Used by:** [verbs](cli.md#verbs)
 

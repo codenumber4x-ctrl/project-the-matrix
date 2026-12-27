@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3563">
+<layout class="QVBoxLayout" name="layout_4327">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3553">
+<widget class="QLabel" name="label_4317">
 <property name="text"><string>Your own equation</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3557">
+<layout class="QHBoxLayout" name="layout_4321">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,7 +79,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QComboBox" name="combobox_3554">
+<widget class="QComboBox" name="combobox_4318">
 <item>
 <property name="text"><string>PDE: changes in space and time</string>
 </property>
@@ -95,7 +95,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_3555">
+<widget class="QComboBox" name="combobox_4319">
 <item>
 <property name="text"><string>Solve with FEniCSx</string>
 </property>
@@ -106,7 +106,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 </widget>
 </item>
-<item><spacer name="space_3556">
+<item><spacer name="space_4320">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -115,7 +115,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_3558">
+<widget class="QPlainTextEdit" name="plaintextedit_4322">
 <property name="plainText"><string># Heat made by a working muscle
 rho * c * dt(T) == div(k * grad(T)) + q_muscle
 
@@ -135,7 +135,7 @@ T(start) == 37 degC</string>
 </widget>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_3559">
+<widget class="QTableWidget" name="tablewidget_4323">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -237,7 +237,7 @@ T(start) == 37 degC</string>
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3560">
+<widget class="QLabel" name="label_4324">
 <property name="text"><string>✓ Units agree     ✓ Enough conditions     ✓ Test with a known answer passed</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -245,7 +245,7 @@ T(start) == 37 degC</string>
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3562">
+<layout class="QHBoxLayout" name="layout_4326">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -256,7 +256,7 @@ T(start) == 37 degC</string>
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3561">
+<item><spacer name="space_4325">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

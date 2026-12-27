@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4811">
+<layout class="QVBoxLayout" name="layout_5577">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4805">
+<widget class="QLabel" name="label_5571">
 <property name="text"><string>✕ Two solvers do not agree</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4806">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_5572">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4800">
-<layout class="QVBoxLayout" name="layout_4799">
+<widget class="QWidget" name="widget_5566">
+<layout class="QVBoxLayout" name="layout_5565">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4793">
+<widget class="QLabel" name="label_5559">
 <property name="text"><string>FEBio and FEniCSx repeated 50 times and temperature still differed by 2.3 %.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4794">
+<widget class="QLabel" name="label_5560">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4795">
+<widget class="QPushButton" name="pushbutton_5561">
 <property name="text"><string>Exchange every 5 ms and continue</string>
 </property>
 <property name="opens" stdset="0"><string>coupling</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4796">
+<widget class="QPushButton" name="pushbutton_5562">
 <property name="text"><string>Allow 0.5 %</string>
 </property>
 <property name="opens" stdset="0"><string>coupling</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4797">
+<widget class="QPushButton" name="pushbutton_5563">
 <property name="text"><string>Solve heat afterwards, one way</string>
 </property>
 <property name="opens" stdset="0"><string>coupling</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4798">
+<item><spacer name="space_5564">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4804">
-<layout class="QVBoxLayout" name="layout_4803">
+<widget class="QWidget" name="widget_5570">
+<layout class="QVBoxLayout" name="layout_5569">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4801">
+<widget class="QLabel" name="label_5567">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4802">
+<widget class="QPlainTextEdit" name="plaintextedit_5568">
 <property name="plainText"><string>iterations log, window 41: 50 repeats, not converged
 Temperature  2.3e-02  limit 1.0e-03
 Heat-Made    8.8e-04  limit 1.0e-03
@@ -230,7 +230,7 @@ preCICE itself ended with exit code 0</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4810">
+<layout class="QHBoxLayout" name="layout_5576">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -242,20 +242,20 @@ preCICE itself ended with exit code 0</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4807">
+<widget class="QPushButton" name="pushbutton_5573">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4808">
+<widget class="QPushButton" name="pushbutton_5574">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4809">
+<item><spacer name="space_5575">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

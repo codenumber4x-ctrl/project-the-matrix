@@ -38,6 +38,14 @@ established names, and invent one only when none exists.
 | Picture, film | Render image, Render animation | Blender |
 | Light from a picture of the sky | Environment light | Mitsuba, Blender |
 | Ready-made objects | Starter library | Blender calls it an asset library |
+| A value with a name | Parameter | ANSYS, COMSOL |
+| Leave an item out without deleting it | Suppress | ANSYS |
+| Axes of a part | Local axes | ANSYS: Coordinate System |
+| Read a changed file again | Refresh from file | ANSYS: Refresh |
+| A value followed during a run | Live value | COMSOL: Probe |
+| Points above a limit | Find by value | ParaView: Find Data |
+| Camera and look kept by name | Saved view | ANSYS: Manage Views |
+| Recorded steps | Macro | ParaView |
 | Move, turn, size | Move, Rotate, Scale | Blender, Unreal |
 
 ## Names of our own

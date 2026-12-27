@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3552">
+<layout class="QVBoxLayout" name="layout_4316">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3544">
+<widget class="QLabel" name="label_4308">
 <property name="text"><string>Material library</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3548">
+<layout class="QHBoxLayout" name="layout_4312">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,13 +79,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLineEdit" name="lineedit_3545">
+<widget class="QLineEdit" name="lineedit_4309">
 <property name="placeholderText"><string>Search 214 materials</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_3546">
+<widget class="QComboBox" name="combobox_4310">
 <item>
 <property name="text"><string>All</string>
 </property>
@@ -113,7 +113,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3547">
+<widget class="QPushButton" name="pushbutton_4311">
 <property name="text"><string>Add</string>
 </property>
 <property name="opens" stdset="0"><string>material</string>
@@ -123,7 +123,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_3549">
+<widget class="QTableWidget" name="tablewidget_4313">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -349,7 +349,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3551">
+<layout class="QHBoxLayout" name="layout_4315">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -360,7 +360,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3550">
+<item><spacer name="space_4314">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

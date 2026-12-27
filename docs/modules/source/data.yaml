@@ -1,9 +1,9 @@
 # Records that pass between modules. Fields: name type, separated by commas. "file" says where it is kept.
 records:
-  Project: {does: Everything about one robot and its studies, file: project.yaml, fields: "id ProjectId, name str, format int, units UnitSet, parts list[Part], joints list[Joint], devices list[Device], studies list[StudyId], lock Path"}
-  Part: {does: One body, file: scene/robot/, fields: "id PartId, name str, source Path, surface Surface, exact_shape bool, material str, detail DetailLevel, regions list[RegionId], private bool"}
+  Project: {does: Everything about one robot and its studies, file: project.yaml, fields: "id ProjectId, name str, format int, units UnitSet, parts list[Part], joints list[Joint], devices list[Device], studies list[StudyId], parameters list[Parameter], axes list[Axes], comments list[Comment], views list[SavedView], about dict, lock Path"}
+  Part: {does: One body, file: scene/robot/, fields: "id PartId, name str, source Path, surface Surface, exact_shape bool, material str, detail DetailLevel, regions list[RegionId], suppressed bool, tags list[str], private bool"}
   Region: {does: "A named set of faces or elements, such as biceps.origin", file: project.yaml, fields: "id RegionId, name str, part PartId, faces FaceSet"}
-  Joint: {does: How two parts are joined, file: project.yaml, fields: "id ItemId, a PartId, b PartId, kind JointKind, axis Pose, limits Range, stiffness Quantity, friction float"}
+  Joint: {does: How two parts are joined, file: project.yaml, fields: "id ItemId, a PartId, b PartId, kind JointKind, axis AxesId, limits Range, stiffness Quantity, friction float"}
   Robot: {does: What a robot file holds, file: scene/robot/, fields: "name str, parts list[Part], joints list[Joint], not_read list[str]"}
   SceneData: {does: What a scene file holds, file: scene/environment/, fields: "layer LayerId, objects list[ItemId], lights list[Light], cameras list[CameraId], looks int, unit Unit, up str"}
   SurfaceInfo: {does: One surface and its material, file: scene/, fields: "item ItemId, area m2, material str, closed bool"}
@@ -17,9 +17,9 @@ records:
   Quality: {does: How good a mesh is, file: "cache, beside the mesh", fields: "elements int, inverted int, worst_shape float, smallest_angle float, surface_error Quantity, worst list[int]"}
   FibreField: {does: Direction of muscle fibres, file: with the mesh, fields: "mesh MeshId, directions Array"}
   FibreFacts: {does: Measured fibres, file: none, fields: "length Quantity, angle Quantity"}
-  Study: {does: "What to calculate, and in which order", file: studies/NAME.yaml, fields: "id StudyId, name str, steps list[Step], coupling list[Group], outputs list[FieldName], resources Limits"}
+  Study: {does: "What to calculate, and in which order", file: studies/NAME.yaml, fields: "id StudyId, name str, steps list[Step], coupling list[Group], outputs list[Output], probes list[Probe], resources Limits"}
   Step: {does: One solver doing one job, file: studies/NAME.yaml, fields: "id str, solver ToolName, physics list[Physics], regions list[RegionId], conditions list[Condition], end Quantity, after list[str], settings dict"}
-  Condition: {does: "A hold, load, contact, or stopping rule", file: studies/NAME.yaml, fields: "kind str, where RegionId, value Quantity, over_time Curve, native_name str"}
+  Condition: {does: "A hold, load, contact, or stopping rule", file: studies/NAME.yaml, fields: "kind str, where RegionId, value Quantity, parameter str, axes AxesId, over_time Curve, native_name str"}
   Group: {does: Steps solved together, file: studies/NAME.yaml, fields: "steps list[str], fields list[FieldName], limit float, tries int"}
   RunPlan: {does: Jobs in order, file: runs/ID/plan.json, fields: "study StudyId, jobs list[Step], reuse list[RunId], estimate Estimate"}
   Estimate: {does: What a run will need, file: runs/ID/plan.json, fields: "time Quantity, memory Quantity, disk Quantity, graphics_memory Quantity, certainty str"}
@@ -70,7 +70,7 @@ records:
   Change: {does: A difference, file: none, fields: "what str, before Any, after Any, largest_move Quantity, volume_change float"}
   Equation: {does: The user's own PDE or ODE, file: studies/NAME.yaml, fields: "text str, unknowns dict, parameters dict[str, Parameter], conditions list[Condition]"}
   OdeSystem: {does: Equations ready to solve, file: none, fields: "states list[str], function Callable, events list[Callable]"}
-  Parameter: {does: A value to find, file: studies/NAME.yaml, fields: "name str, unit Unit, low float, high float, source str"}
+  Parameter: {does: "A named value. Used in any field, varied by sweeps, and found by fits", file: project.yaml, fields: "name str, text str, value Quantity, unit Unit, meaning str, low float, high float, source str"}
   Influence: {does: How much a parameter matters, file: none, fields: "parameter str, share float"}
   FitResult: {does: Found values, file: runs/ID/fit.json, fields: "values dict[str, Quantity], ranges dict[str, Range], linked list[str], certain bool"}
   Comparison: {does: Model against data, file: runs/ID/comparison.json, fields: "error float, over_time Curve, in_range float, limit float, passed bool"}
@@ -81,10 +81,22 @@ records:
   Plugin: {does: An extension, file: plugin.yaml, fields: "name str, version str, licence str, adds list[PluginKind], permissions list[str], private bool"}
   ChangeEvent: {does: Tells the window what changed, file: none, fields: "command Command, items list[ItemId]"}
   Motion: {does: Recorded movement, file: scene/, fields: "joints list[str], times Array, angles Array"}
+  Axes: {does: Local axes that move with a part, file: project.yaml, fields: "id AxesId, name str, on PartId, made_from str, pose Pose"}
+  Comment: {does: A note on an item or a moment, file: project.yaml, fields: "on ItemId, text str, time s, show bool, done bool, private bool"}
+  SavedView: {does: What to show and from where, file: views.yaml, fields: "name str, camera Pose, hidden list[ItemId], style str, colours str, time s"}
+  Selection: {does: Chosen items, file: "none, or a named region", fields: "kind PickKind, items list[ItemId], faces FaceSet"}
+  SelectRule: {does: One rule for a selection, file: with the named region, fields: "by size|direction|material|name|number|quality, value str"}
+  Snap: {does: Steps for placing, file: user settings, fields: "grid Quantity, angle Quantity, on_surface bool"}
+  ContactPair: {does: Two surfaces that may touch, file: studies/NAME.yaml, fields: "a RegionId, b RegionId, gap Quantity, suggested str, friction Quantity"}
+  RefreshReport: {does: What a changed file did to the project, file: "geometry/, beside the original", fields: "changed list[ItemId], kept list[RegionId], unsure list[RegionId], lost list[RegionId]"}
+  MissingFile: {does: A file that is gone, file: none, fields: "path Path, used_by list[ItemId], fingerprint Hash, found Path"}
+  Output: {does: One value to store, file: studies/NAME.yaml, fields: "name FieldName, tool ToolName, where RegionId, every Quantity, size Quantity, needed_by list[str]"}
+  Probe: {does: One value to follow live, file: studies/NAME.yaml, fields: "name str, field FieldName, where RegionId, stop_if Range"}
+  Found: {does: One place found by its value, file: none, fields: "place Point, element int, time s, value Quantity"}
 # Short names. IDs are fixed text that never changes when an item is renamed.
 simple:
-  "Fixed IDs": [ProjectId, ItemId, PartId, RegionId, MeshId, MuscleId, SensorId, CameraId, SceneId, LayerId, StudyId, RunId, CheckpointId, JobId, ProcessId, SignalId, DatasetId, ClusterId, HistoryId, FilterId, SourceId, PlotId, TestId]
+  "Fixed IDs": [ProjectId, ItemId, PartId, RegionId, MeshId, MuscleId, SensorId, CameraId, SceneId, LayerId, StudyId, RunId, CheckpointId, JobId, ProcessId, SignalId, DatasetId, ClusterId, HistoryId, FilterId, SourceId, PlotId, TestId, AxesId]
   "Names": [ToolName, FieldName, PageName, ActionName, KeySequence, FileKind]
-  "Choices": [ImportKind, JointKind, ActuatorKind, PluginKind, Physics, DetailLevel, Zone, Level, Unit, UnitSet, Dimension, Density]
-  "Basic values": [Path, Hash, Array, Range, Curve, Point, Pose, Box, Transform, Polyline, Grid, Surface, FaceSet, Pixels, ScreenPoint, Tree, Filter, Goal, Token, Lock, Channel, LocalAddress, Output, JsonSchema, XmlNode, ItemEnv, Expression]
+  "Choices": [ImportKind, PickKind, JointKind, ActuatorKind, PluginKind, Physics, DetailLevel, Zone, Level, Unit, UnitSet, Dimension, Density]
+  "Basic values": [Path, Hash, Array, Range, Curve, Point, Pose, Box, Transform, Polyline, Grid, Surface, FaceSet, Pixels, ScreenPoint, ScreenArea, Tree, Filter, Goal, Token, Lock, Channel, LocalAddress, Output, JsonSchema, XmlNode, ItemEnv, Expression]
   "Inside one module": [Form, PageState, EngineLink, Listener, CommandInfo, OpenResult, RawProject, Autosave, Item, GeometryJob, GeometryResult, ImportData, PackageOptions, ToolState, TestResult, DeviceStep, Rule, QuickModel, ChronoSystem, MitsubaScene, PdeProblem, Data, Run, World, Callable, Iterator, Any]

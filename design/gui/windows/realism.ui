@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_5357">
+<layout class="QVBoxLayout" name="layout_6125">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_5330">
+<widget class="QLabel" name="label_6098">
 <property name="text"><string>Compare with a photograph</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_5351">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_6119">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,10 +79,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_5345">
+<widget class="QWidget" name="widget_6113">
 <property name="minimumSize"><size><width>360</width><height>0</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_5344">
+<layout class="QVBoxLayout" name="layout_6112">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -94,7 +94,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_5339">
+<widget class="QGroupBox" name="groupbox_6107">
 <property name="title"><string>Pictures</string>
 </property>
 <property name="toolTip"><string>Two photographs of one place show the best result that is possible.</string>
@@ -103,7 +103,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="req" stdset="0"><string>REQ-VIEW-005</string>
 </property>
-<layout class="QFormLayout" name="form_5335">
+<layout class="QFormLayout" name="form_6103">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -115,25 +115,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_5336">
+<widget class="QLabel" name="label_6104">
 <property name="text"><string>Photograph</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_5331">
+<widget class="QLineEdit" name="lineedit_6099">
 <property name="text"><string>corner-02.dng</string>
 </property>
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_5337">
+<widget class="QLabel" name="label_6105">
 <property name="text"><string>Render</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_5332">
+<widget class="QLineEdit" name="lineedit_6100">
 <property name="text"><string>Run 7, stored before comparing</string>
 </property>
 <property name="readOnly"><bool>true</bool>
@@ -141,13 +141,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_5338">
+<widget class="QLabel" name="label_6106">
 <property name="text"><string>Camera</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_5333">
+<widget class="QLineEdit" name="lineedit_6101">
 <property name="text"><string>Measured, 35 mm lens</string>
 </property>
 <property name="readOnly"><bool>true</bool>
@@ -155,7 +155,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_5334">
+<widget class="QPushButton" name="pushbutton_6102">
 <property name="text"><string>Second photograph</string>
 </property>
 <property name="opens" stdset="0"><string>openfile</string>
@@ -166,10 +166,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_5342">
+<widget class="QGroupBox" name="groupbox_6110">
 <property name="title"><string>Show</string>
 </property>
-<layout class="QFormLayout" name="form_5341">
+<layout class="QFormLayout" name="form_6109">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -181,7 +181,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QComboBox" name="combobox_5340">
+<widget class="QComboBox" name="combobox_6108">
 <property name="toolTip"><string>Bright places are where a person would notice a difference.</string>
 </property>
 <property name="uses" stdset="0"><string>FLIP</string>
@@ -207,7 +207,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_5343">
+<item><spacer name="space_6111">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -217,8 +217,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_5350">
-<layout class="QVBoxLayout" name="layout_5349">
+<widget class="QWidget" name="widget_6118">
+<layout class="QVBoxLayout" name="layout_6117">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -230,7 +230,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_5346">
+<widget class="QTableWidget" name="tablewidget_6114">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -334,7 +334,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_5347">
+<widget class="QLabel" name="label_6115">
 <property name="text"><string>✕ The desk lamp is too bright. Measure the lamp again. Do not adjust it until the picture fits.</string>
 </property>
 <property name="role" stdset="0"><string>bad</string>
@@ -343,7 +343,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_5348">
+<item><spacer name="space_6116">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -355,7 +355,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5354">
+<layout class="QHBoxLayout" name="layout_6122">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -367,7 +367,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_5352">
+<widget class="QPushButton" name="pushbutton_6120">
 <property name="text"><string>Save report</string>
 </property>
 <property name="opens" stdset="0"><string>report</string>
@@ -376,7 +376,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_5353">
+<item><spacer name="space_6121">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -385,7 +385,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5356">
+<layout class="QHBoxLayout" name="layout_6124">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -396,7 +396,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_5355">
+<item><spacer name="space_6123">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

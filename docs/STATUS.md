@@ -53,7 +53,7 @@ flowchart TD
 | 4 | Architecture, designs for every part, 30 tool pages, 15 decisions, tests, build, roadmap | `dd8e9b8` |
 | 5 | Full designs for Slurm and GPU, OpenUSD, sound, and rendering. New pages for materials, security, file formats, links, and status | `11aa313` |
 | 6 | Human-like body and muscles only for now. First deliverable defined. Whole program flow in charts and a stepped map. C++20 and compiler tried on a real window. Every FEBio and ParaView feature listed. First GUI mockup | This update |
-| 7 | [224 planned tests](testing/cases/index.md) with limits, and the first 68 to agree on. Small runs of every tool, in [tool checks](tool-checks/index.md). Touch and motor nerves added. [Complete mockup](interfaces/mockup-map.md): every page in every state, solver settings, settings files, clusters, errors, settings, and help. [Command line](interfaces/cli-python-config.md) extended with recorded scripts and a command for each task. Mockup results replaced with [small real 3D runs](tool-checks/small-3d-runs.md). [World view](components/world-view.md) added: the robot steps through a room or street and reacts to what it senses. [Starter library](components/starter-library.md) and a [realism test](components/light-and-rendering.md) against photographs added. [System map](architecture/system-map.md) redrawn down to single functions, [arc42](architecture/arc42.md) overview, [whole environments](components/importing.md) from common formats, and [every function of every tool](components/tool-control.md) in window, command line, and Python. [Code design](modules/index.md) down to each function, and [no lock-in](components/importing.md): any step alone, back at any time, every item exported | `1f5a7e0`, this update |
+| 7 | [245 planned tests](testing/cases/index.md) with limits, and the first 68 to agree on. Small runs of every tool, in [tool checks](tool-checks/index.md). Touch and motor nerves added. [Complete mockup](interfaces/mockup-map.md): every page in every state, solver settings, settings files, clusters, errors, settings, and help. [Command line](interfaces/cli-python-config.md) extended with recorded scripts and a command for each task. Mockup results replaced with [small real 3D runs](tool-checks/small-3d-runs.md). [World view](components/world-view.md) added: the robot steps through a room or street and reacts to what it senses. [Starter library](components/starter-library.md) and a [realism test](components/light-and-rendering.md) against photographs added. [System map](architecture/system-map.md) redrawn down to single functions, [arc42](architecture/arc42.md) overview, [whole environments](components/importing.md) from common formats, and [every function of every tool](components/tool-control.md) in window, command line, and Python. [Code design](modules/index.md) down to each function, and [no lock-in](components/importing.md): any step alone, back at any time, every item exported. [Menus and settings compared](interfaces/compared-menus.md) with other programs, and 31 missing items added | `1f5a7e0`, this update |
 
 ## What each part has
 
@@ -90,9 +90,9 @@ still needs to reach that depth.
 
 | Item | Count |
 |---|---|
-| Requirements | 50 proposed, 0 approved |
-| Designs | 89 proposed, 0 approved |
-| Planned tests | 224 in 36 groups. 68 belong to deliverable 1 and are approved. 0 written as code |
+| Requirements | 62 proposed, 0 approved |
+| Designs | 98 proposed, 0 approved |
+| Planned tests | 245 in 39 groups. 68 belong to deliverable 1 and are approved. 0 written as code |
 | Decisions | 9 accepted, 9 proposed, 1 tentative |
 | Tools documented | 31 |
 | File formats documented | 43 |
@@ -100,9 +100,9 @@ still needs to reach that depth.
 | ParaView features listed | 242 sources, 277 filters |
 | Gmsh features listed | 370 functions, 719 settings |
 | Mitsuba features listed | 104 parts |
-| Code design | 11 programs and libraries, 93 modules, 387 functions, 81 data records, 74 commands, 34 errors |
-| System map | 128 views, with every module, function, and call; 36 tools; 13 flows |
-| Mockup | 61 page views and 121 windows, in two themes, with the functions behind each |
+| Code design | 11 programs and libraries, 101 modules, 454 functions, 93 data records, 99 commands, 35 errors |
+| System map | 137 views, with every module, function, and call; 36 tools; 14 flows |
+| Mockup | 61 page views and 149 windows, in two themes, with the functions behind each |
 
 Every requirement has a design, and every design has a planned test. The
 [traceability page](traceability.md) lists any gap.

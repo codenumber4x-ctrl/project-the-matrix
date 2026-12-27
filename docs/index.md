@@ -70,6 +70,7 @@ components/adapters-and-plugins
 
 interfaces/gui
 interfaces/naming
+interfaces/compared-menus
 interfaces/mockup-map
 interfaces/cli-python-config
 ```

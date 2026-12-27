@@ -3,7 +3,7 @@
 <class>set_access</class>
 
 <widget class="QDialog" name="set_access">
-<property name="geometry"><rect><x>0</x><y>0</y><width>900</width><height>560</height></rect>
+<property name="geometry"><rect><x>0</x><y>0</y><width>980</width><height>790</height></rect>
 </property>
 <property name="windowTitle"><string>Settings: Accessibility</string>
 </property>
@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_5748">
+<layout class="QVBoxLayout" name="layout_6660">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,65 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_5743">
+<layout class="QHBoxLayout" name="layout_6628">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLineEdit" name="lineedit_6625">
+<property name="placeholderText"><string>Search all settings</string>
+</property>
+<property name="toolTip"><string>Finds a setting on any page, by its name or its explanation.</string>
+</property>
+<property name="uses" stdset="0"><string>Settings</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_6626">
+<property name="toolTip"><string>Your own choices are kept with you. Project choices travel with the project and win over yours. A study can set its own value.</string>
+</property>
+<property name="uses" stdset="0"><string>Settings</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-006</string>
+</property>
+<item>
+<property name="text"><string>For me</string>
+</property>
+</item>
+<item>
+<property name="text"><string>For this project</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QCheckBox" name="checkbox_6627">
+<property name="text"><string>Only changed</string>
+</property>
+<property name="checked"><bool>false</bool>
+</property>
+<property name="toolTip"><string>Shows only settings that differ from the default.</string>
+</property>
+<property name="uses" stdset="0"><string>Settings</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-006</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout stretch="0,1" class="QHBoxLayout" name="layout_6652">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -69,12 +127,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_5738">
+<widget class="QWidget" name="widget_6647">
 <property name="minimumSize"><size><width>190</width><height>0</height></size>
 </property>
 <property name="maximumSize"><size><width>190</width><height>16777215</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_5737">
+<layout class="QVBoxLayout" name="layout_6646">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -86,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_5727">
+<widget class="QPushButton" name="pushbutton_6629">
 <property name="text"><string>Appearance</string>
 </property>
 <property name="opens" stdset="0"><string>settings</string>
@@ -94,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5728">
+<widget class="QPushButton" name="pushbutton_6630">
 <property name="text"><string>Files and saving</string>
 </property>
 <property name="opens" stdset="0"><string>set_files</string>
@@ -102,7 +160,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5729">
+<widget class="QPushButton" name="pushbutton_6631">
 <property name="text"><string>Units</string>
 </property>
 <property name="opens" stdset="0"><string>set_units</string>
@@ -110,7 +168,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5730">
+<widget class="QPushButton" name="pushbutton_6632">
 <property name="text"><string>Computing</string>
 </property>
 <property name="opens" stdset="0"><string>set_compute</string>
@@ -118,7 +176,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5731">
+<widget class="QPushButton" name="pushbutton_6633">
 <property name="text"><string>3D view and mouse</string>
 </property>
 <property name="opens" stdset="0"><string>set_view</string>
@@ -126,7 +184,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5732">
+<widget class="QPushButton" name="pushbutton_6634">
 <property name="text"><string>Keyboard</string>
 </property>
 <property name="opens" stdset="0"><string>set_keys</string>
@@ -134,7 +192,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5733">
+<widget class="QPushButton" name="pushbutton_6635">
 <property name="text"><string>Accessibility</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
@@ -142,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5734">
+<widget class="QPushButton" name="pushbutton_6636">
 <property name="text"><string>Privacy and safety</string>
 </property>
 <property name="opens" stdset="0"><string>set_privacy</string>
@@ -150,14 +208,70 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5735">
+<widget class="QPushButton" name="pushbutton_6637">
 <property name="text"><string>Updates</string>
 </property>
 <property name="opens" stdset="0"><string>set_update</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_5736">
+<item>
+<widget class="QPushButton" name="pushbutton_6638">
+<property name="text"><string>Mesh and physics</string>
+</property>
+<property name="opens" stdset="0"><string>set_defaults</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_6639">
+<property name="text"><string>Results and reports</string>
+</property>
+<property name="opens" stdset="0"><string>set_results</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_6640">
+<property name="text"><string>Sound output</string>
+</property>
+<property name="opens" stdset="0"><string>set_sound</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_6641">
+<property name="text"><string>Notifications</string>
+</property>
+<property name="opens" stdset="0"><string>set_notify</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_6642">
+<property name="text"><string>Network</string>
+</property>
+<property name="opens" stdset="0"><string>set_network</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_6643">
+<property name="text"><string>Other programs</string>
+</property>
+<property name="opens" stdset="0"><string>set_programs</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_6644">
+<property name="text"><string>Logs</string>
+</property>
+<property name="opens" stdset="0"><string>set_logs</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_6645">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -167,8 +281,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_5742">
-<layout class="QVBoxLayout" name="layout_5741">
+<widget class="QWidget" name="widget_6651">
+<layout class="QVBoxLayout" name="layout_6650">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -180,7 +294,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_5739">
+<widget class="QLabel" name="label_6648">
 <property name="text"><string>Accessibility</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -190,10 +304,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_5716">
+<widget class="QGroupBox" name="groupbox_6614">
 <property name="title"><string>Seeing</string>
 </property>
-<layout class="QFormLayout" name="form_5713">
+<layout class="QFormLayout" name="form_6611">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -205,13 +319,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_5714">
+<widget class="QLabel" name="label_6612">
 <property name="text"><string>Text size</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_5709">
+<widget class="QComboBox" name="combobox_6607">
 <item>
 <property name="text"><string>100 %</string>
 </property>
@@ -227,13 +341,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_5715">
+<widget class="QLabel" name="label_6613">
 <property name="text"><string>Contrast</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_5710">
+<widget class="QComboBox" name="combobox_6608">
 <item>
 <property name="text"><string>Normal</string>
 </property>
@@ -245,7 +359,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5711">
+<widget class="QCheckBox" name="checkbox_6609">
 <property name="text"><string>Patterns as well as colours in plots</string>
 </property>
 <property name="checked"><bool>false</bool>
@@ -253,7 +367,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5712">
+<widget class="QCheckBox" name="checkbox_6610">
 <property name="text"><string>Show position clearly when using keys</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -264,10 +378,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_5719">
+<widget class="QGroupBox" name="groupbox_6617">
 <property name="title"><string>Hearing</string>
 </property>
-<layout class="QFormLayout" name="form_5718">
+<layout class="QFormLayout" name="form_6616">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -279,7 +393,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5717">
+<widget class="QCheckBox" name="checkbox_6615">
 <property name="text"><string>Show sounds as pictures and text</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -290,10 +404,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_5723">
+<widget class="QGroupBox" name="groupbox_6621">
 <property name="title"><string>Screen reader</string>
 </property>
-<layout class="QFormLayout" name="form_5722">
+<layout class="QFormLayout" name="form_6620">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -305,7 +419,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5720">
+<widget class="QCheckBox" name="checkbox_6618">
 <property name="text"><string>Read names and states of parts</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -313,7 +427,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5721">
+<widget class="QCheckBox" name="checkbox_6619">
 <property name="text"><string>Offer the 3D view as a table</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -330,10 +444,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_5726">
+<widget class="QGroupBox" name="groupbox_6624">
 <property name="title"><string>Movement</string>
 </property>
-<layout class="QFormLayout" name="form_5725">
+<layout class="QFormLayout" name="form_6623">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -345,7 +459,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5724">
+<widget class="QCheckBox" name="checkbox_6622">
 <property name="text"><string>No moving parts in the window</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -355,7 +469,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_5740">
+<item><spacer name="space_6649">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -367,7 +481,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5747">
+<layout class="QHBoxLayout" name="layout_6659">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -379,7 +493,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_5744">
+<widget class="QPushButton" name="pushbutton_6653">
 <property name="text"><string>Settings file</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_project</string>
@@ -387,12 +501,36 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5745">
-<property name="text"><string>Back to defaults</string>
+<widget class="QPushButton" name="pushbutton_6654">
+<property name="text"><string>Import...</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_5746">
+<item>
+<widget class="QPushButton" name="pushbutton_6655">
+<property name="text"><string>Export...</string>
+</property>
+<property name="toolTip"><string>Saves your settings to one file, for another computer or a new version. Passwords are never in it.</string>
+</property>
+<property name="uses" stdset="0"><string>Settings</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_6656">
+<property name="text"><string>Reset this one</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_6657">
+<property name="text"><string>Reset all</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_6658">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

@@ -23,7 +23,7 @@ modules:
     title: Result reader
     files: [reader.cpp, surface_map.cpp]
     does: Gives values to every other part.
-    req: [REQ-VIEW-001, REQ-VIEW-002]
+    req: [REQ-VIEW-001, REQ-VIEW-002, REQ-VIEW-007]
     uses: [hdf5, vtk]
     functions:
       - "open_run(run: RunId) -> RunInfo | Opens it, also while running or damaged at the end | | E-RESULT"
@@ -33,6 +33,7 @@ modules:
       - "follow_surface(run: RunId, time: s) -> list[Surface] | Moves the fine display surface with the body"
       - "write_results_layer(run: RunId, time: s) -> LayerId | Temporary layer that moves shapes with the results | reader.follow_surface, scene.add_layer"
       - "extreme(run: RunId, name: FieldName, how: max|min|total) -> Quantity | With its place and time"
+      - 'find_values(run: RunId, name: FieldName, limit: Range, largest: int) -> list[Found] | Points, elements, or moments by their value | reader.read_field'
   origin:
     title: Origin of results
     files: [origin.cpp]

@@ -14,23 +14,26 @@ modules:
     uses: [pixi]
     functions:
       - "list_tools() -> list[ToolState] | Installed, missing, broken, or the user's own copy"
-      - "install(tool: ToolName) -> ToolState | Fixed version, own environment, small known test, then its feature list | registry.verify_download, registry.test_tool, catalogue.build, catalogue.compare_with_tool | E-INSTALL"
+      - "install(tool: ToolName) -> ToolState | Fixed version, own environment, small known test, then its feature list | registry.verify_download, registry.test_tool, catalogue.build, catalogue.compare_with_tool, network.connect | E-INSTALL"
+      - "update(tool: ToolName) -> ToolState | A newer version beside the old one. Existing projects keep theirs | registry.install, registry.compare_lock | E-INSTALL"
       - "remove(tool: ToolName) -> None | Projects keep their settings for it"
       - "link_own(tool: ToolName, path: Path) -> ToolState | Uses the user's own copy | registry.test_tool | E-VERSION"
       - "test_tool(tool: ToolName) -> TestResult | Runs one small case with a known answer | process.start_process, catalogue.set_label"
       - "verify_download(file: Path, hash: Hash) -> bool | Refuses a changed file | files.fingerprint"
       - "find_environment(tool: ToolName) -> ToolEnv | Where it lives, and how to start it | | E-MISSING"
       - "compare_lock(project: Project) -> list[Problem] | Versions wanted against versions present"
-      - "check_computer() -> list[Problem] | System, graphics, disk, tools"
+      - "check_computer() -> list[Problem] | System, graphics, disk, tools | network.test_connection"
   plugins:
     title: Plugins
     files: [plugins.py, plugin_host.py]
     does: Solvers, materials, devices, importers, panels, and reports made by others.
-    req: [REQ-START-002, REQ-OUT-002]
+    req: [REQ-START-002, REQ-OUT-002, REQ-START-007]
     functions:
       - "load_plugin(name: str) -> Plugin | Reads its card, starts it in its own process | process.start_process, trust.is_trusted, plugins.call_plugin | E-PLUGIN"
       - "call_plugin(plugin: Plugin, function: str, values: dict) -> Any | With a time limit | | E-PLUGIN"
       - "make_plugin(kind: PluginKind, folder: Path) -> Path | A small example to start from"
+      - 'turn_off(names: list[str]) -> None | One, several, or all | settings.write_setting'
+      - 'find_faulty(fault_is_back: bool) -> list[str] | Halves the list each round until one is left | plugins.turn_off'
   starter:
     title: Starter library
     files: [starter.py]
@@ -40,3 +43,11 @@ modules:
       - "search(words: str) -> list[Card] | By name, kind, or size"
       - "place_item(card: Card, pose: Pose) -> ItemId | Puts it in the scene, with its materials | scene.add_layer, materials.save_material"
       - "check_card(card: Card) -> list[Problem] | Licence, source, size, closed shape, materials | repair.find_problems"
+  network:
+    title: Network
+    files: [network.py]
+    does: 'One place for every connection: tools, clusters, and mail.'
+    req: [REQ-START-007, REQ-OUT-004]
+    functions:
+      - 'connect(host: str) -> Channel | Uses the user''s proxy, certificate, and time limit. Certificates are always checked | settings.read_setting | E-NET'
+      - 'test_connection() -> list[Problem] | Tries each place that is needed | network.connect'

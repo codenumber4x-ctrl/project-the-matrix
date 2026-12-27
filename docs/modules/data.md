@@ -19,6 +19,11 @@ Everything about one robot and its studies. **Kept in:** project.yaml
 | `joints` | `list[Joint]` |
 | `devices` | `list[Device]` |
 | `studies` | `list[StudyId]` |
+| `parameters` | `list[Parameter]` |
+| `axes` | `list[Axes]` |
+| `comments` | `list[Comment]` |
+| `views` | `list[SavedView]` |
+| `about` | `dict` |
 | `lock` | `Path` |
 
 ## Part
@@ -35,6 +40,8 @@ One body. **Kept in:** scene/robot/
 | `material` | `str` |
 | `detail` | `DetailLevel` |
 | `regions` | `list[RegionId]` |
+| `suppressed` | `bool` |
+| `tags` | `list[str]` |
 | `private` | `bool` |
 
 ## Region
@@ -58,7 +65,7 @@ How two parts are joined. **Kept in:** project.yaml
 | `a` | `PartId` |
 | `b` | `PartId` |
 | `kind` | `JointKind` |
-| `axis` | `Pose` |
+| `axis` | `AxesId` |
 | `limits` | `Range` |
 | `stiffness` | `Quantity` |
 | `friction` | `float` |
@@ -230,7 +237,8 @@ What to calculate, and in which order. **Kept in:** studies/NAME.yaml
 | `name` | `str` |
 | `steps` | `list[Step]` |
 | `coupling` | `list[Group]` |
-| `outputs` | `list[FieldName]` |
+| `outputs` | `list[Output]` |
+| `probes` | `list[Probe]` |
 | `resources` | `Limits` |
 
 ## Step
@@ -257,6 +265,8 @@ A hold, load, contact, or stopping rule. **Kept in:** studies/NAME.yaml
 | `kind` | `str` |
 | `where` | `RegionId` |
 | `value` | `Quantity` |
+| `parameter` | `str` |
+| `axes` | `AxesId` |
 | `over_time` | `Curve` |
 | `native_name` | `str` |
 
@@ -839,12 +849,15 @@ Equations ready to solve. **Kept in:** none
 
 ## Parameter
 
-A value to find. **Kept in:** studies/NAME.yaml
+A named value. Used in any field, varied by sweeps, and found by fits. **Kept in:** project.yaml
 
 | Field | Type |
 |---|---|
 | `name` | `str` |
+| `text` | `str` |
+| `value` | `Quantity` |
 | `unit` | `Unit` |
+| `meaning` | `str` |
 | `low` | `float` |
 | `high` | `float` |
 | `source` | `str` |
@@ -960,12 +973,148 @@ Recorded movement. **Kept in:** scene/
 | `times` | `Array` |
 | `angles` | `Array` |
 
+## Axes
+
+Local axes that move with a part. **Kept in:** project.yaml
+
+| Field | Type |
+|---|---|
+| `id` | `AxesId` |
+| `name` | `str` |
+| `on` | `PartId` |
+| `made_from` | `str` |
+| `pose` | `Pose` |
+
+## Comment
+
+A note on an item or a moment. **Kept in:** project.yaml
+
+| Field | Type |
+|---|---|
+| `on` | `ItemId` |
+| `text` | `str` |
+| `time` | `s` |
+| `show` | `bool` |
+| `done` | `bool` |
+| `private` | `bool` |
+
+## SavedView
+
+What to show and from where. **Kept in:** views.yaml
+
+| Field | Type |
+|---|---|
+| `name` | `str` |
+| `camera` | `Pose` |
+| `hidden` | `list[ItemId]` |
+| `style` | `str` |
+| `colours` | `str` |
+| `time` | `s` |
+
+## Selection
+
+Chosen items. **Kept in:** none, or a named region
+
+| Field | Type |
+|---|---|
+| `kind` | `PickKind` |
+| `items` | `list[ItemId]` |
+| `faces` | `FaceSet` |
+
+## SelectRule
+
+One rule for a selection. **Kept in:** with the named region
+
+| Field | Type |
+|---|---|
+| `by` | `size\|direction\|material\|name\|number\|quality` |
+| `value` | `str` |
+
+## Snap
+
+Steps for placing. **Kept in:** user settings
+
+| Field | Type |
+|---|---|
+| `grid` | `Quantity` |
+| `angle` | `Quantity` |
+| `on_surface` | `bool` |
+
+## ContactPair
+
+Two surfaces that may touch. **Kept in:** studies/NAME.yaml
+
+| Field | Type |
+|---|---|
+| `a` | `RegionId` |
+| `b` | `RegionId` |
+| `gap` | `Quantity` |
+| `suggested` | `str` |
+| `friction` | `Quantity` |
+
+## RefreshReport
+
+What a changed file did to the project. **Kept in:** geometry/, beside the original
+
+| Field | Type |
+|---|---|
+| `changed` | `list[ItemId]` |
+| `kept` | `list[RegionId]` |
+| `unsure` | `list[RegionId]` |
+| `lost` | `list[RegionId]` |
+
+## MissingFile
+
+A file that is gone. **Kept in:** none
+
+| Field | Type |
+|---|---|
+| `path` | `Path` |
+| `used_by` | `list[ItemId]` |
+| `fingerprint` | `Hash` |
+| `found` | `Path` |
+
+## Output
+
+One value to store. **Kept in:** studies/NAME.yaml
+
+| Field | Type |
+|---|---|
+| `name` | `FieldName` |
+| `tool` | `ToolName` |
+| `where` | `RegionId` |
+| `every` | `Quantity` |
+| `size` | `Quantity` |
+| `needed_by` | `list[str]` |
+
+## Probe
+
+One value to follow live. **Kept in:** studies/NAME.yaml
+
+| Field | Type |
+|---|---|
+| `name` | `str` |
+| `field` | `FieldName` |
+| `where` | `RegionId` |
+| `stop_if` | `Range` |
+
+## Found
+
+One place found by its value. **Kept in:** none
+
+| Field | Type |
+|---|---|
+| `place` | `Point` |
+| `element` | `int` |
+| `time` | `s` |
+| `value` | `Quantity` |
+
 ## Short names
 
 | Kind | Names |
 |---|---|
-| Fixed IDs | `ProjectId`, `ItemId`, `PartId`, `RegionId`, `MeshId`, `MuscleId`, `SensorId`, `CameraId`, `SceneId`, `LayerId`, `StudyId`, `RunId`, `CheckpointId`, `JobId`, `ProcessId`, `SignalId`, `DatasetId`, `ClusterId`, `HistoryId`, `FilterId`, `SourceId`, `PlotId`, `TestId` |
+| Fixed IDs | `ProjectId`, `ItemId`, `PartId`, `RegionId`, `MeshId`, `MuscleId`, `SensorId`, `CameraId`, `SceneId`, `LayerId`, `StudyId`, `RunId`, `CheckpointId`, `JobId`, `ProcessId`, `SignalId`, `DatasetId`, `ClusterId`, `HistoryId`, `FilterId`, `SourceId`, `PlotId`, `TestId`, `AxesId` |
 | Names | `ToolName`, `FieldName`, `PageName`, `ActionName`, `KeySequence`, `FileKind` |
-| Choices | `ImportKind`, `JointKind`, `ActuatorKind`, `PluginKind`, `Physics`, `DetailLevel`, `Zone`, `Level`, `Unit`, `UnitSet`, `Dimension`, `Density` |
-| Basic values | `Path`, `Hash`, `Array`, `Range`, `Curve`, `Point`, `Pose`, `Box`, `Transform`, `Polyline`, `Grid`, `Surface`, `FaceSet`, `Pixels`, `ScreenPoint`, `Tree`, `Filter`, `Goal`, `Token`, `Lock`, `Channel`, `LocalAddress`, `Output`, `JsonSchema`, `XmlNode`, `ItemEnv`, `Expression` |
+| Choices | `ImportKind`, `PickKind`, `JointKind`, `ActuatorKind`, `PluginKind`, `Physics`, `DetailLevel`, `Zone`, `Level`, `Unit`, `UnitSet`, `Dimension`, `Density` |
+| Basic values | `Path`, `Hash`, `Array`, `Range`, `Curve`, `Point`, `Pose`, `Box`, `Transform`, `Polyline`, `Grid`, `Surface`, `FaceSet`, `Pixels`, `ScreenPoint`, `ScreenArea`, `Tree`, `Filter`, `Goal`, `Token`, `Lock`, `Channel`, `LocalAddress`, `Output`, `JsonSchema`, `XmlNode`, `ItemEnv`, `Expression` |
 | Inside one module | `Form`, `PageState`, `EngineLink`, `Listener`, `CommandInfo`, `OpenResult`, `RawProject`, `Autosave`, `Item`, `GeometryJob`, `GeometryResult`, `ImportData`, `PackageOptions`, `ToolState`, `TestResult`, `DeviceStep`, `Rule`, `QuickModel`, `ChronoSystem`, `MitsubaScene`, `PdeProblem`, `Data`, `Run`, `World`, `Callable`, `Iterator`, `Any` |

@@ -1,6 +1,6 @@
 # Test plan
 
-This page gives the levels, tools, and groups. [224 single tests](cases/index.md) give the
+This page gives the levels, tools, and groups. [245 single tests](cases/index.md) give the
 method, the answer to compare with, and the limit.
 
 ## Levels
@@ -368,6 +368,30 @@ Load one room from several formats, and check sizes, looks, and the list of gaps
 :links: DES-OPEN-001, DES-OPEN-002
 
 Do single steps on loose files, go back after solving, and read every export with another program.
+```
+
+```{test} Everyday editing
+:id: TST-EDIT-001
+:status: planned
+:links: DES-EDIT-001, DES-EDIT-002, DES-EDIT-003, DES-EDIT-004, DES-EDIT-005
+
+Edit, select, place, name values, record, refresh, and find contacts, then undo.
+```
+
+```{test} View and stored results
+:id: TST-VIEW-001
+:status: planned
+:links: DES-VIEW-001, DES-RUN-007
+
+The view never changes the model, and fewer stored values never change the answer.
+```
+
+```{test} Settings, messages, and faults
+:id: TST-SET-001
+:status: planned
+:links: DES-SET-001, DES-SET-002
+
+Settings can be found, undone, and moved. Faults can be traced.
 ```
 
 ```{test} One muscle, from file to comparison

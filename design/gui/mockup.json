@@ -703,6 +703,36 @@
      "key": "examples",
      "file": "windows/examples.ui",
      "name": "Examples"
+    },
+    {
+     "key": "refresh",
+     "file": "windows/refresh.ui",
+     "name": "Refresh from file"
+    },
+    {
+     "key": "missing_files",
+     "file": "windows/missing_files.ui",
+     "name": "Find missing files"
+    },
+    {
+     "key": "take",
+     "file": "windows/take.ui",
+     "name": "Take from another project"
+    },
+    {
+     "key": "project_settings",
+     "file": "windows/project_settings.ui",
+     "name": "Project settings"
+    },
+    {
+     "key": "comments",
+     "file": "windows/comments.ui",
+     "name": "Comments and labels"
+    },
+    {
+     "key": "savepic",
+     "file": "windows/savepic.ui",
+     "name": "Save picture"
     }
    ]
   },
@@ -758,6 +788,21 @@
      "key": "refine",
      "file": "windows/refine.ui",
      "name": "Refinement study"
+    },
+    {
+     "key": "select_rule",
+     "file": "windows/select_rule.ui",
+     "name": "Select by rule"
+    },
+    {
+     "key": "placepart",
+     "file": "windows/placepart.ui",
+     "name": "Move and rotate"
+    },
+    {
+     "key": "axes",
+     "file": "windows/axes.ui",
+     "name": "Local axes"
     }
    ]
   },
@@ -793,6 +838,16 @@
      "key": "equation",
      "file": "windows/equation.ui",
      "name": "Equation editor"
+    },
+    {
+     "key": "parameters",
+     "file": "windows/parameters.ui",
+     "name": "Parameters"
+    },
+    {
+     "key": "find_contacts",
+     "file": "windows/find_contacts.ui",
+     "name": "Find contacts"
     }
    ]
   },
@@ -933,6 +988,21 @@
      "key": "jobdetail",
      "file": "windows/jobdetail.ui",
      "name": "Job details"
+    },
+    {
+     "key": "outputs",
+     "file": "windows/outputs.ui",
+     "name": "Results to store"
+    },
+    {
+     "key": "probes",
+     "file": "windows/probes.ui",
+     "name": "Live values"
+    },
+    {
+     "key": "notices",
+     "file": "windows/notices.ui",
+     "name": "Notifications"
     }
    ]
   },
@@ -1103,6 +1173,11 @@
      "key": "e_install",
      "file": "windows/e_install.ui",
      "name": "The tool was not installed"
+    },
+    {
+     "key": "e_net",
+     "file": "windows/e_net.ui",
+     "name": "No connection for the download"
     }
    ]
   },
@@ -1163,6 +1238,16 @@
      "key": "realism",
      "file": "windows/realism.ui",
      "name": "Compare with a photograph"
+    },
+    {
+     "key": "find_values",
+     "file": "windows/find_values.ui",
+     "name": "Find by value"
+    },
+    {
+     "key": "views",
+     "file": "windows/views.ui",
+     "name": "Saved views"
     }
    ]
   },
@@ -1193,6 +1278,21 @@
      "key": "plugins",
      "file": "windows/plugins.ui",
      "name": "Plugins"
+    },
+    {
+     "key": "macros",
+     "file": "windows/macros.ui",
+     "name": "Macros"
+    },
+    {
+     "key": "plugin_find",
+     "file": "windows/plugin_find.ui",
+     "name": "Find a faulty plugin"
+    },
+    {
+     "key": "converter",
+     "file": "windows/converter.ui",
+     "name": "Unit converter"
     }
    ]
   },
@@ -1243,6 +1343,41 @@
      "key": "set_update",
      "file": "windows/set_update.ui",
      "name": "Updates"
+    },
+    {
+     "key": "set_defaults",
+     "file": "windows/set_defaults.ui",
+     "name": "Mesh and physics"
+    },
+    {
+     "key": "set_results",
+     "file": "windows/set_results.ui",
+     "name": "Results and reports"
+    },
+    {
+     "key": "set_sound",
+     "file": "windows/set_sound.ui",
+     "name": "Sound output"
+    },
+    {
+     "key": "set_notify",
+     "file": "windows/set_notify.ui",
+     "name": "Notifications"
+    },
+    {
+     "key": "set_network",
+     "file": "windows/set_network.ui",
+     "name": "Network"
+    },
+    {
+     "key": "set_programs",
+     "file": "windows/set_programs.ui",
+     "name": "Other programs"
+    },
+    {
+     "key": "set_logs",
+     "file": "windows/set_logs.ui",
+     "name": "Logs"
     }
    ]
   },
@@ -1288,6 +1423,11 @@
      "key": "h_about",
      "file": "windows/h_about.ui",
      "name": "About"
+    },
+    {
+     "key": "h_new",
+     "file": "windows/h_new.ui",
+     "name": "What's new"
     }
    ]
   }

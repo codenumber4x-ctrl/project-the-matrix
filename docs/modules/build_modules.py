@@ -82,6 +82,43 @@ problems += [f"window {w} is not in the mockup" for w in shown if w not in names
 wanted = set(re.findall(r":id: (REQ-[A-Z]+-\d+)", (HERE.parent / "requirements/user-journey.md").read_text()))
 covered = {r for m in modules.values() for r in m["req"]}
 problems += [f"{r} has no module" for r in sorted(wanted - covered)] + [f"{r} does not exist" for r in sorted(covered - wanted)]
+# ---- does it agree with the pages written earlier?
+docs = HERE.parent
+ui = {f: f.read_text() for f in (ROOT / "design/gui").rglob("*.ui")}
+used = {r for t in ui.values() for r in re.findall(r"REQ-[A-Z]+-\d+", t)}
+problems += [f"mockup names {r}, which does not exist" for r in sorted(used - wanted)]
+labels = {l.replace("&amp;", "&") for t in ui.values() for l in re.findall(r"<string>([^<]*)</string>", t)}
+menu = [(re.search(r'name="text"><string>([^<]*)', a)[1].replace("&amp;", "&"), 'name="opens"' in a) for a in re.findall(r"<action .*?</action>", ui[ROOT / "design/gui/main_window.ui"], re.S)]
+problems += [f"menu item {m} has no window and no function" for m, opens in menu if not opens and m not in commands["controls"]]
+tabs = {"Problems", "Jobs", "Plots", "Timeline", "Sound", "Python", "Log", "View", "Table", "Slider"}
+problems += [f"control {c} is not in the mockup" for c in commands["controls"] if c not in labels | tabs and not any(l.startswith(c) for l in labels)]
+overview = (docs / "interfaces/mockup-map.md").read_text()
+problems += [f"mockup map lacks {r}" for r in sorted(wanted) if f"| {r} " not in overview]
+problems += [f"mockup map lacks the window {n}" for n in names.values() if n not in overview]
+cli_page = (docs / "interfaces/cli-python-config.md").read_text()
+cli_table = cli_page[cli_page.index("| Group | Commands |"):cli_page.index("`matrix exec febio")]
+verbs = {v for _, c, _ in rows for v in re.findall(r"(?<![.\w])matrix ([a-z][a-z-]+)", c[3])}
+listed = {v.split()[0] for v in re.findall(r"`([a-z][a-z -]+)`", cli_table)} | {"python"}
+problems += [f"command line page lacks {v}" for v in sorted(verbs - listed)] + [f"no command for {v}" for v in sorted(listed - verbs)]
+tests = set(re.findall(r":id: (TST-[A-Z]+-\d+)", "".join(f.read_text() for f in (docs / "testing").rglob("*.md"))))
+proves = {}
+for t, l in re.findall(r":id: (TST-[A-Z]+-\d+)\n(?::.*\n)*?:links: (.*)", "".join(f.read_text() for f in (docs / "testing/cases").glob("*.md"))): proves[t] = l
+menus, cmds = {m for m, _ in menu}, {n.strip(): c for _, c, _ in rows for n in c[0].split(",")}
+compared = load("compared.yaml")
+table = []
+for line in compared["rows"]:
+    item, seen, place, cs, need, test, when = [x.strip() for x in line.split("|")]
+    quoted, plain = re.findall(r"'([^']*)'", place), [w.strip() for w in re.sub(r"'[^']*'", "", place).split(",") if w.strip()]
+    problems += [f"{item}: no menu item or control {x}" for x in quoted if x not in menus and x not in commands["controls"]] + [f"{item}: no window {w}" for w in plain if w not in names]
+    cs = [c.strip() for c in cs.split(",") if c.strip()]
+    problems += [f"{item}: no command {c}" for c in cs if c not in cmds]
+    if need not in wanted: problems.append(f"{item}: {need} does not exist")
+    if need not in proves.get(test, ""): problems.append(f"{item}: {test} does not prove {need}")
+    calls = [c for q in quoted for c in commands["controls"].get(q, [])] or [c for w in plain for _, x in shown.get(w, []) for c in x]
+    if not calls: problems.append(f"{item}: no function")
+    table.append((item, seen, [names.get(w) for w in plain] + quoted, cs, list(dict.fromkeys(calls))[:4], need, test, when))
+problems += [f"settings: no window {l.split('|')[1].strip()}" for l in compared["settings"] if l.split("|")[1].strip() not in names]
+
 # The window, command line, and Python are started by people. Everything else needs a caller.
 starts = {"serve_jobs", "serve", "list_commands", "subscribe"}
 people = {"desktop", "cli", "python"}
@@ -136,6 +173,29 @@ o = [NOTE, "# Windows and their functions", "", f"All {len(names)} windows of th
 for w, n in names.items():
     o.append(f"| {n} | {', '.join(dict.fromkeys(a for a, _ in shown.get(w, [])))} | {', '.join(dict.fromkeys(link(c) for _, cs in shown.get(w, []) for c in cs))} |")
 out[HERE / "windows.md"] = "\n".join(o) + "\n"
+o = [NOTE, "# Compared menus and settings", "", "We compared our menus, settings, and tools with ANSYS, Blender, Unreal, COMSOL, ParaView, and VS Code",
+     "in December 2026. These items were missing. Each now has a place in the window, a function, a", "requirement, and a test.", "",
+     "| Item | Seen in | Window or menu | Commands | Functions | Requirement | Test | When |", "|---|---|---|---|---|---|---|---|"]
+for item, seen, place, cs, calls, need, test, when in table:
+    seen = re.sub(r"^(.*) <(.*)>$", r"[\1](\2)", seen)
+    o.append(f"| {item} | {seen} | {', '.join(place)} | {', '.join(f'`{c}`' for c in cs) or 'None, the project does not change'} | {', '.join('[`%s`](../modules/%s)' % (c, where[c.split('.')[0]]) for c in calls)} | {{need}}`{need}` | {{need}}`{test}` | {when} |")
+o += ["", "**First** means before deliverable 2 ends, because daily work needs it. **Next** follows in the same", "stage where time allows. **Later** waits for a later version.", "", "## Settings added", "", "| Settings | Page |", "|---|---|"]
+o += [f"| {a.strip()} | {names[b.strip()]} |" for a, b in (l.split("|") for l in compared["settings"])]
+o += ["", "## Left out on purpose", "", "| Item | Reason |", "|---|---|", "| Play modes, consoles, multiplayer | For games |", "| Sculpting, drawing, video editing | For art |", "| Licence servers | We are open source |",
+      "| Sign-in and settings kept online | Works against offline use and privacy |", "| Virtual reality and stereo view | Little use in engineering now |", "",
+      "## Limits of the comparison", "", "Blender's manual refused automatic reading, so its official source code was used. Only public ANSYS", "pages were read. Fusion and SolidWorks were not checked, and no item relies on Abaqus.", "", "## Designs", ""]
+for ident, title, links, words in [
+    ("DES-EDIT-001", "Editing through commands", "REQ-EDIT-001, REQ-IMP-005", "Save, revert, duplicate, suppress, tag, comment, take, and refresh are commands in the core, so each\nhas an undo and works in all three interfaces. Refresh matches regions by place, size, and direction."),
+    ("DES-EDIT-002", "One selection service", "REQ-EDIT-002, REQ-PHY-005", "The geometry worker answers every selection by area, rule, or value. The same rule finds the region\nagain after a new import. Contact search uses it to list close surfaces."),
+    ("DES-EDIT-003", "Axes belong to parts", "REQ-EDIT-003", "Local axes are stored with a part and move with it. Joints, loads, placing, and results refer to\nthem by ID."),
+    ("DES-EDIT-004", "One kind of parameter", "REQ-EDIT-004", "Fields, sweeps, and fits use the same parameter record. Formulas are worked out in the core with\ntheir units, before a solver sees them."),
+    ("DES-EDIT-005", "Macros are Python scripts", "REQ-EDIT-005", "A macro is made from the history and saved as an ordinary script. It runs from a key, a button, or\nthe command line."),
+    ("DES-VIEW-001", "View state apart from the model", "REQ-VIEW-006, REQ-VIEW-007", "What is hidden, see-through, or taken apart belongs to the view and never to the project's parts.\nSaved views hold camera, hidden parts, colours, and time."),
+    ("DES-RUN-007", "Chosen and live values", "REQ-RUN-006", "A study lists the values to store. Those needed by a sensor, check, or fit are added by themselves.\nLive values come from the result reader after each step."),
+    ("DES-SET-001", "One settings store with levels", "REQ-START-006", "All settings pages read one store with levels: default, cluster, user, project, study, command line.\nEach shows which level set the value, and can be reset alone."),
+    ("DES-SET-002", "Messages, logs, and connections", "REQ-START-007", "One module sends messages, one writes logs, and one makes connections. Email is off until set up and\ncarries only a run's name and state. Certificates are always checked.")]:
+    o += [f"```{{spec}} {title}", f":id: {ident}", ":status: proposed", f":links: {links}", "", words.replace("\\n", "\n"), "```", ""]
+out[docs / "interfaces/compared-menus.md"] = "\n".join(o)
 total = len(functions)
 links = sum(len(f["calls"]) for f in functions.values())
 o = [NOTE, "# Modules, from top to bottom", "", "The whole program as it will be coded: every module, its files, its functions with inputs and",

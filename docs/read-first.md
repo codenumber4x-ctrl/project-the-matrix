@@ -62,7 +62,7 @@ the input, and explains problems. See [external tools](tools/index.md).
 ## How we know it is right
 
 Tests are agreed before any code is written. Each has a method, something to compare with, and
-a limit. Of the [224 planned tests](testing/cases/index.md), 68 belong to the first deliverable
+a limit. Of the [245 planned tests](testing/cases/index.md), 68 belong to the first deliverable
 and are approved.
 
 ## Where we are

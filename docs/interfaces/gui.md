@@ -66,11 +66,22 @@ Users may move between pages freely. Pages are not forced steps.
 
 | Menu | Contents |
 |---|---|
-| File | New, open, recent, save a copy, import, import environment, export, package project, settings, quit |
-| Edit | Undo, redo, history, cut, copy, paste, rename, find, select by rule |
-| View | Panels, layouts, camera views, sections, units shown, theme, full screen |
-| Tools | Tool manager, tool functions, plugins, clusters, equation editor, circuit editor, material library, Python console |
-| Help | Guides, examples, reference, licences, system check, report a problem |
+| File | New, open, recent; save, save a copy, revert to saved; project files, project settings; import, import environment, take from another project, refresh from file, find missing files; work on one file, export, save picture, package project; settings, quit |
+| Edit | Undo, redo, repeat or adjust last action, history; cut, copy, paste, duplicate, rename, delete, suppress; select all, invert, grow, select by rule, find; move and rotate, local axes, parameters, comments and labels |
+| View | Panels, layouts, saved views, new window; fit all, zoom to selection, previous view; show all, hide others, see-through, wireframe, show mesh, exploded view, sections; units shown, theme, full screen |
+| Tools | Tool manager, tool functions, plugins, jobs and clusters, notifications; solver settings, settings files, material library, equation and circuit editors, nerves, fitting; macros, Python console, unit converter |
+| Help | Guides, examples, reference, command line, quick keys, what's new, licences, system check, report a problem, about |
+
+Repeat last action, exploded view, unit converter, and what's new come in a later version. How this
+list was checked: [compared menus](compared-menus.md).
+
+A bar above the 3D view holds what a click selects, how parts are drawn, and where to look.
+
+## Saving
+
+By default every change is saved at once, with full history. A user can choose to save only with
+**File > Save** or Ctrl+S. Automatic copies for recovery are kept in both cases. Revert goes back to
+the last save, and History goes back to any change.
 
 Labels follow [established names](naming.md).
 
@@ -151,7 +162,7 @@ true menus, docking, and text size, which a drawing cannot.
 
 ## Designs
 
-```{spec} Seven-page desktop window
+```{spec} Eight-page desktop window
 :id: DES-GUI-001
 :status: proposed
 :links: REQ-START-001, REQ-START-002

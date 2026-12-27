@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_2878">
+<layout class="QVBoxLayout" name="layout_3639">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -61,7 +61,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="documentMode"><bool>true</bool>
 </property>
 <widget class="QWidget" name="low_problems"><attribute name="title"><string>Problems (4)</string></attribute>
-<layout class="QVBoxLayout" name="layout_2858">
+<layout class="QVBoxLayout" name="layout_3619">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -73,7 +73,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_2857">
+<widget class="QTableWidget" name="tablewidget_3618">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -163,7 +163,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_jobs"><attribute name="title"><string>Jobs (0)</string></attribute>
-<layout class="QVBoxLayout" name="layout_2860">
+<layout class="QVBoxLayout" name="layout_3621">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -175,7 +175,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_2859">
+<widget class="QTableWidget" name="tablewidget_3620">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -263,7 +263,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_plots"><attribute name="title"><string>Plots</string></attribute>
-<layout class="QVBoxLayout" name="layout_2862">
+<layout class="QVBoxLayout" name="layout_3623">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -275,7 +275,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2861">
+<widget class="QLabel" name="label_3622">
 <property name="pixmap"><pixmap>images/plot_diverge.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -295,7 +295,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_time"><attribute name="title"><string>Timeline</string></attribute>
-<layout class="QVBoxLayout" name="layout_2864">
+<layout class="QVBoxLayout" name="layout_3625">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -307,7 +307,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_2863">
+<widget class="QTableWidget" name="tablewidget_3624">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -421,7 +421,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_sound"><attribute name="title"><string>Sound</string></attribute>
-<layout class="QVBoxLayout" name="layout_2873">
+<layout class="QVBoxLayout" name="layout_3634">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -433,8 +433,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_2872">
-<layout class="QVBoxLayout" name="layout_2871">
+<widget class="QWidget" name="widget_3633">
+<layout class="QVBoxLayout" name="layout_3632">
 <property name="leftMargin"><number>4</number>
 </property>
 <property name="topMargin"><number>4</number>
@@ -446,7 +446,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_2869">
+<layout class="QHBoxLayout" name="layout_3630">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -458,7 +458,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_2865">
+<widget class="QPushButton" name="pushbutton_3626">
 <property name="text"><string>▶ Play</string>
 </property>
 <property name="toolTip"><string>Plays the simulated sound at the chosen ear.</string>
@@ -472,7 +472,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_2866">
+<widget class="QComboBox" name="combobox_3627">
 <item>
 <property name="text"><string>Robot's left ear</string>
 </property>
@@ -488,7 +488,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QSlider" name="slider_2867">
+<widget class="QSlider" name="slider_3628">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="value"><number>20</number>
@@ -496,7 +496,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_2868">
+<widget class="QLabel" name="label_3629">
 <property name="text"><string>0.2 s of 1.0 s</string>
 </property>
 </widget>
@@ -504,7 +504,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_2870">
+<widget class="QLabel" name="label_3631">
 <property name="pixmap"><pixmap>images/plot_sound.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -521,7 +521,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_python"><attribute name="title"><string>Python</string></attribute>
-<layout class="QVBoxLayout" name="layout_2875">
+<layout class="QVBoxLayout" name="layout_3636">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -533,7 +533,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_2874">
+<widget class="QPlainTextEdit" name="plaintextedit_3635">
 <property name="plainText"><string>&gt;&gt;&gt; import matrix as mx
 &gt;&gt;&gt; arm = mx.open("arm.matrix")
 &gt;&gt;&gt; run = arm.studies["Lift 20 N"].run(cores=4)
@@ -551,7 +551,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_log"><attribute name="title"><string>Log</string></attribute>
-<layout class="QVBoxLayout" name="layout_2877">
+<layout class="QVBoxLayout" name="layout_3638">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -563,7 +563,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_2876">
+<widget class="QPlainTextEdit" name="plaintextedit_3637">
 <property name="readOnly"><bool>true</bool>
 </property>
 <property name="plainText"><string>12:31:40  Step 2 of 3, time 0.22 s

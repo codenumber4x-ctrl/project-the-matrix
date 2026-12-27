@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -46,7 +46,7 @@ QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
 <widget class="QWidget" name="centralwidget">
-<layout class="QVBoxLayout" name="layout_6041">
+<layout class="QVBoxLayout" name="layout_7814">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -59,7 +59,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <item>
 <widget class="QFrame" name="topBar">
-<layout class="QHBoxLayout" name="layout_390">
+<layout class="QHBoxLayout" name="layout_460">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -71,7 +71,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_383">
+<widget class="QLabel" name="label_453">
 <property name="text"><string>Right arm</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -79,14 +79,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_384">
+<widget class="QLabel" name="label_454">
 <property name="text"><string>Sample project</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_385">
+<item><spacer name="space_455">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -106,14 +106,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_386">
+<item><spacer name="space_456">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_387">
+<widget class="QComboBox" name="combobox_457">
 <property name="toolTip"><string>Units shown on screen. Values are always stored with their unit.</string>
 </property>
 <property name="uses" stdset="0"><string>Unit checker</string>
@@ -129,7 +129,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_388">
+<widget class="QComboBox" name="combobox_458">
 <property name="toolTip"><string>Where the next study runs.</string>
 </property>
 <property name="uses" stdset="0"><string>Slurm</string>
@@ -145,7 +145,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_389">
+<widget class="QPushButton" name="pushbutton_459">
 <property name="text"><string>Jobs</string>
 </property>
 <property name="toolTip"><string>Opens jobs and cluster settings.</string>
@@ -164,7 +164,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="documentMode"><bool>true</bool>
 </property>
 <widget class="QWidget" name="page_build"><attribute name="title"><string>Build</string></attribute>
-<layout class="QHBoxLayout" name="layout_451" stretch="1,0">
+<layout class="QHBoxLayout" name="layout_541" stretch="1,0">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -176,7 +176,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout stretch="0,1" class="QVBoxLayout" name="layout_450">
+<layout stretch="0,0,1" class="QVBoxLayout" name="layout_540">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -188,7 +188,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_448">
+<layout class="QHBoxLayout" name="layout_528">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_439">
+<widget class="QPushButton" name="pushbutton_519">
 <property name="text"><string>Import</string>
 </property>
 <property name="toolTip"><string>Brings in CAD, surface, robot, or scene files, and checks scale and units.</string>
@@ -216,7 +216,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_440">
+<widget class="QPushButton" name="pushbutton_520">
 <property name="text"><string>Add part</string>
 </property>
 <property name="toolTip"><string>Adds a bone, muscle, tendon, skin, or any other part.</string>
@@ -228,7 +228,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_441">
+<widget class="QPushButton" name="pushbutton_521">
 <property name="text"><string>Joint</string>
 </property>
 <property name="toolTip"><string>Connects two parts and sets how they can move.</string>
@@ -240,7 +240,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_442">
+<widget class="QPushButton" name="pushbutton_522">
 <property name="text"><string>Material</string>
 </property>
 <property name="toolTip"><string>Opens the material editor.</string>
@@ -252,7 +252,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_443">
+<widget class="QPushButton" name="pushbutton_523">
 <property name="text"><string>Environment</string>
 </property>
 <property name="toolTip"><string>Sets the room, air, objects, and gravity.</string>
@@ -265,14 +265,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_444">
+<item><spacer name="space_524">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_445">
+<widget class="QComboBox" name="combobox_525">
 <property name="toolTip"><string>Changes the camera direction.</string>
 </property>
 <property name="uses" stdset="0"><string>ParaView</string>
@@ -296,7 +296,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_446">
+<widget class="QPushButton" name="pushbutton_526">
 <property name="text"><string>Section</string>
 </property>
 <property name="toolTip"><string>Cuts the model open with a plane you can drag.</string>
@@ -306,7 +306,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_447">
+<widget class="QPushButton" name="pushbutton_527">
 <property name="text"><string>Measure</string>
 </property>
 <property name="toolTip"><string>Measures a distance or angle on the model.</string>
@@ -318,7 +318,173 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_449">
+<layout class="QHBoxLayout" name="layout_538">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QComboBox" name="combobox_529">
+<property name="toolTip"><string>Chooses what a click selects. Loads usually need a face.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Pick: part</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: face</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: edge</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: point</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: element</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: node</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_530">
+<property name="toolTip"><string>One item, or all inside a drawn area.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Click</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Box</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Lasso</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_531">
+<property name="text"><string>By rule</string>
+</property>
+<property name="toolTip"><string>Selects by size, direction, material, name, or value. Also grows and inverts.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<property name="opens" stdset="0"><string>select_rule</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_532">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_533">
+<property name="toolTip"><string>How the selected parts are drawn. The model does not change.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<item>
+<property name="text"><string>Solid</string>
+</property>
+</item>
+<item>
+<property name="text"><string>See-through</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Wireframe</string>
+</property>
+</item>
+<item>
+<property name="text"><string>With mesh</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_534">
+<property name="text"><string>Hide</string>
+</property>
+<property name="toolTip"><string>Hides the selected parts in this view only. They stay in every study.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_535">
+<property name="text"><string>Fit all</string>
+</property>
+<property name="toolTip"><string>Shows the whole model. Key: Home.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_536">
+<property name="text"><string>Zoom to it</string>
+</property>
+<property name="toolTip"><string>Moves the view to the selection. Key: Z.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_537">
+<property name="text"><string>Views</string>
+</property>
+<property name="toolTip"><string>Saved views, linked views, and a second window.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<property name="opens" stdset="0"><string>views</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_539">
 <property name="pixmap"><pixmap>images/build.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -338,7 +504,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QScrollArea" name="details_416">
+<widget class="QScrollArea" name="details_486">
 <property name="widgetResizable"><bool>true</bool>
 </property>
 <property name="minimumSize"><size><width>330</width><height>0</height></size>
@@ -347,8 +513,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum>
 </property>
-<widget class="QWidget" name="widget_424">
-<layout class="QVBoxLayout" name="layout_423">
+<widget class="QWidget" name="widget_494">
+<layout class="QVBoxLayout" name="layout_493">
 <property name="leftMargin"><number>12</number>
 </property>
 <property name="topMargin"><number>12</number>
@@ -360,7 +526,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>10</number>
 </property>
 <item>
-<widget class="QLabel" name="label_417">
+<widget class="QLabel" name="label_487">
 <property name="text"><string>Biceps</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -368,7 +534,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_418">
+<widget class="QLabel" name="label_488">
 <property name="text"><string>Muscle, right arm</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -376,7 +542,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_421">
+<layout class="QHBoxLayout" name="layout_491">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -388,7 +554,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QComboBox" name="combobox_419">
+<widget class="QComboBox" name="combobox_489">
 <property name="toolTip"><string>Guided shows the common settings. Full shows every setting the solver has, built from its own feature list.</string>
 </property>
 <property name="uses" stdset="0"><string>Feature list</string>
@@ -406,7 +572,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_420">
+<widget class="QPushButton" name="pushbutton_490">
 <property name="text"><string>Raw file</string>
 </property>
 <property name="toolTip"><string>Shows the exact input file sent to the solver. Edits here are marked in the forms.</string>
@@ -420,10 +586,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_403">
+<widget class="QGroupBox" name="groupbox_473">
 <property name="title"><string>Part</string>
 </property>
-<layout class="QFormLayout" name="form_397">
+<layout class="QFormLayout" name="form_467">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -435,13 +601,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_398">
+<widget class="QLabel" name="label_468">
 <property name="text"><string>Material</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_391">
+<widget class="QComboBox" name="combobox_461">
 <property name="toolTip"><string>The material decides how the part stretches and produces force.</string>
 </property>
 <property name="uses" stdset="0"><string>FEBio materials</string>
@@ -461,7 +627,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_392">
+<widget class="QPushButton" name="pushbutton_462">
 <property name="text"><string>Edit material</string>
 </property>
 <property name="opens" stdset="0"><string>material</string>
@@ -469,37 +635,37 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_399">
+<widget class="QLabel" name="label_469">
 <property name="text"><string>Volume</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_393">
+<widget class="QLineEdit" name="lineedit_463">
 <property name="text"><string>143 cm³</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_400">
+<widget class="QLabel" name="label_470">
 <property name="text"><string>Mass</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QLineEdit" name="lineedit_394">
+<widget class="QLineEdit" name="lineedit_464">
 <property name="text"><string>151 g</string>
 </property>
 </widget>
 </item>
 <item row="4" column="0">
-<widget class="QLabel" name="label_401">
+<widget class="QLabel" name="label_471">
 <property name="text"><string>Starts at</string>
 </property>
 </widget>
 </item>
 <item row="4" column="1">
-<widget class="QComboBox" name="combobox_395">
+<widget class="QComboBox" name="combobox_465">
 <item>
 <property name="text"><string>Shoulder blade</string>
 </property>
@@ -507,13 +673,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="5" column="0">
-<widget class="QLabel" name="label_402">
+<widget class="QLabel" name="label_472">
 <property name="text"><string>Ends at</string>
 </property>
 </widget>
 </item>
 <item row="5" column="1">
-<widget class="QComboBox" name="combobox_396">
+<widget class="QComboBox" name="combobox_466">
 <item>
 <property name="text"><string>Radius</string>
 </property>
@@ -524,14 +690,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_407">
+<widget class="QGroupBox" name="groupbox_477">
 <property name="title"><string>Shape check</string>
 </property>
 <property name="toolTip"><string>Shapes must be closed before meshing. Every repair is listed.</string>
 </property>
 <property name="uses" stdset="0"><string>Manifold</string>
 </property>
-<layout class="QFormLayout" name="form_406">
+<layout class="QFormLayout" name="form_476">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -543,7 +709,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QLabel" name="label_404">
+<widget class="QLabel" name="label_474">
 <property name="text"><string>✓ Closed surface
 ✓ No crossings
 ▲ 2 small holes repaired</string>
@@ -551,7 +717,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_405">
+<widget class="QPushButton" name="pushbutton_475">
 <property name="text"><string>Repair</string>
 </property>
 <property name="toolTip"><string>Closes holes and removes crossings, and lists every change.</string>
@@ -568,10 +734,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_415">
+<widget class="QGroupBox" name="groupbox_485">
 <property name="title"><string>Environment</string>
 </property>
-<layout class="QFormLayout" name="form_411">
+<layout class="QFormLayout" name="form_481">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -583,37 +749,37 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_412">
+<widget class="QLabel" name="label_482">
 <property name="text"><string>Air</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_408">
+<widget class="QLineEdit" name="lineedit_478">
 <property name="text"><string>20 °C</string>
 </property>
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_413">
+<widget class="QLabel" name="label_483">
 <property name="text"><string>Humidity</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_409">
+<widget class="QLineEdit" name="lineedit_479">
 <property name="text"><string>50 %</string>
 </property>
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_414">
+<widget class="QLabel" name="label_484">
 <property name="text"><string>Gravity</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_410">
+<widget class="QLineEdit" name="lineedit_480">
 <property name="text"><string>9.81 m/s²</string>
 </property>
 </widget>
@@ -621,7 +787,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_422">
+<item><spacer name="space_492">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -634,7 +800,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="page_mesh"><attribute name="title"><string>Mesh</string></attribute>
-<layout class="QHBoxLayout" name="layout_721" stretch="1,0">
+<layout class="QHBoxLayout" name="layout_891" stretch="1,0">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -646,7 +812,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout stretch="0,1" class="QVBoxLayout" name="layout_720">
+<layout stretch="0,0,1" class="QVBoxLayout" name="layout_890">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -658,7 +824,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_718">
+<layout class="QHBoxLayout" name="layout_878">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -670,7 +836,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_709">
+<widget class="QPushButton" name="pushbutton_869">
 <property name="text"><string>Repair</string>
 </property>
 <property name="toolTip"><string>Finds and closes holes, crossings, and overlaps before meshing.</string>
@@ -684,7 +850,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_710">
+<widget class="QPushButton" name="pushbutton_870">
 <property name="text"><string>Generate mesh</string>
 </property>
 <property name="toolTip"><string>Fills each part with small elements that the solvers need. Runs in the background.</string>
@@ -700,7 +866,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_711">
+<widget class="QPushButton" name="pushbutton_871">
 <property name="text"><string>Fibres</string>
 </property>
 <property name="toolTip"><string>Shows and edits muscle fibre directions.</string>
@@ -712,7 +878,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_712">
+<widget class="QPushButton" name="pushbutton_872">
 <property name="text"><string>Quality</string>
 </property>
 <property name="toolTip"><string>Colours elements by quality.</string>
@@ -726,7 +892,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_713">
+<widget class="QPushButton" name="pushbutton_873">
 <property name="text"><string>Refinement</string>
 </property>
 <property name="toolTip"><string>Repeats a study on finer meshes to show how much the answer depends on the mesh.</string>
@@ -739,14 +905,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_714">
+<item><spacer name="space_874">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_715">
+<widget class="QComboBox" name="combobox_875">
 <property name="toolTip"><string>Changes the camera direction.</string>
 </property>
 <property name="uses" stdset="0"><string>ParaView</string>
@@ -770,7 +936,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_716">
+<widget class="QPushButton" name="pushbutton_876">
 <property name="text"><string>Section</string>
 </property>
 <property name="toolTip"><string>Cuts the model open with a plane you can drag.</string>
@@ -780,7 +946,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_717">
+<widget class="QPushButton" name="pushbutton_877">
 <property name="text"><string>Measure</string>
 </property>
 <property name="toolTip"><string>Measures a distance or angle on the model.</string>
@@ -792,7 +958,173 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_719">
+<layout class="QHBoxLayout" name="layout_888">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QComboBox" name="combobox_879">
+<property name="toolTip"><string>Chooses what a click selects. Loads usually need a face.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Pick: part</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: face</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: edge</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: point</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: element</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: node</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_880">
+<property name="toolTip"><string>One item, or all inside a drawn area.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Click</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Box</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Lasso</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_881">
+<property name="text"><string>By rule</string>
+</property>
+<property name="toolTip"><string>Selects by size, direction, material, name, or value. Also grows and inverts.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<property name="opens" stdset="0"><string>select_rule</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_882">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_883">
+<property name="toolTip"><string>How the selected parts are drawn. The model does not change.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<item>
+<property name="text"><string>Solid</string>
+</property>
+</item>
+<item>
+<property name="text"><string>See-through</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Wireframe</string>
+</property>
+</item>
+<item>
+<property name="text"><string>With mesh</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_884">
+<property name="text"><string>Hide</string>
+</property>
+<property name="toolTip"><string>Hides the selected parts in this view only. They stay in every study.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_885">
+<property name="text"><string>Fit all</string>
+</property>
+<property name="toolTip"><string>Shows the whole model. Key: Home.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_886">
+<property name="text"><string>Zoom to it</string>
+</property>
+<property name="toolTip"><string>Moves the view to the selection. Key: Z.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_887">
+<property name="text"><string>Views</string>
+</property>
+<property name="toolTip"><string>Saved views, linked views, and a second window.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<property name="opens" stdset="0"><string>views</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_889">
 <property name="pixmap"><pixmap>images/mesh.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -812,7 +1144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QScrollArea" name="details_686">
+<widget class="QScrollArea" name="details_836">
 <property name="widgetResizable"><bool>true</bool>
 </property>
 <property name="minimumSize"><size><width>330</width><height>0</height></size>
@@ -821,8 +1153,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum>
 </property>
-<widget class="QWidget" name="widget_694">
-<layout class="QVBoxLayout" name="layout_693">
+<widget class="QWidget" name="widget_844">
+<layout class="QVBoxLayout" name="layout_843">
 <property name="leftMargin"><number>12</number>
 </property>
 <property name="topMargin"><number>12</number>
@@ -834,7 +1166,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>10</number>
 </property>
 <item>
-<widget class="QLabel" name="label_687">
+<widget class="QLabel" name="label_837">
 <property name="text"><string>Biceps mesh</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -842,7 +1174,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_688">
+<widget class="QLabel" name="label_838">
 <property name="text"><string>Made for: tissue mechanics</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -850,7 +1182,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_691">
+<layout class="QHBoxLayout" name="layout_841">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -862,7 +1194,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QComboBox" name="combobox_689">
+<widget class="QComboBox" name="combobox_839">
 <property name="toolTip"><string>Guided shows the common settings. Full shows every setting the solver has, built from its own feature list.</string>
 </property>
 <property name="uses" stdset="0"><string>Feature list</string>
@@ -880,7 +1212,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_690">
+<widget class="QPushButton" name="pushbutton_840">
 <property name="text"><string>Raw file</string>
 </property>
 <property name="toolTip"><string>Shows the exact input file sent to the solver. Edits here are marked in the forms.</string>
@@ -894,10 +1226,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_671">
+<widget class="QGroupBox" name="groupbox_821">
 <property name="title"><string>Method</string>
 </property>
-<layout class="QFormLayout" name="form_666">
+<layout class="QFormLayout" name="form_816">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -909,13 +1241,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_667">
+<widget class="QLabel" name="label_817">
 <property name="text"><string>Mesher</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_661">
+<widget class="QComboBox" name="combobox_811">
 <property name="toolTip"><string>Automatic picks fTetWild for scans and Netgen for clean CAD.</string>
 </property>
 <property name="uses" stdset="0"><string>fTetWild, Netgen, Gmsh</string>
@@ -939,37 +1271,37 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_668">
+<widget class="QLabel" name="label_818">
 <property name="text"><string>Size</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_662">
+<widget class="QLineEdit" name="lineedit_812">
 <property name="text"><string>3 mm</string>
 </property>
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_669">
+<widget class="QLabel" name="label_819">
 <property name="text"><string>Skin layers</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QSpinBox" name="spinbox_663">
+<widget class="QSpinBox" name="spinbox_813">
 <property name="value"><number>2</number>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_670">
+<widget class="QLabel" name="label_820">
 <property name="text"><string>Element type</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QComboBox" name="combobox_664">
+<widget class="QComboBox" name="combobox_814">
 <item>
 <property name="text"><string>Curved tetrahedra</string>
 </property>
@@ -981,7 +1313,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="4" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_665">
+<widget class="QPushButton" name="pushbutton_815">
 <property name="text"><string>All mesher settings</string>
 </property>
 <property name="opens" stdset="0"><string>meshers</string>
@@ -992,10 +1324,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_677">
+<widget class="QGroupBox" name="groupbox_827">
 <property name="title"><string>Fibre directions</string>
 </property>
-<layout class="QFormLayout" name="form_674">
+<layout class="QFormLayout" name="form_824">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -1007,13 +1339,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_675">
+<widget class="QLabel" name="label_825">
 <property name="text"><string>From</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_672">
+<widget class="QComboBox" name="combobox_822">
 <item>
 <property name="text"><string>Attachment points</string>
 </property>
@@ -1029,13 +1361,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_676">
+<widget class="QLabel" name="label_826">
 <property name="text"><string>Angle</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_673">
+<widget class="QLineEdit" name="lineedit_823">
 <property name="text"><string>0°</string>
 </property>
 </widget>
@@ -1044,10 +1376,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_685">
+<widget class="QGroupBox" name="groupbox_835">
 <property name="title"><string>Quality</string>
 </property>
-<layout class="QFormLayout" name="form_682">
+<layout class="QFormLayout" name="form_832">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -1059,13 +1391,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_683">
+<widget class="QLabel" name="label_833">
 <property name="text"><string>Elements</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_678">
+<widget class="QLineEdit" name="lineedit_828">
 <property name="text"><string>48 210</string>
 </property>
 <property name="readOnly"><bool>true</bool>
@@ -1073,13 +1405,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_684">
+<widget class="QLabel" name="label_834">
 <property name="text"><string>Lowest</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_679">
+<widget class="QLineEdit" name="lineedit_829">
 <property name="text"><string>0.11</string>
 </property>
 <property name="readOnly"><bool>true</bool>
@@ -1087,7 +1419,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0" colspan="2">
-<widget class="QLabel" name="label_680">
+<widget class="QLabel" name="label_830">
 <property name="text"><string>▲ 12 elements need review</string>
 </property>
 <property name="role" stdset="0"><string>warn</string>
@@ -1095,7 +1427,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_681">
+<widget class="QPushButton" name="pushbutton_831">
 <property name="text"><string>Show them</string>
 </property>
 <property name="toolTip"><string>Moves the view to the poor elements.</string>
@@ -1109,7 +1441,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_692">
+<item><spacer name="space_842">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -1122,7 +1454,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="page_physics"><attribute name="title"><string>Physics</string></attribute>
-<layout class="QHBoxLayout" name="layout_1026" stretch="1,0">
+<layout class="QHBoxLayout" name="layout_1286" stretch="1,0">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -1134,7 +1466,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout stretch="0,1" class="QVBoxLayout" name="layout_1025">
+<layout stretch="0,0,1" class="QVBoxLayout" name="layout_1285">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -1146,7 +1478,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_1023">
+<layout class="QHBoxLayout" name="layout_1273">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -1158,7 +1490,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_1014">
+<widget class="QPushButton" name="pushbutton_1264">
 <property name="text"><string>Add physics</string>
 </property>
 <property name="toolTip"><string>Turns on a kind of physics for the selected part.</string>
@@ -1174,7 +1506,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1015">
+<widget class="QPushButton" name="pushbutton_1265">
 <property name="text"><string>Hold</string>
 </property>
 <property name="toolTip"><string>Fixes a surface in place.</string>
@@ -1186,7 +1518,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1016">
+<widget class="QPushButton" name="pushbutton_1266">
 <property name="text"><string>Load</string>
 </property>
 <property name="toolTip"><string>Adds a force, pressure, or weight.</string>
@@ -1198,7 +1530,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1017">
+<widget class="QPushButton" name="pushbutton_1267">
 <property name="text"><string>Contact</string>
 </property>
 <property name="toolTip"><string>Sets how two surfaces press and slide.</string>
@@ -1210,7 +1542,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1018">
+<widget class="QPushButton" name="pushbutton_1268">
 <property name="text"><string>Equation</string>
 </property>
 <property name="toolTip"><string>Opens the editor for your own PDEs and ODEs.</string>
@@ -1223,14 +1555,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_1019">
+<item><spacer name="space_1269">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_1020">
+<widget class="QComboBox" name="combobox_1270">
 <property name="toolTip"><string>Changes the camera direction.</string>
 </property>
 <property name="uses" stdset="0"><string>ParaView</string>
@@ -1254,7 +1586,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1021">
+<widget class="QPushButton" name="pushbutton_1271">
 <property name="text"><string>Section</string>
 </property>
 <property name="toolTip"><string>Cuts the model open with a plane you can drag.</string>
@@ -1264,7 +1596,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1022">
+<widget class="QPushButton" name="pushbutton_1272">
 <property name="text"><string>Measure</string>
 </property>
 <property name="toolTip"><string>Measures a distance or angle on the model.</string>
@@ -1276,7 +1608,173 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_1024">
+<layout class="QHBoxLayout" name="layout_1283">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QComboBox" name="combobox_1274">
+<property name="toolTip"><string>Chooses what a click selects. Loads usually need a face.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Pick: part</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: face</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: edge</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: point</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: element</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: node</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_1275">
+<property name="toolTip"><string>One item, or all inside a drawn area.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Click</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Box</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Lasso</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1276">
+<property name="text"><string>By rule</string>
+</property>
+<property name="toolTip"><string>Selects by size, direction, material, name, or value. Also grows and inverts.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<property name="opens" stdset="0"><string>select_rule</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_1277">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_1278">
+<property name="toolTip"><string>How the selected parts are drawn. The model does not change.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<item>
+<property name="text"><string>Solid</string>
+</property>
+</item>
+<item>
+<property name="text"><string>See-through</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Wireframe</string>
+</property>
+</item>
+<item>
+<property name="text"><string>With mesh</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1279">
+<property name="text"><string>Hide</string>
+</property>
+<property name="toolTip"><string>Hides the selected parts in this view only. They stay in every study.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1280">
+<property name="text"><string>Fit all</string>
+</property>
+<property name="toolTip"><string>Shows the whole model. Key: Home.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1281">
+<property name="text"><string>Zoom to it</string>
+</property>
+<property name="toolTip"><string>Moves the view to the selection. Key: Z.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1282">
+<property name="text"><string>Views</string>
+</property>
+<property name="toolTip"><string>Saved views, linked views, and a second window.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<property name="opens" stdset="0"><string>views</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_1284">
 <property name="pixmap"><pixmap>images/physics.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -1296,7 +1794,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QScrollArea" name="details_991">
+<widget class="QScrollArea" name="details_1231">
 <property name="widgetResizable"><bool>true</bool>
 </property>
 <property name="minimumSize"><size><width>330</width><height>0</height></size>
@@ -1305,8 +1803,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum>
 </property>
-<widget class="QWidget" name="widget_999">
-<layout class="QVBoxLayout" name="layout_998">
+<widget class="QWidget" name="widget_1239">
+<layout class="QVBoxLayout" name="layout_1238">
 <property name="leftMargin"><number>12</number>
 </property>
 <property name="topMargin"><number>12</number>
@@ -1318,7 +1816,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>10</number>
 </property>
 <item>
-<widget class="QLabel" name="label_992">
+<widget class="QLabel" name="label_1232">
 <property name="text"><string>Biceps</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -1326,7 +1824,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_993">
+<widget class="QLabel" name="label_1233">
 <property name="text"><string>Physics on this part</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -1334,7 +1832,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_996">
+<layout class="QHBoxLayout" name="layout_1236">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -1346,7 +1844,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QComboBox" name="combobox_994">
+<widget class="QComboBox" name="combobox_1234">
 <property name="toolTip"><string>Guided shows the common settings. Full shows every setting the solver has, built from its own feature list.</string>
 </property>
 <property name="uses" stdset="0"><string>Feature list</string>
@@ -1364,7 +1862,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_995">
+<widget class="QPushButton" name="pushbutton_1235">
 <property name="text"><string>Raw file</string>
 </property>
 <property name="toolTip"><string>Shows the exact input file sent to the solver. Edits here are marked in the forms.</string>
@@ -1378,10 +1876,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_975">
+<widget class="QGroupBox" name="groupbox_1215">
 <property name="title"><string>Physics</string>
 </property>
-<layout class="QFormLayout" name="form_974">
+<layout class="QFormLayout" name="form_1214">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -1393,7 +1891,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_967">
+<widget class="QCheckBox" name="checkbox_1207">
 <property name="text"><string>Large movement and stretch</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -1405,7 +1903,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_968">
+<widget class="QCheckBox" name="checkbox_1208">
 <property name="text"><string>Active muscle force</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -1417,7 +1915,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_969">
+<widget class="QCheckBox" name="checkbox_1209">
 <property name="text"><string>Fatigue</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -1429,7 +1927,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_970">
+<widget class="QCheckBox" name="checkbox_1210">
 <property name="text"><string>Heat</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -1441,7 +1939,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="4" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_971">
+<widget class="QCheckBox" name="checkbox_1211">
 <property name="text"><string>Fluid inside tissue</string>
 </property>
 <property name="checked"><bool>false</bool>
@@ -1453,7 +1951,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="5" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_972">
+<widget class="QCheckBox" name="checkbox_1212">
 <property name="text"><string>Vibration</string>
 </property>
 <property name="checked"><bool>false</bool>
@@ -1465,7 +1963,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="6" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_973">
+<widget class="QCheckBox" name="checkbox_1213">
 <property name="text"><string>Wear</string>
 </property>
 <property name="checked"><bool>false</bool>
@@ -1480,14 +1978,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_987">
+<widget class="QGroupBox" name="groupbox_1227">
 <property name="title"><string>Muscle</string>
 </property>
 <property name="toolTip"><string>Sample values. The final ones come from published human data with the source shown.</string>
 </property>
 <property name="uses" stdset="0"><string>Material library</string>
 </property>
-<layout class="QFormLayout" name="form_981">
+<layout class="QFormLayout" name="form_1221">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -1499,13 +1997,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_982">
+<widget class="QLabel" name="label_1222">
 <property name="text"><string>Activation</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_976">
+<widget class="QComboBox" name="combobox_1216">
 <item>
 <property name="text"><string>From nerves: biceps</string>
 </property>
@@ -1521,49 +2019,49 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_983">
+<widget class="QLabel" name="label_1223">
 <property name="text"><string>Peak stress</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_977">
+<widget class="QLineEdit" name="lineedit_1217">
 <property name="text"><string>0.30 MPa</string>
 </property>
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_984">
+<widget class="QLabel" name="label_1224">
 <property name="text"><string>Best length</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_978">
+<widget class="QLineEdit" name="lineedit_1218">
 <property name="text"><string>116 mm</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_985">
+<widget class="QLabel" name="label_1225">
 <property name="text"><string>Rise time</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QLineEdit" name="lineedit_979">
+<widget class="QLineEdit" name="lineedit_1219">
 <property name="text"><string>15 ms</string>
 </property>
 </widget>
 </item>
 <item row="4" column="0">
-<widget class="QLabel" name="label_986">
+<widget class="QLabel" name="label_1226">
 <property name="text"><string>Fall time</string>
 </property>
 </widget>
 </item>
 <item row="4" column="1">
-<widget class="QLineEdit" name="lineedit_980">
+<widget class="QLineEdit" name="lineedit_1220">
 <property name="text"><string>50 ms</string>
 </property>
 </widget>
@@ -1572,10 +2070,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_990">
+<widget class="QGroupBox" name="groupbox_1230">
 <property name="title"><string>Detail level</string>
 </property>
-<layout class="QFormLayout" name="form_989">
+<layout class="QFormLayout" name="form_1229">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -1587,7 +2085,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QComboBox" name="combobox_988">
+<widget class="QComboBox" name="combobox_1228">
 <property name="toolTip"><string>Simpler levels run faster. Error against full tissue is shown after a comparison run.</string>
 </property>
 <property name="uses" stdset="0"><string>FEBio or Project Chrono</string>
@@ -1611,7 +2109,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_997">
+<item><spacer name="space_1237">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -1624,7 +2122,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="page_devices"><attribute name="title"><string>Devices</string></attribute>
-<layout class="QHBoxLayout" name="layout_1243" stretch="1,0">
+<layout class="QHBoxLayout" name="layout_1573" stretch="1,0">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -1636,7 +2134,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout stretch="0,1" class="QVBoxLayout" name="layout_1242">
+<layout stretch="0,0,1" class="QVBoxLayout" name="layout_1572">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -1648,7 +2146,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_1240">
+<layout class="QHBoxLayout" name="layout_1560">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -1660,7 +2158,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_1232">
+<widget class="QPushButton" name="pushbutton_1552">
 <property name="text"><string>Add sensor</string>
 </property>
 <property name="toolTip"><string>Places touch, hearing, sight, temperature, length, or force sensors.</string>
@@ -1676,7 +2174,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1233">
+<widget class="QPushButton" name="pushbutton_1553">
 <property name="text"><string>Nerves</string>
 </property>
 <property name="toolTip"><string>Turns touch and stretch into nerve signals, and nerve signals into muscle activation.</string>
@@ -1690,7 +2188,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1234">
+<widget class="QPushButton" name="pushbutton_1554">
 <property name="text"><string>Command</string>
 </property>
 <property name="toolTip"><string>Connects a command or your own rule to a muscle.</string>
@@ -1704,7 +2202,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1235">
+<widget class="QPushButton" name="pushbutton_1555">
 <property name="text"><string>Circuit</string>
 </property>
 <property name="toolTip"><string>Opens the circuit editor.</string>
@@ -1717,14 +2215,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_1236">
+<item><spacer name="space_1556">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_1237">
+<widget class="QComboBox" name="combobox_1557">
 <property name="toolTip"><string>Changes the camera direction.</string>
 </property>
 <property name="uses" stdset="0"><string>ParaView</string>
@@ -1748,7 +2246,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1238">
+<widget class="QPushButton" name="pushbutton_1558">
 <property name="text"><string>Section</string>
 </property>
 <property name="toolTip"><string>Cuts the model open with a plane you can drag.</string>
@@ -1758,7 +2256,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1239">
+<widget class="QPushButton" name="pushbutton_1559">
 <property name="text"><string>Measure</string>
 </property>
 <property name="toolTip"><string>Measures a distance or angle on the model.</string>
@@ -1770,7 +2268,173 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_1241">
+<layout class="QHBoxLayout" name="layout_1570">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QComboBox" name="combobox_1561">
+<property name="toolTip"><string>Chooses what a click selects. Loads usually need a face.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Pick: part</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: face</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: edge</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: point</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: element</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: node</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_1562">
+<property name="toolTip"><string>One item, or all inside a drawn area.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Click</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Box</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Lasso</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1563">
+<property name="text"><string>By rule</string>
+</property>
+<property name="toolTip"><string>Selects by size, direction, material, name, or value. Also grows and inverts.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<property name="opens" stdset="0"><string>select_rule</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_1564">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_1565">
+<property name="toolTip"><string>How the selected parts are drawn. The model does not change.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<item>
+<property name="text"><string>Solid</string>
+</property>
+</item>
+<item>
+<property name="text"><string>See-through</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Wireframe</string>
+</property>
+</item>
+<item>
+<property name="text"><string>With mesh</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1566">
+<property name="text"><string>Hide</string>
+</property>
+<property name="toolTip"><string>Hides the selected parts in this view only. They stay in every study.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1567">
+<property name="text"><string>Fit all</string>
+</property>
+<property name="toolTip"><string>Shows the whole model. Key: Home.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1568">
+<property name="text"><string>Zoom to it</string>
+</property>
+<property name="toolTip"><string>Moves the view to the selection. Key: Z.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1569">
+<property name="text"><string>Views</string>
+</property>
+<property name="toolTip"><string>Saved views, linked views, and a second window.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<property name="opens" stdset="0"><string>views</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_1571">
 <property name="pixmap"><pixmap>images/devices.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -1790,7 +2454,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QScrollArea" name="details_1210">
+<widget class="QScrollArea" name="details_1520">
 <property name="widgetResizable"><bool>true</bool>
 </property>
 <property name="minimumSize"><size><width>330</width><height>0</height></size>
@@ -1799,8 +2463,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum>
 </property>
-<widget class="QWidget" name="widget_1218">
-<layout class="QVBoxLayout" name="layout_1217">
+<widget class="QWidget" name="widget_1528">
+<layout class="QVBoxLayout" name="layout_1527">
 <property name="leftMargin"><number>12</number>
 </property>
 <property name="topMargin"><number>12</number>
@@ -1812,7 +2476,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>10</number>
 </property>
 <item>
-<widget class="QLabel" name="label_1211">
+<widget class="QLabel" name="label_1521">
 <property name="text"><string>Touch skin</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -1820,7 +2484,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_1212">
+<widget class="QLabel" name="label_1522">
 <property name="text"><string>64 sensors on the forearm</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -1828,7 +2492,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_1215">
+<layout class="QHBoxLayout" name="layout_1525">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -1840,7 +2504,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QComboBox" name="combobox_1213">
+<widget class="QComboBox" name="combobox_1523">
 <property name="toolTip"><string>Guided shows the common settings. Full shows every setting the solver has, built from its own feature list.</string>
 </property>
 <property name="uses" stdset="0"><string>Feature list</string>
@@ -1858,7 +2522,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1214">
+<widget class="QPushButton" name="pushbutton_1524">
 <property name="text"><string>Raw file</string>
 </property>
 <property name="toolTip"><string>Shows the exact input file sent to the solver. Edits here are marked in the forms.</string>
@@ -1872,10 +2536,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1195">
+<widget class="QGroupBox" name="groupbox_1505">
 <property name="title"><string>Placement</string>
 </property>
-<layout class="QFormLayout" name="form_1191">
+<layout class="QFormLayout" name="form_1501">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -1887,13 +2551,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_1192">
+<widget class="QLabel" name="label_1502">
 <property name="text"><string>Sensors</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QSpinBox" name="spinbox_1187">
+<widget class="QSpinBox" name="spinbox_1497">
 <property name="maximum"><number>100000</number>
 </property>
 <property name="value"><number>64</number>
@@ -1901,31 +2565,31 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_1193">
+<widget class="QLabel" name="label_1503">
 <property name="text"><string>Spacing</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_1188">
+<widget class="QLineEdit" name="lineedit_1498">
 <property name="text"><string>8 mm</string>
 </property>
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_1194">
+<widget class="QLabel" name="label_1504">
 <property name="text"><string>Depth</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_1189">
+<widget class="QLineEdit" name="lineedit_1499">
 <property name="text"><string>1.5 mm</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_1190">
+<widget class="QPushButton" name="pushbutton_1500">
 <property name="text"><string>Paint density</string>
 </property>
 <property name="toolTip"><string>Paint where sensors should be closer together.</string>
@@ -1942,10 +2606,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1199">
+<widget class="QGroupBox" name="groupbox_1509">
 <property name="title"><string>Signal path</string>
 </property>
-<layout class="QFormLayout" name="form_1198">
+<layout class="QFormLayout" name="form_1508">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -1957,7 +2621,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QListWidget" name="listwidget_1196">
+<widget class="QListWidget" name="listwidget_1506">
 <property name="maximumSize"><size><width>16777215</width><height>140</height></size>
 </property>
 <property name="toolTip"><string>Each step can be replaced or viewed on its own.</string>
@@ -1989,7 +2653,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_1197">
+<widget class="QPushButton" name="pushbutton_1507">
 <property name="text"><string>Edit circuit</string>
 </property>
 <property name="opens" stdset="0"><string>circuit</string>
@@ -2000,10 +2664,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1209">
+<widget class="QGroupBox" name="groupbox_1519">
 <property name="title"><string>Muscle command</string>
 </property>
-<layout class="QFormLayout" name="form_1204">
+<layout class="QFormLayout" name="form_1514">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -2015,25 +2679,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_1205">
+<widget class="QLabel" name="label_1515">
 <property name="text"><string>Name</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_1200">
+<widget class="QLineEdit" name="lineedit_1510">
 <property name="text"><string>lift</string>
 </property>
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_1206">
+<widget class="QLabel" name="label_1516">
 <property name="text"><string>Source</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_1201">
+<widget class="QComboBox" name="combobox_1511">
 <property name="toolTip"><string>Where activation values come from.</string>
 </property>
 <property name="uses" stdset="0"><string>Python, C++</string>
@@ -2053,25 +2717,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_1207">
+<widget class="QLabel" name="label_1517">
 <property name="text"><string>Rate</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_1202">
+<widget class="QLineEdit" name="lineedit_1512">
 <property name="text"><string>500 per second</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_1208">
+<widget class="QLabel" name="label_1518">
 <property name="text"><string>Delay</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QLineEdit" name="lineedit_1203">
+<widget class="QLineEdit" name="lineedit_1513">
 <property name="text"><string>4 ms</string>
 </property>
 </widget>
@@ -2079,7 +2743,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_1216">
+<item><spacer name="space_1526">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -2092,7 +2756,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="page_study"><attribute name="title"><string>Study</string></attribute>
-<layout class="QHBoxLayout" name="layout_1546" stretch="1,0">
+<layout class="QHBoxLayout" name="layout_1967" stretch="1,0">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -2104,7 +2768,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout stretch="0,1" class="QVBoxLayout" name="layout_1545">
+<layout stretch="0,0,1" class="QVBoxLayout" name="layout_1966">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -2116,7 +2780,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_1543">
+<layout class="QHBoxLayout" name="layout_1954">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -2128,7 +2792,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_1535">
+<widget class="QPushButton" name="pushbutton_1946">
 <property name="text"><string>Check</string>
 </property>
 <property name="toolTip"><string>Finds everything that would stop or weaken the study before it runs.</string>
@@ -2142,7 +2806,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1536">
+<widget class="QPushButton" name="pushbutton_1947">
 <property name="text"><string>Run</string>
 </property>
 <property name="toolTip"><string>Starts the study in the background, here or on a cluster.</string>
@@ -2158,7 +2822,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1537">
+<widget class="QPushButton" name="pushbutton_1948">
 <property name="text"><string>Coupling</string>
 </property>
 <property name="toolTip"><string>Sets how solvers exchange values.</string>
@@ -2172,7 +2836,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1538">
+<widget class="QPushButton" name="pushbutton_1949">
 <property name="text"><string>Parameter sweep</string>
 </property>
 <property name="toolTip"><string>Runs many versions with different values.</string>
@@ -2183,14 +2847,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_1539">
+<item><spacer name="space_1950">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_1540">
+<widget class="QComboBox" name="combobox_1951">
 <property name="toolTip"><string>Changes the camera direction.</string>
 </property>
 <property name="uses" stdset="0"><string>ParaView</string>
@@ -2214,7 +2878,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1541">
+<widget class="QPushButton" name="pushbutton_1952">
 <property name="text"><string>Section</string>
 </property>
 <property name="toolTip"><string>Cuts the model open with a plane you can drag.</string>
@@ -2224,7 +2888,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1542">
+<widget class="QPushButton" name="pushbutton_1953">
 <property name="text"><string>Measure</string>
 </property>
 <property name="toolTip"><string>Measures a distance or angle on the model.</string>
@@ -2236,7 +2900,173 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_1544">
+<layout class="QHBoxLayout" name="layout_1964">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QComboBox" name="combobox_1955">
+<property name="toolTip"><string>Chooses what a click selects. Loads usually need a face.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Pick: part</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: face</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: edge</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: point</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: element</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: node</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_1956">
+<property name="toolTip"><string>One item, or all inside a drawn area.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Click</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Box</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Lasso</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1957">
+<property name="text"><string>By rule</string>
+</property>
+<property name="toolTip"><string>Selects by size, direction, material, name, or value. Also grows and inverts.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<property name="opens" stdset="0"><string>select_rule</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_1958">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_1959">
+<property name="toolTip"><string>How the selected parts are drawn. The model does not change.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<item>
+<property name="text"><string>Solid</string>
+</property>
+</item>
+<item>
+<property name="text"><string>See-through</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Wireframe</string>
+</property>
+</item>
+<item>
+<property name="text"><string>With mesh</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1960">
+<property name="text"><string>Hide</string>
+</property>
+<property name="toolTip"><string>Hides the selected parts in this view only. They stay in every study.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1961">
+<property name="text"><string>Fit all</string>
+</property>
+<property name="toolTip"><string>Shows the whole model. Key: Home.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1962">
+<property name="text"><string>Zoom to it</string>
+</property>
+<property name="toolTip"><string>Moves the view to the selection. Key: Z.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1963">
+<property name="text"><string>Views</string>
+</property>
+<property name="toolTip"><string>Saved views, linked views, and a second window.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<property name="opens" stdset="0"><string>views</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_1965">
 <property name="pixmap"><pixmap>images/physics.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -2256,7 +3086,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QScrollArea" name="details_1513">
+<widget class="QScrollArea" name="details_1914">
 <property name="widgetResizable"><bool>true</bool>
 </property>
 <property name="minimumSize"><size><width>330</width><height>0</height></size>
@@ -2265,8 +3095,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum>
 </property>
-<widget class="QWidget" name="widget_1521">
-<layout class="QVBoxLayout" name="layout_1520">
+<widget class="QWidget" name="widget_1922">
+<layout class="QVBoxLayout" name="layout_1921">
 <property name="leftMargin"><number>12</number>
 </property>
 <property name="topMargin"><number>12</number>
@@ -2278,7 +3108,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>10</number>
 </property>
 <item>
-<widget class="QLabel" name="label_1514">
+<widget class="QLabel" name="label_1915">
 <property name="text"><string>Lift 20 N</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -2286,7 +3116,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_1515">
+<widget class="QLabel" name="label_1916">
 <property name="text"><string>3 steps, 1.0 s in total</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -2294,7 +3124,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_1518">
+<layout class="QHBoxLayout" name="layout_1919">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -2306,7 +3136,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QComboBox" name="combobox_1516">
+<widget class="QComboBox" name="combobox_1917">
 <property name="toolTip"><string>Guided shows the common settings. Full shows every setting the solver has, built from its own feature list.</string>
 </property>
 <property name="uses" stdset="0"><string>Feature list</string>
@@ -2324,7 +3154,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1517">
+<widget class="QPushButton" name="pushbutton_1918">
 <property name="text"><string>Raw file</string>
 </property>
 <property name="toolTip"><string>Shows the exact input file sent to the solver. Edits here are marked in the forms.</string>
@@ -2338,10 +3168,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1492">
+<widget class="QGroupBox" name="groupbox_1892">
 <property name="title"><string>Steps</string>
 </property>
-<layout class="QFormLayout" name="form_1491">
+<layout class="QFormLayout" name="form_1891">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -2353,7 +3183,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QTableWidget" name="tablewidget_1489">
+<widget class="QTableWidget" name="tablewidget_1889">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -2413,7 +3243,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_1490">
+<widget class="QPushButton" name="pushbutton_1890">
 <property name="text"><string>Solver settings</string>
 </property>
 <property name="opens" stdset="0"><string>sv_febio</string>
@@ -2424,10 +3254,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1498">
+<widget class="QGroupBox" name="groupbox_1898">
 <property name="title"><string>Coupling</string>
 </property>
-<layout class="QFormLayout" name="form_1495">
+<layout class="QFormLayout" name="form_1895">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -2439,13 +3269,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_1496">
+<widget class="QLabel" name="label_1896">
 <property name="text"><string>Heat</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_1493">
+<widget class="QComboBox" name="combobox_1893">
 <property name="toolTip"><string>How often solvers exchange values.</string>
 </property>
 <property name="uses" stdset="0"><string>preCICE</string>
@@ -2463,13 +3293,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_1497">
+<widget class="QLabel" name="label_1897">
 <property name="text"><string>Agreement</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_1494">
+<widget class="QLineEdit" name="lineedit_1894">
 <property name="text"><string>0.1 %</string>
 </property>
 </widget>
@@ -2478,10 +3308,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1508">
+<widget class="QGroupBox" name="groupbox_1909">
 <property name="title"><string>Where to run</string>
 </property>
-<layout class="QFormLayout" name="form_1503">
+<layout class="QFormLayout" name="form_1904">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -2493,13 +3323,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_1504">
+<widget class="QLabel" name="label_1905">
 <property name="text"><string>Computer</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_1499">
+<widget class="QComboBox" name="combobox_1899">
 <property name="toolTip"><string>The same study can run on either.</string>
 </property>
 <property name="uses" stdset="0"><string>Slurm, Apptainer</string>
@@ -2517,25 +3347,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_1505">
+<widget class="QLabel" name="label_1906">
 <property name="text"><string>Cores</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QSpinBox" name="spinbox_1500">
+<widget class="QSpinBox" name="spinbox_1900">
 <property name="value"><number>4</number>
 </property>
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_1506">
+<widget class="QLabel" name="label_1907">
 <property name="text"><string>Memory</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_1501">
+<widget class="QLineEdit" name="lineedit_1901">
 <property name="text"><string>about 6 GB</string>
 </property>
 <property name="readOnly"><bool>true</bool>
@@ -2543,14 +3373,28 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_1507">
+<widget class="QLabel" name="label_1908">
 <property name="text"><string>Save every</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QLineEdit" name="lineedit_1502">
+<widget class="QLineEdit" name="lineedit_1902">
 <property name="text"><string>5 ms</string>
+</property>
+</widget>
+</item>
+<item row="4" column="0" colspan="2">
+<widget class="QPushButton" name="pushbutton_1903">
+<property name="text"><string>Results to store</string>
+</property>
+<property name="toolTip"><string>Chooses values, places, and how often.</string>
+</property>
+<property name="uses" stdset="0"><string>Engine, feature lists</string>
+</property>
+<property name="req" stdset="0"><string>REQ-RUN-006</string>
+</property>
+<property name="opens" stdset="0"><string>outputs</string>
 </property>
 </widget>
 </item>
@@ -2558,10 +3402,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1512">
+<widget class="QGroupBox" name="groupbox_1913">
 <property name="title"><string>Before running</string>
 </property>
-<layout class="QFormLayout" name="form_1511">
+<layout class="QFormLayout" name="form_1912">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -2573,7 +3417,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QLabel" name="label_1509">
+<widget class="QLabel" name="label_1910">
 <property name="text"><string>✓ Units agree
 ✓ All parts have materials
 ▲ 12 mesh elements need review</string>
@@ -2581,7 +3425,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_1510">
+<widget class="QPushButton" name="pushbutton_1911">
 <property name="text"><string>Full check</string>
 </property>
 <property name="opens" stdset="0"><string>preflight</string>
@@ -2591,7 +3435,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_1519">
+<item><spacer name="space_1920">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -2604,7 +3448,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="page_results"><attribute name="title"><string>Results</string></attribute>
-<layout class="QHBoxLayout" name="layout_1782" stretch="1,0">
+<layout class="QHBoxLayout" name="layout_2273" stretch="1,0">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -2616,7 +3460,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout stretch="0,1,0" class="QVBoxLayout" name="layout_1781">
+<layout stretch="0,0,1,0" class="QVBoxLayout" name="layout_2272">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -2628,7 +3472,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_1779">
+<layout class="QHBoxLayout" name="layout_2260">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -2640,7 +3484,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_1770">
+<widget class="QPushButton" name="pushbutton_2251">
 <property name="text"><string>Add filter</string>
 </property>
 <property name="toolTip"><string>Slice, clip, streamlines, and every other ParaView filter.</string>
@@ -2656,7 +3500,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1771">
+<widget class="QPushButton" name="pushbutton_2252">
 <property name="text"><string>Plot</string>
 </property>
 <property name="toolTip"><string>Plots any value over time or along a line.</string>
@@ -2668,7 +3512,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1772">
+<widget class="QPushButton" name="pushbutton_2253">
 <property name="text"><string>Compare</string>
 </property>
 <property name="toolTip"><string>Puts runs and measured data side by side.</string>
@@ -2682,7 +3526,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1773">
+<widget class="QPushButton" name="pushbutton_2254">
 <property name="text"><string>Fit</string>
 </property>
 <property name="toolTip"><string>Finds parameter values that match measured data.</string>
@@ -2696,7 +3540,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1774">
+<widget class="QPushButton" name="pushbutton_2255">
 <property name="text"><string>Report</string>
 </property>
 <property name="toolTip"><string>Writes a report with pictures, settings, versions, and sources.</string>
@@ -2709,14 +3553,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_1775">
+<item><spacer name="space_2256">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_1776">
+<widget class="QComboBox" name="combobox_2257">
 <property name="toolTip"><string>Changes the camera direction.</string>
 </property>
 <property name="uses" stdset="0"><string>ParaView</string>
@@ -2740,7 +3584,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1777">
+<widget class="QPushButton" name="pushbutton_2258">
 <property name="text"><string>Section</string>
 </property>
 <property name="toolTip"><string>Cuts the model open with a plane you can drag.</string>
@@ -2750,7 +3594,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1778">
+<widget class="QPushButton" name="pushbutton_2259">
 <property name="text"><string>Measure</string>
 </property>
 <property name="toolTip"><string>Measures a distance or angle on the model.</string>
@@ -2762,7 +3606,173 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_1780">
+<layout class="QHBoxLayout" name="layout_2270">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QComboBox" name="combobox_2261">
+<property name="toolTip"><string>Chooses what a click selects. Loads usually need a face.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Pick: part</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: face</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: edge</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: point</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: element</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: node</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_2262">
+<property name="toolTip"><string>One item, or all inside a drawn area.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Click</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Box</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Lasso</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2263">
+<property name="text"><string>By rule</string>
+</property>
+<property name="toolTip"><string>Selects by size, direction, material, name, or value. Also grows and inverts.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<property name="opens" stdset="0"><string>select_rule</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2264">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_2265">
+<property name="toolTip"><string>How the selected parts are drawn. The model does not change.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<item>
+<property name="text"><string>Solid</string>
+</property>
+</item>
+<item>
+<property name="text"><string>See-through</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Wireframe</string>
+</property>
+</item>
+<item>
+<property name="text"><string>With mesh</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2266">
+<property name="text"><string>Hide</string>
+</property>
+<property name="toolTip"><string>Hides the selected parts in this view only. They stay in every study.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2267">
+<property name="text"><string>Fit all</string>
+</property>
+<property name="toolTip"><string>Shows the whole model. Key: Home.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2268">
+<property name="text"><string>Zoom to it</string>
+</property>
+<property name="toolTip"><string>Moves the view to the selection. Key: Z.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2269">
+<property name="text"><string>Views</string>
+</property>
+<property name="toolTip"><string>Saved views, linked views, and a second window.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<property name="opens" stdset="0"><string>views</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_2271">
 <property name="pixmap"><pixmap>images/results.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -2780,7 +3790,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_1755">
+<layout class="QHBoxLayout" name="layout_2226">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -2792,7 +3802,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_1752">
+<widget class="QPushButton" name="pushbutton_2223">
 <property name="text"><string>▶</string>
 </property>
 <property name="toolTip"><string>Plays the result over time.</string>
@@ -2802,7 +3812,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QSlider" name="slider_1753">
+<widget class="QSlider" name="slider_2224">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="maximum"><number>100</number>
@@ -2816,7 +3826,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_1754">
+<widget class="QLabel" name="label_2225">
 <property name="text"><string>0.600 s of 1.000 s</string>
 </property>
 </widget>
@@ -2826,7 +3836,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QScrollArea" name="details_1743">
+<widget class="QScrollArea" name="details_2214">
 <property name="widgetResizable"><bool>true</bool>
 </property>
 <property name="minimumSize"><size><width>330</width><height>0</height></size>
@@ -2835,8 +3845,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum>
 </property>
-<widget class="QWidget" name="widget_1751">
-<layout class="QVBoxLayout" name="layout_1750">
+<widget class="QWidget" name="widget_2222">
+<layout class="QVBoxLayout" name="layout_2221">
 <property name="leftMargin"><number>12</number>
 </property>
 <property name="topMargin"><number>12</number>
@@ -2848,7 +3858,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>10</number>
 </property>
 <item>
-<widget class="QLabel" name="label_1744">
+<widget class="QLabel" name="label_2215">
 <property name="text"><string>Lift 20 N</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -2856,7 +3866,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_1745">
+<widget class="QLabel" name="label_2216">
 <property name="text"><string>Run 7, finished</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -2864,7 +3874,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_1748">
+<layout class="QHBoxLayout" name="layout_2219">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -2876,7 +3886,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QComboBox" name="combobox_1746">
+<widget class="QComboBox" name="combobox_2217">
 <property name="toolTip"><string>Guided shows the common settings. Full shows every setting the solver has, built from its own feature list.</string>
 </property>
 <property name="uses" stdset="0"><string>Feature list</string>
@@ -2894,7 +3904,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_1747">
+<widget class="QPushButton" name="pushbutton_2218">
 <property name="text"><string>Raw file</string>
 </property>
 <property name="toolTip"><string>Shows the exact input file sent to the solver. Edits here are marked in the forms.</string>
@@ -2908,10 +3918,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1719">
+<widget class="QGroupBox" name="groupbox_2190">
 <property name="title"><string>Filters</string>
 </property>
-<layout class="QFormLayout" name="form_1718">
+<layout class="QFormLayout" name="form_2189">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -2923,7 +3933,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QTreeWidget" name="filterTree_1717">
+<widget class="QTreeWidget" name="filterTree_2188">
 <property name="minimumSize"><size><width>0</width><height>120</height></size>
 </property>
 <property name="toolTip"><string>Filters are a chain. Change any one and the rest update.</string>
@@ -2958,10 +3968,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1729">
+<widget class="QGroupBox" name="groupbox_2200">
 <property name="title"><string>Colour</string>
 </property>
-<layout class="QFormLayout" name="form_1724">
+<layout class="QFormLayout" name="form_2195">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -2973,13 +3983,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_1725">
+<widget class="QLabel" name="label_2196">
 <property name="text"><string>Value</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_1720">
+<widget class="QComboBox" name="combobox_2191">
 <item>
 <property name="text"><string>Muscle stress</string>
 </property>
@@ -3003,13 +4013,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_1726">
+<widget class="QLabel" name="label_2197">
 <property name="text"><string>Part</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_1721">
+<widget class="QComboBox" name="combobox_2192">
 <item>
 <property name="text"><string>Overall size</string>
 </property>
@@ -3017,25 +4027,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_1727">
+<widget class="QLabel" name="label_2198">
 <property name="text"><string>Range</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_1722">
+<widget class="QLineEdit" name="lineedit_2193">
 <property name="text"><string>0 to 0.20 MPa</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_1728">
+<widget class="QLabel" name="label_2199">
 <property name="text"><string>Colours</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QComboBox" name="combobox_1723">
+<widget class="QComboBox" name="combobox_2194">
 <item>
 <property name="text"><string>Viridis</string>
 </property>
@@ -3054,10 +4064,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1738">
+<widget class="QGroupBox" name="groupbox_2209">
 <property name="title"><string>Compared with measurement</string>
 </property>
-<layout class="QFormLayout" name="form_1734">
+<layout class="QFormLayout" name="form_2205">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -3069,13 +4079,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_1735">
+<widget class="QLabel" name="label_2206">
 <property name="text"><string>Data</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_1730">
+<widget class="QComboBox" name="combobox_2201">
 <item>
 <property name="text"><string>elbow-force.csv</string>
 </property>
@@ -3083,13 +4093,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_1736">
+<widget class="QLabel" name="label_2207">
 <property name="text"><string>Peak force</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_1731">
+<widget class="QLineEdit" name="lineedit_2202">
 <property name="text"><string>5.3 % too high</string>
 </property>
 <property name="readOnly"><bool>true</bool>
@@ -3097,13 +4107,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_1737">
+<widget class="QLabel" name="label_2208">
 <property name="text"><string>Rise time</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_1732">
+<widget class="QLineEdit" name="lineedit_2203">
 <property name="text"><string>4 ms too fast</string>
 </property>
 <property name="readOnly"><bool>true</bool>
@@ -3111,7 +4121,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_1733">
+<widget class="QPushButton" name="pushbutton_2204">
 <property name="text"><string>Fit parameters</string>
 </property>
 <property name="opens" stdset="0"><string>fitting</string>
@@ -3122,10 +4132,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_1742">
+<widget class="QGroupBox" name="groupbox_2213">
 <property name="title"><string>Trust</string>
 </property>
-<layout class="QFormLayout" name="form_1741">
+<layout class="QFormLayout" name="form_2212">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -3137,7 +4147,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QLabel" name="label_1739">
+<widget class="QLabel" name="label_2210">
 <property name="text"><string>✓ Forces balance, 0.2 %
 ✓ Energy balances, 0.4 %
 ▲ Mesh convergence not done</string>
@@ -3145,7 +4155,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_1740">
+<widget class="QPushButton" name="pushbutton_2211">
 <property name="text"><string>All checks</string>
 </property>
 <property name="toolTip"><string>A picture without these can look more certain than it is.</string>
@@ -3161,7 +4171,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_1749">
+<item><spacer name="space_2220">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -3174,7 +4184,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="page_world"><attribute name="title"><string>World</string></attribute>
-<layout class="QHBoxLayout" name="layout_2303" stretch="1,0">
+<layout class="QHBoxLayout" name="layout_2924" stretch="1,0">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -3186,7 +4196,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout stretch="0,1,0" class="QVBoxLayout" name="layout_2302">
+<layout stretch="0,0,1,0" class="QVBoxLayout" name="layout_2923">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -3198,7 +4208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_2300">
+<layout class="QHBoxLayout" name="layout_2911">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -3210,7 +4220,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_2291">
+<widget class="QPushButton" name="pushbutton_2902">
 <property name="text"><string>Step</string>
 </property>
 <property name="toolTip"><string>Moves the world on by one eye picture. Body, senses, and commands move together.</string>
@@ -3224,7 +4234,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2292">
+<widget class="QPushButton" name="pushbutton_2903">
 <property name="text"><string>Run until</string>
 </property>
 <property name="toolTip"><string>Stops at a time, a contact, a sound, or your own condition.</string>
@@ -3236,7 +4246,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2293">
+<widget class="QPushButton" name="pushbutton_2904">
 <property name="text"><string>Back</string>
 </property>
 <property name="toolTip"><string>Opens an earlier saved moment. Nothing is lost.</string>
@@ -3248,7 +4258,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2294">
+<widget class="QPushButton" name="pushbutton_2905">
 <property name="text"><string>Change and continue</string>
 </property>
 <property name="toolTip"><string>Starts a new branch from this moment and keeps the old run.</string>
@@ -3260,7 +4270,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2295">
+<widget class="QPushButton" name="pushbutton_2906">
 <property name="text"><string>Drive by hand</string>
 </property>
 <property name="toolTip"><string>Sends commands with keys or sliders, and records them.</string>
@@ -3273,14 +4283,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_2296">
+<item><spacer name="space_2907">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_2297">
+<widget class="QComboBox" name="combobox_2908">
 <property name="toolTip"><string>Changes the camera direction.</string>
 </property>
 <property name="uses" stdset="0"><string>ParaView</string>
@@ -3304,7 +4314,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2298">
+<widget class="QPushButton" name="pushbutton_2909">
 <property name="text"><string>Section</string>
 </property>
 <property name="toolTip"><string>Cuts the model open with a plane you can drag.</string>
@@ -3314,7 +4324,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2299">
+<widget class="QPushButton" name="pushbutton_2910">
 <property name="text"><string>Measure</string>
 </property>
 <property name="toolTip"><string>Measures a distance or angle on the model.</string>
@@ -3326,7 +4336,173 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_2301">
+<layout class="QHBoxLayout" name="layout_2921">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QComboBox" name="combobox_2912">
+<property name="toolTip"><string>Chooses what a click selects. Loads usually need a face.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Pick: part</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: face</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: edge</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: point</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: element</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: node</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_2913">
+<property name="toolTip"><string>One item, or all inside a drawn area.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Click</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Box</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Lasso</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2914">
+<property name="text"><string>By rule</string>
+</property>
+<property name="toolTip"><string>Selects by size, direction, material, name, or value. Also grows and inverts.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<property name="opens" stdset="0"><string>select_rule</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2915">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_2916">
+<property name="toolTip"><string>How the selected parts are drawn. The model does not change.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<item>
+<property name="text"><string>Solid</string>
+</property>
+</item>
+<item>
+<property name="text"><string>See-through</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Wireframe</string>
+</property>
+</item>
+<item>
+<property name="text"><string>With mesh</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2917">
+<property name="text"><string>Hide</string>
+</property>
+<property name="toolTip"><string>Hides the selected parts in this view only. They stay in every study.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2918">
+<property name="text"><string>Fit all</string>
+</property>
+<property name="toolTip"><string>Shows the whole model. Key: Home.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2919">
+<property name="text"><string>Zoom to it</string>
+</property>
+<property name="toolTip"><string>Moves the view to the selection. Key: Z.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2920">
+<property name="text"><string>Views</string>
+</property>
+<property name="toolTip"><string>Saved views, linked views, and a second window.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<property name="opens" stdset="0"><string>views</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_2922">
 <property name="pixmap"><pixmap>images/v_world.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -3344,7 +4520,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_2276">
+<layout class="QHBoxLayout" name="layout_2877">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -3356,7 +4532,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_2273">
+<widget class="QPushButton" name="pushbutton_2874">
 <property name="text"><string>▶</string>
 </property>
 <property name="toolTip"><string>Plays the result over time.</string>
@@ -3366,7 +4542,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QSlider" name="slider_2274">
+<widget class="QSlider" name="slider_2875">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="maximum"><number>100</number>
@@ -3380,7 +4556,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_2275">
+<widget class="QLabel" name="label_2876">
 <property name="text"><string>1.24 s of 3.00 s</string>
 </property>
 </widget>
@@ -3390,7 +4566,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QScrollArea" name="details_2264">
+<widget class="QScrollArea" name="details_2865">
 <property name="widgetResizable"><bool>true</bool>
 </property>
 <property name="minimumSize"><size><width>330</width><height>0</height></size>
@@ -3399,8 +4575,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum>
 </property>
-<widget class="QWidget" name="widget_2272">
-<layout class="QVBoxLayout" name="layout_2271">
+<widget class="QWidget" name="widget_2873">
+<layout class="QVBoxLayout" name="layout_2872">
 <property name="leftMargin"><number>12</number>
 </property>
 <property name="topMargin"><number>12</number>
@@ -3412,7 +4588,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>10</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2265">
+<widget class="QLabel" name="label_2866">
 <property name="text"><string>Office</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -3420,7 +4596,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_2266">
+<widget class="QLabel" name="label_2867">
 <property name="text"><string>Run 11, step 31</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -3428,7 +4604,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_2269">
+<layout class="QHBoxLayout" name="layout_2870">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -3440,7 +4616,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QComboBox" name="combobox_2267">
+<widget class="QComboBox" name="combobox_2868">
 <property name="toolTip"><string>Guided shows the common settings. Full shows every setting the solver has, built from its own feature list.</string>
 </property>
 <property name="uses" stdset="0"><string>Feature list</string>
@@ -3458,7 +4634,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2268">
+<widget class="QPushButton" name="pushbutton_2869">
 <property name="text"><string>Raw file</string>
 </property>
 <property name="toolTip"><string>Shows the exact input file sent to the solver. Edits here are marked in the forms.</string>
@@ -3472,10 +4648,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2249">
+<widget class="QGroupBox" name="groupbox_2850">
 <property name="title"><string>What it senses</string>
 </property>
-<layout class="QFormLayout" name="form_2248">
+<layout class="QFormLayout" name="form_2849">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -3487,7 +4663,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QTableWidget" name="tablewidget_2247">
+<widget class="QTableWidget" name="tablewidget_2848">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -3562,10 +4738,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2256">
+<widget class="QGroupBox" name="groupbox_2857">
 <property name="title"><string>What it does</string>
 </property>
-<layout class="QFormLayout" name="form_2253">
+<layout class="QFormLayout" name="form_2854">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -3577,13 +4753,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_2254">
+<widget class="QLabel" name="label_2855">
 <property name="text"><string>Rule</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_2250">
+<widget class="QComboBox" name="combobox_2851">
 <property name="toolTip"><string>Your rule can be a table, function, or private plugin.</string>
 </property>
 <property name="uses" stdset="0"><string>Our device library</string>
@@ -3605,13 +4781,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_2255">
+<widget class="QLabel" name="label_2856">
 <property name="text"><string>Command</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_2251">
+<widget class="QLineEdit" name="lineedit_2852">
 <property name="text"><string>Biceps 0.42</string>
 </property>
 <property name="readOnly"><bool>true</bool>
@@ -3619,7 +4795,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_2252">
+<widget class="QPushButton" name="pushbutton_2853">
 <property name="text"><string>Open rule</string>
 </property>
 <property name="opens" stdset="0"><string>controller</string>
@@ -3630,10 +4806,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2259">
+<widget class="QGroupBox" name="groupbox_2860">
 <property name="title"><string>Detail</string>
 </property>
-<layout class="QFormLayout" name="form_2258">
+<layout class="QFormLayout" name="form_2859">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -3645,7 +4821,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QTableWidget" name="tablewidget_2257">
+<widget class="QTableWidget" name="tablewidget_2858">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -3686,10 +4862,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2263">
+<widget class="QGroupBox" name="groupbox_2864">
 <property name="title"><string>Pace</string>
 </property>
-<layout class="QFormLayout" name="form_2261">
+<layout class="QFormLayout" name="form_2862">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -3701,13 +4877,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_2262">
+<widget class="QLabel" name="label_2863">
 <property name="text"><string>One simulated second</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_2260">
+<widget class="QLineEdit" name="lineedit_2861">
 <property name="text"><string>about 6 min</string>
 </property>
 <property name="readOnly"><bool>true</bool>
@@ -3723,7 +4899,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_2270">
+<item><spacer name="space_2871">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -3736,7 +4912,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="page_render"><attribute name="title"><string>Render</string></attribute>
-<layout class="QHBoxLayout" name="layout_2560" stretch="1,0">
+<layout class="QHBoxLayout" name="layout_3261" stretch="1,0">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -3748,7 +4924,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout stretch="0,1" class="QVBoxLayout" name="layout_2559">
+<layout stretch="0,0,1" class="QVBoxLayout" name="layout_3260">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -3760,7 +4936,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>0</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_2557">
+<layout class="QHBoxLayout" name="layout_3248">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -3772,7 +4948,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_2549">
+<widget class="QPushButton" name="pushbutton_3240">
 <property name="text"><string>Render image</string>
 </property>
 <property name="toolTip"><string>Makes a realistic picture by tracing light.</string>
@@ -3788,7 +4964,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2550">
+<widget class="QPushButton" name="pushbutton_3241">
 <property name="text"><string>Render film</string>
 </property>
 <property name="toolTip"><string>Makes a film from the study.</string>
@@ -3800,7 +4976,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2551">
+<widget class="QPushButton" name="pushbutton_3242">
 <property name="text"><string>Camera</string>
 </property>
 <property name="toolTip"><string>Adds a camera, including the robot's own eyes.</string>
@@ -3814,7 +4990,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2552">
+<widget class="QPushButton" name="pushbutton_3243">
 <property name="text"><string>Light</string>
 </property>
 <property name="toolTip"><string>Adds a lamp, sky, or window.</string>
@@ -3825,14 +5001,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_2553">
+<item><spacer name="space_3244">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_2554">
+<widget class="QComboBox" name="combobox_3245">
 <property name="toolTip"><string>Changes the camera direction.</string>
 </property>
 <property name="uses" stdset="0"><string>ParaView</string>
@@ -3856,7 +5032,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2555">
+<widget class="QPushButton" name="pushbutton_3246">
 <property name="text"><string>Section</string>
 </property>
 <property name="toolTip"><string>Cuts the model open with a plane you can drag.</string>
@@ -3866,7 +5042,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2556">
+<widget class="QPushButton" name="pushbutton_3247">
 <property name="text"><string>Measure</string>
 </property>
 <property name="toolTip"><string>Measures a distance or angle on the model.</string>
@@ -3878,7 +5054,173 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_2558">
+<layout class="QHBoxLayout" name="layout_3258">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QComboBox" name="combobox_3249">
+<property name="toolTip"><string>Chooses what a click selects. Loads usually need a face.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Pick: part</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: face</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: edge</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: point</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: element</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pick: node</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_3250">
+<property name="toolTip"><string>One item, or all inside a drawn area.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<item>
+<property name="text"><string>Click</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Box</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Lasso</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3251">
+<property name="text"><string>By rule</string>
+</property>
+<property name="toolTip"><string>Selects by size, direction, material, name, or value. Also grows and inverts.</string>
+</property>
+<property name="uses" stdset="0"><string>Selection</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-002</string>
+</property>
+<property name="opens" stdset="0"><string>select_rule</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_3252">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_3253">
+<property name="toolTip"><string>How the selected parts are drawn. The model does not change.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<item>
+<property name="text"><string>Solid</string>
+</property>
+</item>
+<item>
+<property name="text"><string>See-through</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Wireframe</string>
+</property>
+</item>
+<item>
+<property name="text"><string>With mesh</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3254">
+<property name="text"><string>Hide</string>
+</property>
+<property name="toolTip"><string>Hides the selected parts in this view only. They stay in every study.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3255">
+<property name="text"><string>Fit all</string>
+</property>
+<property name="toolTip"><string>Shows the whole model. Key: Home.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3256">
+<property name="text"><string>Zoom to it</string>
+</property>
+<property name="toolTip"><string>Moves the view to the selection. Key: Z.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3257">
+<property name="text"><string>Views</string>
+</property>
+<property name="toolTip"><string>Saved views, linked views, and a second window.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-006</string>
+</property>
+<property name="opens" stdset="0"><string>views</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_3259">
 <property name="pixmap"><pixmap>images/v_room.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -3898,7 +5240,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QScrollArea" name="details_2527">
+<widget class="QScrollArea" name="details_3208">
 <property name="widgetResizable"><bool>true</bool>
 </property>
 <property name="minimumSize"><size><width>330</width><height>0</height></size>
@@ -3907,8 +5249,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum>
 </property>
-<widget class="QWidget" name="widget_2535">
-<layout class="QVBoxLayout" name="layout_2534">
+<widget class="QWidget" name="widget_3216">
+<layout class="QVBoxLayout" name="layout_3215">
 <property name="leftMargin"><number>12</number>
 </property>
 <property name="topMargin"><number>12</number>
@@ -3920,7 +5262,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>10</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2528">
+<widget class="QLabel" name="label_3209">
 <property name="text"><string>Camera 1</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -3928,7 +5270,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_2529">
+<widget class="QLabel" name="label_3210">
 <property name="text"><string>Looks at the whole room</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -3936,7 +5278,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_2532">
+<layout class="QHBoxLayout" name="layout_3213">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -3948,7 +5290,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QComboBox" name="combobox_2530">
+<widget class="QComboBox" name="combobox_3211">
 <property name="toolTip"><string>Guided shows the common settings. Full shows every setting the solver has, built from its own feature list.</string>
 </property>
 <property name="uses" stdset="0"><string>Feature list</string>
@@ -3966,7 +5308,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2531">
+<widget class="QPushButton" name="pushbutton_3212">
 <property name="text"><string>Raw file</string>
 </property>
 <property name="toolTip"><string>Shows the exact input file sent to the solver. Edits here are marked in the forms.</string>
@@ -3980,10 +5322,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2509">
+<widget class="QGroupBox" name="groupbox_3190">
 <property name="title"><string>Lens</string>
 </property>
-<layout class="QFormLayout" name="form_2504">
+<layout class="QFormLayout" name="form_3185">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -3995,13 +5337,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_2505">
+<widget class="QLabel" name="label_3186">
 <property name="text"><string>Type</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_2499">
+<widget class="QComboBox" name="combobox_3180">
 <property name="toolTip"><string>A real lens file adds blur and distortion.</string>
 </property>
 <property name="uses" stdset="0"><string>Optiland</string>
@@ -4017,43 +5359,43 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_2506">
+<widget class="QLabel" name="label_3187">
 <property name="text"><string>Focal length</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_2500">
+<widget class="QLineEdit" name="lineedit_3181">
 <property name="text"><string>30 mm</string>
 </property>
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_2507">
+<widget class="QLabel" name="label_3188">
 <property name="text"><string>Aperture</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_2501">
+<widget class="QLineEdit" name="lineedit_3182">
 <property name="text"><string>f/4</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_2508">
+<widget class="QLabel" name="label_3189">
 <property name="text"><string>Focus</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QLineEdit" name="lineedit_2502">
+<widget class="QLineEdit" name="lineedit_3183">
 <property name="text"><string>0.62 m</string>
 </property>
 </widget>
 </item>
 <item row="4" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_2503">
+<widget class="QPushButton" name="pushbutton_3184">
 <property name="text"><string>Lens editor</string>
 </property>
 <property name="opens" stdset="0"><string>lens</string>
@@ -4064,10 +5406,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2518">
+<widget class="QGroupBox" name="groupbox_3199">
 <property name="title"><string>Picture</string>
 </property>
-<layout class="QFormLayout" name="form_2514">
+<layout class="QFormLayout" name="form_3195">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -4079,25 +5421,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_2515">
+<widget class="QLabel" name="label_3196">
 <property name="text"><string>Size</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_2510">
+<widget class="QLineEdit" name="lineedit_3191">
 <property name="text"><string>1920 × 1080</string>
 </property>
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_2516">
+<widget class="QLabel" name="label_3197">
 <property name="text"><string>Quality</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_2511">
+<widget class="QComboBox" name="combobox_3192">
 <item>
 <property name="text"><string>Good, 256 rays per point</string>
 </property>
@@ -4113,13 +5455,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_2517">
+<widget class="QLabel" name="label_3198">
 <property name="text"><string>Runs on</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QComboBox" name="combobox_2512">
+<widget class="QComboBox" name="combobox_3193">
 <property name="toolTip"><string>Mitsuba uses only NVIDIA graphics cards.</string>
 </property>
 <property name="uses" stdset="0"><string>Mitsuba 3</string>
@@ -4135,7 +5477,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_2513">
+<widget class="QPushButton" name="pushbutton_3194">
 <property name="text"><string>All renderer settings</string>
 </property>
 <property name="opens" stdset="0"><string>sv_mitsuba</string>
@@ -4146,10 +5488,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2521">
+<widget class="QGroupBox" name="groupbox_3202">
 <property name="title"><string>Marked as</string>
 </property>
-<layout class="QFormLayout" name="form_2520">
+<layout class="QFormLayout" name="form_3201">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -4161,7 +5503,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QComboBox" name="combobox_2519">
+<widget class="QComboBox" name="combobox_3200">
 <property name="toolTip"><string>Noise removal and colour changes are not allowed in a measurement.</string>
 </property>
 <property name="uses" stdset="0"><string>Our rules</string>
@@ -4182,10 +5524,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2526">
+<widget class="QGroupBox" name="groupbox_3207">
 <property name="title"><string>Sound</string>
 </property>
-<layout class="QFormLayout" name="form_2524">
+<layout class="QFormLayout" name="form_3205">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -4197,13 +5539,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_2525">
+<widget class="QLabel" name="label_3206">
 <property name="text"><string>Listen from</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_2522">
+<widget class="QComboBox" name="combobox_3203">
 <property name="toolTip"><string>Hears the study as the robot or a person would.</string>
 </property>
 <property name="uses" stdset="0"><string>PFFDTD, Pyroomacoustics</string>
@@ -4221,7 +5563,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_2523">
+<widget class="QPushButton" name="pushbutton_3204">
 <property name="text"><string>▶ Play sound</string>
 </property>
 <property name="opens" stdset="0"><string>sound</string>
@@ -4231,7 +5573,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_2533">
+<item><spacer name="space_3214">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -4250,23 +5592,23 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <widget class="QMenuBar" name="menubar">
 <widget class="QMenu" name="menuFile">
 <property name="title"><string>File</string>
-</property><addaction name="action_5993"/><addaction name="action_5994"/><addaction name="action_5995"/><addaction name="separator"/><addaction name="action_5996"/><addaction name="action_5997"/><addaction name="separator"/><addaction name="action_5998"/><addaction name="action_5999"/><addaction name="action_6000"/><addaction name="action_6001"/><addaction name="action_6002"/><addaction name="separator"/><addaction name="action_6003"/><addaction name="action_6004"/>
+</property><addaction name="action_7732"/><addaction name="action_7733"/><addaction name="action_7734"/><addaction name="separator"/><addaction name="action_7735"/><addaction name="action_7736"/><addaction name="action_7737"/><addaction name="action_7738"/><addaction name="action_7739"/><addaction name="separator"/><addaction name="action_7740"/><addaction name="action_7741"/><addaction name="action_7742"/><addaction name="action_7743"/><addaction name="action_7744"/><addaction name="separator"/><addaction name="action_7745"/><addaction name="action_7746"/><addaction name="action_7747"/><addaction name="action_7748"/><addaction name="separator"/><addaction name="action_7749"/><addaction name="action_7750"/>
 </widget>
 <widget class="QMenu" name="menuEdit">
 <property name="title"><string>Edit</string>
-</property><addaction name="action_6005"/><addaction name="action_6006"/><addaction name="action_6007"/><addaction name="separator"/><addaction name="action_6008"/><addaction name="action_6009"/><addaction name="action_6010"/><addaction name="action_6011"/><addaction name="separator"/><addaction name="action_6012"/><addaction name="action_6013"/>
+</property><addaction name="action_7751"/><addaction name="action_7752"/><addaction name="action_7753"/><addaction name="action_7754"/><addaction name="action_7755"/><addaction name="separator"/><addaction name="action_7756"/><addaction name="action_7757"/><addaction name="action_7758"/><addaction name="action_7759"/><addaction name="action_7760"/><addaction name="action_7761"/><addaction name="action_7762"/><addaction name="separator"/><addaction name="action_7763"/><addaction name="action_7764"/><addaction name="action_7765"/><addaction name="action_7766"/><addaction name="action_7767"/><addaction name="separator"/><addaction name="action_7768"/><addaction name="action_7769"/><addaction name="action_7770"/><addaction name="action_7771"/>
 </widget>
 <widget class="QMenu" name="menuView">
 <property name="title"><string>View</string>
-</property><addaction name="action_6014"/><addaction name="action_6015"/><addaction name="action_6016"/><addaction name="action_6017"/><addaction name="action_6018"/><addaction name="separator"/><addaction name="action_6019"/><addaction name="action_6020"/>
+</property><addaction name="action_7772"/><addaction name="action_7773"/><addaction name="action_7774"/><addaction name="action_7775"/><addaction name="separator"/><addaction name="action_7776"/><addaction name="action_7777"/><addaction name="action_7778"/><addaction name="separator"/><addaction name="action_7779"/><addaction name="action_7780"/><addaction name="action_7781"/><addaction name="action_7782"/><addaction name="action_7783"/><addaction name="action_7784"/><addaction name="action_7785"/><addaction name="separator"/><addaction name="action_7786"/><addaction name="action_7787"/><addaction name="action_7788"/>
 </widget>
 <widget class="QMenu" name="menuTools">
 <property name="title"><string>Tools</string>
-</property><addaction name="action_6021"/><addaction name="action_6022"/><addaction name="action_6023"/><addaction name="action_6024"/><addaction name="separator"/><addaction name="action_6025"/><addaction name="action_6026"/><addaction name="action_6027"/><addaction name="action_6028"/><addaction name="action_6029"/><addaction name="action_6030"/><addaction name="action_6031"/><addaction name="separator"/><addaction name="action_6032"/>
+</property><addaction name="action_7789"/><addaction name="action_7790"/><addaction name="action_7791"/><addaction name="action_7792"/><addaction name="action_7793"/><addaction name="separator"/><addaction name="action_7794"/><addaction name="action_7795"/><addaction name="action_7796"/><addaction name="action_7797"/><addaction name="action_7798"/><addaction name="action_7799"/><addaction name="action_7800"/><addaction name="separator"/><addaction name="action_7801"/><addaction name="action_7802"/><addaction name="action_7803"/>
 </widget>
 <widget class="QMenu" name="menuHelp">
 <property name="title"><string>Help</string>
-</property><addaction name="action_6033"/><addaction name="action_6034"/><addaction name="action_6035"/><addaction name="action_6036"/><addaction name="separator"/><addaction name="action_6037"/><addaction name="action_6038"/><addaction name="action_6039"/><addaction name="action_6040"/>
+</property><addaction name="action_7804"/><addaction name="action_7805"/><addaction name="action_7806"/><addaction name="action_7807"/><addaction name="action_7808"/><addaction name="action_7809"/><addaction name="separator"/><addaction name="action_7810"/><addaction name="action_7811"/><addaction name="action_7812"/><addaction name="action_7813"/>
 </widget><addaction name="menuFile"/><addaction name="menuEdit"/><addaction name="menuView"/><addaction name="menuTools"/><addaction name="menuHelp"/>
 </widget>
 <widget class="QStatusBar" name="statusbar"/>
@@ -4278,7 +5620,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="minimumSize"><size><width>255</width><height>120</height></size>
 </property><attribute name="dockWidgetArea"><number>1</number></attribute>
 <widget class="QWidget" name="outlineBox">
-<layout class="QVBoxLayout" name="layout_6043">
+<layout class="QVBoxLayout" name="layout_7816">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -4290,8 +5632,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>6</number>
 </property>
 <item>
-<widget class="QLineEdit" name="lineedit_6042">
-<property name="placeholderText"><string>Filter</string>
+<widget class="QLineEdit" name="lineedit_7815">
+<property name="placeholderText"><string>Filter: name, or kind: state: tag:</string>
+</property>
+<property name="toolTip"><string>Shows only matching items. Examples: kind:muscle, state:missing, tag:left. Items can also be put in groups.</string>
+</property>
+<property name="uses" stdset="0"><string>Outline</string>
+</property>
+<property name="req" stdset="0"><string>REQ-EDIT-001</string>
 </property>
 </widget>
 </item>
@@ -4452,7 +5800,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="minimumSize"><size><width>400</width><height>215</height></size>
 </property><attribute name="dockWidgetArea"><number>8</number></attribute>
 <widget class="QWidget" name="lowerBox">
-<layout class="QVBoxLayout" name="layout_6044">
+<layout class="QVBoxLayout" name="layout_7817">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -4468,7 +5816,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="documentMode"><bool>true</bool>
 </property>
 <widget class="QWidget" name="low_problems"><attribute name="title"><string>Problems (3)</string></attribute>
-<layout class="QVBoxLayout" name="layout_2762">
+<layout class="QVBoxLayout" name="layout_3523">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -4480,7 +5828,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_2761">
+<widget class="QTableWidget" name="tablewidget_3522">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -4554,7 +5902,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_jobs"><attribute name="title"><string>Jobs (1)</string></attribute>
-<layout class="QVBoxLayout" name="layout_2764">
+<layout class="QVBoxLayout" name="layout_3525">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -4566,7 +5914,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_2763">
+<widget class="QTableWidget" name="tablewidget_3524">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -4654,7 +6002,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_plots"><attribute name="title"><string>Plots</string></attribute>
-<layout class="QVBoxLayout" name="layout_2766">
+<layout class="QVBoxLayout" name="layout_3527">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -4666,7 +6014,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2765">
+<widget class="QLabel" name="label_3526">
 <property name="pixmap"><pixmap>images/plot_force.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -4686,7 +6034,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_time"><attribute name="title"><string>Timeline</string></attribute>
-<layout class="QVBoxLayout" name="layout_2768">
+<layout class="QVBoxLayout" name="layout_3529">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -4698,7 +6046,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_2767">
+<widget class="QTableWidget" name="tablewidget_3528">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -4812,7 +6160,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_sound"><attribute name="title"><string>Sound</string></attribute>
-<layout class="QVBoxLayout" name="layout_2777">
+<layout class="QVBoxLayout" name="layout_3538">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -4824,8 +6172,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_2776">
-<layout class="QVBoxLayout" name="layout_2775">
+<widget class="QWidget" name="widget_3537">
+<layout class="QVBoxLayout" name="layout_3536">
 <property name="leftMargin"><number>4</number>
 </property>
 <property name="topMargin"><number>4</number>
@@ -4837,7 +6185,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<layout class="QHBoxLayout" name="layout_2773">
+<layout class="QHBoxLayout" name="layout_3534">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -4849,7 +6197,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_2769">
+<widget class="QPushButton" name="pushbutton_3530">
 <property name="text"><string>▶ Play</string>
 </property>
 <property name="toolTip"><string>Plays the simulated sound at the chosen ear.</string>
@@ -4863,7 +6211,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_2770">
+<widget class="QComboBox" name="combobox_3531">
 <item>
 <property name="text"><string>Robot's left ear</string>
 </property>
@@ -4879,7 +6227,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QSlider" name="slider_2771">
+<widget class="QSlider" name="slider_3532">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="value"><number>20</number>
@@ -4887,7 +6235,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_2772">
+<widget class="QLabel" name="label_3533">
 <property name="text"><string>0.2 s of 1.0 s</string>
 </property>
 </widget>
@@ -4895,7 +6243,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_2774">
+<widget class="QLabel" name="label_3535">
 <property name="pixmap"><pixmap>images/plot_sound.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -4912,7 +6260,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_python"><attribute name="title"><string>Python</string></attribute>
-<layout class="QVBoxLayout" name="layout_2779">
+<layout class="QVBoxLayout" name="layout_3540">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -4924,7 +6272,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_2778">
+<widget class="QPlainTextEdit" name="plaintextedit_3539">
 <property name="plainText"><string>&gt;&gt;&gt; import matrix as mx
 &gt;&gt;&gt; arm = mx.open("arm.matrix")
 &gt;&gt;&gt; run = arm.studies["Lift 20 N"].run(cores=4)
@@ -4942,7 +6290,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_log"><attribute name="title"><string>Log</string></attribute>
-<layout class="QVBoxLayout" name="layout_2781">
+<layout class="QVBoxLayout" name="layout_3542">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -4954,7 +6302,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_2780">
+<widget class="QPlainTextEdit" name="plaintextedit_3541">
 <property name="readOnly"><bool>true</bool>
 </property>
 <property name="plainText"><string>12:04:11  Check passed with 3 notes
@@ -4975,7 +6323,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </widget>
-<action name="action_5993">
+<action name="action_7732">
 <property name="text"><string>New project</string>
 </property>
 <property name="shortcut"><string>Ctrl+N</string>
@@ -4983,7 +6331,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>newproject</string>
 </property>
 </action>
-<action name="action_5994">
+<action name="action_7733">
 <property name="text"><string>Open...</string>
 </property>
 <property name="shortcut"><string>Ctrl+O</string>
@@ -4991,55 +6339,95 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>openfile</string>
 </property>
 </action>
-<action name="action_5995">
+<action name="action_7734">
 <property name="text"><string>Open recent</string>
 </property>
 <property name="opens" stdset="0"><string>start</string>
 </property>
 </action>
-<action name="action_5996">
+<action name="action_7735">
+<property name="text"><string>Save</string>
+</property>
+<property name="shortcut"><string>Ctrl+S</string>
+</property>
+</action>
+<action name="action_7736">
 <property name="text"><string>Save a copy...</string>
 </property>
 <property name="shortcut"><string>Ctrl+Shift+S</string>
 </property>
 </action>
-<action name="action_5997">
+<action name="action_7737">
+<property name="text"><string>Revert to saved</string>
+</property>
+</action>
+<action name="action_7738">
 <property name="text"><string>Project files</string>
 </property>
 <property name="opens" stdset="0"><string>projectfiles</string>
 </property>
 </action>
-<action name="action_5998">
+<action name="action_7739">
+<property name="text"><string>Project settings...</string>
+</property>
+<property name="opens" stdset="0"><string>project_settings</string>
+</property>
+</action>
+<action name="action_7740">
 <property name="text"><string>Import...</string>
 </property>
 <property name="opens" stdset="0"><string>import</string>
 </property>
 </action>
-<action name="action_5999">
+<action name="action_7741">
 <property name="text"><string>Import environment...</string>
 </property>
 <property name="opens" stdset="0"><string>import_env</string>
 </property>
 </action>
-<action name="action_6000">
+<action name="action_7742">
+<property name="text"><string>Take from another project...</string>
+</property>
+<property name="opens" stdset="0"><string>take</string>
+</property>
+</action>
+<action name="action_7743">
+<property name="text"><string>Refresh from file...</string>
+</property>
+<property name="opens" stdset="0"><string>refresh</string>
+</property>
+</action>
+<action name="action_7744">
+<property name="text"><string>Find missing files...</string>
+</property>
+<property name="opens" stdset="0"><string>missing_files</string>
+</property>
+</action>
+<action name="action_7745">
 <property name="text"><string>Work on one file...</string>
 </property>
 <property name="opens" stdset="0"><string>onefile</string>
 </property>
 </action>
-<action name="action_6001">
+<action name="action_7746">
 <property name="text"><string>Export...</string>
 </property>
 <property name="opens" stdset="0"><string>export</string>
 </property>
 </action>
-<action name="action_6002">
+<action name="action_7747">
+<property name="text"><string>Save picture...</string>
+</property>
+<property name="opens" stdset="0"><string>savepic</string>
+</property>
+</action>
+<action name="action_7748">
 <property name="text"><string>Package project...</string>
 </property>
 <property name="opens" stdset="0"><string>package</string>
 </property>
 </action>
-<action name="action_6003">
+<action name="action_7749">
 <property name="text"><string>Settings</string>
 </property>
 <property name="shortcut"><string>Ctrl+,</string>
@@ -5047,7 +6435,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>settings</string>
 </property>
 </action>
-<action name="action_6004">
+<action name="action_7750">
 <property name="text"><string>Quit</string>
 </property>
 <property name="shortcut"><string>Ctrl+Q</string>
@@ -5055,159 +6443,293 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>start</string>
 </property>
 </action>
-<action name="action_6005">
+<action name="action_7751">
 <property name="text"><string>Undo</string>
 </property>
 <property name="shortcut"><string>Ctrl+Z</string>
 </property>
 </action>
-<action name="action_6006">
+<action name="action_7752">
 <property name="text"><string>Redo</string>
 </property>
 <property name="shortcut"><string>Ctrl+Shift+Z</string>
 </property>
 </action>
-<action name="action_6007">
+<action name="action_7753">
+<property name="text"><string>Repeat last action</string>
+</property>
+<property name="shortcut"><string>Shift+R</string>
+</property>
+</action>
+<action name="action_7754">
+<property name="text"><string>Adjust last action...</string>
+</property>
+</action>
+<action name="action_7755">
 <property name="text"><string>History</string>
 </property>
 <property name="opens" stdset="0"><string>history</string>
 </property>
 </action>
-<action name="action_6008">
+<action name="action_7756">
 <property name="text"><string>Cut</string>
 </property>
 <property name="shortcut"><string>Ctrl+X</string>
 </property>
 </action>
-<action name="action_6009">
+<action name="action_7757">
 <property name="text"><string>Copy</string>
 </property>
 <property name="shortcut"><string>Ctrl+C</string>
 </property>
 </action>
-<action name="action_6010">
+<action name="action_7758">
 <property name="text"><string>Paste</string>
 </property>
 <property name="shortcut"><string>Ctrl+V</string>
 </property>
 </action>
-<action name="action_6011">
+<action name="action_7759">
+<property name="text"><string>Duplicate</string>
+</property>
+<property name="shortcut"><string>Ctrl+D</string>
+</property>
+</action>
+<action name="action_7760">
 <property name="text"><string>Rename</string>
 </property>
 <property name="shortcut"><string>F2</string>
 </property>
 </action>
-<action name="action_6012">
+<action name="action_7761">
+<property name="text"><string>Delete</string>
+</property>
+<property name="shortcut"><string>Del</string>
+</property>
+</action>
+<action name="action_7762">
+<property name="text"><string>Suppress</string>
+</property>
+</action>
+<action name="action_7763">
+<property name="text"><string>Select all</string>
+</property>
+<property name="shortcut"><string>Ctrl+A</string>
+</property>
+</action>
+<action name="action_7764">
+<property name="text"><string>Invert selection</string>
+</property>
+</action>
+<action name="action_7765">
+<property name="text"><string>Grow selection</string>
+</property>
+</action>
+<action name="action_7766">
+<property name="text"><string>Select by rule...</string>
+</property>
+<property name="opens" stdset="0"><string>select_rule</string>
+</property>
+</action>
+<action name="action_7767">
 <property name="text"><string>Find...</string>
 </property>
 <property name="shortcut"><string>Ctrl+F</string>
 </property>
 </action>
-<action name="action_6013">
-<property name="text"><string>Select by rule...</string>
+<action name="action_7768">
+<property name="text"><string>Move and rotate...</string>
+</property>
+<property name="opens" stdset="0"><string>placepart</string>
 </property>
 </action>
-<action name="action_6014">
+<action name="action_7769">
+<property name="text"><string>Local axes...</string>
+</property>
+<property name="opens" stdset="0"><string>axes</string>
+</property>
+</action>
+<action name="action_7770">
+<property name="text"><string>Parameters...</string>
+</property>
+<property name="opens" stdset="0"><string>parameters</string>
+</property>
+</action>
+<action name="action_7771">
+<property name="text"><string>Comments and labels...</string>
+</property>
+<property name="opens" stdset="0"><string>comments</string>
+</property>
+</action>
+<action name="action_7772">
 <property name="text"><string>Panels</string>
 </property>
 </action>
-<action name="action_6015">
+<action name="action_7773">
 <property name="text"><string>Layouts</string>
 </property>
 </action>
-<action name="action_6016">
-<property name="text"><string>Camera views</string>
+<action name="action_7774">
+<property name="text"><string>Saved views...</string>
+</property>
+<property name="opens" stdset="0"><string>views</string>
 </property>
 </action>
-<action name="action_6017">
+<action name="action_7775">
+<property name="text"><string>New window</string>
+</property>
+</action>
+<action name="action_7776">
+<property name="text"><string>Fit all</string>
+</property>
+<property name="shortcut"><string>Home</string>
+</property>
+</action>
+<action name="action_7777">
+<property name="text"><string>Zoom to selection</string>
+</property>
+<property name="shortcut"><string>Z</string>
+</property>
+</action>
+<action name="action_7778">
+<property name="text"><string>Previous view</string>
+</property>
+</action>
+<action name="action_7779">
+<property name="text"><string>Show all</string>
+</property>
+<property name="shortcut"><string>Shift+I</string>
+</property>
+</action>
+<action name="action_7780">
+<property name="text"><string>Hide others</string>
+</property>
+<property name="shortcut"><string>I</string>
+</property>
+</action>
+<action name="action_7781">
+<property name="text"><string>See-through</string>
+</property>
+</action>
+<action name="action_7782">
+<property name="text"><string>Wireframe</string>
+</property>
+</action>
+<action name="action_7783">
+<property name="text"><string>Show mesh</string>
+</property>
+</action>
+<action name="action_7784">
+<property name="text"><string>Exploded view</string>
+</property>
+</action>
+<action name="action_7785">
 <property name="text"><string>Sections</string>
 </property>
 </action>
-<action name="action_6018">
+<action name="action_7786">
 <property name="text"><string>Units shown</string>
 </property>
 </action>
-<action name="action_6019">
+<action name="action_7787">
 <property name="text"><string>Theme</string>
 </property>
 </action>
-<action name="action_6020">
+<action name="action_7788">
 <property name="text"><string>Full screen</string>
 </property>
 <property name="shortcut"><string>F11</string>
 </property>
 </action>
-<action name="action_6021">
+<action name="action_7789">
 <property name="text"><string>Tool manager</string>
 </property>
 <property name="opens" stdset="0"><string>tools</string>
 </property>
 </action>
-<action name="action_6022">
+<action name="action_7790">
 <property name="text"><string>Tool functions</string>
 </property>
 <property name="opens" stdset="0"><string>tf_gmsh</string>
 </property>
 </action>
-<action name="action_6023">
+<action name="action_7791">
 <property name="text"><string>Plugins</string>
 </property>
 <property name="opens" stdset="0"><string>plugins</string>
 </property>
 </action>
-<action name="action_6024">
+<action name="action_7792">
 <property name="text"><string>Jobs and clusters</string>
 </property>
 <property name="opens" stdset="0"><string>jobs</string>
 </property>
 </action>
-<action name="action_6025">
+<action name="action_7793">
+<property name="text"><string>Notifications</string>
+</property>
+<property name="opens" stdset="0"><string>notices</string>
+</property>
+</action>
+<action name="action_7794">
 <property name="text"><string>Solver settings</string>
 </property>
 <property name="opens" stdset="0"><string>sv_febio</string>
 </property>
 </action>
-<action name="action_6026">
+<action name="action_7795">
 <property name="text"><string>Settings files</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_project</string>
 </property>
 </action>
-<action name="action_6027">
+<action name="action_7796">
 <property name="text"><string>Material library</string>
 </property>
 <property name="opens" stdset="0"><string>library</string>
 </property>
 </action>
-<action name="action_6028">
+<action name="action_7797">
 <property name="text"><string>Equation editor</string>
 </property>
 <property name="opens" stdset="0"><string>equation</string>
 </property>
 </action>
-<action name="action_6029">
+<action name="action_7798">
 <property name="text"><string>Circuit editor</string>
 </property>
 <property name="opens" stdset="0"><string>circuit</string>
 </property>
 </action>
-<action name="action_6030">
+<action name="action_7799">
 <property name="text"><string>Nerves</string>
 </property>
 <property name="opens" stdset="0"><string>nerve_in</string>
 </property>
 </action>
-<action name="action_6031">
+<action name="action_7800">
 <property name="text"><string>Fitting</string>
 </property>
 <property name="opens" stdset="0"><string>fitting</string>
 </property>
 </action>
-<action name="action_6032">
+<action name="action_7801">
+<property name="text"><string>Macros...</string>
+</property>
+<property name="opens" stdset="0"><string>macros</string>
+</property>
+</action>
+<action name="action_7802">
 <property name="text"><string>Python console</string>
 </property>
 </action>
-<action name="action_6033">
+<action name="action_7803">
+<property name="text"><string>Unit converter</string>
+</property>
+<property name="opens" stdset="0"><string>converter</string>
+</property>
+</action>
+<action name="action_7804">
 <property name="text"><string>Guides</string>
 </property>
 <property name="shortcut"><string>F1</string>
@@ -5215,43 +6737,55 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>h_guide</string>
 </property>
 </action>
-<action name="action_6034">
+<action name="action_7805">
 <property name="text"><string>Examples</string>
 </property>
 <property name="opens" stdset="0"><string>examples</string>
 </property>
 </action>
-<action name="action_6035">
+<action name="action_7806">
 <property name="text"><string>Reference</string>
 </property>
 <property name="opens" stdset="0"><string>h_reference</string>
 </property>
 </action>
-<action name="action_6036">
+<action name="action_7807">
 <property name="text"><string>Command line</string>
 </property>
 <property name="opens" stdset="0"><string>h_cli</string>
 </property>
 </action>
-<action name="action_6037">
+<action name="action_7808">
+<property name="text"><string>Quick keys</string>
+</property>
+<property name="opens" stdset="0"><string>h_keys</string>
+</property>
+</action>
+<action name="action_7809">
+<property name="text"><string>What's new</string>
+</property>
+<property name="opens" stdset="0"><string>h_new</string>
+</property>
+</action>
+<action name="action_7810">
 <property name="text"><string>Licences</string>
 </property>
 <property name="opens" stdset="0"><string>h_licences</string>
 </property>
 </action>
-<action name="action_6038">
+<action name="action_7811">
 <property name="text"><string>System check</string>
 </property>
 <property name="opens" stdset="0"><string>h_check</string>
 </property>
 </action>
-<action name="action_6039">
+<action name="action_7812">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </action>
-<action name="action_6040">
+<action name="action_7813">
 <property name="text"><string>About</string>
 </property>
 <property name="opens" stdset="0"><string>h_about</string>

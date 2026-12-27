@@ -61,7 +61,7 @@ What every installed tool can do. Forms, commands, checks, and reference pages c
 | `compare_with_tool(tool: ToolName) -> list[str]` | Names missing on either side | [`contract.describe`](adapters.md#contract) |  |
 | `set_label(feature: Feature, label: Available\|Tested\|Validated, proof: TestId) -> None` | Only with a passed test |  |  |
 
-**Used by:** [forms](desktop.md#forms), [registry](manager.md#registry), [tool_window](desktop.md#tool-window), [tools_api](python.md#tools-api)
+**Used by:** [forms](desktop.md#forms), [layout](desktop.md#layout), [registry](manager.md#registry), [tool_window](desktop.md#tool-window), [tools_api](python.md#tools-api)
 
 (febio)=
 ## FEBio adapter: `febio`

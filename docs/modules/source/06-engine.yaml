@@ -22,18 +22,20 @@ modules:
       - "world_step(run: RunId, dt: s, until: Condition) -> WorldMoment | Moves the world on | world.step_world"
       - "world_branch(run: RunId, time: s) -> RunId | New branch from a saved moment | world.branch_from"
       - "send_input(run: RunId, command: MuscleCommand) -> None | Commands by hand | rule.queue_input"
+      - 'watch_values(run: RunId, probes: list[Probe]) -> stream[Signal] | Live values for the window and Python | jobs.live_values'
   study:
     title: Study manager
     files: [study.py, plan.py]
     does: Which physics, in which order.
-    req: [REQ-RUN-001, REQ-PHY-001]
+    req: [REQ-RUN-001, REQ-PHY-001, REQ-RUN-006]
     functions:
       - "run_study(study: StudyId, options: RunOptions) -> RunId | Runs all steps | study.make_plan, preflight.check_all, origin.record_origin, jobs.start_plan | E-CHECK"
-      - "make_plan(study: StudyId) -> RunPlan | Steps, order, and which results can be used again | coupling.group_coupled, contract.describe, study.find_reusable"
+      - "make_plan(study: StudyId) -> RunPlan | Steps, order, and which results can be used again | coupling.group_coupled, contract.describe, study.find_reusable, study.list_outputs"
       - "sweep(study: StudyId, ranges: dict) -> list[RunId] | One run for each set of values | jobs.start_plan"
       - "refine_study(study: StudyId, sizes: list[m]) -> Convergence | Same study on three or more meshes | meshing.make_mesh, study.run_study, balance.estimate_error"
       - "test_material(material: Material, test: pull|shear|twitch) -> Curve | One element, solved in seconds | study.run_study, materials.find_material"
       - "find_reusable(step: Step) -> RunId | An earlier result with the same fingerprints | files.fingerprint"
+      - 'list_outputs(study: StudyId) -> list[Output] | Values each solver can store, with their size. Needed ones are chosen already | contract.describe, preflight.estimate'
   preflight:
     title: Preflight
     files: [preflight.py, estimate.py]
@@ -48,13 +50,14 @@ modules:
     title: Job manager
     files: [jobs.py, local.py]
     does: Runs work here or on a cluster.
-    req: [REQ-RUN-003, REQ-RUN-004]
+    req: [REQ-RUN-003, REQ-RUN-004, REQ-RUN-006]
     functions:
       - "start_plan(plan: RunPlan, place: ClusterId) -> RunId | Here, or through Slurm | jobs.start_local, slurm.submit, writer.create_run"
       - "start_local(step: Step) -> JobId | Starts within core and memory limits | contract.write_input, contract.start, coupling.run_coupled, world.step_world | E-TOOL"
-      - "watch(run: RunId) -> stream[Progress] | Time, convergence, memory, messages | contract.progress, slurm.read_state, failures.explain, contract.read_results"
+      - "watch(run: RunId) -> stream[Progress] | Time, convergence, memory, messages | contract.progress, slurm.read_state, failures.explain, contract.read_results, notify.send"
       - "stop(run: RunId, how: after_step|now) -> None | Saves first when it can | contract.save, contract.stop, slurm.cancel"
       - "resume(run: RunId) -> RunId | Goes on from the last saved point | contract.restore, jobs.start_plan | E-CHECKPOINT"
+      - 'live_values(run: RunId, probes: list[Probe]) -> stream[Signal] | Chosen values after each step. Stops the run at a limit if asked | reader.value_at, reader.extreme, jobs.stop'
   process:
     title: Programs
     files: [process.py]
@@ -120,3 +123,11 @@ modules:
     functions:
       - "explain(log: Path, tool: ToolName) -> MatrixError | Finds the first real fault | contract.read_error"
       - "suggest(error: MatrixError) -> list[Action] | What to try. Never changes the physics unasked"
+  notify:
+    title: Messages about runs
+    files: [notify.py]
+    does: 'Tells the user when a long run ends or fails.'
+    req: [REQ-START-007]
+    functions:
+      - 'send(event: RunEvent) -> None | To the window, the desktop system, or the user''s own mail server | notify.send_email, settings.read_setting'
+      - 'send_email(event: RunEvent) -> None | Run name and state only, never values. Off until set up | privacy.list_private, network.connect | E-NET'

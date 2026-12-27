@@ -2,7 +2,7 @@
 
 A clickable map of the whole system, drawn with LikeC4 in the C4 style. Start at the top and
 click down: surroundings, programs, modules, and functions. It is drawn from the same source as the
-[module pages](../modules/index.md): 93 modules, 387 functions, and 429 calls between them.
+[module pages](../modules/index.md): 101 modules, 454 functions, and 510 calls between them.
 
 | Group in the map | Shows |
 |---|---|
@@ -12,7 +12,7 @@ click down: surroundings, programs, modules, and functions. It is drawn from the
 | 4 Functions and what they call | For each module: its functions, who calls them, and what they call |
 | 5 Outside tools | Each tool, its version, licence, and which part of ours uses it |
 | 6 Where it runs | One computer, Windows, or a cluster |
-| 7 Flows | Thirteen flows, played one step at a time |
+| 7 Flows | Fourteen flows, played one step at a time |
 
 ## Open it
 

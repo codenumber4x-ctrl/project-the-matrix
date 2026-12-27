@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>set_logs</class>
+
+<widget class="QDialog" name="set_logs">
+<property name="geometry"><rect><x>0</x><y>0</y><width>980</width><height>790</height></rect>
+</property>
+<property name="windowTitle"><string>Settings: Logs</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_7148">
+<property name="leftMargin"><number>16</number>
+</property>
+<property name="topMargin"><number>16</number>
+</property>
+<property name="rightMargin"><number>16</number>
+</property>
+<property name="bottomMargin"><number>16</number>
+</property>
+<property name="spacing"><number>12</number>
+</property>
+<item>
+<layout class="QHBoxLayout" name="layout_7116">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLineEdit" name="lineedit_7113">
+<property name="placeholderText"><string>Search all settings</string>
+</property>
+<property name="toolTip"><string>Finds a setting on any page, by its name or its explanation.</string>
+</property>
+<property name="uses" stdset="0"><string>Settings</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_7114">
+<property name="toolTip"><string>Your own choices are kept with you. Project choices travel with the project and win over yours. A study can set its own value.</string>
+</property>
+<property name="uses" stdset="0"><string>Settings</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-006</string>
+</property>
+<item>
+<property name="text"><string>For me</string>
+</property>
+</item>
+<item>
+<property name="text"><string>For this project</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QCheckBox" name="checkbox_7115">
+<property name="text"><string>Only changed</string>
+</property>
+<property name="checked"><bool>false</bool>
+</property>
+<property name="toolTip"><string>Shows only settings that differ from the default.</string>
+</property>
+<property name="uses" stdset="0"><string>Settings</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-006</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout stretch="0,1" class="QHBoxLayout" name="layout_7140">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>18</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_7135">
+<property name="minimumSize"><size><width>190</width><height>0</height></size>
+</property>
+<property name="maximumSize"><size><width>190</width><height>16777215</height></size>
+</property>
+<layout class="QVBoxLayout" name="layout_7134">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_7117">
+<property name="text"><string>Appearance</string>
+</property>
+<property name="opens" stdset="0"><string>settings</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7118">
+<property name="text"><string>Files and saving</string>
+</property>
+<property name="opens" stdset="0"><string>set_files</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7119">
+<property name="text"><string>Units</string>
+</property>
+<property name="opens" stdset="0"><string>set_units</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7120">
+<property name="text"><string>Computing</string>
+</property>
+<property name="opens" stdset="0"><string>set_compute</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7121">
+<property name="text"><string>3D view and mouse</string>
+</property>
+<property name="opens" stdset="0"><string>set_view</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7122">
+<property name="text"><string>Keyboard</string>
+</property>
+<property name="opens" stdset="0"><string>set_keys</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7123">
+<property name="text"><string>Accessibility</string>
+</property>
+<property name="opens" stdset="0"><string>set_access</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7124">
+<property name="text"><string>Privacy and safety</string>
+</property>
+<property name="opens" stdset="0"><string>set_privacy</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7125">
+<property name="text"><string>Updates</string>
+</property>
+<property name="opens" stdset="0"><string>set_update</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7126">
+<property name="text"><string>Mesh and physics</string>
+</property>
+<property name="opens" stdset="0"><string>set_defaults</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7127">
+<property name="text"><string>Results and reports</string>
+</property>
+<property name="opens" stdset="0"><string>set_results</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7128">
+<property name="text"><string>Sound output</string>
+</property>
+<property name="opens" stdset="0"><string>set_sound</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7129">
+<property name="text"><string>Notifications</string>
+</property>
+<property name="opens" stdset="0"><string>set_notify</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7130">
+<property name="text"><string>Network</string>
+</property>
+<property name="opens" stdset="0"><string>set_network</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7131">
+<property name="text"><string>Other programs</string>
+</property>
+<property name="opens" stdset="0"><string>set_programs</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7132">
+<property name="text"><string>Logs</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_7133">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QWidget" name="widget_7139">
+<layout class="QVBoxLayout" name="layout_7138">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_7136">
+<property name="text"><string>Logs</string>
+</property>
+<property name="role" stdset="0"><string>title</string>
+</property>
+<property name="maximumSize"><size><width>16777215</width><height>40</height></size>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QGroupBox" name="groupbox_7104">
+<property name="title"><string>Write</string>
+</property>
+<property name="toolTip"><string>Each run also keeps its own log in its run folder.</string>
+</property>
+<property name="uses" stdset="0"><string>Logs</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-007</string>
+</property>
+<layout class="QFormLayout" name="form_7099">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0">
+<widget class="QLabel" name="label_7100">
+<property name="text"><string>Detail</string>
+</property>
+</widget>
+</item>
+<item row="0" column="1">
+<widget class="QComboBox" name="combobox_7095">
+<item>
+<property name="text"><string>Normal</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Only faults</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Everything, for finding a fault</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="1" column="0">
+<widget class="QLabel" name="label_7101">
+<property name="text"><string>Folder</string>
+</property>
+</widget>
+</item>
+<item row="1" column="1">
+<widget class="QLineEdit" name="lineedit_7096">
+<property name="text"><string>~/.local/state/matrix/logs</string>
+</property>
+</widget>
+</item>
+<item row="2" column="0">
+<widget class="QLabel" name="label_7102">
+<property name="text"><string>Keep for</string>
+</property>
+</widget>
+</item>
+<item row="2" column="1">
+<widget class="QLineEdit" name="lineedit_7097">
+<property name="text"><string>30 days</string>
+</property>
+</widget>
+</item>
+<item row="3" column="0">
+<widget class="QLabel" name="label_7103">
+<property name="text"><string>Largest size</string>
+</property>
+</widget>
+</item>
+<item row="3" column="1">
+<widget class="QLineEdit" name="lineedit_7098">
+<property name="text"><string>500 MB</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QGroupBox" name="groupbox_7107">
+<property name="title"><string>Private items</string>
+</property>
+<layout class="QFormLayout" name="form_7106">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0" colspan="2">
+<widget class="QLabel" name="label_7105">
+<property name="text"><string>Values and names of private items are never written to these logs.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_7112">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_7108">
+<property name="text"><string>Open the folder</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7109">
+<property name="text"><string>Delete old logs</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7110">
+<property name="text"><string>Report a problem</string>
+</property>
+<property name="opens" stdset="0"><string>h_report</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_7111">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</item>
+<item><spacer name="space_7137">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_7147">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_7141">
+<property name="text"><string>Settings file</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_project</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7142">
+<property name="text"><string>Import...</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7143">
+<property name="text"><string>Export...</string>
+</property>
+<property name="toolTip"><string>Saves your settings to one file, for another computer or a new version. Passwords are never in it.</string>
+</property>
+<property name="uses" stdset="0"><string>Settings</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-006</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7144">
+<property name="text"><string>Reset this one</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_7145">
+<property name="text"><string>Reset all</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_7146">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QPushButton" name="close_set_logs">
+<property name="text"><string>Close</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>

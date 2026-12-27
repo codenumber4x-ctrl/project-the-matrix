@@ -10,7 +10,7 @@ One form for every solver.
 | Folder | `core/results/` |
 | Written in | C++, HDF5 |
 | Modules | 4 |
-| Functions | 20 |
+| Functions | 21 |
 
 (writer)=
 ## Result writer: `writer`
@@ -37,7 +37,7 @@ Saves safely while running.
 Gives values to every other part.
 
 **Files:** `reader.cpp`, `surface_map.cpp`  
-**For:** {need}`REQ-VIEW-001`, {need}`REQ-VIEW-002`
+**For:** {need}`REQ-VIEW-001`, {need}`REQ-VIEW-002`, {need}`REQ-VIEW-007`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
@@ -48,8 +48,9 @@ Gives values to every other part.
 | `follow_surface(run: RunId, time: s) -> list[Surface]` | Moves the fine display surface with the body |  |  |
 | `write_results_layer(run: RunId, time: s) -> LayerId` | Temporary layer that moves shapes with the results | [`reader.follow_surface`](results.md#reader), [`scene.add_layer`](core.md#scene) |  |
 | `extreme(run: RunId, name: FieldName, how: max\|min\|total) -> Quantity` | With its place and time |  |  |
+| `find_values(run: RunId, name: FieldName, limit: Range, largest: int) -> list[Found]` | Points, elements, or moments by their value | [`reader.read_field`](results.md#reader) |  |
 
-**Used by:** [balance](results.md#balance), [compare](analysis.md#compare), [exporters](geometry.md#exporters), [mitsuba](adapters.md#mitsuba), [numpy_bridge](python.md#numpy-bridge), [plots](desktop.md#plots), [results_api](python.md#results-api), [sensors](devices.md#sensors), [view3d](desktop.md#view3d), [world](engine.md#world), [world_page](desktop.md#world-page)
+**Used by:** [balance](results.md#balance), [compare](analysis.md#compare), [exporters](geometry.md#exporters), [jobs](engine.md#jobs), [mitsuba](adapters.md#mitsuba), [numpy_bridge](python.md#numpy-bridge), [plots](desktop.md#plots), [results_api](python.md#results-api), [selection](geometry.md#selection), [sensors](devices.md#sensors), [view3d](desktop.md#view3d), [world](engine.md#world), [world_page](desktop.md#world-page)
 
 (origin)=
 ## Origin of results: `origin`

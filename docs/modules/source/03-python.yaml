@@ -10,7 +10,7 @@ modules:
     title: Project objects
     files: [project.py]
     does: The project as Python objects with units.
-    req: [REQ-START-001]
+    req: [REQ-START-001, REQ-EDIT-004]
     functions:
       - "open(path: Path) -> Project | mx.open(\"arm.matrix\") | project.open_project | E-FORMAT, E-VERSION"
       - "do(command: Command) -> Result | Sends any command by name | commands.execute"
@@ -18,6 +18,9 @@ modules:
       - "export_file(item: ItemId, path: Path) -> ExportReport | Any shape, environment, mesh, result, or solver case | commands.execute | E-EXPORT"
       - "part(name: str) -> Part | arm[\"biceps\"] | project.find_item"
       - "undo(steps: int) -> None | Goes back | commands.undo"
+      - 'save() -> None | Only needed when automatic saving is off | project.save_project'
+      - 'parameters() -> dict[str, Parameter] | project.parameters["hand_load"] = "20 N" | parameters.set_parameter'
+      - 'select(rules: list[SelectRule]) -> Selection | Same rules as the window | selection.select_by_rule'
   file_api:
     title: Single files
     files: [files.py]
@@ -41,6 +44,7 @@ modules:
       - "stop(run: RunId) -> None | Stops after the present step, and saves | service.stop_run"
       - "resume(run: RunId) -> Run | Goes on from the last saved point | service.resume_run"
       - "sweep(study: StudyId, ranges: dict) -> list[Run] | Repeats with other values | service.start_run"
+      - 'live(run: RunId, probes: list[Probe]) -> Iterator[Signal] | Values while it runs | service.watch_values'
   world_api:
     title: World objects
     files: [world.py]
@@ -61,6 +65,7 @@ modules:
       - "signal(run: RunId, sensor: SensorId) -> Array | Sensor output over time | reader.read_signal"
       - "render(run: RunId, camera: CameraId, time: s) -> Path | One picture or a film | service.start_run"
       - "compare(run: RunId, data: DatasetId) -> Comparison | Error against a measurement | compare.compare_run"
+      - 'find(run: RunId, name: FieldName, limit: Range) -> list[Found] | run.find("stress", above="0.2 MPa") | reader.find_values'
   tools_api:
     title: Tool objects
     files: [tools.py]

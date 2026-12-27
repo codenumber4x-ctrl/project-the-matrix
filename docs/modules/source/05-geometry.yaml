@@ -18,7 +18,7 @@ modules:
     title: Importers
     files: [import/import.cpp, import/cad.cpp, import/surface.cpp, import/robot.cpp, import/scene.cpp, import/results.cpp]
     does: One reader for each kind of file. The original is kept unchanged.
-    req: [REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004]
+    req: [REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005]
     uses: [occt, openusd, assimp, vtk]
     functions:
       - "import_file(path: Path, kind: ImportKind, options: ImportOptions) -> ImportReport | Copies the original, finds the kind, calls its reader | files.fingerprint, importers.read_cad, importers.read_surface, importers.read_robot, importers.read_scene, importers.read_through_blender, importers.read_results_file, mesh_input.read_mesh, importers.report_import, worker.report_progress, importers.read_motion | E-READ, E-UNIT"
@@ -30,6 +30,8 @@ modules:
       - "read_motion(path: Path) -> Motion | BVH, CSV: recorded movement | | E-READ"
       - "read_results_file(path: Path) -> RunId | VTK, HDF5: results made elsewhere | writer.store_foreign | E-READ"
       - "report_import(data: ImportData) -> ImportReport | What was read, changed, and lost"
+      - 'refresh_file(item: ItemId) -> RefreshReport | Reads a changed file again and keeps regions, loads, and materials | importers.import_file, importers.match_regions, project.mark_out_of_date | E-READ'
+      - 'match_regions(old: Part, new: Part) -> RefreshReport | By place, size, and direction. An unsure match is shown, never accepted | selection.select_by_rule'
   exporters:
     title: Exporters
     files: [export/export.cpp, export/shape.cpp, export/scene.cpp, export/mesh.cpp, export/results.cpp]
@@ -77,7 +79,7 @@ modules:
     title: Part tools
     files: [parts/shapes.cpp, parts/joints.cpp, parts/fluid_space.cpp]
     does: Simple shapes, joints, regions, and spaces for air.
-    req: [REQ-REP-003, REQ-PHY-003]
+    req: [REQ-REP-003, REQ-PHY-003, REQ-EDIT-003, REQ-PHY-005]
     uses: [occt, manifold]
     functions:
       - "make_shape(kind: box|ball|tube|cone|text, sizes: dict) -> Part | Simple shapes"
@@ -86,6 +88,8 @@ modules:
       - "name_region(faces: FaceSet, name: str) -> RegionId | Loads attach to names, so they survive a new mesh"
       - "find_attachments(muscle: PartId, bone: PartId) -> list[RegionId] | Where a muscle meets bone. A person checks it"
       - "make_fluid_space(solid: list[PartId], box: Box) -> Part | Air around, or space inside | parts.combine | E-SHAPE"
+      - 'make_axes(item: ItemId, how: points|long_axis|joint|numbers) -> Axes | Local axes that move with the part | project.apply_change'
+      - 'find_contacts(gap: m, among: Selection) -> list[ContactPair] | Surfaces close enough to touch. A suggestion, friction is not guessed | materials.find_material'
   repair:
     title: Shape repair
     files: [repair/find.cpp, repair/fix.cpp, repair/measure.cpp]
@@ -118,3 +122,13 @@ modules:
     functions:
       - "make_fibres(muscle: MeshId, start: RegionId, end: RegionId) -> FibreField | Follows a flow-like field between the ends | fenicsx.solve, parts.find_attachments, fibres.measure_fibres"
       - "measure_fibres(fibres: FibreField) -> FibreFacts | Length and angle, to compare with published values"
+  selection:
+    title: Selection
+    files: [selection/pick.cpp, selection/rules.cpp]
+    does: 'Finds the right faces among thousands.'
+    req: [REQ-EDIT-002]
+    functions:
+      - 'pick_in_area(area: ScreenArea, kind: PickKind) -> Selection | Items inside a box or lasso'
+      - 'select_by_rule(rules: list[SelectRule], within: ItemId) -> Selection | Size, direction, material, name, number, or quality | meshing.check_quality'
+      - 'select_by_result(run: RunId, name: FieldName, limit: Range) -> Selection | Elements above or below a value | reader.find_values'
+      - 'grow(selection: Selection, how: neighbours|smooth|invert|shrink) -> Selection | Changes a selection step by step'

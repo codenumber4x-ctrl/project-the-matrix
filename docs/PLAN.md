@@ -107,6 +107,7 @@ separate packages and listed in [external tools](tools/index.md).
 | Materials, muscle fatigue, wear | [Materials](components/materials.md) |
 | Security and privacy | [Security](architecture/security.md) |
 | Command line, Python, configuration | [Interfaces](interfaces/cli-python-config.md) |
+| Menus and settings, compared with other programs | [Compared menus](interfaces/compared-menus.md) |
 | Solver connections, feature lists, plugins | [Adapters](components/adapters-and-plugins.md) |
 | Order of work, trials, risks, status | [Roadmap](roadmap.md) |
 | Tests and testing tools | [Test plan](testing/test-plan.md) |

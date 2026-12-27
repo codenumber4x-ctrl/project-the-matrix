@@ -68,6 +68,79 @@
     "project.save_project"
    ]
   },
+  "main": {
+   "commands": [
+    "SaveProject",
+    "RevertProject",
+    "DuplicateItem",
+    "SuppressItem",
+    "TagItem",
+    "RenameItem",
+    "DeleteItem",
+    "RepeatAction",
+    "StepWorld",
+    "BranchWorld"
+   ],
+   "functions": [
+    "project.save_project",
+    "project.revert",
+    "project.duplicate",
+    "project.suppress",
+    "project.set_tags",
+    "pages.filter_outline",
+    "project.apply_change",
+    "history.repeat",
+    "world.step_world",
+    "world.run_until",
+    "world.branch_from"
+   ]
+  },
+  "comments": {
+   "commands": [
+    "AddComment"
+   ],
+   "functions": [
+    "project.add_comment",
+    "view3d.show_label"
+   ]
+  },
+  "take": {
+   "commands": [
+    "TakeItems"
+   ],
+   "functions": [
+    "project.take_from"
+   ]
+  },
+  "missing_files": {
+   "commands": [
+    "FindMissingFiles"
+   ],
+   "functions": [
+    "files.find_missing",
+    "files.find_again"
+   ]
+  },
+  "parameters": {
+   "commands": [
+    "SetParameter"
+   ],
+   "functions": [
+    "parameters.set_parameter",
+    "parameters.where_used",
+    "parameters.load_table"
+   ]
+  },
+  "project_settings": {
+   "commands": [
+    "SetProjectSettings"
+   ],
+   "functions": [
+    "project.apply_change",
+    "registry.compare_lock",
+    "trust.trust_project"
+   ]
+  },
   "projectfiles": {
    "commands": [
     "ShowInfo"
@@ -104,22 +177,6 @@
    "functions": [
     "commands.execute",
     "project.apply_change"
-   ]
-  },
-  "main": {
-   "commands": [
-    "RenameItem",
-    "DeleteItem",
-    "MoveItem",
-    "StepWorld",
-    "BranchWorld"
-   ],
-   "functions": [
-    "project.apply_change",
-    "scene.place",
-    "world.step_world",
-    "world.run_until",
-    "world.branch_from"
    ]
   },
   "history": {
@@ -308,6 +365,15 @@
     "starter.check_card"
    ]
   },
+  "refresh": {
+   "commands": [
+    "RefreshFile"
+   ],
+   "functions": [
+    "importers.refresh_file",
+    "importers.match_regions"
+   ]
+  },
   "addpart": {
    "commands": [
     "AddShape",
@@ -318,6 +384,24 @@
     "parts.make_shape",
     "parts.combine",
     "parts.make_fluid_space"
+   ]
+  },
+  "placepart": {
+   "commands": [
+    "MoveItem"
+   ],
+   "functions": [
+    "view_tools.show_handles",
+    "scene.place",
+    "scene.snap"
+   ]
+  },
+  "axes": {
+   "commands": [
+    "AddAxes"
+   ],
+   "functions": [
+    "parts.make_axes"
    ]
   },
   "joint": {
@@ -334,8 +418,20 @@
     "AddCondition"
    ],
    "functions": [
+    "selection.select_by_rule",
+    "selection.grow",
     "parts.name_region",
     "project.apply_change"
+   ]
+  },
+  "select_rule": {
+   "commands": [
+    "NameRegion"
+   ],
+   "functions": [
+    "selection.select_by_rule",
+    "selection.grow",
+    "parts.name_region"
    ]
   },
   "fibres": {
@@ -370,6 +466,15 @@
     "AddContact"
    ],
    "functions": [
+    "project.apply_change"
+   ]
+  },
+  "find_contacts": {
+   "commands": [
+    "FindContacts"
+   ],
+   "functions": [
+    "parts.find_contacts",
     "project.apply_change"
    ]
   },
@@ -575,6 +680,15 @@
     "coupling.group_coupled"
    ]
   },
+  "outputs": {
+   "commands": [
+    "ChooseOutputs"
+   ],
+   "functions": [
+    "study.list_outputs",
+    "project.apply_change"
+   ]
+  },
   "preflight": {
    "commands": [
     "CheckStudy"
@@ -630,6 +744,15 @@
     "slurm.fetch"
    ]
   },
+  "probes": {
+   "commands": [
+    "FollowValues"
+   ],
+   "functions": [
+    "service.watch_values",
+    "jobs.live_values"
+   ]
+  },
   "filters": {
    "commands": [
     "ReadResult"
@@ -638,6 +761,36 @@
     "reader.read_field",
     "reader.value_at",
     "paraview.call"
+   ]
+  },
+  "find_values": {
+   "commands": [
+    "FindValues"
+   ],
+   "functions": [
+    "reader.find_values",
+    "selection.select_by_result"
+   ]
+  },
+  "views": {
+   "commands": [
+    "SaveView"
+   ],
+   "functions": [
+    "view_tools.save_view",
+    "view_tools.go_to_view",
+    "view_tools.link_views",
+    "view_tools.open_window",
+    "view_tools.take_apart"
+   ]
+  },
+  "savepic": {
+   "commands": [
+    "SavePicture"
+   ],
+   "functions": [
+    "view3d.save_picture",
+    "plots.export_table"
    ]
   },
   "plot": {
@@ -723,11 +876,13 @@
   "tools": {
    "commands": [
     "InstallTool, RemoveTool",
+    "UpdateTool",
     "LinkTool"
    ],
    "functions": [
     "registry.install",
     "registry.remove",
+    "registry.update",
     "registry.link_own"
    ]
   },
@@ -738,6 +893,16 @@
    "functions": [
     "registry.install",
     "registry.remove"
+   ]
+  },
+  "set_update": {
+   "commands": [
+    "UpdateTool",
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "registry.update",
+    "settings.write_setting"
    ]
   },
   "tf_gmsh": {
@@ -820,11 +985,64 @@
   },
   "plugins": {
    "commands": [
-    "AddPlugin"
+    "AddPlugin",
+    "TurnOffPlugin"
    ],
    "functions": [
     "plugins.load_plugin",
-    "plugins.make_plugin"
+    "plugins.make_plugin",
+    "plugins.turn_off"
+   ]
+  },
+  "macros": {
+   "commands": [
+    "RunMacro"
+   ],
+   "functions": [
+    "macros.record",
+    "macros.run_macro",
+    "macros.add_button"
+   ]
+  },
+  "plugin_find": {
+   "commands": [
+    "FindFaultyPlugin"
+   ],
+   "functions": [
+    "app.start_without_plugins",
+    "plugins.find_faulty"
+   ]
+  },
+  "converter": {
+   "commands": [
+    "ConvertUnit"
+   ],
+   "functions": [
+    "units.parse_quantity",
+    "units.convert"
+   ]
+  },
+  "settings": {
+   "commands": [
+    "UserSettings",
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "layout.search_settings",
+    "settings.changed_settings",
+    "settings.reset_setting",
+    "settings.export_settings",
+    "settings.import_settings",
+    "layout.set_theme",
+    "settings.write_setting"
+   ]
+  },
+  "set_network": {
+   "commands": [
+    "TestNetwork"
+   ],
+   "functions": [
+    "network.test_connection"
    ]
   },
   "h_check": {
@@ -833,15 +1051,6 @@
    ],
    "functions": [
     "registry.check_computer"
-   ]
-  },
-  "settings": {
-   "commands": [
-    "none, it only shows or changes the user's own settings"
-   ],
-   "functions": [
-    "layout.set_theme",
-    "settings.write_setting"
    ]
   },
   "set_units": {
@@ -903,12 +1112,70 @@
     "settings.write_setting"
    ]
   },
-  "set_update": {
+  "set_defaults": {
    "commands": [
     "none, it only shows or changes the user's own settings"
    ],
    "functions": [
     "settings.write_setting"
+   ]
+  },
+  "set_results": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "settings.write_setting"
+   ]
+  },
+  "set_sound": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "settings.write_setting"
+   ]
+  },
+  "set_notify": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "settings.write_setting"
+   ]
+  },
+  "set_programs": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "settings.write_setting"
+   ]
+  },
+  "set_logs": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "logs.collect",
+    "logs.clean_logs"
+   ]
+  },
+  "notices": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "notices.show_notice",
+    "notices.open_notice"
+   ]
+  },
+  "h_new": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "layout.show_news"
    ]
   },
   "h_report": {
@@ -1123,6 +1390,14 @@
    "functions": [
     "problems.show_error"
    ]
+  },
+  "e_net": {
+   "commands": [
+    "none, it opens on error E-NET"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
   }
  },
  "controls": {
@@ -1144,6 +1419,86 @@
   ],
   "Side view": [
    "view3d.draw_scene"
+  ],
+  "Pick: part": [
+   "view_tools.set_pick"
+  ],
+  "Click": [
+   "view_tools.set_pick",
+   "view_tools.select_area"
+  ],
+  "Solid": [
+   "view_tools.set_style"
+  ],
+  "Hide": [
+   "view_tools.set_visibility"
+  ],
+  "Hide others": [
+   "view_tools.set_visibility"
+  ],
+  "Show all": [
+   "view_tools.set_visibility"
+  ],
+  "Fit all": [
+   "view_tools.fit"
+  ],
+  "Zoom to it": [
+   "view_tools.fit"
+  ],
+  "Zoom to selection": [
+   "view_tools.fit"
+  ],
+  "Previous view": [
+   "view_tools.previous_view"
+  ],
+  "New window": [
+   "view_tools.open_window"
+  ],
+  "See-through": [
+   "view_tools.set_style"
+  ],
+  "Wireframe": [
+   "view_tools.set_style"
+  ],
+  "Show mesh": [
+   "view_tools.set_style"
+  ],
+  "Exploded view": [
+   "view_tools.take_apart"
+  ],
+  "Filter: name, or kind: state: tag:": [
+   "pages.filter_outline"
+  ],
+  "Save": [
+   "project.save_project"
+  ],
+  "Revert to saved": [
+   "project.revert"
+  ],
+  "Duplicate": [
+   "project.duplicate"
+  ],
+  "Delete": [
+   "project.apply_change"
+  ],
+  "Suppress": [
+   "project.suppress"
+  ],
+  "Select all": [
+   "selection.pick_in_area"
+  ],
+  "Invert selection": [
+   "selection.grow"
+  ],
+  "Grow selection": [
+   "selection.grow"
+  ],
+  "Repeat last action": [
+   "history.repeat"
+  ],
+  "Adjust last action...": [
+   "history.repeat",
+   "forms.build_form"
   ],
   "Units: mm, N, MPa": [
    "units.convert",
@@ -1286,9 +1641,6 @@
   "Units shown": [
    "settings.write_setting"
   ],
-  "Camera views": [
-   "view3d.draw_scene"
-  ],
   "Sections": [
    "view3d.apply_filter"
   ],
@@ -1334,8 +1686,44 @@
    "project.trust()"
   ],
   "SaveProject": [
-   "automatic",
+   "automatic after each command",
    "project.save()"
+  ],
+  "RevertProject": [
+   "matrix revert",
+   "project.revert()"
+  ],
+  "DuplicateItem": [
+   "matrix duplicate lift lift-heavy",
+   "item.duplicate(name)"
+  ],
+  "SuppressItem": [
+   "matrix suppress ITEM",
+   "item.suppressed = True"
+  ],
+  "TagItem": [
+   "matrix tag ITEM left",
+   "item.tags = [...]"
+  ],
+  "AddComment": [
+   "matrix comment ITEM TEXT",
+   "item.comment(text)"
+  ],
+  "TakeItems": [
+   "matrix take one-muscle.matrix biceps",
+   "project.take(path, items)"
+  ],
+  "FindMissingFiles": [
+   "matrix find-files FOLDER",
+   "project.find_files(folder)"
+  ],
+  "SetParameter": [
+   "matrix set hand_load=20N",
+   "project.parameters[name] = value"
+  ],
+  "SetProjectSettings": [
+   "matrix set project.author=NAME",
+   "project.settings.author = ..."
   ],
   "ShowInfo": [
    "matrix info",
@@ -1356,6 +1744,10 @@
   "Undo, Redo": [
    "matrix undo 3",
    "project.undo(3)"
+  ],
+  "RepeatAction": [
+   "matrix history --repeat",
+   "project.repeat(...)"
   ],
   "ShowHistory": [
    "matrix history --as-python",
@@ -1405,6 +1797,10 @@
    "matrix library add ITEM",
    "project.library.add(item)"
   ],
+  "RefreshFile": [
+   "matrix refresh ITEM",
+   "part.refresh()"
+  ],
   "AddShape": [
    "matrix add box --size 1,1,1",
    "project.add_box(...)"
@@ -1416,6 +1812,10 @@
   "MoveItem": [
    "matrix move ITEM ...",
    "item.pose = ..."
+  ],
+  "AddAxes": [
+   "matrix axes add NAME --on PART",
+   "part.add_axes(...)"
   ],
   "AddJoint": [
    "matrix joint A B --kind hinge",
@@ -1473,6 +1873,10 @@
    "matrix physics contact A B",
    "study.add_contact(...)"
   ],
+  "FindContacts": [
+   "matrix physics contact --find 1mm",
+   "study.find_contacts(gap)"
+  ],
   "SetMaterial": [
    "matrix material set PART NAME",
    "part.material = name"
@@ -1513,6 +1917,10 @@
    "matrix study new NAME",
    "project.add_study(name)"
   ],
+  "ChooseOutputs": [
+   "matrix study outputs STUDY stress",
+   "study.outputs = [...]"
+  ],
   "CheckStudy": [
    "matrix check STUDY",
    "study.check()"
@@ -1530,8 +1938,12 @@
    "run.stop(), run.resume()"
   ],
   "WatchRun": [
-   "matrix watch, matrix logs",
+   "matrix status, matrix watch, matrix logs",
    "run.watch()"
+  ],
+  "FollowValues": [
+   "matrix watch RUN --value force",
+   "run.live(...)"
   ],
   "StepWorld": [
    "matrix world walk --step 0.04",
@@ -1544,6 +1956,18 @@
   "ReadResult": [
    "matrix results STUDY",
    "run.field(name)"
+  ],
+  "FindValues": [
+   "matrix results RUN --find stress --largest 10",
+   "run.find(name, ...)"
+  ],
+  "SaveView": [
+   "matrix views save NAME",
+   "project.views[name]"
+  ],
+  "SavePicture": [
+   "matrix results RUN --picture FILE",
+   "run.picture(view, path)"
   ],
   "Plot": [
    "matrix plot STUDY --value force",
@@ -1582,8 +2006,12 @@
    "run.report()"
   ],
   "InstallTool, RemoveTool": [
-   "matrix install TOOL",
+   "matrix install TOOL, matrix remove TOOL",
    "mx.tools.install(name)"
+  ],
+  "UpdateTool": [
+   "matrix update TOOL",
+   "mx.tools.update(name)"
   ],
   "LinkTool": [
    "matrix tool link TOOL PATH",
@@ -1613,6 +2041,30 @@
    "matrix plugin add FILE",
    "mx.plugins.add(path)"
   ],
+  "RunMacro": [
+   "matrix python macros/NAME.py",
+   "mx.run_script(path)"
+  ],
+  "FindFaultyPlugin": [
+   "matrix --no-plugins",
+   "mx.plugins.find_faulty()"
+  ],
+  "TurnOffPlugin": [
+   "matrix plugin off NAME",
+   "mx.plugins[name].off()"
+  ],
+  "ConvertUnit": [
+   "matrix unit 30N/cm2 MPa",
+   "mx.Q(\"30 N/cm²\").to(\"MPa\")"
+  ],
+  "UserSettings": [
+   "matrix settings export FILE",
+   "mx.settings.export(path)"
+  ],
+  "TestNetwork": [
+   "matrix doctor --network",
+   "mx.doctor(network=True)"
+  ],
   "CheckComputer": [
    "matrix doctor",
    "mx.doctor()"
@@ -1625,7 +2077,8 @@
    [
     "app.connect_engine",
     "registry.list_tools",
-    "app.show_start"
+    "app.show_start",
+    "app.start_without_plugins"
    ],
    [],
    "apps/desktop/main.cpp"
@@ -1683,6 +2136,15 @@
    [],
    "apps/desktop/main.cpp"
   ],
+  "app.start_without_plugins": [
+   "start_without_plugins() -> None",
+   "For finding a fault. Also: matrix --no-plugins",
+   [
+    "plugins.turn_off"
+   ],
+   [],
+   "apps/desktop/main.cpp"
+  ],
   "pages.open_page": [
    "open_page(name: PageName) -> None",
    "Shows a page and restores its layout",
@@ -1727,6 +2189,15 @@
    "Turns a button into one command",
    [
     "commands.execute"
+   ],
+   [],
+   "apps/desktop/pages/build.cpp"
+  ],
+  "pages.filter_outline": [
+   "filter_outline(words: str) -> list[ItemId]",
+   "By name, kind:, state:, or tag:",
+   [
+    "project.list_items"
    ],
    [],
    "apps/desktop/pages/build.cpp"
@@ -1783,7 +2254,8 @@
    "Draws shapes at one moment",
    [
     "scene.read_display_shapes",
-    "reader.follow_surface"
+    "reader.follow_surface",
+    "view_tools.set_visibility"
    ],
    [],
    "apps/desktop/view/scene_view.cpp"
@@ -1841,6 +2313,15 @@
    [
     "E-SSH"
    ],
+   "apps/desktop/view/scene_view.cpp"
+  ],
+  "view3d.show_label": [
+   "show_label(comment: Comment) -> None",
+   "Text, value, and time beside a point",
+   [
+    "reader.value_at"
+   ],
+   [],
    "apps/desktop/view/scene_view.cpp"
   ],
   "world_page.press_step": [
@@ -2002,7 +2483,8 @@
    "make_problem_report(error: MatrixError) -> Path",
    "Text for the user to read, edit, and send. Nothing is sent by itself",
    [
-    "privacy.remove_private"
+    "privacy.remove_private",
+    "logs.collect"
    ],
    [],
    "apps/desktop/panels/problems.cpp"
@@ -2033,6 +2515,167 @@
    ],
    [],
    "apps/desktop/layout.cpp"
+  ],
+  "layout.search_settings": [
+   "search_settings(words: str, changed_only: bool) -> list[Setting]",
+   "Finds settings on every page",
+   [
+    "settings.changed_settings",
+    "catalogue.list_features"
+   ],
+   [],
+   "apps/desktop/layout.cpp"
+  ],
+  "layout.show_news": [
+   "show_news(since: str) -> list[str]",
+   "Changes since the user's last version. Those that can alter results stand apart",
+   [],
+   [],
+   "apps/desktop/layout.cpp"
+  ],
+  "view_tools.set_pick": [
+   "set_pick(kind: PickKind, area: click|box|lasso) -> None",
+   "What a click or drawn area selects",
+   [],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.select_area": [
+   "select_area(area: ScreenArea) -> Selection",
+   "All items inside the drawn area",
+   [
+    "selection.pick_in_area",
+    "view3d.highlight"
+   ],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.set_visibility": [
+   "set_visibility(items: Selection, show: bool) -> None",
+   "Shows or hides in this view only. Studies keep every part",
+   [],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.set_style": [
+   "set_style(style: solid|see_through|wireframe|with_mesh, items: Selection) -> None",
+   "How parts are drawn",
+   [],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.fit": [
+   "fit(items: Selection) -> None",
+   "Shows all, or moves to the selection",
+   [],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.previous_view": [
+   "previous_view() -> None",
+   "Back to the view before",
+   [],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.save_view": [
+   "save_view(name: str) -> SavedView",
+   "Camera, hidden parts, colours, and time",
+   [
+    "commands.execute"
+   ],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.go_to_view": [
+   "go_to_view(name: str) -> None",
+   "Opens a saved view, on any run",
+   [
+    "project.find_item",
+    "view3d.draw_scene"
+   ],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.link_views": [
+   "link_views(views: list[FilterId], what: camera|time|both) -> None",
+   "Turns, zooms, and moves in time together",
+   [],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.open_window": [
+   "open_window(view: str) -> None",
+   "Second window on the same project",
+   [
+    "app.main"
+   ],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.take_apart": [
+   "take_apart(distance: float) -> None",
+   "Moves layers apart in the view: skin, muscles, bones. Later version",
+   [],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "view_tools.show_handles": [
+   "show_handles(item: ItemId, axes: AxesId, snap: Snap) -> None",
+   "Move and rotate handles",
+   [
+    "scene.snap",
+    "commands.execute"
+   ],
+   [],
+   "apps/desktop/view/view_bar.cpp"
+  ],
+  "macros.record": [
+   "record(name: str) -> Path",
+   "Records the next actions as a script",
+   [
+    "history.as_python",
+    "files.write_safely"
+   ],
+   [],
+   "apps/desktop/panels/macros.cpp"
+  ],
+  "macros.run_macro": [
+   "run_macro(name: str) -> int",
+   "Runs it, after a trust check",
+   [
+    "console.run_script"
+   ],
+   [],
+   "apps/desktop/panels/macros.cpp"
+  ],
+  "macros.add_button": [
+   "add_button(name: str, page: PageName, key: KeySequence) -> None",
+   "Puts a macro on a page or key",
+   [
+    "layout.bind_key",
+    "settings.write_setting"
+   ],
+   [],
+   "apps/desktop/panels/macros.cpp"
+  ],
+  "notices.show_notice": [
+   "show_notice(event: RunEvent) -> None",
+   "Adds one message, and tells the desktop system if allowed",
+   [
+    "settings.read_setting"
+   ],
+   [],
+   "apps/desktop/panels/notices.cpp"
+  ],
+  "notices.open_notice": [
+   "open_notice(event: RunEvent) -> None",
+   "Goes to the run or item",
+   [
+    "pages.open_page"
+   ],
+   [],
+   "apps/desktop/panels/notices.cpp"
   ],
   "cli_main.run": [
    "run(argv: list[str]) -> int",
@@ -2268,6 +2911,33 @@
    [],
    "python/matrix/project.py"
   ],
+  "project_api.save": [
+   "save() -> None",
+   "Only needed when automatic saving is off",
+   [
+    "project.save_project"
+   ],
+   [],
+   "python/matrix/project.py"
+  ],
+  "project_api.parameters": [
+   "parameters() -> dict[str, Parameter]",
+   "project.parameters[\"hand_load\"] = \"20 N\"",
+   [
+    "parameters.set_parameter"
+   ],
+   [],
+   "python/matrix/project.py"
+  ],
+  "project_api.select": [
+   "select(rules: list[SelectRule]) -> Selection",
+   "Same rules as the window",
+   [
+    "selection.select_by_rule"
+   ],
+   [],
+   "python/matrix/project.py"
+  ],
   "file_api.mesh": [
    "mesh(source: Path, target: Path, options: dict) -> Quality",
    "mx.mesh(\"scan.stl\", \"scan.msh\", size=\"2 mm\")",
@@ -2381,6 +3051,15 @@
    [],
    "python/matrix/study.py"
   ],
+  "study_api.live": [
+   "live(run: RunId, probes: list[Probe]) -> Iterator[Signal]",
+   "Values while it runs",
+   [
+    "service.watch_values"
+   ],
+   [],
+   "python/matrix/study.py"
+  ],
   "world_api.step": [
    "step(dt: s) -> WorldMoment",
    "One step",
@@ -2449,6 +3128,15 @@
    "Error against a measurement",
    [
     "compare.compare_run"
+   ],
+   [],
+   "python/matrix/results.py"
+  ],
+  "results_api.find": [
+   "find(run: RunId, name: FieldName, limit: Range) -> list[Found]",
+   "run.find(\"stress\", above=\"0.2 MPa\")",
+   [
+    "reader.find_values"
    ],
    [],
    "python/matrix/results.py"
@@ -2532,7 +3220,8 @@
     "validation.check_command",
     "project.apply_change",
     "history.record",
-    "geometry_link.send"
+    "geometry_link.send",
+    "logs.write_log"
    ],
    [
     "E-INPUT",
@@ -2593,6 +3282,16 @@
    [],
    "core/commands/history.cpp"
   ],
+  "history.repeat": [
+   "repeat(changes: dict) -> Result",
+   "Does the last action again on the present selection, or again with other values. Later version",
+   [
+    "commands.undo",
+    "commands.execute"
+   ],
+   [],
+   "core/commands/history.cpp"
+  ],
   "project.create_project": [
    "create_project(path: Path, name: str) -> Project",
    "Makes the folder and its first files",
@@ -2611,7 +3310,8 @@
     "files.read_settings",
     "project.upgrade",
     "validation.check_ids",
-    "files.lock_project"
+    "files.lock_project",
+    "files.find_missing"
    ],
    [
     "E-FORMAT",
@@ -2697,6 +3397,59 @@
    [],
    "core/project/project.cpp"
   ],
+  "project.revert": [
+   "revert() -> Result",
+   "Back to the last saved state. What is left behind stays in the history",
+   [],
+   [],
+   "core/project/project.cpp"
+  ],
+  "project.duplicate": [
+   "duplicate(id: ItemId, name: str) -> ItemId",
+   "Copies an item with its settings. Results are not copied",
+   [
+    "project.apply_change"
+   ],
+   [],
+   "core/project/project.cpp"
+  ],
+  "project.suppress": [
+   "suppress(id: ItemId, off: bool) -> ChangeSet",
+   "Leaves an item out of studies without deleting it",
+   [
+    "project.mark_out_of_date"
+   ],
+   [],
+   "core/project/project.cpp"
+  ],
+  "project.take_from": [
+   "take_from(other: Path, items: list[ItemId], how: copy|link) -> list[ItemId]",
+   "Brings items and what they need from another project. Code stays off until trusted",
+   [
+    "project.open_project",
+    "validation.check_ids",
+    "trust.is_trusted"
+   ],
+   [
+    "E-FORMAT",
+    "E-VERSION"
+   ],
+   "core/project/project.cpp"
+  ],
+  "project.add_comment": [
+   "add_comment(id: ItemId, text: str, show: bool) -> Comment",
+   "Stays with the item",
+   [],
+   [],
+   "core/project/project.cpp"
+  ],
+  "project.set_tags": [
+   "set_tags(id: ItemId, tags: list[str]) -> None",
+   "For groups and filters in the outline",
+   [],
+   [],
+   "core/project/project.cpp"
+  ],
   "scene.add_layer": [
    "add_layer(file: Path, kind: robot|environment|object) -> LayerId",
    "Joins a file without changing it",
@@ -2716,7 +3469,9 @@
   "scene.place": [
    "place(item: ItemId, pose: Pose) -> None",
    "Moves an object, in the edits layer",
-   [],
+   [
+    "scene.snap"
+   ],
    [],
    "core/scene/scene.cpp"
   ],
@@ -2749,6 +3504,13 @@
    [
     "files.write_safely"
    ],
+   [],
+   "core/scene/scene.cpp"
+  ],
+  "scene.snap": [
+   "snap(pose: Pose, snap: Snap) -> Pose",
+   "To a grid, an angle, or the surface below",
+   [],
    [],
    "core/scene/scene.cpp"
   ],
@@ -2809,7 +3571,8 @@
    "check_command(command: Command) -> list[Problem]",
    "Types, units, limits",
    [
-    "units.convert"
+    "units.convert",
+    "parameters.evaluate"
    ],
    [],
    "core/validation/validate.cpp"
@@ -2883,6 +3646,26 @@
    [],
    "core/files/atomic_write.cpp"
   ],
+  "files.find_missing": [
+   "find_missing(project: Project) -> list[MissingFile]",
+   "Files the project names but that are gone",
+   [
+    "files.fingerprint"
+   ],
+   [],
+   "core/files/atomic_write.cpp"
+  ],
+  "files.find_again": [
+   "find_again(missing: list[MissingFile], folder: Path) -> list[MissingFile]",
+   "Searches a folder. Same fingerprint means same file",
+   [
+    "files.fingerprint"
+   ],
+   [
+    "E-READ"
+   ],
+   "core/files/atomic_write.cpp"
+  ],
   "settings.read_setting": [
    "read_setting(name: str) -> Any",
    "The winning value",
@@ -2906,6 +3689,43 @@
     "files.read_settings"
    ],
    [],
+   "core/settings/settings.cpp"
+  ],
+  "settings.changed_settings": [
+   "changed_settings(level: Level) -> dict",
+   "Settings that differ from the default",
+   [],
+   [],
+   "core/settings/settings.cpp"
+  ],
+  "settings.reset_setting": [
+   "reset_setting(name: str, level: Level) -> None",
+   "Back to the default",
+   [
+    "settings.write_setting"
+   ],
+   [],
+   "core/settings/settings.cpp"
+  ],
+  "settings.export_settings": [
+   "export_settings(path: Path) -> None",
+   "One file. Never holds passwords",
+   [
+    "files.write_safely"
+   ],
+   [],
+   "core/settings/settings.cpp"
+  ],
+  "settings.import_settings": [
+   "import_settings(path: Path) -> list[Problem]",
+   "Reads settings, also from an older version",
+   [
+    "files.read_settings",
+    "settings.write_setting"
+   ],
+   [
+    "E-CONFIG"
+   ],
    "core/settings/settings.cpp"
   ],
   "trust.is_trusted": [
@@ -2960,6 +3780,76 @@
    [],
    [],
    "core/links/geometry_client.cpp"
+  ],
+  "parameters.set_parameter": [
+   "set_parameter(name: str, text: str) -> Parameter",
+   "A value or a formula, with a unit",
+   [
+    "parameters.evaluate",
+    "project.mark_out_of_date"
+   ],
+   [
+    "E-UNIT",
+    "E-INPUT"
+   ],
+   "core/project/parameters.cpp"
+  ],
+  "parameters.evaluate": [
+   "evaluate(text: str) -> Quantity",
+   "Works out a formula. Refuses units that do not fit, and circles",
+   [
+    "units.parse_quantity",
+    "units.dimension_of"
+   ],
+   [
+    "E-UNIT",
+    "E-INPUT"
+   ],
+   "core/project/parameters.cpp"
+  ],
+  "parameters.where_used": [
+   "where_used(name: str) -> list[ItemId]",
+   "Every place that follows it",
+   [],
+   [],
+   "core/project/parameters.cpp"
+  ],
+  "parameters.load_table": [
+   "load_table(path: Path) -> list[Parameter]",
+   "Name, value, unit, meaning, from CSV",
+   [
+    "parameters.set_parameter"
+   ],
+   [
+    "E-READ",
+    "E-UNIT"
+   ],
+   "core/project/parameters.cpp"
+  ],
+  "logs.write_log": [
+   "write_log(level: str, text: str) -> None",
+   "One line, with time and module",
+   [],
+   [],
+   "core/logs/log.cpp"
+  ],
+  "logs.clean_logs": [
+   "clean_logs(days: int, size: Quantity) -> None",
+   "Removes old logs",
+   [
+    "settings.read_setting"
+   ],
+   [],
+   "core/logs/log.cpp"
+  ],
+  "logs.collect": [
+   "collect(since: str) -> Path",
+   "For a problem report the user can read first",
+   [
+    "logs.clean_logs"
+   ],
+   [],
+   "core/logs/log.cpp"
   ],
   "worker.serve_jobs": [
    "serve_jobs(channel: Channel) -> None",
@@ -3084,6 +3974,28 @@
    "report_import(data: ImportData) -> ImportReport",
    "What was read, changed, and lost",
    [],
+   [],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.refresh_file": [
+   "refresh_file(item: ItemId) -> RefreshReport",
+   "Reads a changed file again and keeps regions, loads, and materials",
+   [
+    "importers.import_file",
+    "importers.match_regions",
+    "project.mark_out_of_date"
+   ],
+   [
+    "E-READ"
+   ],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.match_regions": [
+   "match_regions(old: Part, new: Part) -> RefreshReport",
+   "By place, size, and direction. An unsure match is shown, never accepted",
+   [
+    "selection.select_by_rule"
+   ],
    [],
    "core/geometry/import/import.cpp"
   ],
@@ -3332,6 +4244,24 @@
    ],
    "core/geometry/parts/shapes.cpp"
   ],
+  "parts.make_axes": [
+   "make_axes(item: ItemId, how: points|long_axis|joint|numbers) -> Axes",
+   "Local axes that move with the part",
+   [
+    "project.apply_change"
+   ],
+   [],
+   "core/geometry/parts/shapes.cpp"
+  ],
+  "parts.find_contacts": [
+   "find_contacts(gap: m, among: Selection) -> list[ContactPair]",
+   "Surfaces close enough to touch. A suggestion, friction is not guessed",
+   [
+    "materials.find_material"
+   ],
+   [],
+   "core/geometry/parts/shapes.cpp"
+  ],
   "repair.find_problems": [
    "find_problems(part: PartId) -> list[ShapeProblem]",
    "Holes, crossings, overlaps, thin gaps",
@@ -3452,6 +4382,38 @@
    [],
    "core/geometry/mesh/fibres.cpp"
   ],
+  "selection.pick_in_area": [
+   "pick_in_area(area: ScreenArea, kind: PickKind) -> Selection",
+   "Items inside a box or lasso",
+   [],
+   [],
+   "core/geometry/selection/pick.cpp"
+  ],
+  "selection.select_by_rule": [
+   "select_by_rule(rules: list[SelectRule], within: ItemId) -> Selection",
+   "Size, direction, material, name, number, or quality",
+   [
+    "meshing.check_quality"
+   ],
+   [],
+   "core/geometry/selection/pick.cpp"
+  ],
+  "selection.select_by_result": [
+   "select_by_result(run: RunId, name: FieldName, limit: Range) -> Selection",
+   "Elements above or below a value",
+   [
+    "reader.find_values"
+   ],
+   [],
+   "core/geometry/selection/pick.cpp"
+  ],
+  "selection.grow": [
+   "grow(selection: Selection, how: neighbours|smooth|invert|shrink) -> Selection",
+   "Changes a selection step by step",
+   [],
+   [],
+   "core/geometry/selection/pick.cpp"
+  ],
   "service.serve": [
    "serve(address: LocalAddress) -> None",
    "Listens only on this computer",
@@ -3533,6 +4495,15 @@
    [],
    "engine/service.py"
   ],
+  "service.watch_values": [
+   "watch_values(run: RunId, probes: list[Probe]) -> stream[Signal]",
+   "Live values for the window and Python",
+   [
+    "jobs.live_values"
+   ],
+   [],
+   "engine/service.py"
+  ],
   "study.run_study": [
    "run_study(study: StudyId, options: RunOptions) -> RunId",
    "Runs all steps",
@@ -3553,7 +4524,8 @@
    [
     "coupling.group_coupled",
     "contract.describe",
-    "study.find_reusable"
+    "study.find_reusable",
+    "study.list_outputs"
    ],
    [],
    "engine/study.py"
@@ -3593,6 +4565,16 @@
    "An earlier result with the same fingerprints",
    [
     "files.fingerprint"
+   ],
+   [],
+   "engine/study.py"
+  ],
+  "study.list_outputs": [
+   "list_outputs(study: StudyId) -> list[Output]",
+   "Values each solver can store, with their size. Needed ones are chosen already",
+   [
+    "contract.describe",
+    "preflight.estimate"
    ],
    [],
    "engine/study.py"
@@ -3672,7 +4654,8 @@
     "contract.progress",
     "slurm.read_state",
     "failures.explain",
-    "contract.read_results"
+    "contract.read_results",
+    "notify.send"
    ],
    [],
    "engine/jobs.py"
@@ -3698,6 +4681,17 @@
    [
     "E-CHECKPOINT"
    ],
+   "engine/jobs.py"
+  ],
+  "jobs.live_values": [
+   "live_values(run: RunId, probes: list[Probe]) -> stream[Signal]",
+   "Chosen values after each step. Stops the run at a limit if asked",
+   [
+    "reader.value_at",
+    "reader.extreme",
+    "jobs.stop"
+   ],
+   [],
    "engine/jobs.py"
   ],
   "process.start_process": [
@@ -3969,6 +4963,28 @@
    [],
    [],
    "engine/failures.py"
+  ],
+  "notify.send": [
+   "send(event: RunEvent) -> None",
+   "To the window, the desktop system, or the user's own mail server",
+   [
+    "notify.send_email",
+    "settings.read_setting"
+   ],
+   [],
+   "engine/notify.py"
+  ],
+  "notify.send_email": [
+   "send_email(event: RunEvent) -> None",
+   "Run name and state only, never values. Off until set up",
+   [
+    "privacy.list_private",
+    "network.connect"
+   ],
+   [
+    "E-NET"
+   ],
+   "engine/notify.py"
   ],
   "contract.describe": [
    "describe(tool: ToolName) -> list[Feature]",
@@ -4921,6 +5937,15 @@
    [],
    "core/results/reader.cpp"
   ],
+  "reader.find_values": [
+   "find_values(run: RunId, name: FieldName, limit: Range, largest: int) -> list[Found]",
+   "Points, elements, or moments by their value",
+   [
+    "reader.read_field"
+   ],
+   [],
+   "core/results/reader.cpp"
+  ],
   "origin.record_origin": [
    "record_origin(study: StudyId) -> Origin",
    "Settings, fingerprints, tool versions, computer, seeds",
@@ -5140,7 +6165,20 @@
     "registry.verify_download",
     "registry.test_tool",
     "catalogue.build",
-    "catalogue.compare_with_tool"
+    "catalogue.compare_with_tool",
+    "network.connect"
+   ],
+   [
+    "E-INSTALL"
+   ],
+   "core/manager/registry.py"
+  ],
+  "registry.update": [
+   "update(tool: ToolName) -> ToolState",
+   "A newer version beside the old one. Existing projects keep theirs",
+   [
+    "registry.install",
+    "registry.compare_lock"
    ],
    [
     "E-INSTALL"
@@ -5203,7 +6241,9 @@
   "registry.check_computer": [
    "check_computer() -> list[Problem]",
    "System, graphics, disk, tools",
-   [],
+   [
+    "network.test_connection"
+   ],
    [],
    "core/manager/registry.py"
   ],
@@ -5236,6 +6276,24 @@
    [],
    "core/manager/plugins.py"
   ],
+  "plugins.turn_off": [
+   "turn_off(names: list[str]) -> None",
+   "One, several, or all",
+   [
+    "settings.write_setting"
+   ],
+   [],
+   "core/manager/plugins.py"
+  ],
+  "plugins.find_faulty": [
+   "find_faulty(fault_is_back: bool) -> list[str]",
+   "Halves the list each round until one is left",
+   [
+    "plugins.turn_off"
+   ],
+   [],
+   "core/manager/plugins.py"
+  ],
   "starter.search": [
    "search(words: str) -> list[Card]",
    "By name, kind, or size",
@@ -5261,6 +6319,26 @@
    ],
    [],
    "core/manager/starter.py"
+  ],
+  "network.connect": [
+   "connect(host: str) -> Channel",
+   "Uses the user's proxy, certificate, and time limit. Certificates are always checked",
+   [
+    "settings.read_setting"
+   ],
+   [
+    "E-NET"
+   ],
+   "core/manager/network.py"
+  ],
+  "network.test_connection": [
+   "test_connection() -> list[Problem]",
+   "Tries each place that is needed",
+   [
+    "network.connect"
+   ],
+   [],
+   "core/manager/network.py"
   ]
  }
 }

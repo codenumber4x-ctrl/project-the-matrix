@@ -1,6 +1,6 @@
 # Planned tests in detail
 
-224 tests, each with its method, what it is compared with, and its limit. The 68
+245 tests, each with its method, what it is compared with, and its limit. The 68
 for deliverable 1 were approved by the project owner on 27 December 2026. The others are
 proposals. None is written as code yet.
 
@@ -9,6 +9,7 @@ proposals. None is written as code yet.
 
 muscle
 project-and-interfaces
+everyday-work
 geometry-and-mesh
 body-and-contact
 nerves-and-devices
@@ -49,10 +50,10 @@ waits for approval of the whole plan.
 | Deliverable | Tests added |
 |---|---|
 | D1 One muscle | 68 |
-| D2 Elbow lifts a weight | 35 |
+| D2 Elbow lifts a weight | 55 |
 | D3 Skin, touch, and nerves | 28 |
 | D4 Warm, tired arm | 21 |
-| D5 Arm in a room | 54 |
+| D5 Arm in a room | 55 |
 | D6 Whole body, cluster | 18 |
 
 ## Data still to choose

@@ -9,8 +9,8 @@ Separate, so a crash in a file reader does not close the window.
 | Runs | As its own process, `matrix-geometry` |
 | Folder | `core/geometry/` |
 | Written in | C++20 |
-| Modules | 10 |
-| Functions | 47 |
+| Modules | 11 |
+| Functions | 55 |
 
 (worker)=
 ## Worker: `worker`
@@ -33,7 +33,7 @@ Takes one job at a time, within limits of memory and time. Works with or without
 One reader for each kind of file. The original is kept unchanged.
 
 **Files:** `import/import.cpp`, `import/cad.cpp`, `import/surface.cpp`, `import/robot.cpp`, `import/scene.cpp`, `import/results.cpp`  
-**For:** {need}`REQ-IMP-001`, {need}`REQ-IMP-002`, {need}`REQ-IMP-003`, {need}`REQ-IMP-004`
+**For:** {need}`REQ-IMP-001`, {need}`REQ-IMP-002`, {need}`REQ-IMP-003`, {need}`REQ-IMP-004`, {need}`REQ-IMP-005`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
@@ -46,6 +46,8 @@ One reader for each kind of file. The original is kept unchanged.
 | `read_motion(path: Path) -> Motion` | BVH, CSV: recorded movement |  | E-READ |
 | `read_results_file(path: Path) -> RunId` | VTK, HDF5: results made elsewhere | [`writer.store_foreign`](results.md#writer) | E-READ |
 | `report_import(data: ImportData) -> ImportReport` | What was read, changed, and lost |  |  |
+| `refresh_file(item: ItemId) -> RefreshReport` | Reads a changed file again and keeps regions, loads, and materials | [`importers.import_file`](geometry.md#importers), [`importers.match_regions`](geometry.md#importers), [`project.mark_out_of_date`](core.md#project) | E-READ |
+| `match_regions(old: Part, new: Part) -> RefreshReport` | By place, size, and direction. An unsure match is shown, never accepted | [`selection.select_by_rule`](geometry.md#selection) |  |
 
 **Used by:** [file_api](python.md#file-api), [single_file](geometry.md#single-file), [worker](geometry.md#worker)
 
@@ -124,7 +126,7 @@ Uses a mesh made by another program, or makes a new one from it.
 Simple shapes, joints, regions, and spaces for air.
 
 **Files:** `parts/shapes.cpp`, `parts/joints.cpp`, `parts/fluid_space.cpp`  
-**For:** {need}`REQ-REP-003`, {need}`REQ-PHY-003`
+**For:** {need}`REQ-REP-003`, {need}`REQ-PHY-003`, {need}`REQ-EDIT-003`, {need}`REQ-PHY-005`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
@@ -134,6 +136,8 @@ Simple shapes, joints, regions, and spaces for air.
 | `name_region(faces: FaceSet, name: str) -> RegionId` | Loads attach to names, so they survive a new mesh |  |  |
 | `find_attachments(muscle: PartId, bone: PartId) -> list[RegionId]` | Where a muscle meets bone. A person checks it |  |  |
 | `make_fluid_space(solid: list[PartId], box: Box) -> Part` | Air around, or space inside | [`parts.combine`](geometry.md#parts) | E-SHAPE |
+| `make_axes(item: ItemId, how: points\|long_axis\|joint\|numbers) -> Axes` | Local axes that move with the part | [`project.apply_change`](core.md#project) |  |
+| `find_contacts(gap: m, among: Selection) -> list[ContactPair]` | Surfaces close enough to touch. A suggestion, friction is not guessed | [`materials.find_material`](core.md#materials) |  |
 
 **Used by:** [fibres](geometry.md#fibres), [openfoam](adapters.md#openfoam), [repair](geometry.md#repair)
 
@@ -172,7 +176,7 @@ Several linked meshes from one shape.
 | `store_mesh(mesh: Mesh) -> MeshId` | Keeps it in the cache, by fingerprint of shape and options | [`files.fingerprint`](core.md#files), [`writer.write_mesh`](results.md#writer) |  |
 | `map_field(field: Field, target: MeshId) -> Field` | Moves values between two meshes, keeping the total |  |  |
 
-**Used by:** [coupling](engine.md#coupling), [mesh_input](geometry.md#mesh-input), [pffdtd](adapters.md#pffdtd), [single_file](geometry.md#single-file), [study](engine.md#study), [worker](geometry.md#worker), [world](engine.md#world)
+**Used by:** [coupling](engine.md#coupling), [mesh_input](geometry.md#mesh-input), [pffdtd](adapters.md#pffdtd), [selection](geometry.md#selection), [single_file](geometry.md#single-file), [study](engine.md#study), [worker](geometry.md#worker), [world](engine.md#world)
 
 (fibres)=
 ## Muscle fibres: `fibres`
@@ -186,3 +190,20 @@ Fibre directions from one attachment to the other.
 |---|---|---|---|
 | `make_fibres(muscle: MeshId, start: RegionId, end: RegionId) -> FibreField` | Follows a flow-like field between the ends | [`fenicsx.solve`](adapters.md#fenicsx), [`parts.find_attachments`](geometry.md#parts), [`fibres.measure_fibres`](geometry.md#fibres) |  |
 | `measure_fibres(fibres: FibreField) -> FibreFacts` | Length and angle, to compare with published values |  |  |
+
+(selection)=
+## Selection: `selection`
+
+Finds the right faces among thousands.
+
+**Files:** `selection/pick.cpp`, `selection/rules.cpp`  
+**For:** {need}`REQ-EDIT-002`
+
+| Function | Does | Calls | Errors |
+|---|---|---|---|
+| `pick_in_area(area: ScreenArea, kind: PickKind) -> Selection` | Items inside a box or lasso |  |  |
+| `select_by_rule(rules: list[SelectRule], within: ItemId) -> Selection` | Size, direction, material, name, number, or quality | [`meshing.check_quality`](geometry.md#meshing) |  |
+| `select_by_result(run: RunId, name: FieldName, limit: Range) -> Selection` | Elements above or below a value | [`reader.find_values`](results.md#reader) |  |
+| `grow(selection: Selection, how: neighbours\|smooth\|invert\|shrink) -> Selection` | Changes a selection step by step |  |  |
+
+**Used by:** [importers](geometry.md#importers), [project_api](python.md#project-api), [view_tools](desktop.md#view-tools)

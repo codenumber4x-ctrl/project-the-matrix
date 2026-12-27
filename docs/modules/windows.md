@@ -2,7 +2,7 @@
 
 # Windows and their functions
 
-All 121 windows of the [mockup](../interfaces/mockup-map.md), and what runs behind each.
+All 149 windows of the [mockup](../interfaces/mockup-map.md), and what runs behind each.
 
 | Window | Command | Functions |
 |---|---|---|
@@ -21,6 +21,12 @@ All 121 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Unsaved work found | OpenProject | [`app.open_project_window`](desktop.md#app), [`project.open_project`](core.md#project) |
 | History | Undo, Redo, ShowHistory | [`commands.undo`](core.md#commands), [`commands.redo`](core.md#commands), [`history.as_python`](core.md#history), [`history.compare`](core.md#history) |
 | Examples | OpenExample | [`project.create_project`](core.md#project) |
+| Refresh from file | RefreshFile | [`importers.refresh_file`](geometry.md#importers), [`importers.match_regions`](geometry.md#importers) |
+| Find missing files | FindMissingFiles | [`files.find_missing`](core.md#files), [`files.find_again`](core.md#files) |
+| Take from another project | TakeItems | [`project.take_from`](core.md#project) |
+| Project settings | SetProjectSettings | [`project.apply_change`](core.md#project), [`registry.compare_lock`](manager.md#registry), [`trust.trust_project`](core.md#trust) |
+| Comments and labels | AddComment | [`project.add_comment`](core.md#project), [`view3d.show_label`](desktop.md#view3d) |
+| Save picture | SavePicture | [`view3d.save_picture`](desktop.md#view3d), [`plots.export_table`](desktop.md#plots) |
 | Add part | AddShape, CombineShapes, MakeAirSpace | [`parts.make_shape`](geometry.md#parts), [`parts.combine`](geometry.md#parts), [`parts.make_fluid_space`](geometry.md#parts) |
 | Joint | AddJoint | [`parts.add_joint`](geometry.md#parts) |
 | Import environment | ImportEnvironment | [`importers.read_scene`](geometry.md#importers), [`environment.find_gaps`](geometry.md#environment), [`environment.suggest_material`](geometry.md#environment) |
@@ -31,12 +37,17 @@ All 121 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Fibre directions | MakeFibres | [`fibres.make_fibres`](geometry.md#fibres), [`fibres.measure_fibres`](geometry.md#fibres) |
 | Mesh quality | CheckFile, GenerateMesh | [`single_file.check_file`](geometry.md#single-file), [`meshing.make_mesh`](geometry.md#meshing), [`meshing.check_quality`](geometry.md#meshing) |
 | Refinement study | MeshConvergence | [`study.refine_study`](engine.md#study), [`balance.estimate_error`](results.md#balance) |
+| Select by rule | NameRegion | [`selection.select_by_rule`](geometry.md#selection), [`selection.grow`](geometry.md#selection), [`parts.name_region`](geometry.md#parts) |
+| Move and rotate | MoveItem | [`view_tools.show_handles`](desktop.md#view-tools), [`scene.place`](core.md#scene), [`scene.snap`](core.md#scene) |
+| Local axes | AddAxes | [`parts.make_axes`](geometry.md#parts) |
 | Add physics | AddPhysics | [`catalogue.list_features`](adapters.md#catalogue), [`project.apply_change`](core.md#project) |
-| Load or boundary condition | NameRegion, AddCondition | [`parts.name_region`](geometry.md#parts), [`project.apply_change`](core.md#project) |
+| Load or boundary condition | NameRegion, AddCondition | [`selection.select_by_rule`](geometry.md#selection), [`selection.grow`](geometry.md#selection), [`parts.name_region`](geometry.md#parts), [`project.apply_change`](core.md#project) |
 | Contact | AddContact | [`project.apply_change`](core.md#project) |
 | Material editor | EditMaterial | [`validation.check_material`](core.md#validation), [`materials.save_material`](core.md#materials), [`study.test_material`](engine.md#study) |
 | Material library | SetMaterial | [`materials.find_material`](core.md#materials) |
 | Equation editor | WriteEquation | [`equations.parse_equation`](analysis.md#equations), [`equations.check_equation`](analysis.md#equations), [`equations.make_exact_test`](analysis.md#equations) |
+| Parameters | SetParameter | [`parameters.set_parameter`](core.md#parameters), [`parameters.where_used`](core.md#parameters), [`parameters.load_table`](core.md#parameters) |
+| Find contacts | FindContacts | [`parts.find_contacts`](geometry.md#parts), [`project.apply_change`](core.md#project) |
 | Nerve input | AddSensor | [`sensors.place_sensors`](devices.md#sensors), [`touchsim.make_fibres`](adapters.md#touchsim) |
 | Computation and commands | SetRule | [`rule.load_rule`](devices.md#rule) |
 | Nerve output | AddMuscleCommand | [`nerves.motor_pool`](devices.md#nerves), [`actuators.activate`](devices.md#actuators) |
@@ -62,6 +73,9 @@ All 121 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Jobs and clusters | WatchRun, FetchResults | [`jobs.watch`](engine.md#jobs), [`failures.explain`](engine.md#failures), [`slurm.fetch`](engine.md#slurm) |
 | Cluster settings | AddCluster, TestCluster | [`slurm.test_cluster`](engine.md#slurm) |
 | Job details | StopRun, ResumeRun, FetchResults | [`jobs.stop`](engine.md#jobs), [`jobs.resume`](engine.md#jobs), [`slurm.fetch`](engine.md#slurm) |
+| Results to store | ChooseOutputs | [`study.list_outputs`](engine.md#study), [`project.apply_change`](core.md#project) |
+| Live values | FollowValues | [`service.watch_values`](engine.md#service), [`jobs.live_values`](engine.md#jobs) |
+| Notifications | none, it only shows or changes the user's own settings | [`notices.show_notice`](desktop.md#notices), [`notices.open_notice`](desktop.md#notices) |
 | project.yaml | SetValue | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project) |
 | studies/lift.yaml | SetValue, NewStudy | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project), [`study.make_plan`](engine.md#study), [`coupling.group_coupled`](engine.md#coupling) |
 | materials/muscle.yaml | SetValue | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project) |
@@ -94,6 +108,7 @@ All 121 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | A material could not be converted | none, it opens on error E-RENDER | [`problems.show_error`](desktop.md#problems) |
 | Mitsuba cannot start its fast mode | none, it opens on error E-LLVM | [`problems.show_error`](desktop.md#problems) |
 | The tool was not installed | none, it opens on error E-MISSING, none, it opens on error E-INSTALL | [`problems.show_error`](desktop.md#problems) |
+| No connection for the download | none, it opens on error E-NET | [`problems.show_error`](desktop.md#problems) |
 | Add filter | ReadResult | [`reader.read_field`](results.md#reader), [`reader.value_at`](results.md#reader), [`paraview.call`](adapters.md#paraview) |
 | Plot | Plot | [`plots.plot`](desktop.md#plots) |
 | Compare runs | CompareRuns | [`compare.compare_run`](analysis.md#compare), [`compare.compare_runs`](analysis.md#compare) |
@@ -105,12 +120,17 @@ All 121 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Light | SetMaterial | [`materials.find_material`](core.md#materials) |
 | Render animation | RenderAnimation | [`mitsuba.render_film`](adapters.md#mitsuba) |
 | Compare with a photograph | ComparePhotograph | [`compare.compare_picture`](analysis.md#compare) |
+| Find by value | FindValues | [`reader.find_values`](results.md#reader), [`selection.select_by_result`](geometry.md#selection) |
+| Saved views | SaveView | [`view_tools.save_view`](desktop.md#view-tools), [`view_tools.go_to_view`](desktop.md#view-tools), [`view_tools.link_views`](desktop.md#view-tools), [`view_tools.open_window`](desktop.md#view-tools), [`view_tools.take_apart`](desktop.md#view-tools) |
 | Tool functions: Gmsh | CallTool, OpenTool | [`contract.call`](adapters.md#contract), [`contract.open_window`](adapters.md#contract), [`blender.return_scene`](adapters.md#blender) |
 | Tool functions: Mitsuba 3 | CallTool, OpenTool | [`contract.call`](adapters.md#contract), [`contract.open_window`](adapters.md#contract), [`blender.return_scene`](adapters.md#blender) |
-| Tool manager | InstallTool, RemoveTool, LinkTool | [`registry.install`](manager.md#registry), [`registry.remove`](manager.md#registry), [`registry.link_own`](manager.md#registry) |
+| Tool manager | InstallTool, RemoveTool, UpdateTool, LinkTool | [`registry.install`](manager.md#registry), [`registry.remove`](manager.md#registry), [`registry.update`](manager.md#registry), [`registry.link_own`](manager.md#registry) |
 | Installing | InstallTool, RemoveTool | [`registry.install`](manager.md#registry), [`registry.remove`](manager.md#registry) |
-| Plugins | AddPlugin | [`plugins.load_plugin`](manager.md#plugins), [`plugins.make_plugin`](manager.md#plugins) |
-| Appearance | none, it only shows or changes the user's own settings | [`layout.set_theme`](desktop.md#layout), [`settings.write_setting`](core.md#settings) |
+| Plugins | AddPlugin, TurnOffPlugin | [`plugins.load_plugin`](manager.md#plugins), [`plugins.make_plugin`](manager.md#plugins), [`plugins.turn_off`](manager.md#plugins) |
+| Macros | RunMacro | [`macros.record`](desktop.md#macros), [`macros.run_macro`](desktop.md#macros), [`macros.add_button`](desktop.md#macros) |
+| Find a faulty plugin | FindFaultyPlugin | [`app.start_without_plugins`](desktop.md#app), [`plugins.find_faulty`](manager.md#plugins) |
+| Unit converter | ConvertUnit | [`units.parse_quantity`](core.md#units), [`units.convert`](core.md#units) |
+| Appearance | UserSettings, none, it only shows or changes the user's own settings | [`layout.search_settings`](desktop.md#layout), [`settings.changed_settings`](core.md#settings), [`settings.reset_setting`](core.md#settings), [`settings.export_settings`](core.md#settings), [`settings.import_settings`](core.md#settings), [`layout.set_theme`](desktop.md#layout), [`settings.write_setting`](core.md#settings) |
 | Files and saving | SaveProject | [`project.save_project`](core.md#project) |
 | Units | none, it only shows or changes the user's own settings | [`layout.set_theme`](desktop.md#layout), [`settings.write_setting`](core.md#settings) |
 | Computing | none, it only shows or changes the user's own settings | [`settings.write_setting`](core.md#settings) |
@@ -118,7 +138,14 @@ All 121 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Keyboard | none, it only shows or changes the user's own settings | [`layout.bind_key`](desktop.md#layout) |
 | Accessibility | none, it only shows or changes the user's own settings | [`layout.set_theme`](desktop.md#layout), [`settings.write_setting`](core.md#settings) |
 | Privacy and safety | none, it only shows or changes the user's own settings | [`settings.write_setting`](core.md#settings) |
-| Updates | none, it only shows or changes the user's own settings | [`settings.write_setting`](core.md#settings) |
+| Updates | UpdateTool, none, it only shows or changes the user's own settings | [`registry.update`](manager.md#registry), [`settings.write_setting`](core.md#settings) |
+| Mesh and physics | none, it only shows or changes the user's own settings | [`settings.write_setting`](core.md#settings) |
+| Results and reports | none, it only shows or changes the user's own settings | [`settings.write_setting`](core.md#settings) |
+| Sound output | none, it only shows or changes the user's own settings | [`settings.write_setting`](core.md#settings) |
+| Notifications | none, it only shows or changes the user's own settings | [`settings.write_setting`](core.md#settings) |
+| Network | TestNetwork | [`network.test_connection`](manager.md#network) |
+| Other programs | none, it only shows or changes the user's own settings | [`settings.write_setting`](core.md#settings) |
+| Logs | none, it only shows or changes the user's own settings | [`logs.collect`](core.md#logs), [`logs.clean_logs`](core.md#logs) |
 | Guides | none, it only shows or changes the user's own settings | [`forms.explain_setting`](desktop.md#forms) |
 | Reference | none, it only shows or changes the user's own settings | [`forms.explain_setting`](desktop.md#forms) |
 | Quick keys | none, it only shows or changes the user's own settings | [`layout.bind_key`](desktop.md#layout) |
@@ -127,3 +154,4 @@ All 121 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Report a problem | none, it only shows or changes the user's own settings | [`problems.make_problem_report`](desktop.md#problems) |
 | Licences | none, it only shows or changes the user's own settings | [`registry.list_tools`](manager.md#registry) |
 | About | none, it only shows or changes the user's own settings | [`registry.list_tools`](manager.md#registry) |
+| What's new | none, it only shows or changes the user's own settings | [`layout.show_news`](desktop.md#layout) |

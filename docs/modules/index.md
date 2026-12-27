@@ -7,25 +7,25 @@ outputs, what each one calls, and what can go wrong. Names are proposals until t
 
 | Program or library | Runs | Folder | Modules | Functions |
 |---|---|---|---|---|
-| [Desktop application](desktop.md) | matrix | `apps/desktop/` | 10 | 44 |
+| [Desktop application](desktop.md) | matrix | `apps/desktop/` | 13 | 66 |
 | [Command line](cli.md) | matrix COMMAND | `apps/cli/` | 4 | 18 |
-| [Python interface](python.md) | inside python, the command line, Jupyter, and jobs | `python/matrix/` | 7 | 33 |
-| [Core](core.md) | inside the window, Python, geometry worker, and engine | `core/` | 12 | 50 |
-| [Geometry and mesh worker](geometry.md) | matrix-geometry | `core/geometry/` | 10 | 47 |
-| [Engine](engine.md) | matrix-engine | `engine/` | 10 | 51 |
+| [Python interface](python.md) | inside python, the command line, Jupyter, and jobs | `python/matrix/` | 7 | 38 |
+| [Core](core.md) | inside the window, Python, geometry worker, and engine | `core/` | 14 | 71 |
+| [Geometry and mesh worker](geometry.md) | matrix-geometry | `core/geometry/` | 11 | 55 |
+| [Engine](engine.md) | matrix-engine | `engine/` | 11 | 56 |
 | [Adapters](adapters.md) | inside the engine, geometry worker, window, and Python | `adapters/` | 23 | 70 |
 | [Device runtime](devices.md) | matrix-devices | `devices/` | 6 | 24 |
-| [Results](results.md) | inside the engine, window, and Python | `core/results/` | 4 | 20 |
+| [Results](results.md) | inside the engine, window, and Python | `core/results/` | 4 | 21 |
 | [Compare, fit, and report](analysis.md) | matrix-analysis | `engine/analysis/` | 4 | 15 |
-| [Tools, plugins, and starter library](manager.md) | inside the window, command line, Python, and engine | `core/manager/` | 3 | 15 |
-| **Total** | | | **93** | **387** |
+| [Tools, plugins, and starter library](manager.md) | inside the window, command line, Python, and engine | `core/manager/` | 4 | 20 |
+| **Total** | | | **101** | **454** |
 
 | Also | Holds |
 |---|---|
-| [Commands](commands.md) | 74 actions, each from the window, command line, and Python |
-| [Data records](data.md) | 81 records with every field, and where they are kept |
-| [Errors](errors.md) | 34 codes, who raises them, and what to do |
-| [Windows](windows.md) | 121 mockup windows, and the functions behind each |
+| [Commands](commands.md) | 99 actions, each from the window, command line, and Python |
+| [Data records](data.md) | 93 records with every field, and where they are kept |
+| [Errors](errors.md) | 35 codes, who raises them, and what to do |
+| [Windows](windows.md) | 149 mockup windows, and the functions behind each |
 
 The [system map](../architecture/system-map.md) draws the same functions and their calls.
 
@@ -63,6 +63,7 @@ flowchart TD
   desktop --> adapters
   desktop --> core
   desktop --> engine
+  desktop --> geometry
   desktop --> manager
   desktop --> python
   desktop --> results

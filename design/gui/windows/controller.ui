@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3641">
+<layout class="QVBoxLayout" name="layout_4405">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3605">
+<widget class="QLabel" name="label_4369">
 <property name="text"><string>Computation: hold grip steady</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_3633">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_4397">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,10 +79,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_3628">
+<widget class="QWidget" name="widget_4392">
 <property name="minimumSize"><size><width>380</width><height>0</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_3627">
+<layout class="QVBoxLayout" name="layout_4391">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -94,10 +94,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_3615">
+<widget class="QGroupBox" name="groupbox_4379">
 <property name="title"><string>Rule</string>
 </property>
-<layout class="QFormLayout" name="form_3610">
+<layout class="QFormLayout" name="form_4374">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -109,13 +109,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_3611">
+<widget class="QLabel" name="label_4375">
 <property name="text"><string>Kind</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_3606">
+<widget class="QComboBox" name="combobox_4370">
 <property name="toolTip"><string>The simulation waits for your rule, so its timing stays correct.</string>
 </property>
 <property name="uses" stdset="0"><string>Python 3.13, C++20</string>
@@ -145,37 +145,37 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_3612">
+<widget class="QLabel" name="label_4376">
 <property name="text"><string>Runs every</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_3607">
+<widget class="QLineEdit" name="lineedit_4371">
 <property name="text"><string>1 ms</string>
 </property>
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_3613">
+<widget class="QLabel" name="label_4377">
 <property name="text"><string>Its own delay</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_3608">
+<widget class="QLineEdit" name="lineedit_4372">
 <property name="text"><string>5 ms</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_3614">
+<widget class="QLabel" name="label_4378">
 <property name="text"><string>Private</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QCheckBox" name="checkbox_3609">
+<widget class="QCheckBox" name="checkbox_4373">
 <property name="text"><string>Leave out of exports</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -192,10 +192,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_3618">
+<widget class="QGroupBox" name="groupbox_4382">
 <property name="title"><string>Inputs</string>
 </property>
-<layout class="QFormLayout" name="form_3617">
+<layout class="QFormLayout" name="form_4381">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -207,7 +207,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QLabel" name="label_3616">
+<widget class="QLabel" name="label_4380">
 <property name="text"><string>touch: spikes, 412 fibres
 length: spikes, 2 per muscle
 force: spikes, 1 per muscle</string>
@@ -218,10 +218,10 @@ force: spikes, 1 per muscle</string>
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_3621">
+<widget class="QGroupBox" name="groupbox_4385">
 <property name="title"><string>Outputs</string>
 </property>
-<layout class="QFormLayout" name="form_3620">
+<layout class="QFormLayout" name="form_4384">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -233,7 +233,7 @@ force: spikes, 1 per muscle</string>
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QLabel" name="label_3619">
+<widget class="QLabel" name="label_4383">
 <property name="text"><string>drive: 0 to 1, for each motor neuron pool</string>
 </property>
 </widget>
@@ -242,14 +242,14 @@ force: spikes, 1 per muscle</string>
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_3625">
+<widget class="QGroupBox" name="groupbox_4389">
 <property name="title"><string>Test faults</string>
 </property>
 <property name="toolTip"><string>Missing, late, or damaged signals can be added on purpose.</string>
 </property>
 <property name="uses" stdset="0"><string>Device library</string>
 </property>
-<layout class="QFormLayout" name="form_3624">
+<layout class="QFormLayout" name="form_4388">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -261,7 +261,7 @@ force: spikes, 1 per muscle</string>
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_3622">
+<widget class="QCheckBox" name="checkbox_4386">
 <property name="text"><string>Drop 1 % of signals</string>
 </property>
 <property name="checked"><bool>false</bool>
@@ -269,7 +269,7 @@ force: spikes, 1 per muscle</string>
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_3623">
+<widget class="QCheckBox" name="checkbox_4387">
 <property name="text"><string>Add 10 ms delay</string>
 </property>
 <property name="checked"><bool>false</bool>
@@ -279,7 +279,7 @@ force: spikes, 1 per muscle</string>
 </layout>
 </widget>
 </item>
-<item><spacer name="space_3626">
+<item><spacer name="space_4390">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -289,8 +289,8 @@ force: spikes, 1 per muscle</string>
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_3632">
-<layout class="QVBoxLayout" name="layout_3631">
+<widget class="QWidget" name="widget_4396">
+<layout class="QVBoxLayout" name="layout_4395">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -302,7 +302,7 @@ force: spikes, 1 per muscle</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_3629">
+<widget class="QPlainTextEdit" name="plaintextedit_4393">
 <property name="plainText"><string>def grip(t, touch, state):
     """Raise the drive while the grip feels too light."""
     rate = touch.rate(kind="SA1", window="50 ms")
@@ -319,7 +319,7 @@ force: spikes, 1 per muscle</string>
 </widget>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_3630">
+<widget class="QTableWidget" name="tablewidget_4394">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -372,7 +372,7 @@ force: spikes, 1 per muscle</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3638">
+<layout class="QHBoxLayout" name="layout_4402">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -384,7 +384,7 @@ force: spikes, 1 per muscle</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_3634">
+<widget class="QPushButton" name="pushbutton_4398">
 <property name="text"><string>Test</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
@@ -392,19 +392,19 @@ force: spikes, 1 per muscle</string>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3635">
+<widget class="QPushButton" name="pushbutton_4399">
 <property name="text"><string>Open in editor</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_3636">
+<item><spacer name="space_4400">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3637">
+<widget class="QPushButton" name="pushbutton_4401">
 <property name="text"><string>Next: nerve output</string>
 </property>
 <property name="opens" stdset="0"><string>nerve_out</string>
@@ -414,7 +414,7 @@ force: spikes, 1 per muscle</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3640">
+<layout class="QHBoxLayout" name="layout_4404">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -425,7 +425,7 @@ force: spikes, 1 per muscle</string>
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3639">
+<item><spacer name="space_4403">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

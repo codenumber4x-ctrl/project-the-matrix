@@ -115,6 +115,80 @@ open formats that other programs read. The export says what the format cannot ho
 **Check:** open each export in another program, and compare sizes, groups, and values.
 ```
 
+```{req} Everyday editing
+:id: REQ-EDIT-001
+:status: proposed
+:tags: C11
+
+Save, revert, duplicate, delete, suppress, comment on, and tag any item, and take items from
+another project. Each can be undone, as in other engineering programs.
+
+**Check:** copy a study, suppress a muscle in the copy, and undo both.
+```
+
+```{req} Exact selection
+:id: REQ-EDIT-002
+:status: proposed
+:tags: C2, C11
+
+Select parts, faces, edges, points, elements, or nodes, by click, area, or rule. A rule can be
+kept as a named region.
+
+**Check:** select one side of a bone with thousands of faces in three steps.
+```
+
+```{req} Local axes and exact placing
+:id: REQ-EDIT-003
+:status: proposed
+:tags: C2, C3
+
+Place, load, and measure along the axes of a part, not only of the world.
+
+**Check:** a load along the forearm stays along it while the elbow turns.
+```
+
+```{req} Values with names
+:id: REQ-EDIT-004
+:status: proposed
+:tags: C7, C11
+
+Give a value a name or a formula, and use it in any field, sweep, or fit. Units are checked.
+
+**Check:** change one parameter, and see every place that uses it change.
+```
+
+```{req} Repeated work without code
+:id: REQ-EDIT-005
+:status: proposed
+:tags: C11
+
+Record actions as a macro, and start it from a key or button.
+
+**Check:** record a mesh check on one part and run it on another.
+```
+
+```{req} Settings are easy to find and undo
+:id: REQ-START-006
+:status: proposed
+:tags: C11
+
+Search all settings, show only changed ones, reset one, and move them to another computer. Keep
+user and project settings apart.
+
+**Check:** find, change, and reset a setting without knowing its page.
+```
+
+```{req} Long work and faults can be followed
+:id: REQ-START-007
+:status: proposed
+:tags: C11, C12, C13
+
+Tell the user when a run ends or fails. Keep logs, start without plugins, and work behind a
+company proxy.
+
+**Check:** find a faulty plugin among ten without reading code.
+```
+
 ## 2. Import the robot
 
 **The user:** Loads a robot with many parts: CAD, scans, meshes, or an existing robot description.
@@ -160,6 +234,17 @@ Load a complete room or street from common scene formats, with its objects, ligh
 cameras, and list what is still missing for each kind of physics.
 
 **Check:** load the same room from three formats.
+```
+
+```{req} Changed files can be refreshed
+:id: REQ-IMP-005
+:status: proposed
+:tags: C2
+
+Read a changed file again and keep regions, loads, and materials that still fit. Find files that
+were moved.
+
+**Check:** lengthen a bone in CAD, refresh, and run the study without setting it up again.
 ```
 
 ## 3. Repair
@@ -290,6 +375,17 @@ tool can be used from the GUI, command line, and Python.
 
 **Check:** compare the platform's list with each tool's own, and call the same function in
 all three ways.
+```
+
+```{req} Contacts are suggested
+:id: REQ-PHY-005
+:status: proposed
+:tags: C3
+
+Find surfaces close enough to touch, and suggest how they meet. The user decides, and friction is
+never guessed.
+
+**Check:** all touching pairs of the arm are listed, and no others.
 ```
 
 ## 6. Add sensors and actuators
@@ -440,6 +536,17 @@ Say what failed, where, and what to try. Never change the physics without tellin
 **Check:** force each known failure and read the message.
 ```
 
+```{req} Results are chosen and followed
+:id: REQ-RUN-006
+:status: proposed
+:tags: C10, C12
+
+Choose which values to store, where, and how often. Follow chosen values while a run goes on, and
+stop at a limit.
+
+**Check:** a run with fewer stored values gives the same answer in a smaller file.
+```
+
 ## 9. View, hear, and render
 
 **The user:** Explores fields, plots, and signals, listens to what the robot hears, and renders realistic images.
@@ -530,6 +637,27 @@ Let the user's rule use sight, hearing, touch, and muscle senses while the simul
 Use full detail near the robot and less far away, and show which is used where.
 
 **Check:** full and mixed detail agree within a stated limit.
+```
+
+```{req} The view is easy to control
+:id: REQ-VIEW-006
+:status: proposed
+:tags: C10, C11
+
+Show, hide, and see through parts, fit the view, save views, and link several. None of this
+changes the model.
+
+**Check:** save a view on one run and open it on another.
+```
+
+```{req} Results are found and labelled
+:id: REQ-VIEW-007
+:status: proposed
+:tags: C10
+
+Find places by their value, plot them over time, label them, and save the view as a picture.
+
+**Check:** find the ten largest stresses and plot them.
 ```
 
 ## 10. Compare and fit

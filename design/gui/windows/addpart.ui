@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3193">
+<layout class="QVBoxLayout" name="layout_3954">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3164">
+<widget class="QLabel" name="label_3925">
 <property name="text"><string>Add part</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_3187">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_3948">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,10 +79,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_3167">
+<widget class="QWidget" name="widget_3928">
 <property name="minimumSize"><size><width>260</width><height>0</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_3166">
+<layout class="QVBoxLayout" name="layout_3927">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -94,7 +94,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QListWidget" name="listwidget_3165">
+<widget class="QListWidget" name="listwidget_3926">
 <item>
 <property name="text"><string>Block</string>
 </property>
@@ -141,8 +141,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_3186">
-<layout class="QVBoxLayout" name="layout_3185">
+<widget class="QWidget" name="widget_3947">
+<layout class="QVBoxLayout" name="layout_3946">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -154,10 +154,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_3183">
+<widget class="QGroupBox" name="groupbox_3944">
 <property name="title"><string>Muscle between two points</string>
 </property>
-<layout class="QFormLayout" name="form_3175">
+<layout class="QFormLayout" name="form_3936">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -169,25 +169,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_3176">
+<widget class="QLabel" name="label_3937">
 <property name="text"><string>Name</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_3168">
+<widget class="QLineEdit" name="lineedit_3929">
 <property name="text"><string>biceps_short</string>
 </property>
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_3177">
+<widget class="QLabel" name="label_3938">
 <property name="text"><string>Starts at</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_3169">
+<widget class="QComboBox" name="combobox_3930">
 <item>
 <property name="text"><string>Shoulder blade, point 2</string>
 </property>
@@ -195,13 +195,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_3178">
+<widget class="QLabel" name="label_3939">
 <property name="text"><string>Ends at</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QComboBox" name="combobox_3170">
+<widget class="QComboBox" name="combobox_3931">
 <item>
 <property name="text"><string>Radius, point 1</string>
 </property>
@@ -209,13 +209,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_3179">
+<widget class="QLabel" name="label_3940">
 <property name="text"><string>Shape</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QComboBox" name="combobox_3171">
+<widget class="QComboBox" name="combobox_3932">
 <item>
 <property name="text"><string>Spindle</string>
 </property>
@@ -231,37 +231,37 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="4" column="0">
-<widget class="QLabel" name="label_3180">
+<widget class="QLabel" name="label_3941">
 <property name="text"><string>Widest</string>
 </property>
 </widget>
 </item>
 <item row="4" column="1">
-<widget class="QLineEdit" name="lineedit_3172">
+<widget class="QLineEdit" name="lineedit_3933">
 <property name="text"><string>38 mm</string>
 </property>
 </widget>
 </item>
 <item row="5" column="0">
-<widget class="QLabel" name="label_3181">
+<widget class="QLabel" name="label_3942">
 <property name="text"><string>Volume</string>
 </property>
 </widget>
 </item>
 <item row="5" column="1">
-<widget class="QLineEdit" name="lineedit_3173">
+<widget class="QLineEdit" name="lineedit_3934">
 <property name="text"><string>61 cm³</string>
 </property>
 </widget>
 </item>
 <item row="6" column="0">
-<widget class="QLabel" name="label_3182">
+<widget class="QLabel" name="label_3943">
 <property name="text"><string>Material</string>
 </property>
 </widget>
 </item>
 <item row="6" column="1">
-<widget class="QComboBox" name="combobox_3174">
+<widget class="QComboBox" name="combobox_3935">
 <item>
 <property name="text"><string>Human muscle, active</string>
 </property>
@@ -271,7 +271,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_3184">
+<item><spacer name="space_3945">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -283,7 +283,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3190">
+<layout class="QHBoxLayout" name="layout_3951">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -295,14 +295,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_3188">
+<widget class="QPushButton" name="pushbutton_3949">
 <property name="text"><string>Add</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
 </property>
 </widget>
 </item>
-<item><spacer name="space_3189">
+<item><spacer name="space_3950">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -311,7 +311,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3192">
+<layout class="QHBoxLayout" name="layout_3953">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -322,7 +322,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3191">
+<item><spacer name="space_3952">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

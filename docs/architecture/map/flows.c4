@@ -171,4 +171,16 @@ views '7. Flows' {
     matrix.geometry.exporters -> files_in 'shape, environment, mesh, result, or case'
     matrix.desktop -> user 'report: what the format could not hold'
   }
+  dynamic view flow14 {
+    title 'Flow 14. Refreshing a changed CAD file'
+    user -> matrix.desktop 'File > Refresh from file'
+    matrix.desktop -> matrix.core.commands 'execute()'
+    matrix.core.commands -> matrix.geometry.importers 'refresh_file()'
+    matrix.geometry.importers -> files_in 'read the new version, keep the old one'
+    matrix.geometry.importers -> matrix.geometry.selection 'match_regions(): same place, size, direction?' {
+      notes 'An unsure match is shown to the user and never accepted by itself.'
+    }
+    matrix.geometry.importers -> matrix.core.project 'apply, mark_out_of_date()'
+    matrix.desktop -> user 'report: kept, unsure, lost'
+  }
 }

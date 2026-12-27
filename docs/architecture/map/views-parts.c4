@@ -62,13 +62,13 @@ views '4. Functions and what they call' {
     title 'Desktop application: Start and session'
     description 'Starts the program, connects to the engine, and brings back unsaved work.'
     include *
-    include matrix.core.commands, matrix.core.commands.execute, matrix.core.project, matrix.core.project.list_autosaves, matrix.core.project.open_project, matrix.core.project.recent_projects, matrix.core.project.save_project, matrix.core.trust, matrix.core.trust.is_trusted, matrix.engine.service, matrix.engine.service.serve, matrix.manager.registry, matrix.manager.registry.compare_lock, matrix.manager.registry.list_tools
+    include matrix.core.commands, matrix.core.commands.execute, matrix.core.project, matrix.core.project.list_autosaves, matrix.core.project.open_project, matrix.core.project.recent_projects, matrix.core.project.save_project, matrix.core.trust, matrix.core.trust.is_trusted, matrix.desktop.view_tools, matrix.desktop.view_tools.open_window, matrix.engine.service, matrix.engine.service.serve, matrix.manager.plugins, matrix.manager.plugins.turn_off, matrix.manager.registry, matrix.manager.registry.compare_lock, matrix.manager.registry.list_tools
   }
   view fn_pages of matrix.desktop.pages {
     title 'Desktop application: Pages'
     description 'Eight pages, one for each kind of work: Build, Mesh, Physics, Devices, Study, Results, World, Render.'
     include *
-    include matrix.core.commands, matrix.core.commands.execute, matrix.core.project, matrix.core.project.list_items, matrix.core.project.problems, matrix.desktop.forms, matrix.desktop.forms.build_form, matrix.desktop.layout, matrix.desktop.layout.restore_layout, matrix.desktop.problems, matrix.desktop.problems.show_problems, matrix.desktop.view3d, matrix.desktop.view3d.highlight, matrix.manager.registry, matrix.manager.registry.list_tools
+    include matrix.core.commands, matrix.core.commands.execute, matrix.core.project, matrix.core.project.list_items, matrix.core.project.problems, matrix.desktop.forms, matrix.desktop.forms.build_form, matrix.desktop.layout, matrix.desktop.layout.restore_layout, matrix.desktop.notices, matrix.desktop.notices.open_notice, matrix.desktop.problems, matrix.desktop.problems.show_problems, matrix.desktop.view3d, matrix.desktop.view3d.highlight, matrix.manager.registry, matrix.manager.registry.list_tools
   }
   view fn_forms of matrix.desktop.forms {
     title 'Desktop application: Settings forms'
@@ -80,7 +80,7 @@ views '4. Functions and what they call' {
     title 'Desktop application: 3D view'
     description 'Quick view of shapes, meshes, and results. Never used as an eye picture.'
     include *
-    include matrix.adapters.paraview, matrix.adapters.paraview.call, matrix.adapters.paraview.load_result, matrix.core.project, matrix.core.project.find_item, matrix.core.scene, matrix.core.scene.read_display_shapes, matrix.desktop.pages, matrix.desktop.pages.select_item, matrix.desktop.plots, matrix.desktop.plots.set_time, matrix.engine.ssh, matrix.engine.ssh.open_tunnel, matrix.results.origin, matrix.results.origin.stamp, matrix.results.reader, matrix.results.reader.follow_surface, matrix.results.reader.open_run
+    include matrix.adapters.paraview, matrix.adapters.paraview.call, matrix.adapters.paraview.load_result, matrix.core.project, matrix.core.project.find_item, matrix.core.scene, matrix.core.scene.read_display_shapes, matrix.desktop.pages, matrix.desktop.pages.select_item, matrix.desktop.plots, matrix.desktop.plots.set_time, matrix.desktop.view_tools, matrix.desktop.view_tools.go_to_view, matrix.desktop.view_tools.select_area, matrix.desktop.view_tools.set_visibility, matrix.engine.ssh, matrix.engine.ssh.open_tunnel, matrix.results.origin, matrix.results.origin.stamp, matrix.results.reader, matrix.results.reader.follow_surface, matrix.results.reader.open_run, matrix.results.reader.value_at
   }
   view fn_world_page of matrix.desktop.world_page {
     title 'Desktop application: World controls'
@@ -98,7 +98,7 @@ views '4. Functions and what they call' {
     title 'Desktop application: Python console and recorder'
     description 'Shows each action as a Python line and runs scripts.'
     include *
-    include matrix.core.history, matrix.core.history.as_python, matrix.core.trust, matrix.core.trust.is_trusted, matrix.python.project_api, matrix.python.project_api.open
+    include matrix.core.history, matrix.core.history.as_python, matrix.core.trust, matrix.core.trust.is_trusted, matrix.desktop.macros, matrix.desktop.macros.run_macro, matrix.python.project_api, matrix.python.project_api.open
   }
   view fn_tool_window of matrix.desktop.tool_window {
     title 'Desktop application: Tool windows'
@@ -110,13 +110,31 @@ views '4. Functions and what they call' {
     title 'Desktop application: Problems and errors'
     description 'Says what happened, where, the likely cause, and what to do.'
     include *
-    include matrix.core.privacy, matrix.core.privacy.remove_private, matrix.desktop.pages, matrix.desktop.pages.select_item, matrix.engine.failures, matrix.engine.failures.suggest
+    include matrix.core.logs, matrix.core.logs.collect, matrix.core.privacy, matrix.core.privacy.remove_private, matrix.desktop.pages, matrix.desktop.pages.select_item, matrix.engine.failures, matrix.engine.failures.suggest
   }
   view fn_layout of matrix.desktop.layout {
     title 'Desktop application: Layout and settings'
     description 'Panels, theme, text size, keys, and language.'
     include *
-    include matrix.core.settings, matrix.core.settings.read_setting, matrix.core.settings.write_setting, matrix.desktop.pages, matrix.desktop.pages.open_page
+    include matrix.adapters.catalogue, matrix.adapters.catalogue.list_features, matrix.core.settings, matrix.core.settings.changed_settings, matrix.core.settings.read_setting, matrix.core.settings.write_setting, matrix.desktop.macros, matrix.desktop.macros.add_button, matrix.desktop.pages, matrix.desktop.pages.open_page
+  }
+  view fn_view_tools of matrix.desktop.view_tools {
+    title 'Desktop application: Selecting and looking'
+    description 'What a click selects, what is shown, and from where. Nothing here changes the project.'
+    include *
+    include matrix.core.commands, matrix.core.commands.execute, matrix.core.project, matrix.core.project.find_item, matrix.core.scene, matrix.core.scene.snap, matrix.desktop.app, matrix.desktop.app.main, matrix.desktop.view3d, matrix.desktop.view3d.draw_scene, matrix.desktop.view3d.highlight, matrix.geometry.selection, matrix.geometry.selection.pick_in_area
+  }
+  view fn_macros of matrix.desktop.macros {
+    title 'Desktop application: Macros'
+    description 'Repeats work without writing code. A macro is an ordinary Python script in the project or user folder.'
+    include *
+    include matrix.core.files, matrix.core.files.write_safely, matrix.core.history, matrix.core.history.as_python, matrix.core.settings, matrix.core.settings.write_setting, matrix.desktop.console, matrix.desktop.console.run_script, matrix.desktop.layout, matrix.desktop.layout.bind_key
+  }
+  view fn_notices of matrix.desktop.notices {
+    title 'Desktop application: Notifications'
+    description 'Keeps messages until they are read. Nothing covers the work.'
+    include *
+    include matrix.core.settings, matrix.core.settings.read_setting, matrix.desktop.pages, matrix.desktop.pages.open_page
   }
   view fn_cli_main of matrix.cli.cli_main {
     title 'Command line: Entry and output'
@@ -146,7 +164,7 @@ views '4. Functions and what they call' {
     title 'Python interface: Project objects'
     description 'The project as Python objects with units.'
     include *
-    include matrix.cli.script_cmd, matrix.cli.script_cmd.do_python, matrix.cli.verbs, matrix.cli.verbs.do_command, matrix.cli.verbs.do_export, matrix.cli.verbs.do_import, matrix.cli.verbs.do_mesh, matrix.core.commands, matrix.core.commands.execute, matrix.core.commands.undo, matrix.core.project, matrix.core.project.find_item, matrix.core.project.open_project, matrix.desktop.console, matrix.desktop.console.run_script
+    include matrix.cli.script_cmd, matrix.cli.script_cmd.do_python, matrix.cli.verbs, matrix.cli.verbs.do_command, matrix.cli.verbs.do_export, matrix.cli.verbs.do_import, matrix.cli.verbs.do_mesh, matrix.core.commands, matrix.core.commands.execute, matrix.core.commands.undo, matrix.core.parameters, matrix.core.parameters.set_parameter, matrix.core.project, matrix.core.project.find_item, matrix.core.project.open_project, matrix.core.project.save_project, matrix.desktop.console, matrix.desktop.console.run_script, matrix.geometry.selection, matrix.geometry.selection.select_by_rule
   }
   view fn_file_api of matrix.python.file_api {
     title 'Python interface: Single files'
@@ -158,7 +176,7 @@ views '4. Functions and what they call' {
     title 'Python interface: Study objects'
     description 'Checks, runs, and follows studies.'
     include *
-    include matrix.cli.verbs, matrix.cli.verbs.do_command, matrix.cli.verbs.do_logs, matrix.cli.verbs.do_run, matrix.engine.service, matrix.engine.service.check_study, matrix.engine.service.resume_run, matrix.engine.service.start_run, matrix.engine.service.stop_run, matrix.engine.service.watch_run
+    include matrix.cli.verbs, matrix.cli.verbs.do_command, matrix.cli.verbs.do_logs, matrix.cli.verbs.do_run, matrix.engine.service, matrix.engine.service.check_study, matrix.engine.service.resume_run, matrix.engine.service.start_run, matrix.engine.service.stop_run, matrix.engine.service.watch_run, matrix.engine.service.watch_values
   }
   view fn_world_api of matrix.python.world_api {
     title 'Python interface: World objects'
@@ -170,7 +188,7 @@ views '4. Functions and what they call' {
     title 'Python interface: Result objects'
     description 'Values as arrays with units, pictures, and tables.'
     include *
-    include matrix.analysis.compare, matrix.analysis.compare.compare_run, matrix.cli.verbs, matrix.cli.verbs.do_render, matrix.engine.service, matrix.engine.service.start_run, matrix.results.reader, matrix.results.reader.read_field, matrix.results.reader.read_signal
+    include matrix.analysis.compare, matrix.analysis.compare.compare_run, matrix.cli.verbs, matrix.cli.verbs.do_render, matrix.engine.service, matrix.engine.service.start_run, matrix.results.reader, matrix.results.reader.find_values, matrix.results.reader.read_field, matrix.results.reader.read_signal
   }
   view fn_tools_api of matrix.python.tools_api {
     title 'Python interface: Tool objects'
@@ -188,73 +206,85 @@ views '4. Functions and what they call' {
     title 'Core: Command layer'
     description 'Every change is a command with a name, inputs, and an undo.'
     include *
-    include matrix.core.geometry_link, matrix.core.geometry_link.send, matrix.core.history, matrix.core.history.record, matrix.core.project, matrix.core.project.apply_change, matrix.core.validation, matrix.core.validation.check_command, matrix.desktop.app, matrix.desktop.app.open_project_window, matrix.desktop.forms, matrix.desktop.forms.apply_form, matrix.desktop.pages, matrix.desktop.pages.run_action, matrix.desktop.tool_window, matrix.desktop.tool_window.call_from_form, matrix.python.project_api, matrix.python.project_api.do, matrix.python.project_api.export_file, matrix.python.project_api.import_file, matrix.python.project_api.undo
+    include matrix.core.geometry_link, matrix.core.geometry_link.send, matrix.core.history, matrix.core.history.record, matrix.core.history.repeat, matrix.core.logs, matrix.core.logs.write_log, matrix.core.project, matrix.core.project.apply_change, matrix.core.validation, matrix.core.validation.check_command, matrix.desktop.app, matrix.desktop.app.open_project_window, matrix.desktop.forms, matrix.desktop.forms.apply_form, matrix.desktop.pages, matrix.desktop.pages.run_action, matrix.desktop.tool_window, matrix.desktop.tool_window.call_from_form, matrix.desktop.view_tools, matrix.desktop.view_tools.save_view, matrix.desktop.view_tools.show_handles, matrix.python.project_api, matrix.python.project_api.do, matrix.python.project_api.export_file, matrix.python.project_api.import_file, matrix.python.project_api.undo
   }
   view fn_history of matrix.core.history {
     title 'Core: History'
     description 'What was done, when, and from where.'
     include *
-    include matrix.analysis.compare, matrix.analysis.compare.compare_runs, matrix.cli.script_cmd, matrix.cli.script_cmd.do_history, matrix.core.commands, matrix.core.commands.execute, matrix.desktop.console, matrix.desktop.console.show_as_python
+    include matrix.analysis.compare, matrix.analysis.compare.compare_runs, matrix.cli.script_cmd, matrix.cli.script_cmd.do_history, matrix.core.commands, matrix.core.commands.execute, matrix.core.commands.undo, matrix.desktop.console, matrix.desktop.console.show_as_python, matrix.desktop.macros, matrix.desktop.macros.record
   }
   view fn_project of matrix.core.project {
     title 'Core: Project model'
     description 'Parts, regions, joints, materials, conditions, devices, and studies.'
     include *
-    include matrix.analysis.report, matrix.core.commands, matrix.core.files, matrix.core.files.lock_project, matrix.core.files.read_settings, matrix.core.files.write_safely, matrix.core.scene, matrix.core.scene.save_edits, matrix.core.settings, matrix.core.settings.read_setting, matrix.core.validation, matrix.core.validation.check_ids, matrix.core.validation.validate_study, matrix.desktop.app, matrix.desktop.pages, matrix.desktop.view3d, matrix.devices.sensors, matrix.engine.world, matrix.geometry.environment, matrix.python.project_api
+    include matrix.analysis.report, matrix.core.commands, matrix.core.files, matrix.core.files.find_missing, matrix.core.files.lock_project, matrix.core.files.read_settings, matrix.core.files.write_safely, matrix.core.parameters, matrix.core.scene, matrix.core.scene.save_edits, matrix.core.settings, matrix.core.settings.read_setting, matrix.core.trust, matrix.core.trust.is_trusted, matrix.core.validation, matrix.core.validation.check_ids, matrix.core.validation.validate_study, matrix.desktop.app, matrix.desktop.pages, matrix.desktop.view3d, matrix.desktop.view_tools, matrix.devices.sensors, matrix.engine.world, matrix.geometry.environment, matrix.geometry.importers, matrix.geometry.parts, matrix.python.project_api
   }
   view fn_scene of matrix.core.scene {
     title 'Core: Scene'
     description 'The robot and its surroundings in one OpenUSD scene made of layers.'
     include *
-    include matrix.adapters.mitsuba, matrix.adapters.mitsuba.convert_scene, matrix.adapters.pffdtd, matrix.adapters.pffdtd.write_room, matrix.adapters.pyroom, matrix.adapters.pyroom.trace, matrix.core.files, matrix.core.files.write_safely, matrix.core.materials, matrix.core.materials.find_material, matrix.core.project, matrix.core.project.save_project, matrix.core.validation, matrix.core.validation.validate_study, matrix.desktop.view3d, matrix.desktop.view3d.draw_scene, matrix.engine.world, matrix.engine.world.step_world, matrix.geometry.exporters, matrix.geometry.exporters.export_scene, matrix.geometry.importers, matrix.geometry.importers.read_scene, matrix.manager.starter, matrix.manager.starter.place_item, matrix.results.reader, matrix.results.reader.write_results_layer
+    include matrix.adapters.mitsuba, matrix.adapters.mitsuba.convert_scene, matrix.adapters.pffdtd, matrix.adapters.pffdtd.write_room, matrix.adapters.pyroom, matrix.adapters.pyroom.trace, matrix.core.files, matrix.core.files.write_safely, matrix.core.materials, matrix.core.materials.find_material, matrix.core.project, matrix.core.project.save_project, matrix.core.validation, matrix.core.validation.validate_study, matrix.desktop.view3d, matrix.desktop.view3d.draw_scene, matrix.desktop.view_tools, matrix.desktop.view_tools.show_handles, matrix.engine.world, matrix.engine.world.step_world, matrix.geometry.exporters, matrix.geometry.exporters.export_scene, matrix.geometry.importers, matrix.geometry.importers.read_scene, matrix.manager.starter, matrix.manager.starter.place_item, matrix.results.reader, matrix.results.reader.write_results_layer
   }
   view fn_materials of matrix.core.materials {
     title 'Core: Materials'
     description 'Values with units, sources, and valid ranges, for every kind of physics.'
     include *
-    include matrix.adapters.febio, matrix.adapters.febio.write_feb, matrix.adapters.openfoam, matrix.adapters.openfoam.write_case_folder, matrix.core.files, matrix.core.files.write_safely, matrix.core.scene, matrix.core.scene.surfaces_and_materials, matrix.core.validation, matrix.core.validation.check_material, matrix.core.validation.validate_study, matrix.engine.study, matrix.engine.study.test_material, matrix.geometry.environment, matrix.geometry.environment.find_gaps, matrix.geometry.environment.suggest_material, matrix.manager.starter, matrix.manager.starter.place_item
+    include matrix.adapters.febio, matrix.adapters.febio.write_feb, matrix.adapters.openfoam, matrix.adapters.openfoam.write_case_folder, matrix.core.files, matrix.core.files.write_safely, matrix.core.scene, matrix.core.scene.surfaces_and_materials, matrix.core.validation, matrix.core.validation.check_material, matrix.core.validation.validate_study, matrix.engine.study, matrix.engine.study.test_material, matrix.geometry.environment, matrix.geometry.environment.find_gaps, matrix.geometry.environment.suggest_material, matrix.geometry.parts, matrix.geometry.parts.find_contacts, matrix.manager.starter, matrix.manager.starter.place_item
   }
   view fn_units of matrix.core.units {
     title 'Core: Units'
     description 'SI inside, any unit outside.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.write_input, matrix.analysis.compare, matrix.analysis.compare.load_dataset, matrix.analysis.equations, matrix.analysis.equations.check_equation, matrix.core.validation, matrix.core.validation.check_command, matrix.desktop.forms, matrix.desktop.forms.read_field, matrix.devices.circuits, matrix.devices.circuits.build_equations
+    include matrix.adapters.contract, matrix.adapters.contract.write_input, matrix.analysis.compare, matrix.analysis.compare.load_dataset, matrix.analysis.equations, matrix.analysis.equations.check_equation, matrix.core.parameters, matrix.core.parameters.evaluate, matrix.core.validation, matrix.core.validation.check_command, matrix.desktop.forms, matrix.desktop.forms.read_field, matrix.devices.circuits, matrix.devices.circuits.build_equations
   }
   view fn_validation of matrix.core.validation {
     title 'Core: Checks on the model'
     description 'Finds missing or impossible values before anything runs.'
     include *
-    include matrix.core.commands, matrix.core.commands.execute, matrix.core.files, matrix.core.files.read_settings, matrix.core.materials, matrix.core.materials.missing_for, matrix.core.materials.save_material, matrix.core.project, matrix.core.project.open_project, matrix.core.project.problems, matrix.core.scene, matrix.core.scene.surfaces_and_materials, matrix.core.units, matrix.core.units.convert, matrix.engine.preflight, matrix.engine.preflight.check_all
+    include matrix.core.commands, matrix.core.commands.execute, matrix.core.files, matrix.core.files.read_settings, matrix.core.materials, matrix.core.materials.missing_for, matrix.core.materials.save_material, matrix.core.parameters, matrix.core.parameters.evaluate, matrix.core.project, matrix.core.project.open_project, matrix.core.project.problems, matrix.core.project.take_from, matrix.core.scene, matrix.core.scene.surfaces_and_materials, matrix.core.units, matrix.core.units.convert, matrix.engine.preflight, matrix.engine.preflight.check_all
   }
   view fn_files of matrix.core.files {
     title 'Core: Files and settings'
     description 'Reads and writes safely.'
     include *
-    include matrix.analysis.report, matrix.core.materials, matrix.core.project, matrix.core.scene, matrix.core.settings, matrix.core.validation, matrix.core.validation.make_schema, matrix.engine.ssh, matrix.engine.study, matrix.geometry.importers, matrix.geometry.meshing, matrix.manager.registry, matrix.results.origin, matrix.results.writer
+    include matrix.analysis.report, matrix.core.materials, matrix.core.project, matrix.core.scene, matrix.core.settings, matrix.core.validation, matrix.core.validation.make_schema, matrix.desktop.macros, matrix.engine.ssh, matrix.engine.study, matrix.geometry.importers, matrix.geometry.meshing, matrix.manager.registry, matrix.results.origin, matrix.results.writer
   }
   view fn_settings of matrix.core.settings {
     title 'Core: User settings'
     description 'Which value wins: defaults, cluster, user, project, study, command line.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.set_option, matrix.core.files, matrix.core.files.read_settings, matrix.core.files.write_safely, matrix.core.project, matrix.core.project.recent_projects, matrix.core.trust, matrix.core.trust.is_trusted, matrix.core.trust.trust_project, matrix.desktop.layout, matrix.desktop.layout.bind_key, matrix.desktop.layout.restore_layout, matrix.desktop.layout.set_theme, matrix.results.origin, matrix.results.origin.record_origin
+    include matrix.adapters.contract, matrix.core.files, matrix.core.files.read_settings, matrix.core.files.write_safely, matrix.core.logs, matrix.core.project, matrix.core.trust, matrix.desktop.layout, matrix.desktop.macros, matrix.desktop.notices, matrix.engine.notify, matrix.manager.network, matrix.manager.plugins, matrix.results.origin
   }
   view fn_trust of matrix.core.trust {
     title 'Core: Trust and privacy'
     description 'Unknown code never runs unasked.'
     include *
-    include matrix.cli.script_cmd, matrix.cli.script_cmd.do_python, matrix.core.settings, matrix.core.settings.read_setting, matrix.core.settings.write_setting, matrix.desktop.app, matrix.desktop.app.open_project_window, matrix.desktop.console, matrix.desktop.console.run_script, matrix.devices.rule, matrix.devices.rule.load_rule, matrix.manager.plugins, matrix.manager.plugins.load_plugin
+    include matrix.cli.script_cmd, matrix.cli.script_cmd.do_python, matrix.core.project, matrix.core.project.take_from, matrix.core.settings, matrix.core.settings.read_setting, matrix.core.settings.write_setting, matrix.desktop.app, matrix.desktop.app.open_project_window, matrix.desktop.console, matrix.desktop.console.run_script, matrix.devices.rule, matrix.devices.rule.load_rule, matrix.manager.plugins, matrix.manager.plugins.load_plugin
   }
   view fn_privacy of matrix.core.privacy {
     title 'Core: Private items'
     description 'Keeps marked items inside.'
     include *
-    include matrix.analysis.report, matrix.analysis.report.make_package, matrix.desktop.problems, matrix.desktop.problems.make_problem_report, matrix.geometry.exporters, matrix.geometry.exporters.export_file
+    include matrix.analysis.report, matrix.analysis.report.make_package, matrix.desktop.problems, matrix.desktop.problems.make_problem_report, matrix.engine.notify, matrix.engine.notify.send_email, matrix.geometry.exporters, matrix.geometry.exporters.export_file
   }
   view fn_geometry_link of matrix.core.geometry_link {
     title 'Core: Link to the geometry worker'
     description 'Sends shape work to its own process, and survives its crash.'
     include *
     include matrix.core.commands, matrix.core.commands.execute, matrix.geometry.worker, matrix.geometry.worker.serve_jobs, matrix.python.file_api, matrix.python.file_api.convert, matrix.python.file_api.mesh, matrix.python.file_api.repair
+  }
+  view fn_parameters of matrix.core.parameters {
+    title 'Core: Parameters'
+    description 'Named values with formulas. Fields, sweeps, and fits all use the same ones.'
+    include *
+    include matrix.core.project, matrix.core.project.mark_out_of_date, matrix.core.units, matrix.core.units.dimension_of, matrix.core.units.parse_quantity, matrix.core.validation, matrix.core.validation.check_command, matrix.python.project_api, matrix.python.project_api.parameters
+  }
+  view fn_logs of matrix.core.logs {
+    title 'Core: Logs'
+    description 'What the program did, for finding faults. Private values and names are never written.'
+    include *
+    include matrix.core.commands, matrix.core.commands.execute, matrix.core.settings, matrix.core.settings.read_setting, matrix.desktop.problems, matrix.desktop.problems.make_problem_report
   }
   view fn_worker of matrix.geometry.worker {
     title 'Geometry and mesh worker: Worker'
@@ -266,7 +296,7 @@ views '4. Functions and what they call' {
     title 'Geometry and mesh worker: Importers'
     description 'One reader for each kind of file. The original is kept unchanged.'
     include *
-    include matrix.adapters.blender, matrix.adapters.blender.convert, matrix.core.files, matrix.core.files.fingerprint, matrix.core.scene, matrix.core.scene.add_layer, matrix.geometry.environment, matrix.geometry.environment.find_gaps, matrix.geometry.mesh_input, matrix.geometry.mesh_input.read_mesh, matrix.geometry.single_file, matrix.geometry.single_file.check_file, matrix.geometry.single_file.convert_file, matrix.geometry.single_file.mesh_file, matrix.geometry.single_file.repair_file, matrix.geometry.worker, matrix.geometry.worker.report_progress, matrix.geometry.worker.serve_jobs, matrix.python.file_api, matrix.python.file_api.show, matrix.results.writer, matrix.results.writer.store_foreign
+    include matrix.adapters.blender, matrix.adapters.blender.convert, matrix.core.files, matrix.core.files.fingerprint, matrix.core.project, matrix.core.project.mark_out_of_date, matrix.core.scene, matrix.core.scene.add_layer, matrix.geometry.environment, matrix.geometry.environment.find_gaps, matrix.geometry.mesh_input, matrix.geometry.mesh_input.read_mesh, matrix.geometry.selection, matrix.geometry.selection.select_by_rule, matrix.geometry.single_file, matrix.geometry.single_file.check_file, matrix.geometry.single_file.convert_file, matrix.geometry.single_file.mesh_file, matrix.geometry.single_file.repair_file, matrix.geometry.worker, matrix.geometry.worker.report_progress, matrix.geometry.worker.serve_jobs, matrix.python.file_api, matrix.python.file_api.show, matrix.results.writer, matrix.results.writer.store_foreign
   }
   view fn_exporters of matrix.geometry.exporters {
     title 'Geometry and mesh worker: Exporters'
@@ -296,7 +326,7 @@ views '4. Functions and what they call' {
     title 'Geometry and mesh worker: Part tools'
     description 'Simple shapes, joints, regions, and spaces for air.'
     include *
-    include matrix.adapters.openfoam, matrix.adapters.openfoam.make_air_mesh, matrix.geometry.fibres, matrix.geometry.fibres.make_fibres, matrix.geometry.repair, matrix.geometry.repair.remove_overlap
+    include matrix.adapters.openfoam, matrix.adapters.openfoam.make_air_mesh, matrix.core.materials, matrix.core.materials.find_material, matrix.core.project, matrix.core.project.apply_change, matrix.geometry.fibres, matrix.geometry.fibres.make_fibres, matrix.geometry.repair, matrix.geometry.repair.remove_overlap
   }
   view fn_repair of matrix.geometry.repair {
     title 'Geometry and mesh worker: Shape repair'
@@ -308,7 +338,7 @@ views '4. Functions and what they call' {
     title 'Geometry and mesh worker: Meshing'
     description 'Several linked meshes from one shape.'
     include *
-    include matrix.adapters.ftetwild, matrix.adapters.ftetwild.mesh, matrix.adapters.gmsh, matrix.adapters.gmsh.mesh, matrix.adapters.netgen, matrix.adapters.netgen.mesh, matrix.adapters.pffdtd, matrix.adapters.pffdtd.write_room, matrix.core.files, matrix.core.files.fingerprint, matrix.engine.coupling, matrix.engine.coupling.exchange, matrix.engine.study, matrix.engine.study.refine_study, matrix.engine.world, matrix.engine.world.choose_zones, matrix.geometry.mesh_input, matrix.geometry.mesh_input.read_mesh, matrix.geometry.single_file, matrix.geometry.single_file.check_file, matrix.geometry.single_file.mesh_file, matrix.geometry.worker, matrix.geometry.worker.report_progress, matrix.geometry.worker.serve_jobs, matrix.results.writer, matrix.results.writer.write_mesh
+    include matrix.adapters.ftetwild, matrix.adapters.ftetwild.mesh, matrix.adapters.gmsh, matrix.adapters.gmsh.mesh, matrix.adapters.netgen, matrix.adapters.netgen.mesh, matrix.adapters.pffdtd, matrix.adapters.pffdtd.write_room, matrix.core.files, matrix.core.files.fingerprint, matrix.engine.coupling, matrix.engine.coupling.exchange, matrix.engine.study, matrix.engine.study.refine_study, matrix.engine.world, matrix.engine.world.choose_zones, matrix.geometry.mesh_input, matrix.geometry.mesh_input.read_mesh, matrix.geometry.selection, matrix.geometry.selection.select_by_rule, matrix.geometry.single_file, matrix.geometry.single_file.check_file, matrix.geometry.single_file.mesh_file, matrix.geometry.worker, matrix.geometry.worker.report_progress, matrix.geometry.worker.serve_jobs, matrix.results.writer, matrix.results.writer.write_mesh
   }
   view fn_fibres of matrix.geometry.fibres {
     title 'Geometry and mesh worker: Muscle fibres'
@@ -316,29 +346,35 @@ views '4. Functions and what they call' {
     include *
     include matrix.adapters.fenicsx, matrix.adapters.fenicsx.solve, matrix.geometry.parts, matrix.geometry.parts.find_attachments
   }
+  view fn_selection of matrix.geometry.selection {
+    title 'Geometry and mesh worker: Selection'
+    description 'Finds the right faces among thousands.'
+    include *
+    include matrix.desktop.view_tools, matrix.desktop.view_tools.select_area, matrix.geometry.importers, matrix.geometry.importers.match_regions, matrix.geometry.meshing, matrix.geometry.meshing.check_quality, matrix.python.project_api, matrix.python.project_api.select, matrix.results.reader, matrix.results.reader.find_values
+  }
   view fn_service of matrix.engine.service {
     title 'Engine: Service'
     description 'What the window and Python may ask of the engine, over gRPC on the same computer.'
     include *
-    include matrix.desktop.app, matrix.desktop.world_page, matrix.devices.rule, matrix.devices.rule.queue_input, matrix.engine.jobs, matrix.engine.jobs.resume, matrix.engine.jobs.stop, matrix.engine.jobs.watch, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.study, matrix.engine.study.run_study, matrix.engine.world, matrix.engine.world.branch_from, matrix.engine.world.step_world, matrix.python.file_api, matrix.python.results_api, matrix.python.study_api, matrix.python.world_api
+    include matrix.desktop.app, matrix.desktop.world_page, matrix.devices.rule, matrix.devices.rule.queue_input, matrix.engine.jobs, matrix.engine.jobs.live_values, matrix.engine.jobs.resume, matrix.engine.jobs.stop, matrix.engine.jobs.watch, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.study, matrix.engine.study.run_study, matrix.engine.world, matrix.engine.world.branch_from, matrix.engine.world.step_world, matrix.python.file_api, matrix.python.results_api, matrix.python.study_api, matrix.python.world_api
   }
   view fn_study of matrix.engine.study {
     title 'Engine: Study manager'
     description 'Which physics, in which order.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.analysis.fit, matrix.analysis.fit.fit, matrix.analysis.fit.screen, matrix.core.files, matrix.core.files.fingerprint, matrix.core.materials, matrix.core.materials.find_material, matrix.engine.coupling, matrix.engine.coupling.group_coupled, matrix.engine.jobs, matrix.engine.jobs.start_plan, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.service, matrix.engine.service.start_run, matrix.geometry.meshing, matrix.geometry.meshing.make_mesh, matrix.results.balance, matrix.results.balance.estimate_error, matrix.results.origin, matrix.results.origin.record_origin
+    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.analysis.fit, matrix.analysis.fit.fit, matrix.analysis.fit.screen, matrix.core.files, matrix.core.files.fingerprint, matrix.core.materials, matrix.core.materials.find_material, matrix.engine.coupling, matrix.engine.coupling.group_coupled, matrix.engine.jobs, matrix.engine.jobs.start_plan, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.preflight.estimate, matrix.engine.service, matrix.engine.service.start_run, matrix.geometry.meshing, matrix.geometry.meshing.make_mesh, matrix.results.balance, matrix.results.balance.estimate_error, matrix.results.origin, matrix.results.origin.record_origin
   }
   view fn_preflight of matrix.engine.preflight {
     title 'Engine: Preflight'
     description 'Stops a bad run in seconds, not hours.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.check, matrix.adapters.contract.estimate, matrix.core.validation, matrix.core.validation.validate_study, matrix.engine.service, matrix.engine.service.check_study, matrix.engine.ssh, matrix.engine.ssh.run_command, matrix.engine.study, matrix.engine.study.run_study, matrix.manager.registry, matrix.manager.registry.compare_lock, matrix.manager.registry.list_tools
+    include matrix.adapters.contract, matrix.adapters.contract.check, matrix.adapters.contract.estimate, matrix.core.validation, matrix.core.validation.validate_study, matrix.engine.service, matrix.engine.service.check_study, matrix.engine.ssh, matrix.engine.ssh.run_command, matrix.engine.study, matrix.engine.study.list_outputs, matrix.engine.study.run_study, matrix.manager.registry, matrix.manager.registry.compare_lock, matrix.manager.registry.list_tools
   }
   view fn_jobs of matrix.engine.jobs {
     title 'Engine: Job manager'
     description 'Runs work here or on a cluster.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.progress, matrix.adapters.contract.read_results, matrix.adapters.contract.restore, matrix.adapters.contract.save, matrix.adapters.contract.start, matrix.adapters.contract.stop, matrix.adapters.contract.write_input, matrix.engine.coupling, matrix.engine.coupling.run_coupled, matrix.engine.failures, matrix.engine.failures.explain, matrix.engine.service, matrix.engine.service.resume_run, matrix.engine.service.stop_run, matrix.engine.service.watch_run, matrix.engine.slurm, matrix.engine.slurm.cancel, matrix.engine.slurm.read_state, matrix.engine.slurm.submit, matrix.engine.study, matrix.engine.study.run_study, matrix.engine.study.sweep, matrix.engine.world, matrix.engine.world.step_world, matrix.results.writer, matrix.results.writer.create_run
+    include matrix.adapters.contract, matrix.adapters.contract.progress, matrix.adapters.contract.read_results, matrix.adapters.contract.restore, matrix.adapters.contract.save, matrix.adapters.contract.start, matrix.adapters.contract.stop, matrix.adapters.contract.write_input, matrix.engine.coupling, matrix.engine.coupling.run_coupled, matrix.engine.failures, matrix.engine.failures.explain, matrix.engine.notify, matrix.engine.notify.send, matrix.engine.service, matrix.engine.service.resume_run, matrix.engine.service.stop_run, matrix.engine.service.watch_run, matrix.engine.service.watch_values, matrix.engine.slurm, matrix.engine.slurm.cancel, matrix.engine.slurm.read_state, matrix.engine.slurm.submit, matrix.engine.study, matrix.engine.study.run_study, matrix.engine.study.sweep, matrix.engine.world, matrix.engine.world.step_world, matrix.results.reader, matrix.results.reader.extreme, matrix.results.reader.value_at, matrix.results.writer, matrix.results.writer.create_run
   }
   view fn_process of matrix.engine.process {
     title 'Engine: Programs'
@@ -376,6 +412,12 @@ views '4. Functions and what they call' {
     include *
     include matrix.adapters.contract, matrix.adapters.contract.read_error, matrix.desktop.problems, matrix.desktop.problems.show_error, matrix.engine.jobs, matrix.engine.jobs.watch
   }
+  view fn_notify of matrix.engine.notify {
+    title 'Engine: Messages about runs'
+    description 'Tells the user when a long run ends or fails.'
+    include *
+    include matrix.core.privacy, matrix.core.privacy.list_private, matrix.core.settings, matrix.core.settings.read_setting, matrix.engine.jobs, matrix.engine.jobs.watch, matrix.manager.network, matrix.manager.network.connect
+  }
   view fn_contract of matrix.adapters.contract {
     title 'Adapters: Adapter contract'
     description 'The same functions for every tool: solver, mesher, renderer, viewer, or analysis tool. Each call goes to the adapter of the chosen tool.'
@@ -386,7 +428,7 @@ views '4. Functions and what they call' {
     title 'Adapters: Capability catalogue'
     description 'What every installed tool can do. Forms, commands, checks, and reference pages come from it.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.desktop.forms, matrix.desktop.forms.build_form, matrix.desktop.forms.explain_setting, matrix.desktop.tool_window, matrix.desktop.tool_window.list_functions, matrix.manager.registry, matrix.manager.registry.install, matrix.manager.registry.test_tool, matrix.python.tools_api, matrix.python.tools_api.describe
+    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.desktop.forms, matrix.desktop.forms.build_form, matrix.desktop.forms.explain_setting, matrix.desktop.layout, matrix.desktop.layout.search_settings, matrix.desktop.tool_window, matrix.desktop.tool_window.list_functions, matrix.manager.registry, matrix.manager.registry.install, matrix.manager.registry.test_tool, matrix.python.tools_api, matrix.python.tools_api.describe
   }
   view fn_febio of matrix.adapters.febio {
     title 'Adapters: FEBio adapter'
@@ -560,7 +602,7 @@ views '4. Functions and what they call' {
     title 'Results: Result reader'
     description 'Gives values to every other part.'
     include *
-    include matrix.adapters.mitsuba, matrix.analysis.compare, matrix.core.scene, matrix.core.scene.add_layer, matrix.desktop.plots, matrix.desktop.view3d, matrix.desktop.world_page, matrix.devices.sensors, matrix.engine.world, matrix.geometry.exporters, matrix.python.numpy_bridge, matrix.python.results_api, matrix.results.balance
+    include matrix.adapters.mitsuba, matrix.analysis.compare, matrix.core.scene, matrix.core.scene.add_layer, matrix.desktop.plots, matrix.desktop.view3d, matrix.desktop.world_page, matrix.devices.sensors, matrix.engine.jobs, matrix.engine.world, matrix.geometry.exporters, matrix.geometry.selection, matrix.python.numpy_bridge, matrix.python.results_api, matrix.results.balance
   }
   view fn_origin of matrix.results.origin {
     title 'Results: Origin of results'
@@ -602,18 +644,24 @@ views '4. Functions and what they call' {
     title 'Tools, plugins, and starter library: Tool manager'
     description 'Finds, installs, tests, and removes tools.'
     include *
-    include matrix.adapters.catalogue, matrix.adapters.catalogue.build, matrix.adapters.catalogue.compare_with_tool, matrix.adapters.catalogue.set_label, matrix.cli.verbs, matrix.cli.verbs.do_doctor, matrix.core.files, matrix.core.files.fingerprint, matrix.desktop.app, matrix.desktop.app.main, matrix.desktop.app.open_project_window, matrix.desktop.pages, matrix.desktop.pages.show_state, matrix.engine.preflight, matrix.engine.preflight.check_tools, matrix.engine.process, matrix.engine.process.start_process, matrix.python.tools_api, matrix.python.tools_api.native, matrix.results.origin, matrix.results.origin.record_origin
+    include matrix.adapters.catalogue, matrix.adapters.catalogue.build, matrix.adapters.catalogue.compare_with_tool, matrix.adapters.catalogue.set_label, matrix.cli.verbs, matrix.cli.verbs.do_doctor, matrix.core.files, matrix.core.files.fingerprint, matrix.desktop.app, matrix.desktop.app.main, matrix.desktop.app.open_project_window, matrix.desktop.pages, matrix.desktop.pages.show_state, matrix.engine.preflight, matrix.engine.preflight.check_tools, matrix.engine.process, matrix.engine.process.start_process, matrix.manager.network, matrix.manager.network.connect, matrix.manager.network.test_connection, matrix.python.tools_api, matrix.python.tools_api.native, matrix.results.origin, matrix.results.origin.record_origin
   }
   view fn_plugins of matrix.manager.plugins {
     title 'Tools, plugins, and starter library: Plugins'
     description 'Solvers, materials, devices, importers, panels, and reports made by others.'
     include *
-    include matrix.core.trust, matrix.core.trust.is_trusted, matrix.devices.rule, matrix.devices.rule.call_rule, matrix.devices.rule.load_rule, matrix.devices.runtime, matrix.devices.runtime.load_device, matrix.engine.process, matrix.engine.process.start_process
+    include matrix.core.settings, matrix.core.settings.write_setting, matrix.core.trust, matrix.core.trust.is_trusted, matrix.desktop.app, matrix.desktop.app.start_without_plugins, matrix.devices.rule, matrix.devices.rule.call_rule, matrix.devices.rule.load_rule, matrix.devices.runtime, matrix.devices.runtime.load_device, matrix.engine.process, matrix.engine.process.start_process
   }
   view fn_starter of matrix.manager.starter {
     title 'Tools, plugins, and starter library: Starter library'
     description 'Rooms, streets, objects, and materials with physical values.'
     include *
     include matrix.core.materials, matrix.core.materials.save_material, matrix.core.scene, matrix.core.scene.add_layer, matrix.geometry.repair, matrix.geometry.repair.find_problems
+  }
+  view fn_network of matrix.manager.network {
+    title 'Tools, plugins, and starter library: Network'
+    description 'One place for every connection: tools, clusters, and mail.'
+    include *
+    include matrix.core.settings, matrix.core.settings.read_setting, matrix.engine.notify, matrix.engine.notify.send_email, matrix.manager.registry, matrix.manager.registry.check_computer, matrix.manager.registry.install
   }
 }

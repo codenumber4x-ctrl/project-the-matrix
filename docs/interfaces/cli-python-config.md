@@ -38,15 +38,20 @@ because they do not change the project.
 
 | Group | Commands |
 |---|---|
-| Project | `new`, `info`, `set`, `history`, `undo`, `package` |
-| Shapes and mesh | `import`, `repair`, `mesh` |
+| Project | `new`, `info`, `trust`, `set`, `history`, `undo`, `revert`, `package` |
+| Items | `rename`, `duplicate`, `delete`, `suppress`, `tag`, `comment`, `take`, `find-files` |
+| Files alone or in a project | `import`, `refresh`, `convert`, `export`, `view`, `check` |
+| Shapes and mesh | `add`, `combine`, `move`, `joint`, `axes`, `region`, `repair`, `mesh`, `fibres` |
 | Physics and devices | `material`, `physics`, `device` |
-| Run | `check`, `run`, `world`, `sweep`, `status`, `watch`, `logs`, `stop`, `continue` |
-| Results | `results`, `plot`, `compare`, `fit`, `render`, `realism`, `export`, `report` |
+| Run | `study`, `check`, `run`, `world`, `sweep`, `status`, `watch`, `logs`, `stop`, `continue` |
+| Results | `results`, `plot`, `compare`, `fit`, `render`, `realism`, `report`, `views` |
 | Clusters | `cluster add`, `cluster test`, `fetch` |
-| Library | `install library`, `library list`, `library add` |
+| Library | `library list`, `library add` |
 | Tools | `tool list`, `tool describe`, `tool search`, `tool get`, `tool set`, `tool call`, `tool open`, `tool link`, `install`, `update`, `remove`, `plugin` |
-| Help | `doctor`, `exec` |
+| Help and settings | `doctor`, `settings`, `unit`, `exec` |
+
+Every command with its inputs, its way back, and its Python form is in the [command
+list](../modules/commands.md).
 
 `matrix exec febio -- -i model.feb` runs a tool directly on its own file. The `tool` commands
 reach every function and setting of every tool, and Python has the same under `mx.tools`. See

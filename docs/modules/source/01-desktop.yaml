@@ -11,25 +11,27 @@ modules:
     title: Start and session
     files: [main.cpp, session.cpp]
     does: Starts the program, connects to the engine, and brings back unsaved work.
-    req: [REQ-START-002, REQ-START-003]
+    req: [REQ-START-002, REQ-START-003, REQ-START-007]
     functions:
-      - "main(args: list[str]) -> int | Starts the window, or explains that there is no screen | app.connect_engine, registry.list_tools, app.show_start"
+      - "main(args: list[str]) -> int | Starts the window, or explains that there is no screen | app.connect_engine, registry.list_tools, app.show_start, app.start_without_plugins"
       - "connect_engine() -> EngineLink | Finds a running engine or starts one | service.serve | E-ENGINE"
       - "show_start(tools: list[ToolState]) -> None | Shows recent projects, examples, and missing tools | project.recent_projects"
       - "open_project_window(path: Path) -> None | Asks for trust if needed, opens the project, lists problems | trust.is_trusted, commands.execute, project.open_project, registry.compare_lock | E-FORMAT, E-VERSION"
       - "recover_work(path: Path) -> bool | Offers automatic saves after a crash | project.list_autosaves"
       - "close_project() -> bool | Asks about unsaved changes. Runs go on in the engine | project.save_project"
+      - 'start_without_plugins() -> None | For finding a fault. Also: matrix --no-plugins | plugins.turn_off'
   pages:
     title: Pages
     files: [pages/build.cpp, pages/mesh.cpp, pages/physics.cpp, pages/devices.cpp, pages/study.cpp, pages/results.cpp, pages/world.cpp, pages/render.cpp]
     does: "Eight pages, one for each kind of work: Build, Mesh, Physics, Devices, Study, Results, World, Render."
-    req: [REQ-START-004, REQ-START-005]
+    req: [REQ-START-004, REQ-START-005, REQ-EDIT-001]
     functions:
       - "open_page(name: PageName) -> None | Shows a page and restores its layout | layout.restore_layout, pages.show_state"
       - "show_state(page: PageName) -> PageState | Normal, empty, busy, error, or missing tool | project.problems, registry.list_tools"
       - "select_item(id: ItemId) -> None | One selection, shared by the 3D view, outline, and details | view3d.highlight, forms.build_form"
       - "refresh_outline(change: ChangeEvent) -> None | Updates the part tree and its status icons | project.list_items"
       - "run_action(action: ActionName) -> None | Turns a button into one command | commands.execute"
+      - 'filter_outline(words: str) -> list[ItemId] | By name, kind:, state:, or tag: | project.list_items'
   forms:
     title: Settings forms
     files: [forms/form_builder.cpp, forms/unit_field.cpp, forms/curve_editor.cpp]
@@ -45,15 +47,16 @@ modules:
     title: 3D view
     files: [view/scene_view.cpp, view/results_view.cpp, view/pick.cpp]
     does: Quick view of shapes, meshes, and results. Never used as an eye picture.
-    req: [REQ-VIEW-001, REQ-MESH-002]
+    req: [REQ-VIEW-001, REQ-MESH-002, REQ-VIEW-007]
     functions:
-      - "draw_scene(scene: SceneId, time: s) -> None | Draws shapes at one moment | scene.read_display_shapes, reader.follow_surface"
+      - "draw_scene(scene: SceneId, time: s) -> None | Draws shapes at one moment | scene.read_display_shapes, reader.follow_surface, view_tools.set_visibility"
       - "draw_field(run: RunId, field: FieldName, time: s) -> None | Colours the body by a result | reader.open_run, paraview.load_result"
       - "apply_filter(name: str, settings: dict) -> FilterId | Adds any ParaView filter, by its own name | paraview.call"
       - "pick(point: ScreenPoint) -> ItemId | Finds the part, region, or element under the pointer | project.find_item"
       - "highlight(id: ItemId) -> None | Marks the selection"
       - "save_picture(path: Path, size: Pixels) -> None | Saves the view, marked as a quick view | origin.stamp"
       - "connect_server(cluster: ClusterId) -> None | Shows large results from the cluster | ssh.open_tunnel | E-SSH"
+      - 'show_label(comment: Comment) -> None | Text, value, and time beside a point | reader.value_at'
   world_page:
     title: World controls
     files: [pages/world.cpp, view/senses_panel.cpp]
@@ -101,13 +104,50 @@ modules:
     functions:
       - "show_problems(list: list[Problem]) -> None | Lists problems. Each one selects its item | pages.select_item"
       - "show_error(error: MatrixError) -> None | Opens the error window with its next steps | failures.suggest"
-      - "make_problem_report(error: MatrixError) -> Path | Text for the user to read, edit, and send. Nothing is sent by itself | privacy.remove_private"
+      - "make_problem_report(error: MatrixError) -> Path | Text for the user to read, edit, and send. Nothing is sent by itself | privacy.remove_private, logs.collect"
   layout:
     title: Layout and settings
     files: [layout.cpp, windows/settings.cpp]
     does: Panels, theme, text size, keys, and language.
-    req: [REQ-START-004]
+    req: [REQ-START-004, REQ-START-006]
     functions:
       - "restore_layout(page: PageName) -> None | Puts panels where the user left them | settings.read_setting"
       - "set_theme(theme: dark|light, text_scale: float) -> None | Changes colour and size at once | settings.write_setting"
       - "bind_key(action: ActionName, key: KeySequence) -> None | Changes a shortcut, and warns of a double use | settings.write_setting"
+      - 'search_settings(words: str, changed_only: bool) -> list[Setting] | Finds settings on every page | settings.changed_settings, catalogue.list_features'
+      - 'show_news(since: str) -> list[str] | Changes since the user''s last version. Those that can alter results stand apart'
+  view_tools:
+    title: Selecting and looking
+    files: [view/view_bar.cpp, view/saved_views.cpp]
+    does: 'What a click selects, what is shown, and from where. Nothing here changes the project.'
+    req: [REQ-EDIT-002, REQ-VIEW-006]
+    functions:
+      - 'set_pick(kind: PickKind, area: click|box|lasso) -> None | What a click or drawn area selects'
+      - 'select_area(area: ScreenArea) -> Selection | All items inside the drawn area | selection.pick_in_area, view3d.highlight'
+      - 'set_visibility(items: Selection, show: bool) -> None | Shows or hides in this view only. Studies keep every part'
+      - 'set_style(style: solid|see_through|wireframe|with_mesh, items: Selection) -> None | How parts are drawn'
+      - 'fit(items: Selection) -> None | Shows all, or moves to the selection'
+      - 'previous_view() -> None | Back to the view before'
+      - 'save_view(name: str) -> SavedView | Camera, hidden parts, colours, and time | commands.execute'
+      - 'go_to_view(name: str) -> None | Opens a saved view, on any run | project.find_item, view3d.draw_scene'
+      - 'link_views(views: list[FilterId], what: camera|time|both) -> None | Turns, zooms, and moves in time together'
+      - 'open_window(view: str) -> None | Second window on the same project | app.main'
+      - 'take_apart(distance: float) -> None | Moves layers apart in the view: skin, muscles, bones. Later version'
+      - 'show_handles(item: ItemId, axes: AxesId, snap: Snap) -> None | Move and rotate handles | scene.snap, commands.execute'
+  macros:
+    title: Macros
+    files: [panels/macros.cpp]
+    does: 'Repeats work without writing code. A macro is an ordinary Python script in the project or user folder.'
+    req: [REQ-EDIT-005]
+    functions:
+      - 'record(name: str) -> Path | Records the next actions as a script | history.as_python, files.write_safely'
+      - 'run_macro(name: str) -> int | Runs it, after a trust check | console.run_script'
+      - 'add_button(name: str, page: PageName, key: KeySequence) -> None | Puts a macro on a page or key | layout.bind_key, settings.write_setting'
+  notices:
+    title: Notifications
+    files: [panels/notices.cpp]
+    does: 'Keeps messages until they are read. Nothing covers the work.'
+    req: [REQ-START-007]
+    functions:
+      - 'show_notice(event: RunEvent) -> None | Adds one message, and tells the desktop system if allowed | settings.read_setting'
+      - 'open_notice(event: RunEvent) -> None | Goes to the run or item | pages.open_page'

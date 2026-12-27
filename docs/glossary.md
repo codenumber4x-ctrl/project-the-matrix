@@ -19,8 +19,12 @@ Short meanings of words used in the plan.
 | Flexible multibody | Several bodies that move against each other and also bend |
 | gRPC | A way for two programs to talk |
 | Jacobian | Shows if an element is turned inside out. It must be positive |
+| Live value | A value followed while a run goes on |
+| Local axes | Directions that belong to a part and move with it |
+| Macro | Recorded steps that can be run again |
 | Mesh | A shape split into small elements |
 | ODE, PDE | Equations for change in time, or in time and space |
+| Parameter | A value with a name. Fields, sweeps, and fits use it |
 | Payload | Part of a large scene that loads only when needed, from OpenUSD |
 | Preflight | The check before a run |
 | Raw file | A tool's own input file, edited by hand |
@@ -32,6 +36,7 @@ Short meanings of words used in the plan.
 | Slurm | Program that shares a cluster between users |
 | Spike | One signal pulse of a nerve |
 | Study | What to calculate, in which order, with which solver |
+| Suppress | To leave an item out of studies without deleting it |
 | Validation | Comparing with a real measurement. Are these the right equations? |
 | Verification | Comparing with a known exact answer. Are the equations solved right? |
 | World page | Steps the robot through a room or street, with its senses working |

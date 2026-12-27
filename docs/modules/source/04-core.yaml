@@ -12,7 +12,7 @@ modules:
     does: Every change is a command with a name, inputs, and an undo.
     req: [REQ-START-001, REQ-START-003]
     functions:
-      - "execute(command: Command) -> Result | Checks, applies, records, and tells listeners | validation.check_command, project.apply_change, history.record, geometry_link.send | E-INPUT, E-LOCKED"
+      - "execute(command: Command) -> Result | Checks, applies, records, and tells listeners | validation.check_command, project.apply_change, history.record, geometry_link.send, logs.write_log | E-INPUT, E-LOCKED"
       - "undo(steps: int) -> Result | Goes back | project.apply_change"
       - "redo(steps: int) -> Result | Goes forward again | project.apply_change"
       - "list_commands() -> list[CommandInfo] | Every command, with inputs and help. The CLI and forms are checked against it"
@@ -26,14 +26,15 @@ modules:
       - "record(command: Command, change: ChangeSet) -> None | Adds one line"
       - "as_python(range: Range) -> str | Writes past actions as a script"
       - "compare(a: HistoryId, b: HistoryId) -> list[Change] | Differences between two moments"
+      - 'repeat(changes: dict) -> Result | Does the last action again on the present selection, or again with other values. Later version | commands.undo, commands.execute'
   project:
     title: Project model
     files: [project/project.cpp, project/project_io.cpp, project/upgrade.cpp]
     does: Parts, regions, joints, materials, conditions, devices, and studies.
-    req: [REQ-START-002, REQ-START-003]
+    req: [REQ-START-002, REQ-START-003, REQ-EDIT-001, REQ-VIEW-007]
     functions:
       - "create_project(path: Path, name: str) -> Project | Makes the folder and its first files | files.write_safely | E-DISK"
-      - "open_project(path: Path) -> OpenResult | Checks version and settings, then loads | files.read_settings, project.upgrade, validation.check_ids, files.lock_project | E-FORMAT, E-VERSION"
+      - "open_project(path: Path) -> OpenResult | Checks version and settings, then loads | files.read_settings, project.upgrade, validation.check_ids, files.lock_project, files.find_missing | E-FORMAT, E-VERSION"
       - "save_project() -> Result | Saves only what changed | files.write_safely, scene.save_edits | E-DISK"
       - "upgrade(project: RawProject) -> Project | Brings an older format up to date, on a copy | | E-VERSION"
       - "apply_change(change: ChangeSet) -> ChangeSet | Changes the model, and returns the way back | project.mark_out_of_date"
@@ -43,20 +44,27 @@ modules:
       - "mark_out_of_date(id: ItemId) -> None | A changed shape makes its mesh and results out of date. Nothing is deleted, and old results stay readable"
       - "recent_projects() -> list[Path] | For the start screen | settings.read_setting"
       - "list_autosaves(path: Path) -> list[Autosave] | For recovery after a crash"
+      - 'revert() -> Result | Back to the last saved state. What is left behind stays in the history'
+      - 'duplicate(id: ItemId, name: str) -> ItemId | Copies an item with its settings. Results are not copied | project.apply_change'
+      - 'suppress(id: ItemId, off: bool) -> ChangeSet | Leaves an item out of studies without deleting it | project.mark_out_of_date'
+      - 'take_from(other: Path, items: list[ItemId], how: copy|link) -> list[ItemId] | Brings items and what they need from another project. Code stays off until trusted | project.open_project, validation.check_ids, trust.is_trusted | E-FORMAT, E-VERSION'
+      - 'add_comment(id: ItemId, text: str, show: bool) -> Comment | Stays with the item'
+      - 'set_tags(id: ItemId, tags: list[str]) -> None | For groups and filters in the outline'
   scene:
     title: Scene
     files: [scene/scene.cpp, scene/layers.cpp, scene/zones.cpp]
     does: The robot and its surroundings in one OpenUSD scene made of layers.
-    req: [REQ-ENV-001, REQ-IMP-004, REQ-WLD-003]
+    req: [REQ-ENV-001, REQ-IMP-004, REQ-WLD-003, REQ-EDIT-003]
     uses: [openusd]
     functions:
       - "add_layer(file: Path, kind: robot|environment|object) -> LayerId | Joins a file without changing it | scene.convert_units"
       - "convert_units(layer: LayerId) -> Transform | To metres, kilograms, and Z up"
-      - "place(item: ItemId, pose: Pose) -> None | Moves an object, in the edits layer"
+      - "place(item: ItemId, pose: Pose) -> None | Moves an object, in the edits layer | scene.snap"
       - "load_payloads(zone: Zone) -> list[ItemId] | Loads detail near the robot, and frees what is far"
       - "read_display_shapes(time: s) -> list[Surface] | Shapes for the 3D view and renderer"
       - "surfaces_and_materials() -> list[SurfaceInfo] | Every surface, with its material link | materials.find_material"
       - "save_edits() -> None | Keeps the user's changes apart from imported files | files.write_safely"
+      - 'snap(pose: Pose, snap: Snap) -> Pose | To a grid, an angle, or the surface below'
   materials:
     title: Materials
     files: [materials/library.cpp, materials/material.cpp]
@@ -81,7 +89,7 @@ modules:
     does: Finds missing or impossible values before anything runs.
     req: [REQ-ENV-002, REQ-MESH-002, REQ-RUN-005]
     functions:
-      - "check_command(command: Command) -> list[Problem] | Types, units, limits | units.convert"
+      - "check_command(command: Command) -> list[Problem] | Types, units, limits | units.convert, parameters.evaluate"
       - "check_ids(project: Project) -> list[Problem] | Missing or repeated IDs"
       - "check_material(material: Material) -> list[Problem] | Units, sources, and valid range | materials.missing_for"
       - "validate_study(study: StudyId) -> list[Problem] | Regions, materials, holds, mesh, units | materials.missing_for, scene.surfaces_and_materials"
@@ -90,21 +98,27 @@ modules:
     title: Files and settings
     files: [files/atomic_write.cpp, files/yaml.cpp, files/lock.cpp]
     does: Reads and writes safely.
-    req: [REQ-START-003, REQ-OUT-001]
+    req: [REQ-START-003, REQ-OUT-001, REQ-IMP-005]
     functions:
       - "read_settings(path: Path) -> Tree | Reads YAML, and names the line of a mistake | validation.make_schema | E-CONFIG"
       - "write_safely(path: Path, data: bytes) -> None | Writes beside it, checks, then replaces | | E-DISK"
       - "lock_project(path: Path) -> Lock | Stops two programs changing one project | | E-LOCKED"
       - "fingerprint(path: Path) -> Hash | SHA-256, to know if a file changed"
+      - 'find_missing(project: Project) -> list[MissingFile] | Files the project names but that are gone | files.fingerprint'
+      - 'find_again(missing: list[MissingFile], folder: Path) -> list[MissingFile] | Searches a folder. Same fingerprint means same file | files.fingerprint | E-READ'
   settings:
     title: User settings
     files: [settings/settings.cpp]
     does: "Which value wins: defaults, cluster, user, project, study, command line."
-    req: [REQ-OUT-001]
+    req: [REQ-OUT-001, REQ-START-006]
     functions:
       - "read_setting(name: str) -> Any | The winning value"
       - "write_setting(name: str, value: Any, level: Level) -> None | Saves at one level | files.write_safely"
       - "combined(study: StudyId) -> Tree | All final values, saved with each run | files.read_settings"
+      - 'changed_settings(level: Level) -> dict | Settings that differ from the default'
+      - 'reset_setting(name: str, level: Level) -> None | Back to the default | settings.write_setting'
+      - 'export_settings(path: Path) -> None | One file. Never holds passwords | files.write_safely'
+      - 'import_settings(path: Path) -> list[Problem] | Reads settings, also from an older version | files.read_settings, settings.write_setting | E-CONFIG'
   trust:
     title: Trust and privacy
     files: [security/trust.cpp, security/privacy.cpp]
@@ -129,3 +143,22 @@ modules:
     functions:
       - "send(job: GeometryJob) -> GeometryResult | Starts the worker if needed, sends one job, returns its result | worker.serve_jobs, geometry_link.cancel | E-WORKER"
       - "cancel(job: JobId) -> None | Ends the worker, project unchanged"
+  parameters:
+    title: Parameters
+    files: [project/parameters.cpp, units/expression.cpp]
+    does: 'Named values with formulas. Fields, sweeps, and fits all use the same ones.'
+    req: [REQ-EDIT-004]
+    functions:
+      - 'set_parameter(name: str, text: str) -> Parameter | A value or a formula, with a unit | parameters.evaluate, project.mark_out_of_date | E-UNIT, E-INPUT'
+      - 'evaluate(text: str) -> Quantity | Works out a formula. Refuses units that do not fit, and circles | units.parse_quantity, units.dimension_of | E-UNIT, E-INPUT'
+      - 'where_used(name: str) -> list[ItemId] | Every place that follows it'
+      - 'load_table(path: Path) -> list[Parameter] | Name, value, unit, meaning, from CSV | parameters.set_parameter | E-READ, E-UNIT'
+  logs:
+    title: Logs
+    files: [logs/log.cpp]
+    does: 'What the program did, for finding faults. Private values and names are never written.'
+    req: [REQ-START-007]
+    functions:
+      - 'write_log(level: str, text: str) -> None | One line, with time and module'
+      - 'clean_logs(days: int, size: Quantity) -> None | Removes old logs | settings.read_setting'
+      - 'collect(since: str) -> Path | For a problem report the user can read first | logs.clean_logs'

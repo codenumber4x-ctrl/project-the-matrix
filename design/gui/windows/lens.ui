@@ -13,8 +13,8 @@ QToolBar { spacing: 8px; padding: 5px 8px; }
 QMenuBar::item { background: transparent; padding: 5px 10px; }
 QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
 QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
-QMenu::item { padding: 5px 26px 5px 14px; }
-QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QMenu::item { padding: 2px 26px 2px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 3px 8px; }
 QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
 QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
 QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_5274">
+<layout class="QVBoxLayout" name="layout_6042">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_5257">
+<widget class="QLabel" name="label_6025">
 <property name="text"><string>Robot's left eye</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_5266">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_6034">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_5264">
-<layout class="QVBoxLayout" name="layout_5263">
+<widget class="QWidget" name="widget_6032">
+<layout class="QVBoxLayout" name="layout_6031">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_5258">
+<widget class="QTableWidget" name="tablewidget_6026">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -218,10 +218,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_5261">
+<widget class="QGroupBox" name="groupbox_6029">
 <property name="title"><string>Check</string>
 </property>
-<layout class="QFormLayout" name="form_5260">
+<layout class="QFormLayout" name="form_6028">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -233,7 +233,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QLabel" name="label_5259">
+<widget class="QLabel" name="label_6027">
 <property name="text"><string>Focal length 35.0 mm
 Sharp to 4.1 µm in the middle, 9.8 µm at the edge
 Stretch at the edge 0.6 %</string>
@@ -243,7 +243,7 @@ Stretch at the edge 0.6 %</string>
 </layout>
 </widget>
 </item>
-<item><spacer name="space_5262">
+<item><spacer name="space_6030">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -253,7 +253,7 @@ Stretch at the edge 0.6 %</string>
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_5265">
+<widget class="QLabel" name="label_6033">
 <property name="pixmap"><pixmap>images/v_eye.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -267,7 +267,7 @@ Stretch at the edge 0.6 %</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5271">
+<layout class="QHBoxLayout" name="layout_6039">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -279,7 +279,7 @@ Stretch at the edge 0.6 %</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_5267">
+<widget class="QPushButton" name="pushbutton_6035">
 <property name="text"><string>Apply</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
@@ -287,18 +287,18 @@ Stretch at the edge 0.6 %</string>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5268">
+<widget class="QPushButton" name="pushbutton_6036">
 <property name="text"><string>Improve this lens</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5269">
+<widget class="QPushButton" name="pushbutton_6037">
 <property name="text"><string>Load lens file</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_5270">
+<item><spacer name="space_6038">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -307,7 +307,7 @@ Stretch at the edge 0.6 %</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5273">
+<layout class="QHBoxLayout" name="layout_6041">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -318,7 +318,7 @@ Stretch at the edge 0.6 %</string>
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_5272">
+<item><spacer name="space_6040">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

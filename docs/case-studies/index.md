@@ -1,6 +1,7 @@
 # Case studies
 
-What we studied, what we take, and what we avoid. Sources are at the end of each section.
+What we studied, what we take, and what we avoid. Sources are at the end of each section. Single
+menu items and settings are in [compared menus](../interfaces/compared-menus.md).
 
 ## ANSYS Workbench
 

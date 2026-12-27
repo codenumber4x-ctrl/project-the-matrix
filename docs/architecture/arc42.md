@@ -10,7 +10,7 @@ system. This page shows where each is covered, so nothing is forgotten.
 | 3 | Surroundings | [System map](system-map.md), picture 1; [tools](../tools/index.md); [file formats](file-formats.md) | Written |
 | 4 | Main approach | [Below](#main-approach); [decisions](../decisions/index.md) | Written |
 | 5 | Building blocks | [System map](system-map.md), pictures 2 to 5; [every module and function](../modules/index.md); [architecture](overview.md); pages under "Parts we build" | Written |
-| 6 | What happens when it runs | [Program flow](program-flow.md), [flows](flows.md); system map, flows 1 to 13 | Written |
+| 6 | What happens when it runs | [Program flow](program-flow.md), [flows](flows.md); system map, flows 1 to 14 | Written |
 | 7 | Where it runs | [Where each part runs](where-it-runs.md), [Slurm and GPU](slurm-and-gpu.md) | Written |
 | 8 | Ideas used everywhere | [Below](#ideas-used-everywhere); [data records](../modules/data.md), [errors](../modules/errors.md) | Written |
 | 9 | Decisions | [Decisions](../decisions/index.md) | 9 accepted, 9 proposed, 1 tentative |

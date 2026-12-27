@@ -9,8 +9,8 @@ Runs studies. Keeps going when the window closes.
 | Runs | As its own process, `matrix-engine` |
 | Folder | `engine/` |
 | Written in | Python, C++ where slow |
-| Modules | 10 |
-| Functions | 51 |
+| Modules | 11 |
+| Functions | 56 |
 
 (service)=
 ## Service: `service`
@@ -31,6 +31,7 @@ What the window and Python may ask of the engine, over gRPC on the same computer
 | `world_step(run: RunId, dt: s, until: Condition) -> WorldMoment` | Moves the world on | [`world.step_world`](engine.md#world) |  |
 | `world_branch(run: RunId, time: s) -> RunId` | New branch from a saved moment | [`world.branch_from`](engine.md#world) |  |
 | `send_input(run: RunId, command: MuscleCommand) -> None` | Commands by hand | [`rule.queue_input`](devices.md#rule) |  |
+| `watch_values(run: RunId, probes: list[Probe]) -> stream[Signal]` | Live values for the window and Python | [`jobs.live_values`](engine.md#jobs) |  |
 
 **Used by:** [app](desktop.md#app), [file_api](python.md#file-api), [results_api](python.md#results-api), [study_api](python.md#study-api), [world_api](python.md#world-api), [world_page](desktop.md#world-page)
 
@@ -40,16 +41,17 @@ What the window and Python may ask of the engine, over gRPC on the same computer
 Which physics, in which order.
 
 **Files:** `study.py`, `plan.py`  
-**For:** {need}`REQ-RUN-001`, {need}`REQ-PHY-001`
+**For:** {need}`REQ-RUN-001`, {need}`REQ-PHY-001`, {need}`REQ-RUN-006`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
 | `run_study(study: StudyId, options: RunOptions) -> RunId` | Runs all steps | [`study.make_plan`](engine.md#study), [`preflight.check_all`](engine.md#preflight), [`origin.record_origin`](results.md#origin), [`jobs.start_plan`](engine.md#jobs) | E-CHECK |
-| `make_plan(study: StudyId) -> RunPlan` | Steps, order, and which results can be used again | [`coupling.group_coupled`](engine.md#coupling), [`contract.describe`](adapters.md#contract), [`study.find_reusable`](engine.md#study) |  |
+| `make_plan(study: StudyId) -> RunPlan` | Steps, order, and which results can be used again | [`coupling.group_coupled`](engine.md#coupling), [`contract.describe`](adapters.md#contract), [`study.find_reusable`](engine.md#study), [`study.list_outputs`](engine.md#study) |  |
 | `sweep(study: StudyId, ranges: dict) -> list[RunId]` | One run for each set of values | [`jobs.start_plan`](engine.md#jobs) |  |
 | `refine_study(study: StudyId, sizes: list[m]) -> Convergence` | Same study on three or more meshes | [`meshing.make_mesh`](geometry.md#meshing), [`study.run_study`](engine.md#study), [`balance.estimate_error`](results.md#balance) |  |
 | `test_material(material: Material, test: pull\|shear\|twitch) -> Curve` | One element, solved in seconds | [`study.run_study`](engine.md#study), [`materials.find_material`](core.md#materials) |  |
 | `find_reusable(step: Step) -> RunId` | An earlier result with the same fingerprints | [`files.fingerprint`](core.md#files) |  |
+| `list_outputs(study: StudyId) -> list[Output]` | Values each solver can store, with their size. Needed ones are chosen already | [`contract.describe`](adapters.md#contract), [`preflight.estimate`](engine.md#preflight) |  |
 
 **Used by:** [fit](analysis.md#fit), [service](engine.md#service)
 
@@ -76,15 +78,16 @@ Stops a bad run in seconds, not hours.
 Runs work here or on a cluster.
 
 **Files:** `jobs.py`, `local.py`  
-**For:** {need}`REQ-RUN-003`, {need}`REQ-RUN-004`
+**For:** {need}`REQ-RUN-003`, {need}`REQ-RUN-004`, {need}`REQ-RUN-006`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
 | `start_plan(plan: RunPlan, place: ClusterId) -> RunId` | Here, or through Slurm | [`jobs.start_local`](engine.md#jobs), [`slurm.submit`](engine.md#slurm), [`writer.create_run`](results.md#writer) |  |
 | `start_local(step: Step) -> JobId` | Starts within core and memory limits | [`contract.write_input`](adapters.md#contract), [`contract.start`](adapters.md#contract), [`coupling.run_coupled`](engine.md#coupling), [`world.step_world`](engine.md#world) | E-TOOL |
-| `watch(run: RunId) -> stream[Progress]` | Time, convergence, memory, messages | [`contract.progress`](adapters.md#contract), [`slurm.read_state`](engine.md#slurm), [`failures.explain`](engine.md#failures), [`contract.read_results`](adapters.md#contract) |  |
+| `watch(run: RunId) -> stream[Progress]` | Time, convergence, memory, messages | [`contract.progress`](adapters.md#contract), [`slurm.read_state`](engine.md#slurm), [`failures.explain`](engine.md#failures), [`contract.read_results`](adapters.md#contract), [`notify.send`](engine.md#notify) |  |
 | `stop(run: RunId, how: after_step\|now) -> None` | Saves first when it can | [`contract.save`](adapters.md#contract), [`contract.stop`](adapters.md#contract), [`slurm.cancel`](engine.md#slurm) |  |
 | `resume(run: RunId) -> RunId` | Goes on from the last saved point | [`contract.restore`](adapters.md#contract), [`jobs.start_plan`](engine.md#jobs) | E-CHECKPOINT |
+| `live_values(run: RunId, probes: list[Probe]) -> stream[Signal]` | Chosen values after each step. Stops the run at a limit if asked | [`reader.value_at`](results.md#reader), [`reader.extreme`](results.md#reader), [`jobs.stop`](engine.md#jobs) |  |
 
 **Used by:** [service](engine.md#service), [study](engine.md#study)
 
@@ -192,3 +195,18 @@ Turns a solver's message into place, time, cause, and next step.
 | `suggest(error: MatrixError) -> list[Action]` | What to try. Never changes the physics unasked |  |  |
 
 **Used by:** [jobs](engine.md#jobs), [problems](desktop.md#problems)
+
+(notify)=
+## Messages about runs: `notify`
+
+Tells the user when a long run ends or fails.
+
+**Files:** `notify.py`  
+**For:** {need}`REQ-START-007`
+
+| Function | Does | Calls | Errors |
+|---|---|---|---|
+| `send(event: RunEvent) -> None` | To the window, the desktop system, or the user's own mail server | [`notify.send_email`](engine.md#notify), [`settings.read_setting`](core.md#settings) |  |
+| `send_email(event: RunEvent) -> None` | Run name and state only, never values. Off until set up | [`privacy.list_private`](core.md#privacy), [`network.connect`](manager.md#network) | E-NET |
+
+**Used by:** [jobs](engine.md#jobs)

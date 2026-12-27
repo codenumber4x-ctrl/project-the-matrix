@@ -7,22 +7,24 @@ model {
       metadata { folder 'apps/desktop' runs 'matrix' }
       app = component 'Start and session' {
         description 'Starts the program, connects to the engine, and brings back unsaved work.'
-        metadata { files 'main.cpp, session.cpp' requirements 'REQ-START-002, REQ-START-003' }
+        metadata { files 'main.cpp, session.cpp' requirements 'REQ-START-002, REQ-START-003, REQ-START-007' }
         main = func 'main()' { description 'Starts the window, or explains that there is no screen' metadata { signature 'main(args: list[str]) gives int' } }
         connect_engine = func 'connect_engine()' { description 'Finds a running engine or starts one' metadata { signature 'connect_engine() gives EngineLink' errors 'E-ENGINE' } }
         show_start = func 'show_start()' { description 'Shows recent projects, examples, and missing tools' metadata { signature 'show_start(tools: list[ToolState]) gives None' } }
         open_project_window = func 'open_project_window()' { description 'Asks for trust if needed, opens the project, lists problems' metadata { signature 'open_project_window(path: Path) gives None' errors 'E-FORMAT, E-VERSION' } }
         recover_work = func 'recover_work()' { description 'Offers automatic saves after a crash' metadata { signature 'recover_work(path: Path) gives bool' } }
         close_project = func 'close_project()' { description 'Asks about unsaved changes. Runs go on in the engine' metadata { signature 'close_project() gives bool' } }
+        start_without_plugins = func 'start_without_plugins()' { description 'For finding a fault. Also: matrix --no-plugins' metadata { signature 'start_without_plugins() gives None' } }
       }
       pages = component 'Pages' {
         description 'Eight pages, one for each kind of work: Build, Mesh, Physics, Devices, Study, Results, World, Render.'
-        metadata { files 'pages/build.cpp, pages/mesh.cpp, pages/physics.cpp, pages/devices.cpp, pages/study.cpp, pages/results.cpp, pages/world.cpp, pages/render.cpp' requirements 'REQ-START-004, REQ-START-005' }
+        metadata { files 'pages/build.cpp, pages/mesh.cpp, pages/physics.cpp, pages/devices.cpp, pages/study.cpp, pages/results.cpp, pages/world.cpp, pages/render.cpp' requirements 'REQ-START-004, REQ-START-005, REQ-EDIT-001' }
         open_page = func 'open_page()' { description 'Shows a page and restores its layout' metadata { signature 'open_page(name: PageName) gives None' } }
         show_state = func 'show_state()' { description 'Normal, empty, busy, error, or missing tool' metadata { signature 'show_state(page: PageName) gives PageState' } }
         select_item = func 'select_item()' { description 'One selection, shared by the 3D view, outline, and details' metadata { signature 'select_item(id: ItemId) gives None' } }
         refresh_outline = func 'refresh_outline()' { description 'Updates the part tree and its status icons' metadata { signature 'refresh_outline(change: ChangeEvent) gives None' } }
         run_action = func 'run_action()' { description 'Turns a button into one command' metadata { signature 'run_action(action: ActionName) gives None' } }
+        filter_outline = func 'filter_outline()' { description 'By name, kind:, state:, or tag:' metadata { signature 'filter_outline(words: str) gives list[ItemId]' } }
       }
       forms = component 'Settings forms' {
         description 'Built from the catalogue, so a new tool gets its forms without new window code.'
@@ -35,7 +37,7 @@ model {
       }
       view3d = component '3D view' {
         description 'Quick view of shapes, meshes, and results. Never used as an eye picture.'
-        metadata { files 'view/scene_view.cpp, view/results_view.cpp, view/pick.cpp' requirements 'REQ-VIEW-001, REQ-MESH-002' }
+        metadata { files 'view/scene_view.cpp, view/results_view.cpp, view/pick.cpp' requirements 'REQ-VIEW-001, REQ-MESH-002, REQ-VIEW-007' }
         draw_scene = func 'draw_scene()' { description 'Draws shapes at one moment' metadata { signature 'draw_scene(scene: SceneId, time: s) gives None' } }
         draw_field = func 'draw_field()' { description 'Colours the body by a result' metadata { signature 'draw_field(run: RunId, field: FieldName, time: s) gives None' } }
         apply_filter = func 'apply_filter()' { description 'Adds any ParaView filter, by its own name' metadata { signature 'apply_filter(name: str, settings: dict) gives FilterId' } }
@@ -43,6 +45,7 @@ model {
         highlight = func 'highlight()' { description 'Marks the selection' metadata { signature 'highlight(id: ItemId) gives None' } }
         save_picture = func 'save_picture()' { description 'Saves the view, marked as a quick view' metadata { signature 'save_picture(path: Path, size: Pixels) gives None' } }
         connect_server = func 'connect_server()' { description 'Shows large results from the cluster' metadata { signature 'connect_server(cluster: ClusterId) gives None' errors 'E-SSH' } }
+        show_label = func 'show_label()' { description 'Text, value, and time beside a point' metadata { signature 'show_label(comment: Comment) gives None' } }
       }
       world_page = component 'World controls' {
         description 'Steps the robot through its surroundings and shows what it sees, hears, and feels.'
@@ -84,10 +87,41 @@ model {
       }
       layout = component 'Layout and settings' {
         description 'Panels, theme, text size, keys, and language.'
-        metadata { files 'layout.cpp, windows/settings.cpp' requirements 'REQ-START-004' }
+        metadata { files 'layout.cpp, windows/settings.cpp' requirements 'REQ-START-004, REQ-START-006' }
         restore_layout = func 'restore_layout()' { description 'Puts panels where the user left them' metadata { signature 'restore_layout(page: PageName) gives None' } }
         set_theme = func 'set_theme()' { description 'Changes colour and size at once' metadata { signature 'set_theme(theme: dark|light, text_scale: float) gives None' } }
         bind_key = func 'bind_key()' { description 'Changes a shortcut, and warns of a double use' metadata { signature 'bind_key(action: ActionName, key: KeySequence) gives None' } }
+        search_settings = func 'search_settings()' { description 'Finds settings on every page' metadata { signature 'search_settings(words: str, changed_only: bool) gives list[Setting]' } }
+        show_news = func 'show_news()' { description 'Changes since the user\'s last version. Those that can alter results stand apart' metadata { signature 'show_news(since: str) gives list[str]' } }
+      }
+      view_tools = component 'Selecting and looking' {
+        description 'What a click selects, what is shown, and from where. Nothing here changes the project.'
+        metadata { files 'view/view_bar.cpp, view/saved_views.cpp' requirements 'REQ-EDIT-002, REQ-VIEW-006' }
+        set_pick = func 'set_pick()' { description 'What a click or drawn area selects' metadata { signature 'set_pick(kind: PickKind, area: click|box|lasso) gives None' } }
+        select_area = func 'select_area()' { description 'All items inside the drawn area' metadata { signature 'select_area(area: ScreenArea) gives Selection' } }
+        set_visibility = func 'set_visibility()' { description 'Shows or hides in this view only. Studies keep every part' metadata { signature 'set_visibility(items: Selection, show: bool) gives None' } }
+        set_style = func 'set_style()' { description 'How parts are drawn' metadata { signature 'set_style(style: solid|see_through|wireframe|with_mesh, items: Selection) gives None' } }
+        fit = func 'fit()' { description 'Shows all, or moves to the selection' metadata { signature 'fit(items: Selection) gives None' } }
+        previous_view = func 'previous_view()' { description 'Back to the view before' metadata { signature 'previous_view() gives None' } }
+        save_view = func 'save_view()' { description 'Camera, hidden parts, colours, and time' metadata { signature 'save_view(name: str) gives SavedView' } }
+        go_to_view = func 'go_to_view()' { description 'Opens a saved view, on any run' metadata { signature 'go_to_view(name: str) gives None' } }
+        link_views = func 'link_views()' { description 'Turns, zooms, and moves in time together' metadata { signature 'link_views(views: list[FilterId], what: camera|time|both) gives None' } }
+        open_window = func 'open_window()' { description 'Second window on the same project' metadata { signature 'open_window(view: str) gives None' } }
+        take_apart = func 'take_apart()' { description 'Moves layers apart in the view: skin, muscles, bones. Later version' metadata { signature 'take_apart(distance: float) gives None' } }
+        show_handles = func 'show_handles()' { description 'Move and rotate handles' metadata { signature 'show_handles(item: ItemId, axes: AxesId, snap: Snap) gives None' } }
+      }
+      macros = component 'Macros' {
+        description 'Repeats work without writing code. A macro is an ordinary Python script in the project or user folder.'
+        metadata { files 'panels/macros.cpp' requirements 'REQ-EDIT-005' }
+        record = func 'record()' { description 'Records the next actions as a script' metadata { signature 'record(name: str) gives Path' } }
+        run_macro = func 'run_macro()' { description 'Runs it, after a trust check' metadata { signature 'run_macro(name: str) gives int' } }
+        add_button = func 'add_button()' { description 'Puts a macro on a page or key' metadata { signature 'add_button(name: str, page: PageName, key: KeySequence) gives None' } }
+      }
+      notices = component 'Notifications' {
+        description 'Keeps messages until they are read. Nothing covers the work.'
+        metadata { files 'panels/notices.cpp' requirements 'REQ-START-007' }
+        show_notice = func 'show_notice()' { description 'Adds one message, and tells the desktop system if allowed' metadata { signature 'show_notice(event: RunEvent) gives None' } }
+        open_notice = func 'open_notice()' { description 'Goes to the run or item' metadata { signature 'open_notice(event: RunEvent) gives None' } }
       }
     }
     cli = program 'Command line' {
@@ -135,13 +169,16 @@ model {
       metadata { folder 'python/matrix' runs 'inside python, the command line, Jupyter, and jobs' }
       project_api = component 'Project objects' {
         description 'The project as Python objects with units.'
-        metadata { files 'project.py' requirements 'REQ-START-001' }
+        metadata { files 'project.py' requirements 'REQ-START-001, REQ-EDIT-004' }
         open = func 'open()' { description 'mx.open("arm.matrix")' metadata { signature 'open(path: Path) gives Project' errors 'E-FORMAT, E-VERSION' } }
         do = func 'do()' { description 'Sends any command by name' metadata { signature 'do(command: Command) gives Result' } }
         import_file = func 'import_file()' { description 'Same importers as the window' metadata { signature 'import_file(path: Path, kind: ImportKind) gives ImportReport' } }
         export_file = func 'export_file()' { description 'Any shape, environment, mesh, result, or solver case' metadata { signature 'export_file(item: ItemId, path: Path) gives ExportReport' errors 'E-EXPORT' } }
         part = func 'part()' { description 'arm["biceps"]' metadata { signature 'part(name: str) gives Part' } }
         undo = func 'undo()' { description 'Goes back' metadata { signature 'undo(steps: int) gives None' } }
+        save = func 'save()' { description 'Only needed when automatic saving is off' metadata { signature 'save() gives None' } }
+        parameters = func 'parameters()' { description 'project.parameters["hand_load"] = "20 N"' metadata { signature 'parameters() gives dict[str, Parameter]' } }
+        select = func 'select()' { description 'Same rules as the window' metadata { signature 'select(rules: list[SelectRule]) gives Selection' } }
       }
       file_api = component 'Single files' {
         description 'One step on one file, with no project.'
@@ -161,6 +198,7 @@ model {
         stop = func 'stop()' { description 'Stops after the present step, and saves' metadata { signature 'stop(run: RunId) gives None' } }
         resume = func 'resume()' { description 'Goes on from the last saved point' metadata { signature 'resume(run: RunId) gives Run' } }
         sweep = func 'sweep()' { description 'Repeats with other values' metadata { signature 'sweep(study: StudyId, ranges: dict) gives list[Run]' } }
+        live = func 'live()' { description 'Values while it runs' metadata { signature 'live(run: RunId, probes: list[Probe]) gives Iterator[Signal]' } }
       }
       world_api = component 'World objects' {
         description 'The robot in its surroundings, and the user\'s own rule.'
@@ -177,6 +215,7 @@ model {
         signal = func 'signal()' { description 'Sensor output over time' metadata { signature 'signal(run: RunId, sensor: SensorId) gives Array' } }
         render = func 'render()' { description 'One picture or a film' metadata { signature 'render(run: RunId, camera: CameraId, time: s) gives Path' } }
         compare = func 'compare()' { description 'Error against a measurement' metadata { signature 'compare(run: RunId, data: DatasetId) gives Comparison' } }
+        find = func 'find()' { description 'run.find("stress", above="0.2 MPa")' metadata { signature 'find(run: RunId, name: FieldName, limit: Range) gives list[Found]' } }
       }
       tools_api = component 'Tool objects' {
         description 'Every function of every tool: mx.tools.gmsh, mx.tools.febio, and so on.'
@@ -214,10 +253,11 @@ model {
         record = func 'record()' { description 'Adds one line' metadata { signature 'record(command: Command, change: ChangeSet) gives None' } }
         as_python = func 'as_python()' { description 'Writes past actions as a script' metadata { signature 'as_python(range: Range) gives str' } }
         compare = func 'compare()' { description 'Differences between two moments' metadata { signature 'compare(a: HistoryId, b: HistoryId) gives list[Change]' } }
+        repeat = func 'repeat()' { description 'Does the last action again on the present selection, or again with other values. Later version' metadata { signature 'repeat(changes: dict) gives Result' } }
       }
       project = component 'Project model' {
         description 'Parts, regions, joints, materials, conditions, devices, and studies.'
-        metadata { files 'project/project.cpp, project/project_io.cpp, project/upgrade.cpp' requirements 'REQ-START-002, REQ-START-003' }
+        metadata { files 'project/project.cpp, project/project_io.cpp, project/upgrade.cpp' requirements 'REQ-START-002, REQ-START-003, REQ-EDIT-001, REQ-VIEW-007' }
         create_project = func 'create_project()' { description 'Makes the folder and its first files' metadata { signature 'create_project(path: Path, name: str) gives Project' errors 'E-DISK' } }
         open_project = func 'open_project()' { description 'Checks version and settings, then loads' metadata { signature 'open_project(path: Path) gives OpenResult' errors 'E-FORMAT, E-VERSION' } }
         save_project = func 'save_project()' { description 'Saves only what changed' metadata { signature 'save_project() gives Result' errors 'E-DISK' } }
@@ -229,10 +269,16 @@ model {
         mark_out_of_date = func 'mark_out_of_date()' { description 'A changed shape makes its mesh and results out of date. Nothing is deleted, and old results stay readable' metadata { signature 'mark_out_of_date(id: ItemId) gives None' } }
         recent_projects = func 'recent_projects()' { description 'For the start screen' metadata { signature 'recent_projects() gives list[Path]' } }
         list_autosaves = func 'list_autosaves()' { description 'For recovery after a crash' metadata { signature 'list_autosaves(path: Path) gives list[Autosave]' } }
+        revert = func 'revert()' { description 'Back to the last saved state. What is left behind stays in the history' metadata { signature 'revert() gives Result' } }
+        duplicate = func 'duplicate()' { description 'Copies an item with its settings. Results are not copied' metadata { signature 'duplicate(id: ItemId, name: str) gives ItemId' } }
+        suppress = func 'suppress()' { description 'Leaves an item out of studies without deleting it' metadata { signature 'suppress(id: ItemId, off: bool) gives ChangeSet' } }
+        take_from = func 'take_from()' { description 'Brings items and what they need from another project. Code stays off until trusted' metadata { signature 'take_from(other: Path, items: list[ItemId], how: copy|link) gives list[ItemId]' errors 'E-FORMAT, E-VERSION' } }
+        add_comment = func 'add_comment()' { description 'Stays with the item' metadata { signature 'add_comment(id: ItemId, text: str, show: bool) gives Comment' } }
+        set_tags = func 'set_tags()' { description 'For groups and filters in the outline' metadata { signature 'set_tags(id: ItemId, tags: list[str]) gives None' } }
       }
       scene = component 'Scene' {
         description 'The robot and its surroundings in one OpenUSD scene made of layers.'
-        metadata { files 'scene/scene.cpp, scene/layers.cpp, scene/zones.cpp' requirements 'REQ-ENV-001, REQ-IMP-004, REQ-WLD-003' }
+        metadata { files 'scene/scene.cpp, scene/layers.cpp, scene/zones.cpp' requirements 'REQ-ENV-001, REQ-IMP-004, REQ-WLD-003, REQ-EDIT-003' }
         add_layer = func 'add_layer()' { description 'Joins a file without changing it' metadata { signature 'add_layer(file: Path, kind: robot|environment|object) gives LayerId' } }
         convert_units = func 'convert_units()' { description 'To metres, kilograms, and Z up' metadata { signature 'convert_units(layer: LayerId) gives Transform' } }
         place = func 'place()' { description 'Moves an object, in the edits layer' metadata { signature 'place(item: ItemId, pose: Pose) gives None' } }
@@ -240,6 +286,7 @@ model {
         read_display_shapes = func 'read_display_shapes()' { description 'Shapes for the 3D view and renderer' metadata { signature 'read_display_shapes(time: s) gives list[Surface]' } }
         surfaces_and_materials = func 'surfaces_and_materials()' { description 'Every surface, with its material link' metadata { signature 'surfaces_and_materials() gives list[SurfaceInfo]' } }
         save_edits = func 'save_edits()' { description 'Keeps the user\'s changes apart from imported files' metadata { signature 'save_edits() gives None' } }
+        snap = func 'snap()' { description 'To a grid, an angle, or the surface below' metadata { signature 'snap(pose: Pose, snap: Snap) gives Pose' } }
       }
       materials = component 'Materials' {
         description 'Values with units, sources, and valid ranges, for every kind of physics.'
@@ -266,18 +313,24 @@ model {
       }
       files = component 'Files and settings' {
         description 'Reads and writes safely.'
-        metadata { files 'files/atomic_write.cpp, files/yaml.cpp, files/lock.cpp' requirements 'REQ-START-003, REQ-OUT-001' }
+        metadata { files 'files/atomic_write.cpp, files/yaml.cpp, files/lock.cpp' requirements 'REQ-START-003, REQ-OUT-001, REQ-IMP-005' }
         read_settings = func 'read_settings()' { description 'Reads YAML, and names the line of a mistake' metadata { signature 'read_settings(path: Path) gives Tree' errors 'E-CONFIG' } }
         write_safely = func 'write_safely()' { description 'Writes beside it, checks, then replaces' metadata { signature 'write_safely(path: Path, data: bytes) gives None' errors 'E-DISK' } }
         lock_project = func 'lock_project()' { description 'Stops two programs changing one project' metadata { signature 'lock_project(path: Path) gives Lock' errors 'E-LOCKED' } }
         fingerprint = func 'fingerprint()' { description 'SHA-256, to know if a file changed' metadata { signature 'fingerprint(path: Path) gives Hash' } }
+        find_missing = func 'find_missing()' { description 'Files the project names but that are gone' metadata { signature 'find_missing(project: Project) gives list[MissingFile]' } }
+        find_again = func 'find_again()' { description 'Searches a folder. Same fingerprint means same file' metadata { signature 'find_again(missing: list[MissingFile], folder: Path) gives list[MissingFile]' errors 'E-READ' } }
       }
       settings = component 'User settings' {
         description 'Which value wins: defaults, cluster, user, project, study, command line.'
-        metadata { files 'settings/settings.cpp' requirements 'REQ-OUT-001' }
+        metadata { files 'settings/settings.cpp' requirements 'REQ-OUT-001, REQ-START-006' }
         read_setting = func 'read_setting()' { description 'The winning value' metadata { signature 'read_setting(name: str) gives Any' } }
         write_setting = func 'write_setting()' { description 'Saves at one level' metadata { signature 'write_setting(name: str, value: Any, level: Level) gives None' } }
         combined = func 'combined()' { description 'All final values, saved with each run' metadata { signature 'combined(study: StudyId) gives Tree' } }
+        changed_settings = func 'changed_settings()' { description 'Settings that differ from the default' metadata { signature 'changed_settings(level: Level) gives dict' } }
+        reset_setting = func 'reset_setting()' { description 'Back to the default' metadata { signature 'reset_setting(name: str, level: Level) gives None' } }
+        export_settings = func 'export_settings()' { description 'One file. Never holds passwords' metadata { signature 'export_settings(path: Path) gives None' } }
+        import_settings = func 'import_settings()' { description 'Reads settings, also from an older version' metadata { signature 'import_settings(path: Path) gives list[Problem]' errors 'E-CONFIG' } }
       }
       trust = component 'Trust and privacy' {
         description 'Unknown code never runs unasked.'
@@ -297,6 +350,21 @@ model {
         send = func 'send()' { description 'Starts the worker if needed, sends one job, returns its result' metadata { signature 'send(job: GeometryJob) gives GeometryResult' errors 'E-WORKER' } }
         cancel = func 'cancel()' { description 'Ends the worker, project unchanged' metadata { signature 'cancel(job: JobId) gives None' } }
       }
+      parameters = component 'Parameters' {
+        description 'Named values with formulas. Fields, sweeps, and fits all use the same ones.'
+        metadata { files 'project/parameters.cpp, units/expression.cpp' requirements 'REQ-EDIT-004' }
+        set_parameter = func 'set_parameter()' { description 'A value or a formula, with a unit' metadata { signature 'set_parameter(name: str, text: str) gives Parameter' errors 'E-UNIT, E-INPUT' } }
+        evaluate = func 'evaluate()' { description 'Works out a formula. Refuses units that do not fit, and circles' metadata { signature 'evaluate(text: str) gives Quantity' errors 'E-UNIT, E-INPUT' } }
+        where_used = func 'where_used()' { description 'Every place that follows it' metadata { signature 'where_used(name: str) gives list[ItemId]' } }
+        load_table = func 'load_table()' { description 'Name, value, unit, meaning, from CSV' metadata { signature 'load_table(path: Path) gives list[Parameter]' errors 'E-READ, E-UNIT' } }
+      }
+      logs = component 'Logs' {
+        description 'What the program did, for finding faults. Private values and names are never written.'
+        metadata { files 'logs/log.cpp' requirements 'REQ-START-007' }
+        write_log = func 'write_log()' { description 'One line, with time and module' metadata { signature 'write_log(level: str, text: str) gives None' } }
+        clean_logs = func 'clean_logs()' { description 'Removes old logs' metadata { signature 'clean_logs(days: int, size: Quantity) gives None' } }
+        collect = func 'collect()' { description 'For a problem report the user can read first' metadata { signature 'collect(since: str) gives Path' } }
+      }
     }
     geometry = program 'Geometry and mesh worker' {
       technology 'C++20'
@@ -310,7 +378,7 @@ model {
       }
       importers = component 'Importers' {
         description 'One reader for each kind of file. The original is kept unchanged.'
-        metadata { files 'import/import.cpp, import/cad.cpp, import/surface.cpp, import/robot.cpp, import/scene.cpp, import/results.cpp' requirements 'REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004' }
+        metadata { files 'import/import.cpp, import/cad.cpp, import/surface.cpp, import/robot.cpp, import/scene.cpp, import/results.cpp' requirements 'REQ-IMP-001, REQ-IMP-002, REQ-IMP-003, REQ-IMP-004, REQ-IMP-005' }
         import_file = func 'import_file()' { description 'Copies the original, finds the kind, calls its reader' metadata { signature 'import_file(path: Path, kind: ImportKind, options: ImportOptions) gives ImportReport' errors 'E-READ, E-UNIT' } }
         read_cad = func 'read_cad()' { description 'STEP, IGES, BREP: exact shapes, names, colours, assembly' metadata { signature 'read_cad(path: Path) gives list[Part]' errors 'E-READ' } }
         read_surface = func 'read_surface()' { description 'STL, OBJ, PLY, 3MF: triangles and textures' metadata { signature 'read_surface(path: Path, unit: Unit) gives list[Part]' errors 'E-READ, E-UNIT' } }
@@ -320,6 +388,8 @@ model {
         read_motion = func 'read_motion()' { description 'BVH, CSV: recorded movement' metadata { signature 'read_motion(path: Path) gives Motion' errors 'E-READ' } }
         read_results_file = func 'read_results_file()' { description 'VTK, HDF5: results made elsewhere' metadata { signature 'read_results_file(path: Path) gives RunId' errors 'E-READ' } }
         report_import = func 'report_import()' { description 'What was read, changed, and lost' metadata { signature 'report_import(data: ImportData) gives ImportReport' } }
+        refresh_file = func 'refresh_file()' { description 'Reads a changed file again and keeps regions, loads, and materials' metadata { signature 'refresh_file(item: ItemId) gives RefreshReport' errors 'E-READ' } }
+        match_regions = func 'match_regions()' { description 'By place, size, and direction. An unsure match is shown, never accepted' metadata { signature 'match_regions(old: Part, new: Part) gives RefreshReport' } }
       }
       exporters = component 'Exporters' {
         description 'Takes shapes, environments, meshes, and results out in open formats, at any stage.'
@@ -356,13 +426,15 @@ model {
       }
       parts = component 'Part tools' {
         description 'Simple shapes, joints, regions, and spaces for air.'
-        metadata { files 'parts/shapes.cpp, parts/joints.cpp, parts/fluid_space.cpp' requirements 'REQ-REP-003, REQ-PHY-003' }
+        metadata { files 'parts/shapes.cpp, parts/joints.cpp, parts/fluid_space.cpp' requirements 'REQ-REP-003, REQ-PHY-003, REQ-EDIT-003, REQ-PHY-005' }
         make_shape = func 'make_shape()' { description 'Simple shapes' metadata { signature 'make_shape(kind: box|ball|tube|cone|text, sizes: dict) gives Part' } }
         combine = func 'combine()' { description 'Joins or cuts shapes' metadata { signature 'combine(a: PartId, b: PartId, how: join|cut|common) gives Part' errors 'E-SHAPE' } }
         add_joint = func 'add_joint()' { description 'Ideal, compliant, or real surfaces' metadata { signature 'add_joint(a: PartId, b: PartId, kind: JointKind) gives Joint' } }
         name_region = func 'name_region()' { description 'Loads attach to names, so they survive a new mesh' metadata { signature 'name_region(faces: FaceSet, name: str) gives RegionId' } }
         find_attachments = func 'find_attachments()' { description 'Where a muscle meets bone. A person checks it' metadata { signature 'find_attachments(muscle: PartId, bone: PartId) gives list[RegionId]' } }
         make_fluid_space = func 'make_fluid_space()' { description 'Air around, or space inside' metadata { signature 'make_fluid_space(solid: list[PartId], box: Box) gives Part' errors 'E-SHAPE' } }
+        make_axes = func 'make_axes()' { description 'Local axes that move with the part' metadata { signature 'make_axes(item: ItemId, how: points|long_axis|joint|numbers) gives Axes' } }
+        find_contacts = func 'find_contacts()' { description 'Surfaces close enough to touch. A suggestion, friction is not guessed' metadata { signature 'find_contacts(gap: m, among: Selection) gives list[ContactPair]' } }
       }
       repair = component 'Shape repair' {
         description 'Each repair can be undone and is measured.'
@@ -389,6 +461,14 @@ model {
         make_fibres = func 'make_fibres()' { description 'Follows a flow-like field between the ends' metadata { signature 'make_fibres(muscle: MeshId, start: RegionId, end: RegionId) gives FibreField' } }
         measure_fibres = func 'measure_fibres()' { description 'Length and angle, to compare with published values' metadata { signature 'measure_fibres(fibres: FibreField) gives FibreFacts' } }
       }
+      selection = component 'Selection' {
+        description 'Finds the right faces among thousands.'
+        metadata { files 'selection/pick.cpp, selection/rules.cpp' requirements 'REQ-EDIT-002' }
+        pick_in_area = func 'pick_in_area()' { description 'Items inside a box or lasso' metadata { signature 'pick_in_area(area: ScreenArea, kind: PickKind) gives Selection' } }
+        select_by_rule = func 'select_by_rule()' { description 'Size, direction, material, name, number, or quality' metadata { signature 'select_by_rule(rules: list[SelectRule], within: ItemId) gives Selection' } }
+        select_by_result = func 'select_by_result()' { description 'Elements above or below a value' metadata { signature 'select_by_result(run: RunId, name: FieldName, limit: Range) gives Selection' } }
+        grow = func 'grow()' { description 'Changes a selection step by step' metadata { signature 'grow(selection: Selection, how: neighbours|smooth|invert|shrink) gives Selection' } }
+      }
     }
     engine = program 'Engine' {
       technology 'Python, C++ where slow'
@@ -406,16 +486,18 @@ model {
         world_step = func 'world_step()' { description 'Moves the world on' metadata { signature 'world_step(run: RunId, dt: s, until: Condition) gives WorldMoment' } }
         world_branch = func 'world_branch()' { description 'New branch from a saved moment' metadata { signature 'world_branch(run: RunId, time: s) gives RunId' } }
         send_input = func 'send_input()' { description 'Commands by hand' metadata { signature 'send_input(run: RunId, command: MuscleCommand) gives None' } }
+        watch_values = func 'watch_values()' { description 'Live values for the window and Python' metadata { signature 'watch_values(run: RunId, probes: list[Probe]) gives stream[Signal]' } }
       }
       study = component 'Study manager' {
         description 'Which physics, in which order.'
-        metadata { files 'study.py, plan.py' requirements 'REQ-RUN-001, REQ-PHY-001' }
+        metadata { files 'study.py, plan.py' requirements 'REQ-RUN-001, REQ-PHY-001, REQ-RUN-006' }
         run_study = func 'run_study()' { description 'Runs all steps' metadata { signature 'run_study(study: StudyId, options: RunOptions) gives RunId' errors 'E-CHECK' } }
         make_plan = func 'make_plan()' { description 'Steps, order, and which results can be used again' metadata { signature 'make_plan(study: StudyId) gives RunPlan' } }
         sweep = func 'sweep()' { description 'One run for each set of values' metadata { signature 'sweep(study: StudyId, ranges: dict) gives list[RunId]' } }
         refine_study = func 'refine_study()' { description 'Same study on three or more meshes' metadata { signature 'refine_study(study: StudyId, sizes: list[m]) gives Convergence' } }
         test_material = func 'test_material()' { description 'One element, solved in seconds' metadata { signature 'test_material(material: Material, test: pull|shear|twitch) gives Curve' } }
         find_reusable = func 'find_reusable()' { description 'An earlier result with the same fingerprints' metadata { signature 'find_reusable(step: Step) gives RunId' } }
+        list_outputs = func 'list_outputs()' { description 'Values each solver can store, with their size. Needed ones are chosen already' metadata { signature 'list_outputs(study: StudyId) gives list[Output]' } }
       }
       preflight = component 'Preflight' {
         description 'Stops a bad run in seconds, not hours.'
@@ -427,12 +509,13 @@ model {
       }
       jobs = component 'Job manager' {
         description 'Runs work here or on a cluster.'
-        metadata { files 'jobs.py, local.py' requirements 'REQ-RUN-003, REQ-RUN-004' }
+        metadata { files 'jobs.py, local.py' requirements 'REQ-RUN-003, REQ-RUN-004, REQ-RUN-006' }
         start_plan = func 'start_plan()' { description 'Here, or through Slurm' metadata { signature 'start_plan(plan: RunPlan, place: ClusterId) gives RunId' } }
         start_local = func 'start_local()' { description 'Starts within core and memory limits' metadata { signature 'start_local(step: Step) gives JobId' errors 'E-TOOL' } }
         watch = func 'watch()' { description 'Time, convergence, memory, messages' metadata { signature 'watch(run: RunId) gives stream[Progress]' } }
         stop = func 'stop()' { description 'Saves first when it can' metadata { signature 'stop(run: RunId, how: after_step|now) gives None' } }
         resume = func 'resume()' { description 'Goes on from the last saved point' metadata { signature 'resume(run: RunId) gives RunId' errors 'E-CHECKPOINT' } }
+        live_values = func 'live_values()' { description 'Chosen values after each step. Stops the run at a limit if asked' metadata { signature 'live_values(run: RunId, probes: list[Probe]) gives stream[Signal]' } }
       }
       process = component 'Programs' {
         description 'Starts, limits, and ends other programs safely.'
@@ -484,6 +567,12 @@ model {
         metadata { files 'failures.py, rules.yaml' requirements 'REQ-RUN-005' }
         explain = func 'explain()' { description 'Finds the first real fault' metadata { signature 'explain(log: Path, tool: ToolName) gives MatrixError' } }
         suggest = func 'suggest()' { description 'What to try. Never changes the physics unasked' metadata { signature 'suggest(error: MatrixError) gives list[Action]' } }
+      }
+      notify = component 'Messages about runs' {
+        description 'Tells the user when a long run ends or fails.'
+        metadata { files 'notify.py' requirements 'REQ-START-007' }
+        send = func 'send()' { description 'To the window, the desktop system, or the user\'s own mail server' metadata { signature 'send(event: RunEvent) gives None' } }
+        send_email = func 'send_email()' { description 'Run name and state only, never values. Off until set up' metadata { signature 'send_email(event: RunEvent) gives None' errors 'E-NET' } }
       }
     }
     adapters = library 'Adapters' {
@@ -722,7 +811,7 @@ model {
       }
       reader = component 'Result reader' {
         description 'Gives values to every other part.'
-        metadata { files 'reader.cpp, surface_map.cpp' requirements 'REQ-VIEW-001, REQ-VIEW-002' }
+        metadata { files 'reader.cpp, surface_map.cpp' requirements 'REQ-VIEW-001, REQ-VIEW-002, REQ-VIEW-007' }
         open_run = func 'open_run()' { description 'Opens it, also while running or damaged at the end' metadata { signature 'open_run(run: RunId) gives RunInfo' errors 'E-RESULT' } }
         read_field = func 'read_field()' { description 'Whole field, with its unit' metadata { signature 'read_field(run: RunId, name: FieldName, part: PartId, time: s) gives Field' } }
         read_signal = func 'read_signal()' { description 'Values over time' metadata { signature 'read_signal(run: RunId, id: SignalId) gives Signal' } }
@@ -730,6 +819,7 @@ model {
         follow_surface = func 'follow_surface()' { description 'Moves the fine display surface with the body' metadata { signature 'follow_surface(run: RunId, time: s) gives list[Surface]' } }
         write_results_layer = func 'write_results_layer()' { description 'Temporary layer that moves shapes with the results' metadata { signature 'write_results_layer(run: RunId, time: s) gives LayerId' } }
         extreme = func 'extreme()' { description 'With its place and time' metadata { signature 'extreme(run: RunId, name: FieldName, how: max|min|total) gives Quantity' } }
+        find_values = func 'find_values()' { description 'Points, elements, or moments by their value' metadata { signature 'find_values(run: RunId, name: FieldName, limit: Range, largest: int) gives list[Found]' } }
       }
       origin = component 'Origin of results' {
         description 'How each number was made.'
@@ -792,6 +882,7 @@ model {
         metadata { files 'registry.py, environments.py' requirements 'REQ-START-002, REQ-OUT-003, REQ-OUT-004' }
         list_tools = func 'list_tools()' { description 'Installed, missing, broken, or the user\'s own copy' metadata { signature 'list_tools() gives list[ToolState]' } }
         install = func 'install()' { description 'Fixed version, own environment, small known test, then its feature list' metadata { signature 'install(tool: ToolName) gives ToolState' errors 'E-INSTALL' } }
+        update = func 'update()' { description 'A newer version beside the old one. Existing projects keep theirs' metadata { signature 'update(tool: ToolName) gives ToolState' errors 'E-INSTALL' } }
         remove = func 'remove()' { description 'Projects keep their settings for it' metadata { signature 'remove(tool: ToolName) gives None' } }
         link_own = func 'link_own()' { description 'Uses the user\'s own copy' metadata { signature 'link_own(tool: ToolName, path: Path) gives ToolState' errors 'E-VERSION' } }
         test_tool = func 'test_tool()' { description 'Runs one small case with a known answer' metadata { signature 'test_tool(tool: ToolName) gives TestResult' } }
@@ -802,10 +893,12 @@ model {
       }
       plugins = component 'Plugins' {
         description 'Solvers, materials, devices, importers, panels, and reports made by others.'
-        metadata { files 'plugins.py, plugin_host.py' requirements 'REQ-START-002, REQ-OUT-002' }
+        metadata { files 'plugins.py, plugin_host.py' requirements 'REQ-START-002, REQ-OUT-002, REQ-START-007' }
         load_plugin = func 'load_plugin()' { description 'Reads its card, starts it in its own process' metadata { signature 'load_plugin(name: str) gives Plugin' errors 'E-PLUGIN' } }
         call_plugin = func 'call_plugin()' { description 'With a time limit' metadata { signature 'call_plugin(plugin: Plugin, function: str, values: dict) gives Any' errors 'E-PLUGIN' } }
         make_plugin = func 'make_plugin()' { description 'A small example to start from' metadata { signature 'make_plugin(kind: PluginKind, folder: Path) gives Path' } }
+        turn_off = func 'turn_off()' { description 'One, several, or all' metadata { signature 'turn_off(names: list[str]) gives None' } }
+        find_faulty = func 'find_faulty()' { description 'Halves the list each round until one is left' metadata { signature 'find_faulty(fault_is_back: bool) gives list[str]' } }
       }
       starter = component 'Starter library' {
         description 'Rooms, streets, objects, and materials with physical values.'
@@ -814,6 +907,12 @@ model {
         place_item = func 'place_item()' { description 'Puts it in the scene, with its materials' metadata { signature 'place_item(card: Card, pose: Pose) gives ItemId' } }
         check_card = func 'check_card()' { description 'Licence, source, size, closed shape, materials' metadata { signature 'check_card(card: Card) gives list[Problem]' } }
       }
+      network = component 'Network' {
+        description 'One place for every connection: tools, clusters, and mail.'
+        metadata { files 'network.py' requirements 'REQ-START-007, REQ-OUT-004' }
+        connect = func 'connect()' { description 'Uses the user\'s proxy, certificate, and time limit. Certificates are always checked' metadata { signature 'connect(host: str) gives Channel' errors 'E-NET' } }
+        test_connection = func 'test_connection()' { description 'Tries each place that is needed' metadata { signature 'test_connection() gives list[Problem]' } }
+      }
     }
   }
 
@@ -821,6 +920,7 @@ model {
   matrix.desktop.app.main -[calls]-> matrix.desktop.app.connect_engine
   matrix.desktop.app.main -[calls]-> matrix.manager.registry.list_tools
   matrix.desktop.app.main -[calls]-> matrix.desktop.app.show_start
+  matrix.desktop.app.main -[calls]-> matrix.desktop.app.start_without_plugins
   matrix.desktop.app.connect_engine -[rpc]-> matrix.engine.service.serve
   matrix.desktop.app.show_start -[calls]-> matrix.core.project.recent_projects
   matrix.desktop.app.open_project_window -[calls]-> matrix.core.trust.is_trusted
@@ -829,6 +929,7 @@ model {
   matrix.desktop.app.open_project_window -[calls]-> matrix.manager.registry.compare_lock
   matrix.desktop.app.recover_work -[calls]-> matrix.core.project.list_autosaves
   matrix.desktop.app.close_project -[calls]-> matrix.core.project.save_project
+  matrix.desktop.app.start_without_plugins -[calls]-> matrix.manager.plugins.turn_off
   matrix.desktop.pages.open_page -[calls]-> matrix.desktop.layout.restore_layout
   matrix.desktop.pages.open_page -[calls]-> matrix.desktop.pages.show_state
   matrix.desktop.pages.show_state -[calls]-> matrix.core.project.problems
@@ -837,6 +938,7 @@ model {
   matrix.desktop.pages.select_item -[calls]-> matrix.desktop.forms.build_form
   matrix.desktop.pages.refresh_outline -[calls]-> matrix.core.project.list_items
   matrix.desktop.pages.run_action -[calls]-> matrix.core.commands.execute
+  matrix.desktop.pages.filter_outline -[calls]-> matrix.core.project.list_items
   matrix.desktop.forms.build_form -[calls]-> matrix.adapters.catalogue.find_feature
   matrix.desktop.forms.read_field -[calls]-> matrix.core.units.parse_quantity
   matrix.desktop.forms.explain_setting -[calls]-> matrix.adapters.catalogue.find_feature
@@ -844,12 +946,14 @@ model {
   matrix.desktop.forms.apply_form -[calls]-> matrix.core.commands.execute
   matrix.desktop.view3d.draw_scene -[calls]-> matrix.core.scene.read_display_shapes
   matrix.desktop.view3d.draw_scene -[calls]-> matrix.results.reader.follow_surface
+  matrix.desktop.view3d.draw_scene -[calls]-> matrix.desktop.view_tools.set_visibility
   matrix.desktop.view3d.draw_field -[calls]-> matrix.results.reader.open_run
   matrix.desktop.view3d.draw_field -[calls]-> matrix.adapters.paraview.load_result
   matrix.desktop.view3d.apply_filter -[calls]-> matrix.adapters.paraview.call
   matrix.desktop.view3d.pick -[calls]-> matrix.core.project.find_item
   matrix.desktop.view3d.save_picture -[calls]-> matrix.results.origin.stamp
   matrix.desktop.view3d.connect_server -[rpc]-> matrix.engine.ssh.open_tunnel
+  matrix.desktop.view3d.show_label -[calls]-> matrix.results.reader.value_at
   matrix.desktop.world_page.press_step -[rpc]-> matrix.engine.service.world_step
   matrix.desktop.world_page.press_run_until -[rpc]-> matrix.engine.service.world_step
   matrix.desktop.world_page.go_back -[rpc]-> matrix.engine.service.world_branch
@@ -870,9 +974,27 @@ model {
   matrix.desktop.problems.show_problems -[calls]-> matrix.desktop.pages.select_item
   matrix.desktop.problems.show_error -[rpc]-> matrix.engine.failures.suggest
   matrix.desktop.problems.make_problem_report -[calls]-> matrix.core.privacy.remove_private
+  matrix.desktop.problems.make_problem_report -[calls]-> matrix.core.logs.collect
   matrix.desktop.layout.restore_layout -[calls]-> matrix.core.settings.read_setting
   matrix.desktop.layout.set_theme -[calls]-> matrix.core.settings.write_setting
   matrix.desktop.layout.bind_key -[calls]-> matrix.core.settings.write_setting
+  matrix.desktop.layout.search_settings -[calls]-> matrix.core.settings.changed_settings
+  matrix.desktop.layout.search_settings -[calls]-> matrix.adapters.catalogue.list_features
+  matrix.desktop.view_tools.select_area -[rpc]-> matrix.geometry.selection.pick_in_area
+  matrix.desktop.view_tools.select_area -[calls]-> matrix.desktop.view3d.highlight
+  matrix.desktop.view_tools.save_view -[calls]-> matrix.core.commands.execute
+  matrix.desktop.view_tools.go_to_view -[calls]-> matrix.core.project.find_item
+  matrix.desktop.view_tools.go_to_view -[calls]-> matrix.desktop.view3d.draw_scene
+  matrix.desktop.view_tools.open_window -[calls]-> matrix.desktop.app.main
+  matrix.desktop.view_tools.show_handles -[calls]-> matrix.core.scene.snap
+  matrix.desktop.view_tools.show_handles -[calls]-> matrix.core.commands.execute
+  matrix.desktop.macros.record -[calls]-> matrix.core.history.as_python
+  matrix.desktop.macros.record -[calls]-> matrix.core.files.write_safely
+  matrix.desktop.macros.run_macro -[calls]-> matrix.desktop.console.run_script
+  matrix.desktop.macros.add_button -[calls]-> matrix.desktop.layout.bind_key
+  matrix.desktop.macros.add_button -[calls]-> matrix.core.settings.write_setting
+  matrix.desktop.notices.show_notice -[calls]-> matrix.core.settings.read_setting
+  matrix.desktop.notices.open_notice -[calls]-> matrix.desktop.pages.open_page
   matrix.cli.cli_main.run -[calls]-> matrix.cli.verbs.do_command
   matrix.cli.cli_main.run -[calls]-> matrix.cli.tool_cmd.do_tool
   matrix.cli.verbs.do_command -[calls]-> matrix.python.project_api.open
@@ -904,6 +1026,9 @@ model {
   matrix.python.project_api.export_file -[calls]-> matrix.core.commands.execute
   matrix.python.project_api.part -[calls]-> matrix.core.project.find_item
   matrix.python.project_api.undo -[calls]-> matrix.core.commands.undo
+  matrix.python.project_api.save -[calls]-> matrix.core.project.save_project
+  matrix.python.project_api.parameters -[calls]-> matrix.core.parameters.set_parameter
+  matrix.python.project_api.select -[rpc]-> matrix.geometry.selection.select_by_rule
   matrix.python.file_api.mesh -[calls]-> matrix.core.geometry_link.send
   matrix.python.file_api.repair -[calls]-> matrix.core.geometry_link.send
   matrix.python.file_api.convert -[calls]-> matrix.core.geometry_link.send
@@ -915,6 +1040,7 @@ model {
   matrix.python.study_api.stop -[rpc]-> matrix.engine.service.stop_run
   matrix.python.study_api.resume -[rpc]-> matrix.engine.service.resume_run
   matrix.python.study_api.sweep -[rpc]-> matrix.engine.service.start_run
+  matrix.python.study_api.live -[rpc]-> matrix.engine.service.watch_values
   matrix.python.world_api.step -[rpc]-> matrix.engine.service.world_step
   matrix.python.world_api.run_until -[rpc]-> matrix.engine.service.world_step
   matrix.python.world_api.branch -[rpc]-> matrix.engine.service.world_branch
@@ -923,6 +1049,7 @@ model {
   matrix.python.results_api.signal -[calls]-> matrix.results.reader.read_signal
   matrix.python.results_api.render -[rpc]-> matrix.engine.service.start_run
   matrix.python.results_api.compare -[rpc]-> matrix.analysis.compare.compare_run
+  matrix.python.results_api.find -[calls]-> matrix.results.reader.find_values
   matrix.python.tools_api.describe -[calls]-> matrix.adapters.catalogue.list_features
   matrix.python.tools_api.option -[calls]-> matrix.adapters.contract.get_option
   matrix.python.tools_api.option -[calls]-> matrix.adapters.contract.set_option
@@ -934,35 +1061,59 @@ model {
   matrix.core.commands.execute -[calls]-> matrix.core.project.apply_change
   matrix.core.commands.execute -[calls]-> matrix.core.history.record
   matrix.core.commands.execute -[calls]-> matrix.core.geometry_link.send
+  matrix.core.commands.execute -[calls]-> matrix.core.logs.write_log
   matrix.core.commands.undo -[calls]-> matrix.core.project.apply_change
   matrix.core.commands.redo -[calls]-> matrix.core.project.apply_change
+  matrix.core.history.repeat -[calls]-> matrix.core.commands.undo
+  matrix.core.history.repeat -[calls]-> matrix.core.commands.execute
   matrix.core.project.create_project -[calls]-> matrix.core.files.write_safely
   matrix.core.project.open_project -[calls]-> matrix.core.files.read_settings
   matrix.core.project.open_project -[calls]-> matrix.core.project.upgrade
   matrix.core.project.open_project -[calls]-> matrix.core.validation.check_ids
   matrix.core.project.open_project -[calls]-> matrix.core.files.lock_project
+  matrix.core.project.open_project -[calls]-> matrix.core.files.find_missing
   matrix.core.project.save_project -[calls]-> matrix.core.files.write_safely
   matrix.core.project.save_project -[calls]-> matrix.core.scene.save_edits
   matrix.core.project.apply_change -[calls]-> matrix.core.project.mark_out_of_date
   matrix.core.project.problems -[calls]-> matrix.core.validation.validate_study
   matrix.core.project.recent_projects -[calls]-> matrix.core.settings.read_setting
+  matrix.core.project.duplicate -[calls]-> matrix.core.project.apply_change
+  matrix.core.project.suppress -[calls]-> matrix.core.project.mark_out_of_date
+  matrix.core.project.take_from -[calls]-> matrix.core.project.open_project
+  matrix.core.project.take_from -[calls]-> matrix.core.validation.check_ids
+  matrix.core.project.take_from -[calls]-> matrix.core.trust.is_trusted
   matrix.core.scene.add_layer -[calls]-> matrix.core.scene.convert_units
+  matrix.core.scene.place -[calls]-> matrix.core.scene.snap
   matrix.core.scene.surfaces_and_materials -[calls]-> matrix.core.materials.find_material
   matrix.core.scene.save_edits -[calls]-> matrix.core.files.write_safely
   matrix.core.materials.save_material -[calls]-> matrix.core.files.write_safely
   matrix.core.materials.save_material -[calls]-> matrix.core.validation.check_material
   matrix.core.validation.check_command -[calls]-> matrix.core.units.convert
+  matrix.core.validation.check_command -[calls]-> matrix.core.parameters.evaluate
   matrix.core.validation.check_material -[calls]-> matrix.core.materials.missing_for
   matrix.core.validation.validate_study -[calls]-> matrix.core.materials.missing_for
   matrix.core.validation.validate_study -[calls]-> matrix.core.scene.surfaces_and_materials
   matrix.core.files.read_settings -[calls]-> matrix.core.validation.make_schema
+  matrix.core.files.find_missing -[calls]-> matrix.core.files.fingerprint
+  matrix.core.files.find_again -[calls]-> matrix.core.files.fingerprint
   matrix.core.settings.write_setting -[calls]-> matrix.core.files.write_safely
   matrix.core.settings.combined -[calls]-> matrix.core.files.read_settings
+  matrix.core.settings.reset_setting -[calls]-> matrix.core.settings.write_setting
+  matrix.core.settings.export_settings -[calls]-> matrix.core.files.write_safely
+  matrix.core.settings.import_settings -[calls]-> matrix.core.files.read_settings
+  matrix.core.settings.import_settings -[calls]-> matrix.core.settings.write_setting
   matrix.core.trust.is_trusted -[calls]-> matrix.core.settings.read_setting
   matrix.core.trust.trust_project -[calls]-> matrix.core.settings.write_setting
   matrix.core.privacy.remove_private -[calls]-> matrix.core.privacy.list_private
   matrix.core.geometry_link.send -[rpc]-> matrix.geometry.worker.serve_jobs
   matrix.core.geometry_link.send -[calls]-> matrix.core.geometry_link.cancel
+  matrix.core.parameters.set_parameter -[calls]-> matrix.core.parameters.evaluate
+  matrix.core.parameters.set_parameter -[calls]-> matrix.core.project.mark_out_of_date
+  matrix.core.parameters.evaluate -[calls]-> matrix.core.units.parse_quantity
+  matrix.core.parameters.evaluate -[calls]-> matrix.core.units.dimension_of
+  matrix.core.parameters.load_table -[calls]-> matrix.core.parameters.set_parameter
+  matrix.core.logs.clean_logs -[calls]-> matrix.core.settings.read_setting
+  matrix.core.logs.collect -[calls]-> matrix.core.logs.clean_logs
   matrix.geometry.worker.serve_jobs -[calls]-> matrix.geometry.importers.import_file
   matrix.geometry.worker.serve_jobs -[calls]-> matrix.geometry.repair.repair_shape
   matrix.geometry.worker.serve_jobs -[calls]-> matrix.geometry.meshing.make_mesh
@@ -986,6 +1137,10 @@ model {
   matrix.geometry.importers.read_through_blender -[calls]-> matrix.adapters.blender.convert
   matrix.geometry.importers.read_through_blender -[calls]-> matrix.geometry.importers.read_scene
   matrix.geometry.importers.read_results_file -[calls]-> matrix.results.writer.store_foreign
+  matrix.geometry.importers.refresh_file -[calls]-> matrix.geometry.importers.import_file
+  matrix.geometry.importers.refresh_file -[calls]-> matrix.geometry.importers.match_regions
+  matrix.geometry.importers.refresh_file -[calls]-> matrix.core.project.mark_out_of_date
+  matrix.geometry.importers.match_regions -[calls]-> matrix.geometry.selection.select_by_rule
   matrix.geometry.exporters.export_file -[calls]-> matrix.geometry.exporters.export_shape
   matrix.geometry.exporters.export_file -[calls]-> matrix.geometry.exporters.export_scene
   matrix.geometry.exporters.export_file -[calls]-> matrix.geometry.exporters.export_mesh
@@ -1024,6 +1179,8 @@ model {
   matrix.geometry.mesh_input.read_mesh -[calls]-> matrix.adapters.meshio.convert_mesh
   matrix.geometry.mesh_input.surface_of -[calls]-> matrix.geometry.repair.find_problems
   matrix.geometry.parts.make_fluid_space -[calls]-> matrix.geometry.parts.combine
+  matrix.geometry.parts.make_axes -[calls]-> matrix.core.project.apply_change
+  matrix.geometry.parts.find_contacts -[calls]-> matrix.core.materials.find_material
   matrix.geometry.repair.repair_shape -[calls]-> matrix.geometry.repair.find_problems
   matrix.geometry.repair.repair_shape -[calls]-> matrix.geometry.repair.measure_change
   matrix.geometry.repair.repair_shape -[calls]-> matrix.geometry.repair.remove_overlap
@@ -1042,6 +1199,8 @@ model {
   matrix.geometry.fibres.make_fibres -[calls]-> matrix.adapters.fenicsx.solve
   matrix.geometry.fibres.make_fibres -[calls]-> matrix.geometry.parts.find_attachments
   matrix.geometry.fibres.make_fibres -[calls]-> matrix.geometry.fibres.measure_fibres
+  matrix.geometry.selection.select_by_rule -[calls]-> matrix.geometry.meshing.check_quality
+  matrix.geometry.selection.select_by_result -[calls]-> matrix.results.reader.find_values
   matrix.engine.service.check_study -[calls]-> matrix.engine.preflight.check_all
   matrix.engine.service.start_run -[calls]-> matrix.engine.study.run_study
   matrix.engine.service.watch_run -[calls]-> matrix.engine.jobs.watch
@@ -1050,6 +1209,7 @@ model {
   matrix.engine.service.world_step -[calls]-> matrix.engine.world.step_world
   matrix.engine.service.world_branch -[calls]-> matrix.engine.world.branch_from
   matrix.engine.service.send_input -[rpc]-> matrix.devices.rule.queue_input
+  matrix.engine.service.watch_values -[calls]-> matrix.engine.jobs.live_values
   matrix.engine.study.run_study -[calls]-> matrix.engine.study.make_plan
   matrix.engine.study.run_study -[calls]-> matrix.engine.preflight.check_all
   matrix.engine.study.run_study -[calls]-> matrix.results.origin.record_origin
@@ -1057,6 +1217,7 @@ model {
   matrix.engine.study.make_plan -[calls]-> matrix.engine.coupling.group_coupled
   matrix.engine.study.make_plan -[calls]-> matrix.adapters.contract.describe
   matrix.engine.study.make_plan -[calls]-> matrix.engine.study.find_reusable
+  matrix.engine.study.make_plan -[calls]-> matrix.engine.study.list_outputs
   matrix.engine.study.sweep -[calls]-> matrix.engine.jobs.start_plan
   matrix.engine.study.refine_study -[rpc]-> matrix.geometry.meshing.make_mesh
   matrix.engine.study.refine_study -[calls]-> matrix.engine.study.run_study
@@ -1064,6 +1225,8 @@ model {
   matrix.engine.study.test_material -[calls]-> matrix.engine.study.run_study
   matrix.engine.study.test_material -[calls]-> matrix.core.materials.find_material
   matrix.engine.study.find_reusable -[calls]-> matrix.core.files.fingerprint
+  matrix.engine.study.list_outputs -[calls]-> matrix.adapters.contract.describe
+  matrix.engine.study.list_outputs -[calls]-> matrix.engine.preflight.estimate
   matrix.engine.preflight.check_all -[calls]-> matrix.core.validation.validate_study
   matrix.engine.preflight.check_all -[calls]-> matrix.engine.preflight.check_tools
   matrix.engine.preflight.check_all -[calls]-> matrix.adapters.contract.check
@@ -1084,11 +1247,15 @@ model {
   matrix.engine.jobs.watch -[calls]-> matrix.engine.slurm.read_state
   matrix.engine.jobs.watch -[calls]-> matrix.engine.failures.explain
   matrix.engine.jobs.watch -[calls]-> matrix.adapters.contract.read_results
+  matrix.engine.jobs.watch -[calls]-> matrix.engine.notify.send
   matrix.engine.jobs.stop -[calls]-> matrix.adapters.contract.save
   matrix.engine.jobs.stop -[calls]-> matrix.adapters.contract.stop
   matrix.engine.jobs.stop -[calls]-> matrix.engine.slurm.cancel
   matrix.engine.jobs.resume -[calls]-> matrix.adapters.contract.restore
   matrix.engine.jobs.resume -[calls]-> matrix.engine.jobs.start_plan
+  matrix.engine.jobs.live_values -[calls]-> matrix.results.reader.value_at
+  matrix.engine.jobs.live_values -[calls]-> matrix.results.reader.extreme
+  matrix.engine.jobs.live_values -[calls]-> matrix.engine.jobs.stop
   matrix.engine.process.start_process -[calls]-> matrix.manager.registry.find_environment
   matrix.engine.slurm.submit -[calls]-> matrix.engine.slurm.make_script
   matrix.engine.slurm.submit -[calls]-> matrix.engine.ssh.copy
@@ -1134,6 +1301,10 @@ model {
   matrix.engine.world.branch_from -[calls]-> matrix.adapters.contract.restore
   matrix.engine.world.branch_from -[calls]-> matrix.results.reader.open_run
   matrix.engine.failures.explain -[calls]-> matrix.adapters.contract.read_error
+  matrix.engine.notify.send -[calls]-> matrix.engine.notify.send_email
+  matrix.engine.notify.send -[calls]-> matrix.core.settings.read_setting
+  matrix.engine.notify.send_email -[calls]-> matrix.core.privacy.list_private
+  matrix.engine.notify.send_email -[calls]-> matrix.manager.network.connect
   matrix.adapters.contract.call -[calls]-> matrix.results.origin.record_event
   matrix.adapters.contract.set_option -[calls]-> matrix.core.settings.write_setting
   matrix.adapters.contract.write_input -[calls]-> matrix.core.units.convert
@@ -1206,6 +1377,7 @@ model {
   matrix.results.writer.write_checkpoint -[calls]-> matrix.core.files.fingerprint
   matrix.results.reader.write_results_layer -[calls]-> matrix.results.reader.follow_surface
   matrix.results.reader.write_results_layer -[calls]-> matrix.core.scene.add_layer
+  matrix.results.reader.find_values -[calls]-> matrix.results.reader.read_field
   matrix.results.origin.record_origin -[calls]-> matrix.core.settings.combined
   matrix.results.origin.record_origin -[calls]-> matrix.core.files.fingerprint
   matrix.results.origin.record_origin -[calls]-> matrix.manager.registry.list_tools
@@ -1237,16 +1409,24 @@ model {
   matrix.manager.registry.install -[calls]-> matrix.manager.registry.test_tool
   matrix.manager.registry.install -[calls]-> matrix.adapters.catalogue.build
   matrix.manager.registry.install -[calls]-> matrix.adapters.catalogue.compare_with_tool
+  matrix.manager.registry.install -[calls]-> matrix.manager.network.connect
+  matrix.manager.registry.update -[calls]-> matrix.manager.registry.install
+  matrix.manager.registry.update -[calls]-> matrix.manager.registry.compare_lock
   matrix.manager.registry.link_own -[calls]-> matrix.manager.registry.test_tool
   matrix.manager.registry.test_tool -[rpc]-> matrix.engine.process.start_process
   matrix.manager.registry.test_tool -[calls]-> matrix.adapters.catalogue.set_label
   matrix.manager.registry.verify_download -[calls]-> matrix.core.files.fingerprint
+  matrix.manager.registry.check_computer -[calls]-> matrix.manager.network.test_connection
   matrix.manager.plugins.load_plugin -[rpc]-> matrix.engine.process.start_process
   matrix.manager.plugins.load_plugin -[calls]-> matrix.core.trust.is_trusted
   matrix.manager.plugins.load_plugin -[calls]-> matrix.manager.plugins.call_plugin
+  matrix.manager.plugins.turn_off -[calls]-> matrix.core.settings.write_setting
+  matrix.manager.plugins.find_faulty -[calls]-> matrix.manager.plugins.turn_off
   matrix.manager.starter.place_item -[calls]-> matrix.core.scene.add_layer
   matrix.manager.starter.place_item -[calls]-> matrix.core.materials.save_material
   matrix.manager.starter.check_card -[rpc]-> matrix.geometry.repair.find_problems
+  matrix.manager.network.connect -[calls]-> matrix.core.settings.read_setting
+  matrix.manager.network.test_connection -[calls]-> matrix.manager.network.connect
   matrix.core.scene -[calls]-> t_shape.openusd 'uses'
   matrix.geometry.importers -[calls]-> t_shape.occt 'uses'
   matrix.geometry.importers -[calls]-> t_shape.openusd 'uses'

@@ -4,12 +4,22 @@ groups:
     - "NewProject | path, name, start from | delete folder, asked first | matrix new NAME | mx.new(path) | newproject, firstrun | project.create_project"
     - "OpenProject | path | not needed | matrix FILE | mx.open(path) | openfile, start, starting, recover | app.open_project_window, project.open_project"
     - "TrustProject | path, yes or no | yes | matrix trust PATH | project.trust() | trust | trust.trust_project"
-    - "SaveProject | none | not needed | automatic | project.save() | set_files | project.save_project"
+    - "SaveProject | none | not needed | automatic after each command | project.save() | set_files, main | project.save_project"
+    - "RevertProject | none | yes, from the history | matrix revert | project.revert() | main | project.revert"
+    - "DuplicateItem | item, name | yes | matrix duplicate lift lift-heavy | item.duplicate(name) | main | project.duplicate"
+    - "SuppressItem | item, on or off | yes | matrix suppress ITEM | item.suppressed = True | main | project.suppress"
+    - "TagItem | item, tags | yes | matrix tag ITEM left | item.tags = [...] | main | project.set_tags, pages.filter_outline"
+    - "AddComment | item or moment, text | yes | matrix comment ITEM TEXT | item.comment(text) | comments | project.add_comment, view3d.show_label"
+    - "TakeItems | project, items, copy or link | yes | matrix take one-muscle.matrix biceps | project.take(path, items) | take | project.take_from"
+    - "FindMissingFiles | folder | yes | matrix find-files FOLDER | project.find_files(folder) | missing_files | files.find_missing, files.find_again"
+    - "SetParameter | name, value or formula, meaning | yes | matrix set hand_load=20N | project.parameters[name] = value | parameters | parameters.set_parameter, parameters.where_used, parameters.load_table"
+    - "SetProjectSettings | description, author, licence, units, solver | yes | matrix set project.author=NAME | project.settings.author = ... | project_settings | project.apply_change, registry.compare_lock, trust.trust_project"
     - "ShowInfo | none | not needed | matrix info | project.info() | projectfiles | project.list_items"
     - "SetValue | item, name, value | yes | matrix set ITEM.NAME=VALUE | item.name = value | cfg_project, cfg_study, cfg_material | commands.execute, project.apply_change"
     - "RenameItem | item, name | yes | matrix rename ITEM NAME | item.rename(name) | main | project.apply_change"
     - "DeleteItem | item | yes | matrix delete ITEM | item.delete() | main | project.apply_change"
     - "Undo, Redo | steps | yes | matrix undo 3 | project.undo(3) | history | commands.undo, commands.redo"
+    - "RepeatAction | item, or other values | yes | matrix history --repeat | project.repeat(...) | main | history.repeat"
     - "ShowHistory | range, as Python | not needed | matrix history --as-python | project.history() | history | history.as_python, history.compare"
     - "PackageProject | target, what to include | delete file | matrix package | project.package() | package | report.make_package, report.test_package"
     - "OpenExample | name | delete folder | matrix new NAME --example lift | mx.example(name) | examples | project.create_project"
@@ -24,12 +34,14 @@ groups:
     - "ImportFile | path, kind, units, up | yes | matrix import FILE | project.import_file(path) | import, importreport | importers.import_file, importers.report_import, repair.find_problems"
     - "ImportEnvironment | path, units, what to load | yes | matrix import FILE --as environment | project.import_file(path, kind=\"environment\") | import_env, environment | importers.read_scene, environment.find_gaps, environment.suggest_material"
     - "AddLibraryItem | item, place | yes | matrix library add ITEM | project.library.add(item) | places | starter.search, starter.place_item, starter.check_card"
+    - "RefreshFile | item | yes | matrix refresh ITEM | part.refresh() | refresh | importers.refresh_file, importers.match_regions"
     - "AddShape | kind, sizes | yes | matrix add box --size 1,1,1 | project.add_box(...) | addpart | parts.make_shape"
     - "CombineShapes | a, b, how | yes | matrix combine A B --cut | mx.cut(a, b) | addpart | parts.combine"
-    - "MoveItem | item, pose | yes | matrix move ITEM ... | item.pose = ... | main | scene.place"
+    - "MoveItem | item, pose | yes | matrix move ITEM ... | item.pose = ... | placepart | view_tools.show_handles, scene.place, scene.snap"
+    - "AddAxes | item, how | yes | matrix axes add NAME --on PART | part.add_axes(...) | axes | parts.make_axes"
     - "AddJoint | a, b, kind, limits | yes | matrix joint A B --kind hinge | project.add_joint(...) | joint | parts.add_joint"
     - "MakeAirSpace | parts, box | yes | matrix add air ROOM | project.add_air(...) | addpart | parts.make_fluid_space"
-    - "NameRegion | faces, name | yes | matrix region NAME ... | part.region(name, faces) | condition | parts.name_region"
+    - "NameRegion | faces, name | yes | matrix region NAME ... | part.region(name, faces) | condition, select_rule | selection.select_by_rule, selection.grow, parts.name_region"
     - "SetAir | temperature, humidity, wind, dust | yes | matrix set room.air.wind=1m/s | project.air.wind = ... | environment | project.apply_change"
     - "ExportItem | item, target, options | delete file | matrix export ITEM FILE | project.export_file(item, path) | export | exporters.export_file, exporters.export_scene, exporters.export_mesh, exporters.export_results, exporters.export_solver_case"
   "Repair and mesh":
@@ -43,6 +55,7 @@ groups:
     - "AddPhysics | region, feature | yes | matrix physics add REGION FEATURE | part.add_physics(name) | catalogue | catalogue.list_features, project.apply_change"
     - "AddCondition | kind, region, value | yes | matrix physics load REGION 20N | study.add_load(...) | condition | project.apply_change"
     - "AddContact | a, b, kind, friction | yes | matrix physics contact A B | study.add_contact(...) | contact | project.apply_change"
+    - "FindContacts | gap, among | yes | matrix physics contact --find 1mm | study.find_contacts(gap) | find_contacts | parts.find_contacts, project.apply_change"
     - "SetMaterial | region, material | yes | matrix material set PART NAME | part.material = name | library, light | materials.find_material"
     - "EditMaterial | material, values | yes, a new version | matrix material edit NAME | mx.Material(...) | material | validation.check_material, materials.save_material, study.test_material"
     - "WriteEquation | text, unknowns, conditions | yes | matrix physics equation FILE | study.add_equation(...) | equation | equations.parse_equation, equations.check_equation, equations.make_exact_test"
@@ -55,15 +68,20 @@ groups:
     - "EditLens | camera, lens | yes | matrix device lens FILE | camera.lens = ... | lens | optiland.lens_data, optiland.improve_lens"
   "Studies and runs":
     - "NewStudy | name, steps | yes | matrix study new NAME | project.add_study(name) | cfg_study, coupling | study.make_plan, coupling.group_coupled"
+    - "ChooseOutputs | study, values, places, times | yes | matrix study outputs STUDY stress | study.outputs = [...] | outputs | study.list_outputs, project.apply_change"
     - "CheckStudy | study | not needed | matrix check STUDY | study.check() | preflight | preflight.check_all, preflight.estimate"
     - "RunStudy | study, place, limits | delete run | matrix run STUDY | study.run() | monitor | study.run_study, jobs.start_plan, coupling.run_coupled"
     - "Sweep | study, ranges | delete runs | matrix sweep STUDY ... | study.sweep(...) | sweep | study.sweep"
     - "StopRun, ResumeRun | run | not needed | matrix stop, matrix continue | run.stop(), run.resume() | monitor, jobdetail | jobs.stop, jobs.resume"
-    - "WatchRun | run | not needed | matrix watch, matrix logs | run.watch() | monitor, jobs | jobs.watch, failures.explain"
+    - "WatchRun | run | not needed | matrix status, matrix watch, matrix logs | run.watch() | monitor, jobs | jobs.watch, failures.explain"
+    - "FollowValues | run, values, limits | not needed | matrix watch RUN --value force | run.live(...) | probes | service.watch_values, jobs.live_values"
     - "StepWorld | time or condition | go back to a saved moment | matrix world walk --step 0.04 | world.step(dt) | main | world.step_world, world.run_until"
     - "BranchWorld | time | delete branch | matrix world walk --from 1.2s | world.branch(time) | main | world.branch_from"
   "Results, sound, and pictures":
     - "ReadResult | run, field, place, time | not needed | matrix results STUDY | run.field(name) | filters | reader.read_field, reader.value_at, paraview.call"
+    - "FindValues | run, field, limit | not needed | matrix results RUN --find stress --largest 10 | run.find(name, ...) | find_values | reader.find_values, selection.select_by_result"
+    - "SaveView | name | yes | matrix views save NAME | project.views[name] | views | view_tools.save_view, view_tools.go_to_view, view_tools.link_views, view_tools.open_window, view_tools.take_apart"
+    - "SavePicture | run, view, time, size | delete file | matrix results RUN --picture FILE | run.picture(view, path) | savepic | view3d.save_picture, plots.export_table"
     - "Plot | signals | not needed | matrix plot STUDY --value force | run.plot(...) | plot | plots.plot"
     - "CheckResult | run | not needed | matrix results STUDY --checks | run.checks() | balance | balance.force_balance, balance.energy_balance, balance.mass_balance"
     - "CompareRuns | runs or data | not needed | matrix compare RUN DATA | run.compare(data) | compare | compare.compare_run, compare.compare_runs"
@@ -74,7 +92,8 @@ groups:
     - "ComparePhotograph | picture, photograph | not needed | matrix realism PICTURE PHOTO | mx.realism(a, b) | realism | compare.compare_picture"
     - "MakeReport | runs, parts | delete file | matrix report STUDY | run.report() | report | report.make_report"
   "Tools, clusters, and plugins":
-    - "InstallTool, RemoveTool | tool | install again | matrix install TOOL | mx.tools.install(name) | tools, installing | registry.install, registry.remove"
+    - "InstallTool, RemoveTool | tool | install again | matrix install TOOL, matrix remove TOOL | mx.tools.install(name) | tools, installing | registry.install, registry.remove"
+    - "UpdateTool | tool | earlier version is kept | matrix update TOOL | mx.tools.update(name) | tools, set_update | registry.update"
     - "LinkTool | tool, path | yes | matrix tool link TOOL PATH | mx.tools.link(name, path) | tools | registry.link_own"
     - "CallTool | tool, function, values | depends on the function, said beforehand | matrix tool call TOOL FUNCTION | mx.tools.TOOL.call(...) | tf_gmsh, tf_mitsuba | contract.call"
     - "OpenTool | tool, file | changes are listed first | matrix tool open TOOL | mx.tools.TOOL.open() | tf_gmsh, tf_mitsuba | contract.open_window, blender.return_scene"
@@ -82,12 +101,21 @@ groups:
     - "FetchResults | run, what | delete copy | matrix fetch RUN | run.fetch() | jobs, jobdetail | slurm.fetch"
     - "ShowInputFiles | step | not needed | matrix run STUDY --write-only | step.files() | cfg_slurm, cfg_precice, cfg_petsc, cfg_pffdtd | contract.render_input, slurm.make_script, coupling.make_precice_config"
     - "AddPlugin | file or name | remove | matrix plugin add FILE | mx.plugins.add(path) | plugins | plugins.load_plugin, plugins.make_plugin"
+    - "RunMacro | name | as its commands say | matrix python macros/NAME.py | mx.run_script(path) | macros | macros.record, macros.run_macro, macros.add_button"
+    - "FindFaultyPlugin | answer each round | turns all on again | matrix --no-plugins | mx.plugins.find_faulty() | plugin_find | app.start_without_plugins, plugins.find_faulty"
+    - "TurnOffPlugin | name | yes | matrix plugin off NAME | mx.plugins[name].off() | plugins | plugins.turn_off"
+    - "ConvertUnit | value, unit | not needed | matrix unit 30N/cm2 MPa | mx.Q(\"30 N/cm²\").to(\"MPa\") | converter | units.parse_quantity, units.convert"
+    - "UserSettings | search, reset, import, export | yes | matrix settings export FILE | mx.settings.export(path) | settings | layout.search_settings, settings.changed_settings, settings.reset_setting, settings.export_settings, settings.import_settings"
+    - "TestNetwork | none | not needed | matrix doctor --network | mx.doctor(network=True) | set_network | network.test_connection"
     - "CheckComputer | none | not needed | matrix doctor | mx.doctor() | h_check | registry.check_computer"
 windows_without_command:
   # these only read or change the user's own settings
   "layout.set_theme, settings.write_setting": [settings, set_units, set_view, set_access]
   "layout.bind_key": [set_keys, h_keys]
-  "settings.write_setting": [set_compute, set_privacy, set_update]
+  "settings.write_setting": [set_compute, set_privacy, set_update, set_defaults, set_results, set_sound, set_notify, set_programs]
+  "logs.collect, logs.clean_logs": [set_logs]
+  "notices.show_notice, notices.open_notice": [notices]
+  "layout.show_news": [h_new]
   "problems.make_problem_report": [h_report]
   "forms.explain_setting": [h_guide, h_reference, h_cli]
   "registry.list_tools": [h_licences, h_about]
@@ -99,6 +127,32 @@ controls:
   "Search commands and parts": [commands.list_commands, project.find_item]
   "This laptop": [preflight.read_computer]
   "Side view": [view3d.draw_scene]
+  "Pick: part": [view_tools.set_pick]
+  "Click": [view_tools.set_pick, view_tools.select_area]
+  "Solid": [view_tools.set_style]
+  "Hide": [view_tools.set_visibility]
+  "Hide others": [view_tools.set_visibility]
+  "Show all": [view_tools.set_visibility]
+  "Fit all": [view_tools.fit]
+  "Zoom to it": [view_tools.fit]
+  "Zoom to selection": [view_tools.fit]
+  "Previous view": [view_tools.previous_view]
+  "New window": [view_tools.open_window]
+  "See-through": [view_tools.set_style]
+  "Wireframe": [view_tools.set_style]
+  "Show mesh": [view_tools.set_style]
+  "Exploded view": [view_tools.take_apart]
+  "Filter: name, or kind: state: tag:": [pages.filter_outline]
+  "Save": [project.save_project]
+  "Revert to saved": [project.revert]
+  "Duplicate": [project.duplicate]
+  "Delete": [project.apply_change]
+  "Suppress": [project.suppress]
+  "Select all": [selection.pick_in_area]
+  "Invert selection": [selection.grow]
+  "Grow selection": [selection.grow]
+  "Repeat last action": [history.repeat]
+  "Adjust last action...": [history.repeat, forms.build_form]
   "Units: mm, N, MPa": [units.convert, layout.set_theme]
   "Measure": [view3d.pick]
   "Section": [view3d.apply_filter]
@@ -145,7 +199,6 @@ controls:
   "Layouts": [layout.restore_layout]
   "Theme": [layout.set_theme]
   "Units shown": [settings.write_setting]
-  "Camera views": [view3d.draw_scene]
   "Sections": [view3d.apply_filter]
   "Full screen": [layout.restore_layout]
   "Python console": [console.run_script]
