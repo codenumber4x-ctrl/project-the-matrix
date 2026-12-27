@@ -332,7 +332,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="1" column="0" colspan="2">
 <widget class="QPushButton" name="pushbutton_1463">
-<property name="text"><string>Install TouchSim, 12 MB</string>
+<property name="text"><string>Install TouchSim, 60 MB</string>
 </property>
 <property name="opens" stdset="0"><string>tools</string>
 </property>

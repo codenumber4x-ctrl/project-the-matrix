@@ -53,7 +53,7 @@ flowchart TD
 | 4 | Architecture, designs for every part, 30 tool pages, 15 decisions, tests, build, roadmap | `dd8e9b8` |
 | 5 | Full designs for Slurm and GPU, OpenUSD, sound, and rendering. New pages for materials, security, file formats, links, and status | `11aa313` |
 | 6 | Human-like body and muscles only for now. First deliverable defined. Whole program flow in charts and a stepped map. C++20 and compiler tried on a real window. Every FEBio and ParaView feature listed. First GUI mockup | This update |
-| 7 | [183 planned tests](testing/cases/index.md) with limits, and the first 63 to agree on. Small runs of every tool, in [tool checks](tool-checks/index.md). Touch and motor nerves added. [Complete mockup](interfaces/mockup-map.md): every page in every state, solver settings, settings files, clusters, errors, settings, and help | `1f5a7e0`, this update |
+| 7 | [189 planned tests](testing/cases/index.md) with limits, and the first 68 to agree on. Small runs of every tool, in [tool checks](tool-checks/index.md). Touch and motor nerves added. [Complete mockup](interfaces/mockup-map.md): every page in every state, solver settings, settings files, clusters, errors, settings, and help. [Command line](interfaces/cli-python-config.md) extended with recorded scripts and a command for each task. Mockup results replaced with [small real 3D runs](tool-checks/small-3d-runs.md) | `1f5a7e0`, this update |
 
 ## What each part has
 
@@ -87,8 +87,8 @@ still needs to reach that depth.
 | Item | Count |
 |---|---|
 | Requirements | 40 proposed, 0 approved |
-| Designs | 71 proposed, 0 approved |
-| Planned tests | 183 in 28 groups. 63 belong to deliverable 1. 0 written as code |
+| Designs | 75 proposed, 0 approved |
+| Planned tests | 189 in 29 groups. 68 belong to deliverable 1. 0 written as code |
 | Decisions | 9 accepted, 8 proposed |
 | Tools documented | 31 |
 | File formats documented | 32 |

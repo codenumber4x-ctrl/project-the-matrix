@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_2864">
+<layout class="QVBoxLayout" name="layout_2862">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2850">
+<widget class="QLabel" name="label_2848">
 <property name="text"><string>History</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_2857">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_2855">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,7 +79,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_2851">
+<widget class="QTableWidget" name="tablewidget_2849">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -175,8 +175,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_2856">
-<layout class="QVBoxLayout" name="layout_2855">
+<widget class="QWidget" name="widget_2854">
+<layout class="QVBoxLayout" name="layout_2853">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -188,7 +188,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2852">
+<widget class="QLabel" name="label_2850">
 <property name="text"><string>studies/lift.yaml</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -196,7 +196,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_2853">
+<widget class="QPlainTextEdit" name="plaintextedit_2851">
 <property name="plainText"><string>  activation:
 -   peak: 0.6
 +   peak: 0.8
@@ -206,7 +206,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_2854">
+<item><spacer name="space_2852">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -214,6 +214,44 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 </layout>
 </widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_2859">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_2856">
+<property name="text"><string>Go back to here</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2857">
+<property name="text"><string>Copy as Python</string>
+</property>
+<property name="toolTip"><string>Any action can be copied as a Python command.</string>
+</property>
+<property name="uses" stdset="0"><string>Python</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-001</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2858">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
 </item>
 </layout>
 </item>
@@ -229,45 +267,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item>
-<widget class="QPushButton" name="pushbutton_2858">
-<property name="text"><string>Go back to here</string>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_2859">
-<property name="text"><string>Copy as Python</string>
-</property>
-<property name="toolTip"><string>Any action can be copied as a Python command.</string>
-</property>
-<property name="uses" stdset="0"><string>Python</string>
-</property>
-<property name="req" stdset="0"><string>REQ-START-001</string>
-</property>
-</widget>
-</item>
 <item><spacer name="space_2860">
-<property name="orientation"><enum>Qt::Horizontal</enum>
-</property>
-<property name="sizeHint"><size><width>10</width><height>10</height></size>
-</property></spacer>
-</item>
-</layout>
-</item>
-<item>
-<layout class="QHBoxLayout" name="layout_2863">
-<property name="leftMargin"><number>0</number>
-</property>
-<property name="topMargin"><number>0</number>
-</property>
-<property name="rightMargin"><number>0</number>
-</property>
-<property name="bottomMargin"><number>0</number>
-</property>
-<property name="spacing"><number>8</number>
-</property>
-<item><spacer name="space_2862">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

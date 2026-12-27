@@ -4,23 +4,95 @@ All names here are proposals.
 
 ## Command line
 
+There are two ways to work without the window, and both reach every function:
+
+1. **Scripts.** Record what you do in the window, or write Python, then run the file. This
+   is the main way for repeated and large work.
+2. **Single commands.** One short command for each common task.
+
+### Start
+
 | Command | Does |
 |---|---|
-| `matrix` | Opens the desktop application |
-| `matrix new arm` | Creates a project |
-| `matrix import arm.step` | Imports a model |
-| `matrix mesh` | Builds the meshes |
-| `matrix check touch` | Runs the preflight checks only |
-| `matrix run touch --on cluster` | Runs a study |
-| `matrix status`, `matrix stop` | Follows or stops jobs |
-| `matrix render touch --camera front` | Makes images |
-| `matrix tools`, `matrix install febio` | Lists or installs tools |
-| `matrix tools link openfoam /opt/openfoam` | Uses a tool that is already installed |
-| `matrix doctor` | Checks the computer and the installation |
-| `matrix exec febio -- -i model.feb` | Runs a tool directly |
+| `matrix` | Opens the window |
+| `matrix arm.matrix` | Opens the window on a project |
+| `matrix --help` | Lists all commands |
 
-Every command has `--help`, `--json` for scripts, and exit code 0 only on success. Commands
-that delete something ask first, unless `--yes` is given.
+On a computer without a screen, the first two explain this, list the commands, and end with
+code 2. They never fail silently.
+
+### Scripts
+
+| Command | Does |
+|---|---|
+| `matrix python study.py` | Runs a script without the window |
+| `matrix python study.py --window` | Runs a script and shows it in the window |
+| `matrix python` | Opens an interactive Python console |
+| `matrix history --as-python` | Writes the project's past actions as a script |
+
+In the window, **Edit > History > Copy as Python** gives the same script, and **Tools >
+Python console** runs one. Moving the view and showing or hiding a part are not recorded,
+because they do not change the project.
+
+### Single commands
+
+| Group | Commands |
+|---|---|
+| Project | `new`, `info`, `set`, `history`, `undo`, `package` |
+| Shapes and mesh | `import`, `repair`, `mesh` |
+| Physics and devices | `material`, `physics`, `device` |
+| Run | `check`, `run`, `sweep`, `status`, `watch`, `logs`, `stop`, `continue` |
+| Results | `results`, `plot`, `compare`, `fit`, `render`, `export`, `report` |
+| Clusters | `cluster add`, `cluster test`, `fetch` |
+| Tools | `tools`, `tools link`, `install`, `update`, `remove`, `plugin` |
+| Help | `doctor`, `exec` |
+
+`matrix exec febio -- -i model.feb` runs a tool directly on its own file.
+
+### One study from start to finish
+
+```bash
+matrix new arm && cd arm.matrix
+matrix import ~/models/arm.step
+matrix repair --max-change 1mm
+matrix mesh
+nano studies/lift.yaml                   # or matrix set, or a script
+matrix check lift
+matrix run lift                          # add --on lab for a cluster
+matrix logs lift
+matrix results lift
+matrix plot lift --value force
+matrix render lift --camera front
+matrix report lift
+```
+
+The project is an ordinary folder, so `ls`, `cat`, and `git diff` work on it. Large results
+are binary, and open in the window, in ParaView, or in Python.
+
+### Rules for every command
+
+- `--help` explains it, and `--json` gives output for other programs.
+- A command that deletes something asks first, unless `--yes` is given.
+- A file without units makes the command ask, or needs `--units mm`.
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Success |
+| 1 | Unexpected fault |
+| 2 | Wrong command or option, or no screen |
+| 3 | A check stopped the run |
+| 4 | A solver failed |
+| 5 | A tool is missing |
+
+### What needs the window
+
+Turning the model by hand, clicking a face, and painting sensors on skin. In text, regions
+have names, such as `biceps.origin`.
+
+### How it is built
+
+The commands are a thin Python layer made with Typer. Each one sends a named command to the
+core, exactly as a button does. No rule or calculation lives in the command line itself.
 
 ## Python
 
@@ -35,7 +107,7 @@ print(run["biceps"].stress.max())
 ```
 
 Values carry units. The same functions work in the console inside the desktop application,
-in a script, and on a cluster. A user can copy any GUI action as Python.
+in a script, and on a cluster.
 
 ## Configuration
 
@@ -59,7 +131,7 @@ It holds no passwords. Login uses the user's existing SSH set-up.
 | Tool | Works well | Falls short | What we do |
 |---|---|---|---|
 | Blender | Whole program scriptable in Python; runs without a window | Binary project files are hard to compare | Same Python reach, text project files |
-| ANSYS Workbench | Clear study status; journals record actions | Files are meant to be managed only through the program | Open folder, readable by hand |
+| ANSYS Workbench | Clear study status; records actions as a script and [runs it without a window](https://ansyshelp.ansys.com/public/Views/Secured/corp/v271/en/wb2_js/wb2js_cmdlineexec.html) | Files are meant to be managed only through the program; no single command per task found | The same recording, an open folder, and single commands |
 | Unreal Engine | Strong plugins and command-line tools | Large binary assets need special version control | Text settings, large files kept apart |
 | DaVinci Resolve | Clear pages | Projects kept in a database by default | Pages, with ordinary folders |
 | ParaView | Records actions as Python | No project or physics set-up | We add both |
@@ -73,4 +145,31 @@ It holds no passwords. Login uses the user's existing SSH set-up.
 
 A test compares the list of commands in the core with those reachable from each
 interface, and fails if one is missing.
+```
+
+```{spec} Record and replay without a window
+:id: DES-CLI-002
+:status: proposed
+:links: REQ-START-001, REQ-OUT-001
+
+Every change made in the window can be written as a Python script. Running that script
+without a window gives the same project and the same result.
+```
+
+```{spec} One command per task
+:id: DES-CLI-003
+:status: proposed
+:links: REQ-START-001, REQ-RUN-005
+
+Each common task has one command, with help, output for programs, and a fixed set of exit
+codes, so other scripts can react to a failure.
+```
+
+```{spec} Clear without a screen
+:id: DES-CLI-004
+:status: proposed
+:links: REQ-START-002, REQ-RUN-003
+
+On a computer without a screen, every command works, and pictures are drawn in memory. A
+request for the window is answered with an explanation.
 ```

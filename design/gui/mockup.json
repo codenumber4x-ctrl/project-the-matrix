@@ -107,7 +107,7 @@
      "lower": "normal",
      "tab": 0,
      "outline": "arm",
-     "status": "Air mesh: 1 240 000 cells"
+     "status": "Air mesh: 216 849 cells"
     },
     {
      "key": "empty",
@@ -360,7 +360,7 @@
     },
     {
      "key": "contact",
-     "name": "Pressure on the table",
+     "name": "Pressure in a fingertip",
      "file": "pages/results-contact.ui",
      "lower": "normal",
      "tab": 0,
@@ -374,7 +374,7 @@
      "lower": "normal",
      "tab": 0,
      "outline": "arm",
-     "status": "Work for 10 min, run 2"
+     "status": "At rest, 22 °C room, run 2"
     },
     {
      "key": "air",
@@ -401,7 +401,7 @@
      "lower": "normal",
      "tab": 0,
      "outline": "arm",
-     "status": "Natural vibration, shape 2"
+     "status": "Natural vibration, shape 1"
     },
     {
      "key": "nerves",

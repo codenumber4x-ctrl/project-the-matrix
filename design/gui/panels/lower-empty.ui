@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_2583">
+<layout class="QVBoxLayout" name="layout_2581">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -61,7 +61,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="documentMode"><bool>true</bool>
 </property>
 <widget class="QWidget" name="low_problems"><attribute name="title"><string>Problems (0)</string></attribute>
-<layout class="QVBoxLayout" name="layout_2558">
+<layout class="QVBoxLayout" name="layout_2556">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -73,8 +73,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_2557">
-<layout class="QVBoxLayout" name="layout_2556">
+<widget class="QWidget" name="widget_2555">
+<layout class="QVBoxLayout" name="layout_2554">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -86,7 +86,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2554">
+<widget class="QLabel" name="label_2552">
 <property name="text"><string>✓ No problems.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -95,7 +95,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_2555">
+<item><spacer name="space_2553">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -107,7 +107,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_jobs"><attribute name="title"><string>Jobs (0)</string></attribute>
-<layout class="QVBoxLayout" name="layout_2563">
+<layout class="QVBoxLayout" name="layout_2561">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -119,8 +119,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_2562">
-<layout class="QVBoxLayout" name="layout_2561">
+<widget class="QWidget" name="widget_2560">
+<layout class="QVBoxLayout" name="layout_2559">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -132,7 +132,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2559">
+<widget class="QLabel" name="label_2557">
 <property name="text"><string>No jobs yet. Running and finished work appears here.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -141,7 +141,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_2560">
+<item><spacer name="space_2558">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -153,7 +153,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_plots"><attribute name="title"><string>Plots</string></attribute>
-<layout class="QVBoxLayout" name="layout_2568">
+<layout class="QVBoxLayout" name="layout_2566">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -165,8 +165,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_2567">
-<layout class="QVBoxLayout" name="layout_2566">
+<widget class="QWidget" name="widget_2565">
+<layout class="QVBoxLayout" name="layout_2564">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -178,7 +178,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2564">
+<widget class="QLabel" name="label_2562">
 <property name="text"><string>No plots yet. Choose a value in Results and press Plot.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -187,7 +187,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_2565">
+<item><spacer name="space_2563">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -199,7 +199,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_time"><attribute name="title"><string>Timeline</string></attribute>
-<layout class="QVBoxLayout" name="layout_2573">
+<layout class="QVBoxLayout" name="layout_2571">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -211,8 +211,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_2572">
-<layout class="QVBoxLayout" name="layout_2571">
+<widget class="QWidget" name="widget_2570">
+<layout class="QVBoxLayout" name="layout_2569">
 <property name="leftMargin"><number>8</number>
 </property>
 <property name="topMargin"><number>8</number>
@@ -224,7 +224,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2569">
+<widget class="QLabel" name="label_2567">
 <property name="text"><string>No commands or loads yet.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -233,7 +233,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_2570">
+<item><spacer name="space_2568">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -245,6 +245,52 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_sound"><attribute name="title"><string>Sound</string></attribute>
+<layout class="QVBoxLayout" name="layout_2576">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_2575">
+<layout class="QVBoxLayout" name="layout_2574">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_2572">
+<property name="text"><string>No sound yet. Add a source and an ear.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2573">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_python"><attribute name="title"><string>Python</string></attribute>
 <layout class="QVBoxLayout" name="layout_2578">
 <property name="leftMargin"><number>6</number>
 </property>
@@ -257,53 +303,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_2577">
-<layout class="QVBoxLayout" name="layout_2576">
-<property name="leftMargin"><number>8</number>
-</property>
-<property name="topMargin"><number>8</number>
-</property>
-<property name="rightMargin"><number>8</number>
-</property>
-<property name="bottomMargin"><number>8</number>
-</property>
-<property name="spacing"><number>8</number>
-</property>
-<item>
-<widget class="QLabel" name="label_2574">
-<property name="text"><string>No sound yet. Add a source and an ear.</string>
-</property>
-<property name="role" stdset="0"><string>hint</string>
-</property>
-<property name="wordWrap"><bool>true</bool>
-</property>
-</widget>
-</item>
-<item><spacer name="space_2575">
-<property name="orientation"><enum>Qt::Vertical</enum>
-</property>
-<property name="sizeHint"><size><width>10</width><height>10</height></size>
-</property></spacer>
-</item>
-</layout>
-</widget>
-</item>
-</layout>
-</widget>
-<widget class="QWidget" name="low_python"><attribute name="title"><string>Python</string></attribute>
-<layout class="QVBoxLayout" name="layout_2580">
-<property name="leftMargin"><number>6</number>
-</property>
-<property name="topMargin"><number>6</number>
-</property>
-<property name="rightMargin"><number>6</number>
-</property>
-<property name="bottomMargin"><number>6</number>
-</property>
-<property name="spacing"><number>8</number>
-</property>
-<item>
-<widget class="QPlainTextEdit" name="plaintextedit_2579">
+<widget class="QPlainTextEdit" name="plaintextedit_2577">
 <property name="plainText"><string>&gt;&gt;&gt; </string>
 </property>
 <property name="toolTip"><string>Everything the window does can be done here with the same commands.</string>
@@ -317,7 +317,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 <widget class="QWidget" name="low_log"><attribute name="title"><string>Log</string></attribute>
-<layout class="QVBoxLayout" name="layout_2582">
+<layout class="QVBoxLayout" name="layout_2580">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -329,7 +329,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_2581">
+<widget class="QPlainTextEdit" name="plaintextedit_2579">
 <property name="readOnly"><bool>true</bool>
 </property>
 <property name="plainText"><string>11:58:02  The Matrix started

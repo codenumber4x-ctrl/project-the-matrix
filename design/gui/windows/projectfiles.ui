@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_2759">
+<layout class="QVBoxLayout" name="layout_2757">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2740">
+<widget class="QLabel" name="label_2738">
 <property name="text"><string>right-arm.matrix</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_2750">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_2748">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -233,8 +233,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_2749">
-<layout class="QVBoxLayout" name="layout_2748">
+<widget class="QWidget" name="widget_2747">
+<layout class="QVBoxLayout" name="layout_2746">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -246,7 +246,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2741">
+<widget class="QLabel" name="label_2739">
 <property name="text"><string>muscle_active.yaml</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -254,7 +254,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_2742">
+<widget class="QPlainTextEdit" name="plaintextedit_2740">
 <property name="plainText"><string>name: muscle_active
 version: 3
 density:
@@ -271,7 +271,7 @@ acoustic: missing</string>
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_2747">
+<layout class="QHBoxLayout" name="layout_2745">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -283,7 +283,7 @@ acoustic: missing</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_2743">
+<widget class="QPushButton" name="pushbutton_2741">
 <property name="text"><string>Edit</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_material</string>
@@ -291,20 +291,20 @@ acoustic: missing</string>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2744">
+<widget class="QPushButton" name="pushbutton_2742">
 <property name="text"><string>Show in folder</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2745">
+<widget class="QPushButton" name="pushbutton_2743">
 <property name="text"><string>Compare versions</string>
 </property>
 <property name="opens" stdset="0"><string>history</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_2746">
+<item><spacer name="space_2744">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -313,6 +313,52 @@ acoustic: missing</string>
 </layout>
 </item>
 </layout>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_2754">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_2749">
+<property name="text"><string>Clean cache, frees 310 MB</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2750">
+<property name="text"><string>Move old runs...</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2751">
+<property name="text"><string>Check all files</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2752">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QLabel" name="label_2753">
+<property name="text"><string>Disk: 212 GB free</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
 </widget>
 </item>
 </layout>
@@ -329,53 +375,7 @@ acoustic: missing</string>
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item>
-<widget class="QPushButton" name="pushbutton_2751">
-<property name="text"><string>Clean cache, frees 310 MB</string>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_2752">
-<property name="text"><string>Move old runs...</string>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_2753">
-<property name="text"><string>Check all files</string>
-</property>
-</widget>
-</item>
-<item><spacer name="space_2754">
-<property name="orientation"><enum>Qt::Horizontal</enum>
-</property>
-<property name="sizeHint"><size><width>10</width><height>10</height></size>
-</property></spacer>
-</item>
-<item>
-<widget class="QLabel" name="label_2755">
-<property name="text"><string>Disk: 212 GB free</string>
-</property>
-<property name="role" stdset="0"><string>hint</string>
-</property>
-</widget>
-</item>
-</layout>
-</item>
-<item>
-<layout class="QHBoxLayout" name="layout_2758">
-<property name="leftMargin"><number>0</number>
-</property>
-<property name="topMargin"><number>0</number>
-</property>
-<property name="rightMargin"><number>0</number>
-</property>
-<property name="bottomMargin"><number>0</number>
-</property>
-<property name="spacing"><number>8</number>
-</property>
-<item><spacer name="space_2757">
+<item><spacer name="space_2755">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

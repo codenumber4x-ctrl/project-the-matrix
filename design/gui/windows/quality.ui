@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3067">
+<layout class="QVBoxLayout" name="layout_3065">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3058">
+<widget class="QLabel" name="label_3056">
 <property name="text"><string>Mesh quality: biceps</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_3059">
+<widget class="QTableWidget" name="tablewidget_3057">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -213,7 +213,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3060">
+<widget class="QLabel" name="label_3058">
 <property name="pixmap"><pixmap>images/mesh.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -223,6 +223,42 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="minimumSize"><size><width>200</width><height>120</height></size>
 </property>
 </widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_3062">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_3059">
+<property name="text"><string>Show the 12 elements</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3060">
+<property name="text"><string>Improve them</string>
+</property>
+<property name="opens" stdset="0"><string>meshers</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_3061">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
 </item>
 <item>
 <layout class="QHBoxLayout" name="layout_3064">
@@ -236,43 +272,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item>
-<widget class="QPushButton" name="pushbutton_3061">
-<property name="text"><string>Show the 12 elements</string>
-</property>
-<property name="main" stdset="0"><bool>true</bool>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_3062">
-<property name="text"><string>Improve them</string>
-</property>
-<property name="opens" stdset="0"><string>meshers</string>
-</property>
-</widget>
-</item>
 <item><spacer name="space_3063">
-<property name="orientation"><enum>Qt::Horizontal</enum>
-</property>
-<property name="sizeHint"><size><width>10</width><height>10</height></size>
-</property></spacer>
-</item>
-</layout>
-</item>
-<item>
-<layout class="QHBoxLayout" name="layout_3066">
-<property name="leftMargin"><number>0</number>
-</property>
-<property name="topMargin"><number>0</number>
-</property>
-<property name="rightMargin"><number>0</number>
-</property>
-<property name="bottomMargin"><number>0</number>
-</property>
-<property name="spacing"><number>8</number>
-</property>
-<item><spacer name="space_3065">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4438">
+<layout class="QVBoxLayout" name="layout_4436">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4432">
+<widget class="QLabel" name="label_4430">
 <property name="text"><string>✕ The solver stopped at 0.22 s</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4433">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4431">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4426">
-<layout class="QVBoxLayout" name="layout_4425">
+<widget class="QWidget" name="widget_4424">
+<layout class="QVBoxLayout" name="layout_4423">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4418">
+<widget class="QLabel" name="label_4416">
 <property name="text"><string>FEBio could not find a balance of forces. It tried 5 smaller steps and then stopped.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4419">
+<widget class="QLabel" name="label_4417">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4420">
+<widget class="QPushButton" name="pushbutton_4418">
 <property name="text"><string>Refine the mesh here</string>
 </property>
 <property name="opens" stdset="0"><string>meshers</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4421">
+<widget class="QPushButton" name="pushbutton_4419">
 <property name="text"><string>Continue with steps 4 times smaller</string>
 </property>
 <property name="opens" stdset="0"><string>monitor</string>
@@ -170,7 +170,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4422">
+<widget class="QPushButton" name="pushbutton_4420">
 <property name="text"><string>Check with the simple muscle model</string>
 </property>
 <property name="opens" stdset="0"><string>page_physics</string>
@@ -178,14 +178,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4423">
+<widget class="QPushButton" name="pushbutton_4421">
 <property name="text"><string>Open the last good moment</string>
 </property>
 <property name="opens" stdset="0"><string>page_results</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4424">
+<item><spacer name="space_4422">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -195,8 +195,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4431">
-<layout class="QVBoxLayout" name="layout_4430">
+<widget class="QWidget" name="widget_4429">
+<layout class="QVBoxLayout" name="layout_4428">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4427">
+<widget class="QLabel" name="label_4425">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -216,7 +216,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4428">
+<widget class="QPlainTextEdit" name="plaintextedit_4426">
 <property name="plainText"><string>------- failed to converge at time : 0.22
 
 Max nr of reformations reached.
@@ -234,7 +234,7 @@ Max nr of reformations reached.
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4429">
+<widget class="QLabel" name="label_4427">
 <property name="pixmap"><pixmap>images/plot_diverge.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -251,7 +251,7 @@ Max nr of reformations reached.
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4437">
+<layout class="QHBoxLayout" name="layout_4435">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -263,20 +263,20 @@ Max nr of reformations reached.
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4434">
+<widget class="QPushButton" name="pushbutton_4432">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4435">
+<widget class="QPushButton" name="pushbutton_4433">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4436">
+<item><spacer name="space_4434">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_5457">
+<layout class="QVBoxLayout" name="layout_5455">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_5454">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_5452">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -69,11 +69,97 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_5451">
+<widget class="QWidget" name="widget_5449">
 <property name="minimumSize"><size><width>190</width><height>0</height></size>
 </property>
 <property name="maximumSize"><size><width>190</width><height>16777215</height></size>
 </property>
+<layout class="QVBoxLayout" name="layout_5448">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_5439">
+<property name="text"><string>Guides</string>
+</property>
+<property name="opens" stdset="0"><string>h_guide</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_5440">
+<property name="text"><string>Reference</string>
+</property>
+<property name="opens" stdset="0"><string>h_reference</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_5441">
+<property name="text"><string>Quick keys</string>
+</property>
+<property name="opens" stdset="0"><string>h_keys</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_5442">
+<property name="text"><string>System check</string>
+</property>
+<property name="opens" stdset="0"><string>h_check</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_5443">
+<property name="text"><string>Command line</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_5444">
+<property name="text"><string>Report a problem</string>
+</property>
+<property name="opens" stdset="0"><string>h_report</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_5445">
+<property name="text"><string>Licences</string>
+</property>
+<property name="opens" stdset="0"><string>h_licences</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_5446">
+<property name="text"><string>About</string>
+</property>
+<property name="opens" stdset="0"><string>h_about</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_5447">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QWidget" name="widget_5451">
 <layout class="QVBoxLayout" name="layout_5450">
 <property name="leftMargin"><number>0</number>
 </property>
@@ -86,93 +172,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_5441">
-<property name="text"><string>Guides</string>
-</property>
-<property name="opens" stdset="0"><string>h_guide</string>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_5442">
-<property name="text"><string>Reference</string>
-</property>
-<property name="opens" stdset="0"><string>h_reference</string>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_5443">
-<property name="text"><string>Quick keys</string>
-</property>
-<property name="opens" stdset="0"><string>h_keys</string>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_5444">
-<property name="text"><string>System check</string>
-</property>
-<property name="opens" stdset="0"><string>h_check</string>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_5445">
-<property name="text"><string>Command line</string>
-</property>
-<property name="main" stdset="0"><bool>true</bool>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_5446">
-<property name="text"><string>Report a problem</string>
-</property>
-<property name="opens" stdset="0"><string>h_report</string>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_5447">
-<property name="text"><string>Licences</string>
-</property>
-<property name="opens" stdset="0"><string>h_licences</string>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_5448">
-<property name="text"><string>About</string>
-</property>
-<property name="opens" stdset="0"><string>h_about</string>
-</property>
-</widget>
-</item>
-<item><spacer name="space_5449">
-<property name="orientation"><enum>Qt::Vertical</enum>
-</property>
-<property name="sizeHint"><size><width>10</width><height>10</height></size>
-</property></spacer>
-</item>
-</layout>
-</widget>
-</item>
-<item>
-<widget class="QWidget" name="widget_5453">
-<layout class="QVBoxLayout" name="layout_5452">
-<property name="leftMargin"><number>0</number>
-</property>
-<property name="topMargin"><number>0</number>
-</property>
-<property name="rightMargin"><number>0</number>
-</property>
-<property name="bottomMargin"><number>0</number>
-</property>
-<property name="spacing"><number>8</number>
-</property>
-<item>
-<widget class="QLabel" name="label_5438">
+<widget class="QLabel" name="label_5436">
 <property name="text"><string>Command line and Python</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -182,8 +182,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_5439">
-<property name="text"><string>Every button has a command. Copy one from the History window.</string>
+<widget class="QLabel" name="label_5437">
+<property name="text"><string>Record your actions as a script in the History window, or type single commands. Both work without a screen.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
 </property>
@@ -192,17 +192,33 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_5440">
-<property name="plainText"><string>matrix new arm
+<widget class="QPlainTextEdit" name="plaintextedit_5438">
+<property name="plainText"><string># Open the window
+matrix
+matrix arm.matrix
+
+# Run a recorded or written script, without the window
+matrix python lift.py
+
+# Or one command per step
+matrix new arm
 matrix import arm.step
+matrix repair --max-change 1mm
 matrix mesh
 matrix check lift
 matrix run lift --on lab
 matrix status
+matrix logs lift
+matrix results lift
+matrix plot lift --value force
 matrix render lift --camera front
+matrix report lift
+
+# Tools
 matrix install pffdtd
 matrix doctor
 
+# lift.py
 import matrix as mx
 arm = mx.open("arm.matrix")
 arm["biceps"].activation = 0.6
@@ -225,7 +241,7 @@ print(run["biceps"].stress.max())</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5456">
+<layout class="QHBoxLayout" name="layout_5454">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -236,7 +252,7 @@ print(run["biceps"].stress.max())</string>
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_5455">
+<item><spacer name="space_5453">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

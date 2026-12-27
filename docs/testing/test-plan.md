@@ -1,6 +1,6 @@
 # Test plan
 
-This page gives the levels, tools, and groups. [183 single tests](cases/index.md) give the
+This page gives the levels, tools, and groups. [189 single tests](cases/index.md) give the
 method, the answer to compare with, and the limit.
 
 ## Levels
@@ -133,6 +133,15 @@ Each group has single tests, numbered from 101, in the [detailed pages](cases/in
 Build one project in each interface and compare the saved files.
 ```
 
+```{test} Scripts and single commands
+:id: TST-CORE-011
+:status: planned
+:links: DES-CLI-001, DES-CLI-002, DES-CLI-003, DES-CLI-004
+
+Do a whole study without the window, from a recorded script and from single commands, with
+and without a screen.
+```
+
 ```{test} Interrupted save and old projects
 :id: TST-CORE-002
 :status: planned
@@ -254,7 +263,7 @@ unless chosen.
 ```{test} Results, comparison, and export
 :id: TST-VIS-001
 :status: planned
-:links: DES-VIS-001, DES-VIS-002, DES-VIS-003, DES-OUT-001
+:links: DES-VIS-001, DES-VIS-002, DES-VIS-003, DES-VIS-004, DES-OUT-001
 
 Local and remote views match. Exported files open in other programs and carry the run ID.
 ```

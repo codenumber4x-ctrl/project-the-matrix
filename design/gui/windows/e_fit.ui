@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4666">
+<layout class="QVBoxLayout" name="layout_4664">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4660">
+<widget class="QLabel" name="label_4658">
 <property name="text"><string>✕ The data cannot decide this value</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4661">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4659">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4654">
-<layout class="QVBoxLayout" name="layout_4653">
+<widget class="QWidget" name="widget_4652">
+<layout class="QVBoxLayout" name="layout_4651">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4647">
+<widget class="QLabel" name="label_4645">
 <property name="text"><string>Fibre stiffness can be anything from 1 to 9 MPa and still fit equally well.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4648">
+<widget class="QLabel" name="label_4646">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4649">
+<widget class="QPushButton" name="pushbutton_4647">
 <property name="text"><string>Suggest a better experiment</string>
 </property>
 <property name="opens" stdset="0"><string>fitting</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4650">
+<widget class="QPushButton" name="pushbutton_4648">
 <property name="text"><string>Keep the published value</string>
 </property>
 <property name="opens" stdset="0"><string>fitting</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4651">
+<widget class="QPushButton" name="pushbutton_4649">
 <property name="text"><string>Report as unknown</string>
 </property>
 <property name="opens" stdset="0"><string>report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4652">
+<item><spacer name="space_4650">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4659">
-<layout class="QVBoxLayout" name="layout_4658">
+<widget class="QWidget" name="widget_4657">
+<layout class="QVBoxLayout" name="layout_4656">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4655">
+<widget class="QLabel" name="label_4653">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4656">
+<widget class="QPlainTextEdit" name="plaintextedit_4654">
 <property name="plainText"><string>posterior width / prior width = 0.96
 2 values move together: fibre stiffness, start length
 r_hat 1.01, 1 000 draws, 4 chains</string>
@@ -224,7 +224,7 @@ r_hat 1.01, 1 000 draws, 4 chains</string>
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4657">
+<widget class="QLabel" name="label_4655">
 <property name="pixmap"><pixmap>images/plot_flat.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -241,7 +241,7 @@ r_hat 1.01, 1 000 draws, 4 chains</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4665">
+<layout class="QHBoxLayout" name="layout_4663">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -253,20 +253,20 @@ r_hat 1.01, 1 000 draws, 4 chains</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4662">
+<widget class="QPushButton" name="pushbutton_4660">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4663">
+<widget class="QPushButton" name="pushbutton_4661">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4664">
+<item><spacer name="space_4662">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4495">
+<layout class="QVBoxLayout" name="layout_4493">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4489">
+<widget class="QLabel" name="label_4487">
 <property name="text"><string>✕ This study is too large for this computer</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4490">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4488">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4484">
-<layout class="QVBoxLayout" name="layout_4483">
+<widget class="QWidget" name="widget_4482">
+<layout class="QVBoxLayout" name="layout_4481">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4477">
+<widget class="QLabel" name="label_4475">
 <property name="text"><string>It was not started. It needs about 41 GB of memory, and this computer has 16 GB.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4478">
+<widget class="QLabel" name="label_4476">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4479">
+<widget class="QPushButton" name="pushbutton_4477">
 <property name="text"><string>Run on cluster: lab</string>
 </property>
 <property name="opens" stdset="0"><string>jobs</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4480">
+<widget class="QPushButton" name="pushbutton_4478">
 <property name="text"><string>Use a coarser mesh: 5 mm needs 9 GB</string>
 </property>
 <property name="opens" stdset="0"><string>meshers</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4481">
+<widget class="QPushButton" name="pushbutton_4479">
 <property name="text"><string>Set legs to Rigid: needs 12 GB</string>
 </property>
 <property name="opens" stdset="0"><string>page_physics</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4482">
+<item><spacer name="space_4480">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4488">
-<layout class="QVBoxLayout" name="layout_4487">
+<widget class="QWidget" name="widget_4486">
+<layout class="QVBoxLayout" name="layout_4485">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4485">
+<widget class="QLabel" name="label_4483">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4486">
+<widget class="QPlainTextEdit" name="plaintextedit_4484">
 <property name="plainText"><string>preflight: memory estimate 41 GB, available 14 GB
 preflight: estimate from 6 finished runs on this
  computer, usual error 15 %
@@ -230,7 +230,7 @@ preflight: nothing was started</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4494">
+<layout class="QHBoxLayout" name="layout_4492">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -242,20 +242,20 @@ preflight: nothing was started</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4491">
+<widget class="QPushButton" name="pushbutton_4489">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4492">
+<widget class="QPushButton" name="pushbutton_4490">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4493">
+<item><spacer name="space_4491">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

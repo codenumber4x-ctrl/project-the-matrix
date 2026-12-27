@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4122">
+<layout class="QVBoxLayout" name="layout_4120">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_4118">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_4116">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -69,12 +69,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4106">
+<widget class="QWidget" name="widget_4104">
 <property name="minimumSize"><size><width>190</width><height>0</height></size>
 </property>
 <property name="maximumSize"><size><width>190</width><height>16777215</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_4105">
+<layout class="QVBoxLayout" name="layout_4103">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -86,7 +86,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4091">
+<widget class="QPushButton" name="pushbutton_4089">
 <property name="text"><string>project.yaml</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_project</string>
@@ -94,7 +94,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4092">
+<widget class="QPushButton" name="pushbutton_4090">
 <property name="text"><string>studies/lift.yaml</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_study</string>
@@ -102,7 +102,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4093">
+<widget class="QPushButton" name="pushbutton_4091">
 <property name="text"><string>materials/muscle.yaml</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_material</string>
@@ -110,7 +110,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4094">
+<widget class="QPushButton" name="pushbutton_4092">
 <property name="text"><string>lab-cluster.yaml</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_cluster</string>
@@ -118,7 +118,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4095">
+<widget class="QPushButton" name="pushbutton_4093">
 <property name="text"><string>Job script, Slurm</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
@@ -126,7 +126,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4096">
+<widget class="QPushButton" name="pushbutton_4094">
 <property name="text"><string>FEBio: lift.feb</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_feb</string>
@@ -134,7 +134,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4097">
+<widget class="QPushButton" name="pushbutton_4095">
 <property name="text"><string>OpenFOAM: controlDict</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_foam</string>
@@ -142,7 +142,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4098">
+<widget class="QPushButton" name="pushbutton_4096">
 <property name="text"><string>preCICE: config.xml</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_precice</string>
@@ -150,7 +150,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4099">
+<widget class="QPushButton" name="pushbutton_4097">
 <property name="text"><string>Kratos: parameters</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_kratos</string>
@@ -158,7 +158,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4100">
+<widget class="QPushButton" name="pushbutton_4098">
 <property name="text"><string>MOOSE: input.i</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_moose</string>
@@ -166,7 +166,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4101">
+<widget class="QPushButton" name="pushbutton_4099">
 <property name="text"><string>PETSc options</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_petsc</string>
@@ -174,7 +174,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4102">
+<widget class="QPushButton" name="pushbutton_4100">
 <property name="text"><string>PFFDTD: room.json</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_pffdtd</string>
@@ -182,14 +182,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4103">
+<widget class="QPushButton" name="pushbutton_4101">
 <property name="text"><string>Mitsuba: scene.xml</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_mitsuba</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4104">
+<item><spacer name="space_4102">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -199,8 +199,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4117">
-<layout class="QVBoxLayout" name="layout_4116">
+<widget class="QWidget" name="widget_4115">
+<layout class="QVBoxLayout" name="layout_4114">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -212,7 +212,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4107">
+<widget class="QLabel" name="label_4105">
 <property name="text"><string>Job script, Slurm</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -222,7 +222,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4108">
+<widget class="QLabel" name="label_4106">
 <property name="text"><string>Made from the study and the cluster file. Slurm checks it with sbatch --test-only before it is sent.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -232,7 +232,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4109">
+<widget class="QPlainTextEdit" name="plaintextedit_4107">
 <property name="plainText"><string>#!/bin/bash
 #SBATCH --job-name=skin-sweep
 #SBATCH --partition=cpu
@@ -254,7 +254,7 @@ srun apptainer exec engine.sif matrix job run sweep/$SLURM_ARRAY_TASK_ID</string
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4115">
+<layout class="QHBoxLayout" name="layout_4113">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -266,7 +266,7 @@ srun apptainer exec engine.sif matrix job run sweep/$SLURM_ARRAY_TASK_ID</string
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4110">
+<widget class="QPushButton" name="pushbutton_4108">
 <property name="text"><string>Check</string>
 </property>
 <property name="toolTip"><string>Reads the file without running anything.</string>
@@ -276,26 +276,26 @@ srun apptainer exec engine.sif matrix job run sweep/$SLURM_ARRAY_TASK_ID</string
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4111">
+<widget class="QPushButton" name="pushbutton_4109">
 <property name="text"><string>Undo my changes</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4112">
+<widget class="QPushButton" name="pushbutton_4110">
 <property name="text"><string>Open in editor</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4113">
+<widget class="QPushButton" name="pushbutton_4111">
 <property name="text"><string>Compare</string>
 </property>
 <property name="opens" stdset="0"><string>history</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4114">
+<item><spacer name="space_4112">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -309,7 +309,7 @@ srun apptainer exec engine.sif matrix job run sweep/$SLURM_ARRAY_TASK_ID</string
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4121">
+<layout class="QHBoxLayout" name="layout_4119">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -321,14 +321,14 @@ srun apptainer exec engine.sif matrix job run sweep/$SLURM_ARRAY_TASK_ID</string
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4119">
+<widget class="QPushButton" name="pushbutton_4117">
 <property name="text"><string>Save</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4120">
+<item><spacer name="space_4118">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

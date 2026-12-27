@@ -303,7 +303,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <item>
 <widget class="QLabel" name="label_1861">
-<property name="text"><string>Work for 10 min</string>
+<property name="text"><string>At rest, 22 °C room</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
 </property>
@@ -399,10 +399,16 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="text"><string>●</string>
 </property>
 <item>
+<property name="text"><string>Warm air surface</string>
+</property>
+<property name="text"><string>●</string>
+</property>
+<item>
 <property name="text"><string>Skin</string>
 </property>
 <property name="text"><string>●</string>
 </property>
+</item>
 </item>
 </item>
 </item>
@@ -462,7 +468,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="2" column="1">
 <widget class="QLineEdit" name="lineedit_1840">
-<property name="text"><string>20 to 38 °C</string>
+<property name="text"><string>21 to 35 °C</string>
 </property>
 </widget>
 </item>
@@ -534,7 +540,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="1" column="1">
 <widget class="QLineEdit" name="lineedit_1849">
-<property name="text"><string>36.4 °C</string>
+<property name="text"><string>33.1 °C</string>
 </property>
 <property name="readOnly"><bool>true</bool>
 </property>
@@ -542,13 +548,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="2" column="0">
 <widget class="QLabel" name="label_1854">
-<property name="text"><string>Made by muscle</string>
+<property name="text"><string>Leaving the skin</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
 <widget class="QLineEdit" name="lineedit_1850">
-<property name="text"><string>14 W</string>
+<property name="text"><string>9.4 W</string>
 </property>
 <property name="readOnly"><bool>true</bool>
 </property>

@@ -66,7 +66,7 @@ The second command needs no screen. It takes about 25 seconds, and writes `scree
 | `pages/` | Each page in each state |
 | `panels/` | Contents of the outline and lower panel for each state |
 | `windows/` | One file per window |
-| `images/` | Sample 3D pictures and plots |
+| `images/` | 3D pictures and plots, each marked as real or sample |
 | `mockup.json` | List of pages, states, windows, and sizes |
 | `build_mockup.py` | Shows the windows, or makes the pictures and page |
 | `page_template.html` | Page without its contents |
@@ -84,6 +84,8 @@ The second command needs no screen. It takes about 25 seconds, and writes `scree
 
 - Solver settings, defaults, and messages follow the installed tools and our
   [tool checks](../../docs/tool-checks/index.md). Values, times, and results are samples.
-- The touch nerve plot is a real, small TouchSim run. The room pictures were rendered by
-  Mitsuba 3. All other pictures are drawn, not simulated.
+- Pictures with a green label come from real tools: the
+  [small 3D runs](../../docs/tool-checks/small-3d-runs.md), a small TouchSim run, and light
+  rendering by Mitsuba 3. Values beside them match where the run gave one.
+- Pictures marked "Sample" are drawn. This includes every "Measured" point in the plots.
 - The arm is made from simple shapes. It contains nothing from Z-Anatomy.

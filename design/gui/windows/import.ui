@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_2802">
+<layout class="QVBoxLayout" name="layout_2800">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2769">
+<widget class="QLabel" name="label_2767">
 <property name="text"><string>Import arm.step</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_2794">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_2792">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,10 +79,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_2790">
+<widget class="QWidget" name="widget_2788">
 <property name="minimumSize"><size><width>430</width><height>0</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_2789">
+<layout class="QVBoxLayout" name="layout_2787">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -94,10 +94,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_2781">
+<widget class="QGroupBox" name="groupbox_2779">
 <property name="title"><string>File</string>
 </property>
-<layout class="QFormLayout" name="form_2775">
+<layout class="QFormLayout" name="form_2773">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -109,25 +109,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_2776">
+<widget class="QLabel" name="label_2774">
 <property name="text"><string>From</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_2770">
+<widget class="QLineEdit" name="lineedit_2768">
 <property name="text"><string>~/models/arm.step</string>
 </property>
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_2777">
+<widget class="QLabel" name="label_2775">
 <property name="text"><string>Kind</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_2771">
+<widget class="QComboBox" name="combobox_2769">
 <property name="toolTip"><string>Any robot or object, without assuming a body type.</string>
 </property>
 <property name="uses" stdset="0"><string>Open CASCADE, OpenUSD</string>
@@ -161,13 +161,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_2778">
+<widget class="QLabel" name="label_2776">
 <property name="text"><string>Units</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QComboBox" name="combobox_2772">
+<widget class="QComboBox" name="combobox_2770">
 <property name="toolTip"><string>Scans hold no units, so the program asks.</string>
 </property>
 <property name="uses" stdset="0"><string>Our importer</string>
@@ -191,13 +191,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_2779">
+<widget class="QLabel" name="label_2777">
 <property name="text"><string>Up</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QComboBox" name="combobox_2773">
+<widget class="QComboBox" name="combobox_2771">
 <item>
 <property name="text"><string>Z</string>
 </property>
@@ -209,13 +209,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="4" column="0">
-<widget class="QLabel" name="label_2780">
+<widget class="QLabel" name="label_2778">
 <property name="text"><string>Size</string>
 </property>
 </widget>
 </item>
 <item row="4" column="1">
-<widget class="QLabel" name="label_2774">
+<widget class="QLabel" name="label_2772">
 <property name="text"><string>282 × 91 × 480 mm   ✓ like an arm</string>
 </property>
 </widget>
@@ -224,10 +224,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2787">
+<widget class="QGroupBox" name="groupbox_2785">
 <property name="title"><string>Import as</string>
 </property>
-<layout class="QFormLayout" name="form_2786">
+<layout class="QFormLayout" name="form_2784">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -239,7 +239,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QComboBox" name="combobox_2782">
+<widget class="QComboBox" name="combobox_2780">
 <item>
 <property name="text"><string>Robot</string>
 </property>
@@ -259,7 +259,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_2783">
+<widget class="QCheckBox" name="checkbox_2781">
 <property name="text"><string>Keep part names and joints</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -273,7 +273,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_2784">
+<widget class="QCheckBox" name="checkbox_2782">
 <property name="text"><string>Join touching parts</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -285,7 +285,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_2785">
+<widget class="QCheckBox" name="checkbox_2783">
 <property name="text"><string>Look for shape problems</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -295,7 +295,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_2788">
+<item><spacer name="space_2786">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -305,8 +305,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_2793">
-<layout class="QVBoxLayout" name="layout_2792">
+<widget class="QWidget" name="widget_2791">
+<layout class="QVBoxLayout" name="layout_2790">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -318,7 +318,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2791">
+<widget class="QLabel" name="label_2789">
 <property name="text"><string>Parts in the file</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -393,6 +393,50 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
+<layout class="QHBoxLayout" name="layout_2797">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_2793">
+<property name="text"><string>Import</string>
+</property>
+<property name="opens" stdset="0"><string>page_build</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_2794">
+<property name="text"><string>Preview</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2795">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QLabel" name="label_2796">
+<property name="text"><string>The original file is copied and never changed.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
 <layout class="QHBoxLayout" name="layout_2799">
 <property name="leftMargin"><number>0</number>
 </property>
@@ -404,51 +448,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item>
-<widget class="QPushButton" name="pushbutton_2795">
-<property name="text"><string>Import</string>
-</property>
-<property name="opens" stdset="0"><string>page_build</string>
-</property>
-<property name="main" stdset="0"><bool>true</bool>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_2796">
-<property name="text"><string>Preview</string>
-</property>
-</widget>
-</item>
-<item><spacer name="space_2797">
-<property name="orientation"><enum>Qt::Horizontal</enum>
-</property>
-<property name="sizeHint"><size><width>10</width><height>10</height></size>
-</property></spacer>
-</item>
-<item>
-<widget class="QLabel" name="label_2798">
-<property name="text"><string>The original file is copied and never changed.</string>
-</property>
-<property name="role" stdset="0"><string>hint</string>
-</property>
-</widget>
-</item>
-</layout>
-</item>
-<item>
-<layout class="QHBoxLayout" name="layout_2801">
-<property name="leftMargin"><number>0</number>
-</property>
-<property name="topMargin"><number>0</number>
-</property>
-<property name="rightMargin"><number>0</number>
-</property>
-<property name="bottomMargin"><number>0</number>
-</property>
-<property name="spacing"><number>8</number>
-</property>
-<item><spacer name="space_2800">
+<item><spacer name="space_2798">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

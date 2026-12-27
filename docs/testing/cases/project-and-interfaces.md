@@ -126,6 +126,71 @@ The base that every other part stands on.
 **Pass:** Same steps in the same order.
 ```
 
+```{test} Record and replay
+:id: TST-CORE-110
+:status: planned
+:tags: integration, D1
+:links: TST-CORE-011, REQ-OUT-001
+
+**Do:** Make a study in the window. Write its actions as a script. Run the script without a window.
+
+**Compare with:** The project and result made in the window.
+
+**Pass:** Same project text. Results agree within the study's limit.
+```
+
+```{test} Every function in every interface
+:id: TST-CORE-111
+:status: planned
+:tags: contract, D1
+:links: TST-CORE-011, REQ-START-001
+
+**Do:** List the core's commands, and those reachable from the window, command line, and Python.
+
+**Compare with:** The core's list.
+
+**Pass:** None is missing.
+```
+
+```{test} Whole study from a terminal
+:id: TST-CORE-112
+:status: planned
+:tags: integration, D1
+:links: TST-CORE-011, REQ-START-001
+
+**Do:** Run the one-muscle study using single commands only, up to the report.
+
+**Compare with:** The same study made in the window.
+
+**Pass:** Same project and result. A picture and a report are written.
+```
+
+```{test} Computer without a screen
+:id: TST-CORE-113
+:status: planned
+:tags: failure, D1
+:links: TST-CORE-011, REQ-START-002
+
+**Do:** Remove the display. Run `matrix`, then a check, a run, and a picture.
+
+**Compare with:** The same commands with a display.
+
+**Pass:** The first explains and ends with code 2. The others work, and the picture agrees within its noise.
+```
+
+```{test} Exit codes
+:id: TST-CORE-114
+:status: planned
+:tags: failure, D1
+:links: TST-CORE-011, REQ-RUN-005
+
+**Do:** Cause a wrong option, a failed check, a solver failure, and a missing tool.
+
+**Compare with:** The list of exit codes.
+
+**Pass:** Codes 2, 3, 4, and 5. Never 0.
+```
+
 ```{test} Every screen in the mockup exists
 :id: TST-GUI-101
 :status: planned

@@ -126,6 +126,19 @@ Numbers shown must be the numbers calculated.
 **Pass:** None found. The export names how many were left out.
 ```
 
+```{test} Slices belong to a full 3D result
+:id: TST-VIS-110
+:status: planned
+:tags: verification, D2
+:links: TST-VIS-001, REQ-VIEW-001
+
+**Do:** Solve a field that changes in all three directions. Take three slices and one flow line.
+
+**Compare with:** The exact field at the same points.
+
+**Pass:** Equal within the mesh's error. Each slice shows its position.
+```
+
 ```{test} Known values are found again
 :id: TST-FIT-101
 :status: planned

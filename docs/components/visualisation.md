@@ -13,6 +13,22 @@
 
 Every ParaView filter stays reachable. Our own tools are shortcuts, not replacements.
 
+## Three-dimensional results
+
+Air, heat, tissue, contact, vibration, and low-frequency sound are solved in full 3D. These
+are ways to look at the same 3D result, and all come from ParaView:
+
+| View | Good for |
+|---|---|
+| Colour on the moved surface | Stress, skin temperature, contact pressure |
+| Slices, one or several | The inside of tissue, air, and rooms |
+| Flow lines and particles through space | Air and dust |
+| Surfaces of equal value | Warm air, loud areas |
+| See-through volume | Smoke, heat, sound |
+| Curves against time | Force, nerve signals, circuits. These have no shape to show |
+
+A slice is always marked as a slice, so that a flat picture is not taken for a flat model.
+
 ## Checks shown with results
 
 Balance of force, energy, mass, and heat; how well each step converged; and the mesh
@@ -44,4 +60,13 @@ Show changed settings as a list, and results side by side, as a difference, or a
 :links: REQ-OUT-003
 
 Data as VTKHDF and CSV, images as OpenEXR and PNG, sound as WAV, and reports as PDF.
+```
+
+```{spec} Results stay three-dimensional
+:id: DES-VIS-004
+:status: proposed
+:links: REQ-VIEW-001
+
+Solvers keep the full 3D field. Slices, flow lines, and equal-value surfaces are views of
+it, each marked with its position, and can be combined in one view.
 ```

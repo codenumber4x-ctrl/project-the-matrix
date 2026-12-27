@@ -465,7 +465,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <item row="1" column="1">
 <widget class="QComboBox" name="combobox_1721">
 <item>
-<property name="text"><string>Along fibres</string>
+<property name="text"><string>Overall size</string>
 </property>
 </item>
 </widget>
@@ -478,7 +478,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="2" column="1">
 <widget class="QLineEdit" name="lineedit_1722">
-<property name="text"><string>0 to 0.35 MPa</string>
+<property name="text"><string>0 to 0.20 MPa</string>
 </property>
 </widget>
 </item>

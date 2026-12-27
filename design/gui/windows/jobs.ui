@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3909">
+<layout class="QVBoxLayout" name="layout_3907">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3887">
+<widget class="QLabel" name="label_3885">
 <property name="text"><string>Jobs and clusters</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_3888">
+<widget class="QTableWidget" name="tablewidget_3886">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -215,7 +215,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3895">
+<layout class="QHBoxLayout" name="layout_3893">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -227,7 +227,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_3889">
+<widget class="QPushButton" name="pushbutton_3887">
 <property name="text"><string>Monitor</string>
 </property>
 <property name="opens" stdset="0"><string>monitor</string>
@@ -235,13 +235,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3890">
+<widget class="QPushButton" name="pushbutton_3888">
 <property name="text"><string>Stop</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3891">
+<widget class="QPushButton" name="pushbutton_3889">
 <property name="text"><string>Continue</string>
 </property>
 <property name="toolTip"><string>Continues from the last saved point.</string>
@@ -253,7 +253,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3892">
+<widget class="QPushButton" name="pushbutton_3890">
 <property name="text"><string>Show problem</string>
 </property>
 <property name="opens" stdset="0"><string>e_converge</string>
@@ -261,14 +261,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3893">
+<widget class="QPushButton" name="pushbutton_3891">
 <property name="text"><string>Job details</string>
 </property>
 <property name="opens" stdset="0"><string>jobdetail</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_3894">
+<item><spacer name="space_3892">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -277,10 +277,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_3906">
+<widget class="QGroupBox" name="groupbox_3904">
 <property name="title"><string>Cluster: lab</string>
 </property>
-<layout class="QFormLayout" name="form_3901">
+<layout class="QFormLayout" name="form_3899">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -292,13 +292,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_3902">
+<widget class="QLabel" name="label_3900">
 <property name="text"><string>Address</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_3896">
+<widget class="QLineEdit" name="lineedit_3894">
 <property name="text"><string>login.example.org</string>
 </property>
 <property name="toolTip"><string>Reached through SSH with your own key. No password is stored.</string>
@@ -308,13 +308,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_3903">
+<widget class="QLabel" name="label_3901">
 <property name="text"><string>Queue</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_3897">
+<widget class="QComboBox" name="combobox_3895">
 <item>
 <property name="text"><string>cpu</string>
 </property>
@@ -330,25 +330,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_3904">
+<widget class="QLabel" name="label_3902">
 <property name="text"><string>Longest time</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_3898">
+<widget class="QLineEdit" name="lineedit_3896">
 <property name="text"><string>12 h</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_3905">
+<widget class="QLabel" name="label_3903">
 <property name="text"><string>Software image</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QLineEdit" name="lineedit_3899">
+<widget class="QLineEdit" name="lineedit_3897">
 <property name="text"><string>matrix-engine.sif</string>
 </property>
 <property name="toolTip"><string>One file with the engine and solvers.</string>
@@ -358,7 +358,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="4" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_3900">
+<widget class="QPushButton" name="pushbutton_3898">
 <property name="text"><string>Cluster settings</string>
 </property>
 <property name="opens" stdset="0"><string>cluster</string>
@@ -369,7 +369,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3908">
+<layout class="QHBoxLayout" name="layout_3906">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -380,7 +380,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3907">
+<item><spacer name="space_3905">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

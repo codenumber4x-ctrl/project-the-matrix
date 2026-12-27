@@ -5,7 +5,7 @@
 <widget class="QWidget" name="results_contact">
 <property name="geometry"><rect><x>0</x><y>0</y><width>1185</width><height>640</height></rect>
 </property>
-<property name="windowTitle"><string>Results: Pressure on the table</string>
+<property name="windowTitle"><string>Results: Pressure in a fingertip</string>
 </property>
 <property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
 QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
@@ -394,12 +394,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="text"><string>●</string>
 </property>
 <item>
-<property name="text"><string>Contact map</string>
+<property name="text"><string>Cut open</string>
 </property>
 <property name="text"><string>●</string>
 </property>
 <item>
-<property name="text"><string>Smooth</string>
+<property name="text"><string>From below</string>
 </property>
 <property name="text"><string>●</string>
 </property>
@@ -470,7 +470,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="2" column="1">
 <widget class="QLineEdit" name="lineedit_1788">
-<property name="text"><string>0 to 25 kPa</string>
+<property name="text"><string>0 to 33 kPa</string>
 </property>
 </widget>
 </item>
@@ -528,7 +528,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="0" column="1">
 <widget class="QLineEdit" name="lineedit_1796">
-<property name="text"><string>1.4 N</string>
+<property name="text"><string>0.15 N</string>
 </property>
 <property name="readOnly"><bool>true</bool>
 </property>
@@ -542,7 +542,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="1" column="1">
 <widget class="QLineEdit" name="lineedit_1797">
-<property name="text"><string>0.3 N</string>
+<property name="text"><string>0.00 N</string>
 </property>
 <property name="readOnly"><bool>true</bool>
 </property>

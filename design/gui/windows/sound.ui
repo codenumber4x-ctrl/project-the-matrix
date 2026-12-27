@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4902">
+<layout class="QVBoxLayout" name="layout_4900">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4878">
+<widget class="QLabel" name="label_4876">
 <property name="text"><string>What the robot hears</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4884">
+<layout class="QHBoxLayout" name="layout_4882">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,7 +79,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4879">
+<widget class="QPushButton" name="pushbutton_4877">
 <property name="text"><string>▶ Play</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
@@ -87,7 +87,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_4880">
+<widget class="QComboBox" name="combobox_4878">
 <item>
 <property name="text"><string>Left ear</string>
 </property>
@@ -103,7 +103,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QComboBox" name="combobox_4881">
+<widget class="QComboBox" name="combobox_4879">
 <property name="toolTip"><string>Hear the sound before and after the microphone.</string>
 </property>
 <property name="uses" stdset="0"><string>Microphone model</string>
@@ -125,7 +125,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QSlider" name="slider_4882">
+<widget class="QSlider" name="slider_4880">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="value"><number>25</number>
@@ -133,7 +133,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4883">
+<widget class="QLabel" name="label_4881">
 <property name="text"><string>0.24 s of 1.00 s</string>
 </property>
 </widget>
@@ -141,7 +141,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QLabel" name="label_4885">
+<widget class="QLabel" name="label_4883">
 <property name="pixmap"><pixmap>images/plot_sound.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -153,7 +153,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="3,2" class="QHBoxLayout" name="layout_4896">
+<layout stretch="3,2" class="QHBoxLayout" name="layout_4894">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -165,7 +165,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_4886">
+<widget class="QTableWidget" name="tablewidget_4884">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -177,7 +177,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="uses" stdset="0"><string>PFFDTD, Pyroomacoustics</string>
 </property>
 <property name="req" stdset="0"><string>REQ-ENV-003</string>
-</property><attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute><attribute name="horizontalHeaderDefaultSectionSize"><number>160</number></attribute><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><row/><row/><row/><row/><row/><column>
+</property><attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute><attribute name="horizontalHeaderDefaultSectionSize"><number>160</number></attribute><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><row/><row/><row/><row/><column>
 <property name="text"><string>Value</string>
 </property></column><column>
 <property name="text"><string>Left</string>
@@ -189,11 +189,11 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </item>
 <item row="0" column="1">
-<property name="text"><string>68 dB</string>
+<property name="text"><string>76 dB</string>
 </property>
 </item>
 <item row="0" column="2">
-<property name="text"><string>67 dB</string>
+<property name="text"><string>78 dB</string>
 </property>
 </item>
 <item row="1" column="0">
@@ -201,54 +201,42 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </item>
 <item row="1" column="1">
-<property name="text"><string>6.8 ms</string>
+<property name="text"><string>4.3 ms</string>
 </property>
 </item>
 <item row="1" column="2">
-<property name="text"><string>7.1 ms</string>
+<property name="text"><string>4.0 ms</string>
 </property>
 </item>
 <item row="2" column="0">
-<property name="text"><string>First echo</string>
-</property>
-</item>
-<item row="2" column="1">
-<property name="text"><string>13.0 ms</string>
-</property>
-</item>
-<item row="2" column="2">
-<property name="text"><string>12.4 ms</string>
-</property>
-</item>
-<item row="3" column="0">
 <property name="text"><string>Echo time, T60</string>
 </property>
 </item>
-<item row="3" column="1">
-<property name="text"><string>0.48 s</string>
+<item row="2" column="1">
+<property name="text"><string>0.25 s</string>
 </property>
 </item>
-<item row="3" column="2">
-<property name="text"><string>0.48 s</string>
+<item row="2" column="2">
+<property name="text"><string>0.25 s</string>
 </property>
 </item>
-<item row="4" column="0">
+<item row="3" column="0">
 <property name="text"><string>Clarity, C50</string>
 </property>
 </item>
-<item row="4" column="1">
+<item row="3" column="1">
 <property name="text"><string>6.1 dB</string>
 </property>
 </item>
-<item row="4" column="2">
+<item row="3" column="2">
 <property name="text"><string>5.7 dB</string>
 </property>
 </item>
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4895">
-<layout class="QVBoxLayout" name="layout_4894">
+<widget class="QWidget" name="widget_4893">
+<layout class="QVBoxLayout" name="layout_4892">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -260,10 +248,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_4889">
+<widget class="QGroupBox" name="groupbox_4887">
 <property name="title"><string>How it was solved</string>
 </property>
-<layout class="QFormLayout" name="form_4888">
+<layout class="QFormLayout" name="form_4886">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -275,7 +263,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QLabel" name="label_4887">
+<widget class="QLabel" name="label_4885">
 <property name="text"><string>Up to 1 200 Hz: waves, PFFDTD
 Above: rays, Pyroomacoustics
 ✓ They agree within 0.8 dB where they meet</string>
@@ -286,10 +274,10 @@ Above: rays, Pyroomacoustics
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_4892">
+<widget class="QGroupBox" name="groupbox_4890">
 <property name="title"><string>Another recording</string>
 </property>
-<layout class="QFormLayout" name="form_4891">
+<layout class="QFormLayout" name="form_4889">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -301,7 +289,7 @@ Above: rays, Pyroomacoustics
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QPushButton" name="pushbutton_4890">
+<widget class="QPushButton" name="pushbutton_4888">
 <property name="text"><string>Use speech.wav, takes seconds</string>
 </property>
 </widget>
@@ -309,7 +297,7 @@ Above: rays, Pyroomacoustics
 </layout>
 </widget>
 </item>
-<item><spacer name="space_4893">
+<item><spacer name="space_4891">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -317,6 +305,34 @@ Above: rays, Pyroomacoustics
 </item>
 </layout>
 </widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_4897">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_4895">
+<property name="text"><string>Save as WAV</string>
+</property>
+<property name="opens" stdset="0"><string>export</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_4896">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
 </item>
 </layout>
 </item>
@@ -332,35 +348,7 @@ Above: rays, Pyroomacoustics
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item>
-<widget class="QPushButton" name="pushbutton_4897">
-<property name="text"><string>Save as WAV</string>
-</property>
-<property name="opens" stdset="0"><string>export</string>
-</property>
-</widget>
-</item>
 <item><spacer name="space_4898">
-<property name="orientation"><enum>Qt::Horizontal</enum>
-</property>
-<property name="sizeHint"><size><width>10</width><height>10</height></size>
-</property></spacer>
-</item>
-</layout>
-</item>
-<item>
-<layout class="QHBoxLayout" name="layout_4901">
-<property name="leftMargin"><number>0</number>
-</property>
-<property name="topMargin"><number>0</number>
-</property>
-<property name="rightMargin"><number>0</number>
-</property>
-<property name="bottomMargin"><number>0</number>
-</property>
-<property name="spacing"><number>8</number>
-</property>
-<item><spacer name="space_4900">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

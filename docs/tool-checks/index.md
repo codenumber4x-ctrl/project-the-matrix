@@ -45,6 +45,8 @@ and several computers were not tested.
 | [Pixi](pixi.md) | Works | |
 | [Glue tools](glue-tools.md) | Works | nanobind, gRPC, Pydantic, Typer |
 
+Eight subjects were also run in full 3D on [one sample arm](small-3d-runs.md).
+
 ParaView 6.2.1 was used to open the results of most tools. Qt was checked with the
 [compiler](../build/language-and-compatibility.md) and the [mockup](../interfaces/gui.md).
 

@@ -52,7 +52,7 @@ muscle has published data to judge it by. Everything later is built from it.
 | Three interfaces | Window, command line, Python | Each other | Identical input files and results |
 
 The [muscle tests](testing/cases/muscle.md) give the method for each. The full first set has
-[63 tests](testing/cases/index.md), including saving, meshes, errors, and the window.
+[68 tests](testing/cases/index.md), including saving, meshes, errors, and the window.
 
 The limits are proposals. They are fixed before any test runs, and published data is split:
 one part sets the material, and another part judges it.

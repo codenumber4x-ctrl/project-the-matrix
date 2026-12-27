@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4533">
+<layout class="QVBoxLayout" name="layout_4531">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4527">
+<widget class="QLabel" name="label_4525">
 <property name="text"><string>✕ No suitable graphics card</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4528">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4526">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4522">
-<layout class="QVBoxLayout" name="layout_4521">
+<widget class="QWidget" name="widget_4520">
+<layout class="QVBoxLayout" name="layout_4519">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4515">
+<widget class="QLabel" name="label_4513">
 <property name="text"><string>PFFDTD can use only NVIDIA cards. This computer has none, so the processor would be used.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4516">
+<widget class="QLabel" name="label_4514">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4517">
+<widget class="QPushButton" name="pushbutton_4515">
 <property name="text"><string>Run on cluster: lab, queue gpu</string>
 </property>
 <property name="opens" stdset="0"><string>jobs</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4518">
+<widget class="QPushButton" name="pushbutton_4516">
 <property name="text"><string>Use the processor, about 3 h</string>
 </property>
 <property name="opens" stdset="0"><string>monitor</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4519">
+<widget class="QPushButton" name="pushbutton_4517">
 <property name="text"><string>Lower to 1 000 Hz, about 2 min</string>
 </property>
 <property name="opens" stdset="0"><string>sv_pffdtd</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4520">
+<item><spacer name="space_4518">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4526">
-<layout class="QVBoxLayout" name="layout_4525">
+<widget class="QWidget" name="widget_4524">
+<layout class="QVBoxLayout" name="layout_4523">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4523">
+<widget class="QLabel" name="label_4521">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4524">
+<widget class="QPlainTextEdit" name="plaintextedit_4522">
 <property name="plainText"><string>preflight: 95 million cells at 4 kHz
 preflight: graphics cards found: none
 Times are samples.</string>
@@ -229,7 +229,7 @@ Times are samples.</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4532">
+<layout class="QHBoxLayout" name="layout_4530">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -241,20 +241,20 @@ Times are samples.</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4529">
+<widget class="QPushButton" name="pushbutton_4527">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4530">
+<widget class="QPushButton" name="pushbutton_4528">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4531">
+<item><spacer name="space_4529">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

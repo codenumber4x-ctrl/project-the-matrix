@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3849">
+<layout class="QVBoxLayout" name="layout_3847">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3816">
+<widget class="QLabel" name="label_3814">
 <property name="text"><string>Joined physics</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_3817">
+<widget class="QTableWidget" name="tablewidget_3815">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -193,7 +193,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_3842">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_3840">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -205,8 +205,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_3834">
-<layout class="QVBoxLayout" name="layout_3833">
+<widget class="QWidget" name="widget_3832">
+<layout class="QVBoxLayout" name="layout_3831">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -218,10 +218,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_3831">
+<widget class="QGroupBox" name="groupbox_3829">
 <property name="title"><string>Settings</string>
 </property>
-<layout class="QFormLayout" name="form_3824">
+<layout class="QFormLayout" name="form_3822">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -233,13 +233,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_3825">
+<widget class="QLabel" name="label_3823">
 <property name="text"><string>Strength</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_3818">
+<widget class="QComboBox" name="combobox_3816">
 <item>
 <property name="text"><string>Repeat until both agree</string>
 </property>
@@ -255,49 +255,49 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_3826">
+<widget class="QLabel" name="label_3824">
 <property name="text"><string>Exchange every</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_3819">
+<widget class="QLineEdit" name="lineedit_3817">
 <property name="text"><string>10 ms</string>
 </property>
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_3827">
+<widget class="QLabel" name="label_3825">
 <property name="text"><string>Agree within</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_3820">
+<widget class="QLineEdit" name="lineedit_3818">
 <property name="text"><string>0.1 %</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_3828">
+<widget class="QLabel" name="label_3826">
 <property name="text"><string>Most repeats</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QLineEdit" name="lineedit_3821">
+<widget class="QLineEdit" name="lineedit_3819">
 <property name="text"><string>50</string>
 </property>
 </widget>
 </item>
 <item row="4" column="0">
-<widget class="QLabel" name="label_3829">
+<widget class="QLabel" name="label_3827">
 <property name="text"><string>Speed-up method</string>
 </property>
 </widget>
 </item>
 <item row="4" column="1">
-<widget class="QComboBox" name="combobox_3822">
+<widget class="QComboBox" name="combobox_3820">
 <item>
 <property name="text"><string>IQN-ILS</string>
 </property>
@@ -313,13 +313,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="5" column="0">
-<widget class="QLabel" name="label_3830">
+<widget class="QLabel" name="label_3828">
 <property name="text"><string>Between meshes</string>
 </property>
 </widget>
 </item>
 <item row="5" column="1">
-<widget class="QComboBox" name="combobox_3823">
+<widget class="QComboBox" name="combobox_3821">
 <item>
 <property name="text"><string>Nearest point</string>
 </property>
@@ -333,7 +333,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_3832">
+<item><spacer name="space_3830">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -343,8 +343,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_3841">
-<layout class="QVBoxLayout" name="layout_3840">
+<widget class="QWidget" name="widget_3839">
+<layout class="QVBoxLayout" name="layout_3838">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -356,10 +356,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_3838">
+<widget class="QGroupBox" name="groupbox_3836">
 <property name="title"><string>Checked each time</string>
 </property>
-<layout class="QFormLayout" name="form_3837">
+<layout class="QFormLayout" name="form_3835">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -371,7 +371,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QLabel" name="label_3835">
+<widget class="QLabel" name="label_3833">
 <property name="text"><string>✓ Heat out of one equals heat into the other
 ✓ Forces are equal and opposite
 ✓ Each solver keeps its own step
@@ -380,7 +380,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QLabel" name="label_3836">
+<widget class="QLabel" name="label_3834">
 <property name="text"><string>preCICE ends normally even when solvers never agree, so the program reads its record itself.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -392,7 +392,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_3839">
+<item><spacer name="space_3837">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -400,6 +400,42 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 </layout>
 </widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_3844">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_3841">
+<property name="text"><string>Apply</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3842">
+<property name="text"><string>Settings file</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_precice</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_3843">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
 </item>
 </layout>
 </item>
@@ -415,43 +451,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item>
-<widget class="QPushButton" name="pushbutton_3843">
-<property name="text"><string>Apply</string>
-</property>
-<property name="main" stdset="0"><bool>true</bool>
-</property>
-</widget>
-</item>
-<item>
-<widget class="QPushButton" name="pushbutton_3844">
-<property name="text"><string>Settings file</string>
-</property>
-<property name="opens" stdset="0"><string>cfg_precice</string>
-</property>
-</widget>
-</item>
 <item><spacer name="space_3845">
-<property name="orientation"><enum>Qt::Horizontal</enum>
-</property>
-<property name="sizeHint"><size><width>10</width><height>10</height></size>
-</property></spacer>
-</item>
-</layout>
-</item>
-<item>
-<layout class="QHBoxLayout" name="layout_3848">
-<property name="leftMargin"><number>0</number>
-</property>
-<property name="topMargin"><number>0</number>
-</property>
-<property name="rightMargin"><number>0</number>
-</property>
-<property name="bottomMargin"><number>0</number>
-</property>
-<property name="spacing"><number>8</number>
-</property>
-<item><spacer name="space_3847">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
