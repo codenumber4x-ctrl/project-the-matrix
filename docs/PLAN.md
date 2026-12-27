@@ -138,6 +138,7 @@ separate packages and listed in [external tools](tools/index.md).
 Empty folders hold a `.gitkeep` file until they have content.
 
 ```text
+README.md             front page
 CLAUDE.md             context for Claude
 docs/
   PLAN.md             this file
