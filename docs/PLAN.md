@@ -163,6 +163,7 @@ docs/
   glossary.md         short meanings of words
   architecture/       how it fits together, flow charts; map/ holds the clickable map
   decisions/          one file per decision, with the reason
+  modules/            every module, function, command, record, and error; source/ is the one place to change them
   components/         design of each part we build
   tools/              one page per external tool, with links
   tool-checks/        results and inputs of small runs of each tool

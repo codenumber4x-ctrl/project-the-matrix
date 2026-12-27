@@ -1,0 +1,288 @@
+id: adapters
+kind: library
+title: Adapters
+process: inside the engine, geometry worker, window, and Python
+folder: adapters
+language: Python or C++
+does: One for each tool. No adapter knows another.
+modules:
+  contract:
+    title: Adapter contract
+    files: [contract/adapter.hpp, contract/adapter.py]
+    does: "The same functions for every tool: solver, mesher, renderer, viewer, or analysis tool. Each call goes to the adapter of the chosen tool."
+    req: [REQ-PHY-001, REQ-TOOL-001]
+    serves: [febio, chrono, kratos, moose, openfoam, fenicsx, mfem, sundials, mitsuba, optiland, pffdtd, pyroom, touchsim, neuron, ftetwild, netgen, gmsh, meshio, paraview, blender, pymc]
+    functions:
+      - "describe(tool: ToolName) -> list[Feature] | Every function, setting, unit, and limit"
+      - "call(tool: ToolName, function: str, values: dict) -> CallResult | Any one function of the tool | origin.record_event | E-TOOL, E-MISSING"
+      - "get_option(tool: ToolName, name: str) -> Any | Value, default, and who changed it"
+      - "set_option(tool: ToolName, name: str, value: Any) -> None | Kept in the project, under the tool's own name | settings.write_setting"
+      - "check(step: Step) -> list[Problem] | What this tool cannot do, or still needs"
+      - "estimate(step: Step) -> Estimate | Time and memory from the mesh size or one short step"
+      - "write_input(step: Step, folder: Path) -> list[Path] | The tool's own files, with units changed | units.convert | E-INPUT"
+      - "render_input(step: Step) -> str | The same files as text, to read or edit"
+      - "read_raw(file: Path) -> list[Change] | Finds lines changed by hand, and keeps them"
+      - "start(step: Step, limits: Limits) -> ProcessId | Starts the program, or loads the library | process.start_process | E-MISSING, E-TOOL"
+      - "stop(process: ProcessId) -> None | Ends it | process.end_process"
+      - "progress(process: ProcessId) -> stream[Progress] | Time, convergence, memory | process.read_output"
+      - "read_error(log: Path) -> MatrixError | The tool's message in our form"
+      - "read_results(folder: Path) -> Fields | Our form and units | writer.write_step | E-RESULT"
+      - "advance(dt: s) -> StepResult | One step, for coupling | | E-CONVERGE"
+      - "get_values(field: FieldName, region: RegionId) -> Field | Values at a shared surface"
+      - "set_values(field: FieldName, region: RegionId, values: Field) -> None | Values from another solver"
+      - "save() -> bytes | State at this moment"
+      - "restore(state: bytes) -> None | Back to a saved moment | | E-CHECKPOINT"
+      - "open_window(tool: ToolName, file: Path) -> None | The tool's own window, on a copy. Changes are listed afterwards | process.start_process"
+  catalogue:
+    title: Capability catalogue
+    files: [catalogue/catalogue.py, catalogue/labels.yaml]
+    does: What every installed tool can do. Forms, commands, checks, and reference pages come from it.
+    req: [REQ-PHY-002, REQ-TOOL-001]
+    functions:
+      - "build(tool: ToolName) -> Catalogue | Asks the tool when it is installed or changes | contract.describe"
+      - "find_feature(tool: ToolName, name: str) -> Feature | One feature, with its settings | | E-NOTFOUND"
+      - "list_features(tool: ToolName, words: str) -> list[Feature] | Search in one tool or in all"
+      - "compare_with_tool(tool: ToolName) -> list[str] | Names missing on either side | contract.describe"
+      - "set_label(feature: Feature, label: Available|Tested|Validated, proof: TestId) -> None | Only with a passed test"
+  febio:
+    title: FEBio adapter
+    files: [febio/write_feb.py, febio/read_xplt.py, febio/run.cpp]
+    does: Muscle, tendon, skin, contact, and fluid inside tissue.
+    req: [REQ-PHY-001, REQ-PHY-003]
+    uses: [febio]
+    separate: true
+    native: [".feb input, XML", "febio4 -i lift.feb", ".xplt results, .log messages", "FECoreKernel, to list features"]
+    fills: {write_input: write_feb, read_results: read_xplt, advance: step_library}
+    functions:
+      - "write_feb(step: Step) -> Path | Mesh, materials, fibres, contact, loads, steps | materials.find_material, febio.add_muscle"
+      - "add_muscle(muscle: MuscleId) -> XmlNode | Active stress along the fibres, with force and speed curves | actuators.active_stress"
+      - "read_xplt(path: Path) -> Fields | Movement, stress, contact pressure, fluid pressure | | E-RESULT"
+      - "step_library(dt: s) -> StepResult | Keeps FEBio in memory, for coupling | | E-CONVERGE"
+  chrono:
+    title: Project Chrono adapter
+    files: [chrono/build_system.py, chrono/muscle_path.py]
+    does: Bones, joints, line muscles, whole-body movement.
+    req: [REQ-PHY-001, REQ-PHY-003]
+    uses: [chrono]
+    native: ["ChSystemSMC, ChSystemNSC", "ChBody, ChLink, ChMesh", "DoStepDynamics(dt)"]
+    fills: {write_input: build_system, advance: step_system}
+    functions:
+      - "build_system(step: Step) -> ChronoSystem | Bodies, joints, flexible parts, contact sizes | chrono.add_line_muscle | E-INPUT"
+      - "add_line_muscle(muscle: MuscleId) -> None | Our level H1 muscle along its path | actuators.line_force"
+      - "step_system(dt: s) -> StepResult | Moves on, returns positions and joint forces | | E-CONVERGE"
+  kratos:
+    title: Kratos adapter
+    files: [kratos/write_case.py, kratos/run.py]
+    does: Structures, and flow with structures.
+    req: [REQ-PHY-001]
+    uses: [kratos]
+    separate: true
+    native: ["ProjectParameters.json, .mdpa mesh", "AnalysisStage.Run()"]
+    fills: {write_input: write_case, start: run_stage}
+    functions:
+      - "write_case(step: Step) -> Path | Parameters, materials, and mesh"
+      - "run_stage(folder: Path) -> Fields | Runs and reads the results | | E-CONVERGE"
+  moose:
+    title: MOOSE adapter
+    files: [moose/write_input.py, moose/read_exodus.py]
+    does: Contact and structures on many computers. A candidate until trial T5.
+    req: [REQ-PHY-001, REQ-RUN-003]
+    uses: [moose]
+    separate: true
+    native: ["input.i, block format", "app-opt -i input.i", "Exodus results"]
+    fills: {write_input: write_input_i, read_results: read_exodus}
+    functions:
+      - "write_input_i(step: Step) -> Path | Mesh, variables, contact with named blocks"
+      - "read_exodus(path: Path) -> Fields | Through VTK | | E-RESULT"
+  openfoam:
+    title: OpenFOAM adapter
+    files: [openfoam/write_case.py, openfoam/run.py, openfoam/read_case.py]
+    does: Air, heat in air, wind, and dust.
+    req: [REQ-PHY-001, REQ-MESH-001]
+    uses: [openfoam]
+    separate: true
+    native: ["system/controlDict, fvSchemes, fvSolution", "blockMesh, snappyHexMesh, decomposePar, reconstructPar", "constant/, 0/"]
+    fills: {write_input: write_case_folder, start: run_case, get_values: wall_heat}
+    functions:
+      - "write_case_folder(step: Step) -> Path | Air values, walls, wind, dust, turbulence model | materials.find_material, openfoam.make_air_mesh"
+      - "make_air_mesh(space: PartId, layers: Layers) -> MeshId | With layers at walls, then checkMesh | process.start_process, parts.make_fluid_space | E-MESH"
+      - "run_case(folder: Path, cores: int) -> Fields | Splits, solves, joins | process.start_process, openfoam.wall_heat | E-CONVERGE"
+      - "wall_heat(folder: Path) -> Field | Heat and force at the skin, for the other solvers"
+  fenicsx:
+    title: FEniCSx adapter
+    files: [fenicsx/problem.py, fenicsx/heat.py]
+    does: Heat in the body, and the user's own PDEs.
+    req: [REQ-PHY-001, REQ-PHY-004]
+    uses: [fenicsx, petsc]
+    native: ["ufl forms, dolfinx.fem", "PETSc options"]
+    fills: {write_input: build_problem, advance: heat_step}
+    functions:
+      - "build_problem(equation: Equation, mesh: MeshId) -> PdeProblem | Unknowns, conditions, materials | equations.check_equation | E-EQUATION"
+      - "solve(problem: PdeProblem, dt: s) -> StepResult | One step or a steady answer | | E-CONVERGE"
+      - "heat_step(heat: Field, dt: s) -> Field | Body temperature from muscle and friction heat | actuators.heat_made, fenicsx.build_problem, fenicsx.solve"
+  mfem:
+    title: MFEM adapter
+    files: [mfem/run.cpp]
+    does: Large PDEs, also on graphics cards.
+    req: [REQ-PHY-004]
+    uses: [mfem]
+    native: ["ParMesh, ParBilinearForm"]
+    fills: {start: solve_large}
+    functions:
+      - "solve_large(equation: Equation, mesh: MeshId) -> Fields | Same equations as FEniCSx, larger meshes | | E-CONVERGE"
+  sundials:
+    title: SUNDIALS adapter
+    files: [sundials/ode.cpp]
+    does: Circuits, activation, fatigue, and the user's own ODEs.
+    req: [REQ-PHY-004, REQ-DEV-001]
+    uses: [sundials]
+    native: ["CVODE for ODEs", "IDA for equations with side conditions"]
+    fills: {advance: solve_ode}
+    functions:
+      - "solve_ode(system: OdeSystem, start: s, end: s, state: Array) -> Signal | With a chosen error limit, and event times | | E-CONVERGE"
+  mitsuba:
+    title: Mitsuba adapter
+    files: [mitsuba/convert_scene.py, mitsuba/render.py]
+    does: Realistic pictures, and light reaching the robot's eyes.
+    req: [REQ-VIEW-003, REQ-VIEW-004]
+    uses: [mitsuba]
+    native: ["mi.load_dict(scene)", "mi.render(scene, spp)", "Variants for processor, graphics card, colours, or wavelengths"]
+    fills: {write_input: convert_scene, start: render}
+    functions:
+      - "convert_scene(scene: SceneId, time: s) -> MitsubaScene | Shapes, materials, lights, cameras, smoke. Lists what could not be converted | scene.read_display_shapes, scene.surfaces_and_materials, reader.follow_surface | E-RENDER"
+      - "render(scene: MitsubaScene, camera: CameraId, rays: int) -> Image | True light values, with noise kept for eyes | | E-RENDER, E-GPU, E-LLVM"
+      - "clean_picture(image: Image) -> Image | Removes noise, for people only. Never for a robot eye"
+      - "render_film(run: RunId, camera: CameraId, times: Range) -> list[Path] | One picture for each moment, in parallel on a cluster | mitsuba.clean_picture, mitsuba.convert_scene, mitsuba.render"
+  optiland:
+    title: Optiland adapter
+    files: [optiland/lens.py]
+    does: Lenses for cameras and eyes.
+    req: [REQ-VIEW-003]
+    uses: [optiland]
+    native: ["Optic, surfaces, wavelengths, fields"]
+    fills: {start: lens_data}
+    functions:
+      - "lens_data(lens: Lens) -> LensData | Focus, blur, distortion, and loss, for the renderer"
+      - "improve_lens(lens: Lens, goals: list[Goal]) -> Lens | Changes shapes and distances toward the goals"
+  pffdtd:
+    title: PFFDTD adapter
+    files: [pffdtd/setup.py, pffdtd/run.py]
+    does: Low sounds, as waves on a grid.
+    req: [REQ-ENV-003, REQ-VIEW-002]
+    uses: [pffdtd]
+    separate: true
+    native: ["Room file, JSON", "Setup and results, HDF5", "Processor or graphics card program"]
+    fills: {write_input: write_room, start: solve}
+    functions:
+      - "write_room(scene: SceneId, limit: Hz) -> Path | Surfaces, sources, ears, absorption | scene.surfaces_and_materials, meshing.make_grid"
+      - "solve(room: Path) -> Signal | Pressure at each ear | process.start_process, pffdtd.write_room | E-MEMORY, E-GPU"
+  pyroom:
+    title: Pyroomacoustics adapter
+    files: [pyroom/room.py, pyroom/join.py]
+    does: High sounds, as rays.
+    req: [REQ-ENV-003, REQ-VIEW-002]
+    uses: [pyroom]
+    native: ["Room, add_source, add_microphone", "compute_rir()"]
+    fills: {start: trace}
+    functions:
+      - "trace(scene: SceneId, source: Pose, ears: list[Pose]) -> Signal | Echo pattern of the room | scene.surfaces_and_materials"
+      - "join_low_and_high(low: Signal, high: Signal, border: Hz) -> Signal | One full signal from waves and rays"
+      - "hear(room: Signal, sound: Signal, loudness: dB) -> Signal | What arrives at the ear"
+  touchsim:
+    title: TouchSim adapter
+    files: [touchsim/run.py]
+    does: Touch nerves of the hand.
+    req: [REQ-DEV-003]
+    uses: [touchsim]
+    native: ["Afferent, AfferentPopulation, Stimulus", "response()"]
+    fills: {start: spikes}
+    functions:
+      - "make_fibres(region: RegionId, density: Density) -> list[Fibre] | SA1, RA, and PC fibres with their places"
+      - "spikes(stress: Field, fibres: list[Fibre]) -> SpikeTrains | Our skin stress in, spike times out"
+  neuron:
+    title: NEURON adapter
+    files: [neuron/run.py]
+    does: Networks of model neurons. A candidate.
+    req: [REQ-DEV-003]
+    uses: [neuron]
+    native: ["h.Section, h.NetCon", "h.fadvance()"]
+    fills: {advance: step_network}
+    functions:
+      - "step_network(input: SpikeTrains, dt: s) -> SpikeTrains | One step of the user's network"
+  ftetwild:
+    title: fTetWild adapter
+    files: [ftetwild/run.cpp]
+    does: Meshes from imperfect shapes, such as an STL scan.
+    req: [REQ-MESH-001, REQ-OPEN-001]
+    uses: [ftetwild]
+    separate: true
+    native: ["FloatTetwild_bin --input a.stl --output a.msh", "-e, how far the surface may move"]
+    fills: {start: mesh}
+    functions:
+      - "mesh(surface: Path, options: dict) -> Mesh | Four-sided elements, then our element order | process.start_process | E-MESH, E-MEMORY"
+  netgen:
+    title: Netgen adapter
+    files: [netgen/run.cpp]
+    does: Meshes from CAD and from clean surfaces.
+    req: [REQ-MESH-001, REQ-OPEN-001]
+    uses: [netgen]
+    native: ["OCCGeometry(path)", "STLGeometry(path)", "GenerateMesh(maxh, grading)"]
+    fills: {start: mesh}
+    functions:
+      - "mesh(shape: Path, options: dict) -> Mesh | From STEP or STL. Joins touching parts first | | E-MESH"
+  gmsh:
+    title: Gmsh adapter
+    files: [gmsh/run.py]
+    does: More ways to mesh, and many mesh file formats. Separate program, in the GPL pack.
+    req: [REQ-MESH-001, REQ-OPEN-001, REQ-OPEN-002]
+    uses: [gmsh]
+    separate: true
+    native: ["gmsh.open, gmsh.merge", "gmsh.model.mesh.generate(3)", "gmsh.model.mesh.optimize", "gmsh.write"]
+    fills: {start: mesh}
+    functions:
+      - "mesh(shape: Path, options: dict) -> Mesh | From STEP, IGES, BREP, or a closed STL | process.start_process | E-MESH, E-MISSING"
+      - "mesh_io(source: Path, target: Path) -> Path | Reads and writes other programs' mesh files | process.start_process | E-READ, E-EXPORT"
+  meshio:
+    title: meshio adapter
+    files: [meshio/convert.py]
+    does: Mesh file formats without the GPL pack. A candidate.
+    req: [REQ-OPEN-002]
+    uses: [meshio]
+    native: ["meshio.read, meshio.write"]
+    fills: {start: convert_mesh}
+    functions:
+      - "convert_mesh(source: Path, target: Path) -> Path | Keeps named groups where both formats have them | | E-READ, E-EXPORT"
+  paraview:
+    title: ParaView adapter
+    files: [paraview/filters.cpp, paraview/state.py]
+    does: Every filter, plot, and reader of ParaView.
+    req: [REQ-VIEW-001, REQ-TOOL-001]
+    uses: [paraview, vtk]
+    native: ["paraview.simple", "vtkSMProxyManager", "pvserver, for large results"]
+    fills: {call: call, save: save_state}
+    functions:
+      - "load_result(run: RunId) -> SourceId | Our result file, opened by ParaView's own reader"
+      - "call(filter: str, settings: dict) -> FilterId | By ParaView's own name | | E-TOOL"
+      - "save_state(path: Path) -> Path | Opens later in ParaView itself"
+  blender:
+    title: Blender adapter
+    files: [blender/convert_script.py, blender/run.py]
+    does: Reads .blend and Alembic, and opens Blender to arrange a scene.
+    req: [REQ-IMP-004, REQ-OPEN-002]
+    uses: [blenderapp]
+    separate: true
+    native: ["blender -b --python script.py", "bpy.ops.wm.usd_export, bpy.ops.wm.usd_import"]
+    fills: {start: convert}
+    functions:
+      - "convert(source: Path, target: Path) -> Path | Between .blend, Alembic, and OpenUSD, without its window | process.start_process | E-MISSING, E-READ"
+      - "return_scene(path: Path) -> list[Change] | After the user worked in Blender: what moved, came, or went"
+  pymc:
+    title: PyMC adapter
+    files: [pymc/model.py]
+    does: Fitting with ranges.
+    req: [REQ-FIT-002]
+    uses: [pymc]
+    native: ["pm.Model", "pm.sample", "ArviZ, to check the answer"]
+    fills: {start: sample}
+    functions:
+      - "sample(parameters: list[Parameter], quick: QuickModel, data: DatasetId) -> FitResult | Likely values and their range | | E-FIT"

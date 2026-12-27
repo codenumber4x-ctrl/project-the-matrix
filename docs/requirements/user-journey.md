@@ -91,6 +91,30 @@ tool's feature keeps the tool's own name.
 **Check:** compare every label with the agreed list of names.
 ```
 
+```{req} Start and stop anywhere
+:id: REQ-OPEN-001
+:status: proposed
+:tags: C2
+
+Any step can be done alone, on a file made elsewhere, without a project or the steps before
+it. A user can return to an earlier step at any time. Later results are marked out of date, not
+deleted.
+
+**Check:** mesh an STL, repair a scan, solve a finished input file, and view a result made
+elsewhere, each alone. Then change a shape after solving, and solve again.
+```
+
+```{req} Everything can leave the platform
+:id: REQ-OPEN-002
+:status: proposed
+:tags: C13
+
+Shapes, environments, meshes, results, and solver input files can be exported at any step, in
+open formats that other programs read. The export says what the format cannot hold.
+
+**Check:** open each export in another program, and compare sizes, groups, and values.
+```
+
 ## 2. Import the robot
 
 **The user:** Loads a robot with many parts: CAD, scans, meshes, or an existing robot description.

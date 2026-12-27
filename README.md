@@ -31,15 +31,16 @@ a mockup of the program.
 | Why things were chosen | [Decisions](docs/decisions/index.md) |
 | The mockup, and how to run it | [Mockup guide](design/gui/README.md) |
 
-## Three ways to look at the plan
+## Four ways to look at the plan
 
 | What | Shows | Needs |
 |---|---|---|
-| [System map](#1-the-system-map-likec4) | The whole system as clickable pictures: programs, parts, functions, outside tools, and flows | Node.js |
+| [System map](#1-the-system-map-likec4) | The whole system as clickable pictures: programs, modules, functions and their calls, outside tools, and flows | Node.js |
 | [Manual](#2-the-manual-sphinx) | Every page of the plan, with a menu and search | Python |
-| [Mockup](#3-the-mockup-of-the-program) | Every window of the planned program, clickable | Nothing |
+| [Mockup](#3-the-mockup-of-the-program) | Every window of the planned program, clickable, with the functions behind each button | Nothing |
+| [Code design](#4-the-code-design) | Every module, function, command, record, and error | Nothing to read, Python to change |
 
-They open in a browser because that is the easiest way to read a plan. The platform itself will
+The first three open in a browser because that is the easiest way to read a plan. The platform itself will
 be a desktop program.
 
 **First, get the files, once.** Commands are for Ubuntu, or Ubuntu inside Windows (WSL2). The
@@ -82,7 +83,7 @@ terminal to stop.
 **Find your way:**
 
 1. Open **1. The Matrix and its surroundings**.
-2. Click the magnifier on a box to go inside it: programs, then parts, then functions.
+2. Click the magnifier on a box to go inside it: programs, then modules, then functions.
 3. Click the arrow at the top left to go back. **Ctrl+K** searches for any part or tool.
 4. Click a box to read what it does, and what it is joined to.
 5. Open a view named **Flow**, press **Start**, and step through it.
@@ -95,7 +96,9 @@ npx likec4@1.62.0 build --output-single-file --use-hash-history -o map-site docs
 
 Open it with `xdg-open map-site/index.html`, or on WSL2 with `explorer.exe map-site`.
 
-**Change the map:** edit a `.c4` file in `docs/architecture/map/`, then check it:
+**Change the map:** our own modules and functions come from the [code design](#4-the-code-design).
+Change them there. For tools, flows, and pictures, edit the other `.c4` files in
+`docs/architecture/map/`. Then check:
 
 ```bash
 npx likec4@1.62.0 validate docs/architecture/map
@@ -129,6 +132,30 @@ adding pages and common problems.
 Open `design/gui/index.html` in a browser, or run `xdg-open design/gui/index.html`. Nothing to
 install. To run the same windows as real desktop windows, follow the [mockup
 guide](design/gui/README.md).
+
+Point at any button or window. Below the picture you see what it does, the same action in the
+command line and Python, and the functions that run. Click a function for its inputs, outputs,
+calls, errors, and file.
+
+### 4. The code design
+
+Read it on GitHub: [modules](docs/modules/index.md), [commands](docs/modules/commands.md), [data
+records](docs/modules/data.md), [errors](docs/modules/errors.md), and [windows](docs/modules/windows.md).
+
+The manual, map, and mockup all take this from one place, `docs/modules/source/`, so they cannot
+disagree. **To change a module or function:**
+
+```bash
+python3 -m venv .venv-docs
+.venv-docs/bin/pip install -r docs/requirements.txt
+nano docs/modules/source/05-geometry.yaml
+.venv-docs/bin/python docs/modules/build_modules.py
+```
+
+Skip the first two lines if you have built the manual before. A function is one line: `name(inputs)
+-> output | what it does | what it calls | errors`. The last command writes the pages and the map.
+It stops and names the problem if something is not connected. To bring the change into the
+mockup's pictures page, follow "Change it" in the [mockup guide](design/gui/README.md).
 
 ## Folders
 

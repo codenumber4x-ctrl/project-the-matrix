@@ -285,6 +285,7 @@ def draw():
             main.close()
     for job in jobs:
         job.result()
+    data["code"] = json.loads((HERE / "functions.json").read_text())
     page = (HERE / "page_template.html").read_text()
     (HERE / "index.html").write_text(page.replace("/*DATA*/null", json.dumps(data, ensure_ascii=False,
                                                                              separators=(",", ":"))))

@@ -1,0 +1,83 @@
+id: python
+kind: library
+title: Python interface
+process: inside python, the command line, Jupyter, and jobs
+folder: python/matrix
+language: Python 3.13, nanobind
+does: "import matrix as mx. The same functions in scripts, Jupyter, the console, and on clusters."
+modules:
+  project_api:
+    title: Project objects
+    files: [project.py]
+    does: The project as Python objects with units.
+    req: [REQ-START-001]
+    functions:
+      - "open(path: Path) -> Project | mx.open(\"arm.matrix\") | project.open_project | E-FORMAT, E-VERSION"
+      - "do(command: Command) -> Result | Sends any command by name | commands.execute"
+      - "import_file(path: Path, kind: ImportKind) -> ImportReport | Same importers as the window | commands.execute"
+      - "export_file(item: ItemId, path: Path) -> ExportReport | Any shape, environment, mesh, result, or solver case | commands.execute | E-EXPORT"
+      - "part(name: str) -> Part | arm[\"biceps\"] | project.find_item"
+      - "undo(steps: int) -> None | Goes back | commands.undo"
+  file_api:
+    title: Single files
+    files: [files.py]
+    does: One step on one file, with no project.
+    req: [REQ-OPEN-001]
+    functions:
+      - "mesh(source: Path, target: Path, options: dict) -> Quality | mx.mesh(\"scan.stl\", \"scan.msh\", size=\"2 mm\") | geometry_link.send | E-READ, E-MESH"
+      - "repair(source: Path, target: Path) -> RepairReport | mx.repair(\"scan.stl\", \"clean.stl\") | geometry_link.send | E-READ, E-SHAPE"
+      - "convert(source: Path, target: Path) -> ExportReport | mx.convert(\"room.fbx\", \"room.usda\") | geometry_link.send | E-EXPORT"
+      - "solve(case: Path, tool: ToolName) -> RunId | Runs a solver's own file, made elsewhere | service.start_run | E-MISSING"
+      - "show(path: Path) -> None | Opens a result made elsewhere | importers.read_results_file | E-READ"
+  study_api:
+    title: Study objects
+    files: [study.py]
+    does: Checks, runs, and follows studies.
+    req: [REQ-RUN-001]
+    functions:
+      - "check(study: StudyId) -> list[Problem] | Finds problems, starts nothing | service.check_study"
+      - "run(study: StudyId, cores: int, on: ClusterId) -> Run | Starts, and returns at once or waits | service.start_run | E-CHECK"
+      - "watch(run: RunId) -> Iterator[Progress] | Progress as it happens | service.watch_run"
+      - "stop(run: RunId) -> None | Stops after the present step, and saves | service.stop_run"
+      - "resume(run: RunId) -> Run | Goes on from the last saved point | service.resume_run"
+      - "sweep(study: StudyId, ranges: dict) -> list[Run] | Repeats with other values | service.start_run"
+  world_api:
+    title: World objects
+    files: [world.py]
+    does: "The robot in its surroundings, and the user's own rule."
+    req: [REQ-WLD-001]
+    functions:
+      - "step(dt: s) -> WorldMoment | One step | service.world_step"
+      - "run_until(condition: Condition) -> WorldMoment | Until a time, contact, or sound | service.world_step"
+      - "branch(time: s) -> World | Continues differently from a saved moment | service.world_branch"
+      - "set_rule(rule: Callable[[Senses, s], MuscleCommand]) -> None | The user's own controller | rule.load_rule"
+  results_api:
+    title: Result objects
+    files: [results.py]
+    does: Values as arrays with units, pictures, and tables.
+    req: [REQ-VIEW-001]
+    functions:
+      - "field(run: RunId, name: FieldName, part: PartId) -> Array | run[\"biceps\"].stress | reader.read_field"
+      - "signal(run: RunId, sensor: SensorId) -> Array | Sensor output over time | reader.read_signal"
+      - "render(run: RunId, camera: CameraId, time: s) -> Path | One picture or a film | service.start_run"
+      - "compare(run: RunId, data: DatasetId) -> Comparison | Error against a measurement | compare.compare_run"
+  tools_api:
+    title: Tool objects
+    files: [tools.py]
+    does: "Every function of every tool: mx.tools.gmsh, mx.tools.febio, and so on."
+    req: [REQ-TOOL-001]
+    functions:
+      - "describe(tool: ToolName) -> list[Feature] | All functions and settings | catalogue.list_features"
+      - "option(tool: ToolName, name: str, value: Any) -> Any | Reads or changes one setting | contract.get_option, contract.set_option"
+      - "call_function(tool: ToolName, function: str, values: dict) -> CallResult | mx.tools.gmsh.call(...) | contract.call | E-TOOL, E-MISSING"
+      - "native(tool: ToolName) -> module | The tool's own Python module | registry.find_environment"
+      - "run_native(tool: ToolName, args: list[str]) -> int | The tool's own command line | process.start_process"
+  numpy_bridge:
+    title: C++ bridge
+    files: [_core.cpp, arrays.py]
+    does: Passes C++ objects and large arrays to Python without copying.
+    req: [REQ-START-001]
+    functions:
+      - "bind_core(module: nanobind::module_) -> None | Makes the core's classes visible"
+      - "as_array(field: Field) -> ndarray | Shares memory, read only | reader.read_field"
+      - "raise_error(error: MatrixError) -> None | Turns a returned error into a Python exception"

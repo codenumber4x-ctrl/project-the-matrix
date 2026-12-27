@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4732">
+<layout class="QVBoxLayout" name="layout_4771">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4726">
+<widget class="QLabel" name="label_4765">
 <property name="text"><string>✕ The mesh cannot be used</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4727">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4766">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4720">
-<layout class="QVBoxLayout" name="layout_4719">
+<widget class="QWidget" name="widget_4759">
+<layout class="QVBoxLayout" name="layout_4758">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4713">
+<widget class="QLabel" name="label_4752">
 <property name="text"><string>4 elements in biceps are inside out, so no solver can use this mesh.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4714">
+<widget class="QLabel" name="label_4753">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4715">
+<widget class="QPushButton" name="pushbutton_4754">
 <property name="text"><string>Mesh again with 2 mm here</string>
 </property>
 <property name="opens" stdset="0"><string>meshers</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4716">
+<widget class="QPushButton" name="pushbutton_4755">
 <property name="text"><string>Repair the shape</string>
 </property>
 <property name="opens" stdset="0"><string>repair</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4717">
+<widget class="QPushButton" name="pushbutton_4756">
 <property name="text"><string>Try Netgen</string>
 </property>
 <property name="opens" stdset="0"><string>meshers</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4718">
+<item><spacer name="space_4757">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4725">
-<layout class="QVBoxLayout" name="layout_4724">
+<widget class="QWidget" name="widget_4764">
+<layout class="QVBoxLayout" name="layout_4763">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4721">
+<widget class="QLabel" name="label_4760">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4722">
+<widget class="QPlainTextEdit" name="plaintextedit_4761">
 <property name="plainText"><string>quality gate: smallest Jacobian -0.013 in element 18204
 quality gate: also 18207, 18911, 18912
 FEBio would report:
@@ -227,7 +227,7 @@ jacobian = -0.013</string>
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4723">
+<widget class="QLabel" name="label_4762">
 <property name="pixmap"><pixmap>images/v_bad.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -244,7 +244,7 @@ jacobian = -0.013</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4731">
+<layout class="QHBoxLayout" name="layout_4770">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -256,20 +256,20 @@ jacobian = -0.013</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4728">
+<widget class="QPushButton" name="pushbutton_4767">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4729">
+<widget class="QPushButton" name="pushbutton_4768">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4730">
+<item><spacer name="space_4769">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

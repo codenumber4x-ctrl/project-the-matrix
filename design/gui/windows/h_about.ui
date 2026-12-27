@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_5953">
+<layout class="QVBoxLayout" name="layout_5992">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_5950">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_5989">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -69,12 +69,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_5947">
+<widget class="QWidget" name="widget_5986">
 <property name="minimumSize"><size><width>190</width><height>0</height></size>
 </property>
 <property name="maximumSize"><size><width>190</width><height>16777215</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_5946">
+<layout class="QVBoxLayout" name="layout_5985">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -86,7 +86,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_5937">
+<widget class="QPushButton" name="pushbutton_5976">
 <property name="text"><string>Guides</string>
 </property>
 <property name="opens" stdset="0"><string>h_guide</string>
@@ -94,7 +94,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5938">
+<widget class="QPushButton" name="pushbutton_5977">
 <property name="text"><string>Reference</string>
 </property>
 <property name="opens" stdset="0"><string>h_reference</string>
@@ -102,7 +102,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5939">
+<widget class="QPushButton" name="pushbutton_5978">
 <property name="text"><string>Quick keys</string>
 </property>
 <property name="opens" stdset="0"><string>h_keys</string>
@@ -110,7 +110,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5940">
+<widget class="QPushButton" name="pushbutton_5979">
 <property name="text"><string>System check</string>
 </property>
 <property name="opens" stdset="0"><string>h_check</string>
@@ -118,7 +118,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5941">
+<widget class="QPushButton" name="pushbutton_5980">
 <property name="text"><string>Command line</string>
 </property>
 <property name="opens" stdset="0"><string>h_cli</string>
@@ -126,7 +126,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5942">
+<widget class="QPushButton" name="pushbutton_5981">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
@@ -134,7 +134,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5943">
+<widget class="QPushButton" name="pushbutton_5982">
 <property name="text"><string>Licences</string>
 </property>
 <property name="opens" stdset="0"><string>h_licences</string>
@@ -142,14 +142,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_5944">
+<widget class="QPushButton" name="pushbutton_5983">
 <property name="text"><string>About</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
 </property>
 </widget>
 </item>
-<item><spacer name="space_5945">
+<item><spacer name="space_5984">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -159,8 +159,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_5949">
-<layout class="QVBoxLayout" name="layout_5948">
+<widget class="QWidget" name="widget_5988">
+<layout class="QVBoxLayout" name="layout_5987">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -172,7 +172,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_5932">
+<widget class="QLabel" name="label_5971">
 <property name="text"><string>The Matrix</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -182,7 +182,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_5933">
+<widget class="QLabel" name="label_5972">
 <property name="text"><string>An open-source desktop platform for simulating any robot in any environment.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -192,14 +192,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_5934">
+<widget class="QLabel" name="label_5973">
 <property name="text"><string>Version 0.1 (planned)
 Qt 6.12.1, ParaView 6.2.1, Python 3.13</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_5935">
+<widget class="QLabel" name="label_5974">
 <property name="text"><string>Works without internet. No usage tracking.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -208,7 +208,7 @@ Qt 6.12.1, ParaView 6.2.1, Python 3.13</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_5936">
+<item><spacer name="space_5975">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -220,7 +220,7 @@ Qt 6.12.1, ParaView 6.2.1, Python 3.13</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5952">
+<layout class="QHBoxLayout" name="layout_5991">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -231,7 +231,7 @@ Qt 6.12.1, ParaView 6.2.1, Python 3.13</string>
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_5951">
+<item><spacer name="space_5990">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

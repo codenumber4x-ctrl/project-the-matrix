@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4867">
+<layout class="QVBoxLayout" name="layout_4906">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4861">
+<widget class="QLabel" name="label_4900">
 <property name="text"><string>✕ The cluster does not answer</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4862">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4901">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4856">
-<layout class="QVBoxLayout" name="layout_4855">
+<widget class="QWidget" name="widget_4895">
+<layout class="QVBoxLayout" name="layout_4894">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4849">
+<widget class="QLabel" name="label_4888">
 <property name="text"><string>The connection was lost. Jobs on the cluster keep running and will appear again later.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4850">
+<widget class="QLabel" name="label_4889">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4851">
+<widget class="QPushButton" name="pushbutton_4890">
 <property name="text"><string>Try again</string>
 </property>
 <property name="opens" stdset="0"><string>jobs</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4852">
+<widget class="QPushButton" name="pushbutton_4891">
 <property name="text"><string>Show last known state</string>
 </property>
 <property name="opens" stdset="0"><string>jobs</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4853">
+<widget class="QPushButton" name="pushbutton_4892">
 <property name="text"><string>Check connection settings</string>
 </property>
 <property name="opens" stdset="0"><string>cluster</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4854">
+<item><spacer name="space_4893">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4860">
-<layout class="QVBoxLayout" name="layout_4859">
+<widget class="QWidget" name="widget_4899">
+<layout class="QVBoxLayout" name="layout_4898">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4857">
+<widget class="QLabel" name="label_4896">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4858">
+<widget class="QPlainTextEdit" name="plaintextedit_4897">
 <property name="plainText"><string>ssh: connect to host login.example.org port 22:
  Connection timed out
 last contact 12:41, 3 jobs were running</string>
@@ -229,7 +229,7 @@ last contact 12:41, 3 jobs were running</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4866">
+<layout class="QHBoxLayout" name="layout_4905">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -241,20 +241,20 @@ last contact 12:41, 3 jobs were running</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4863">
+<widget class="QPushButton" name="pushbutton_4902">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4864">
+<widget class="QPushButton" name="pushbutton_4903">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4865">
+<item><spacer name="space_4904">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

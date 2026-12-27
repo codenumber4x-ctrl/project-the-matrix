@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_5192">
+<layout class="QVBoxLayout" name="layout_5231">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_5166">
+<widget class="QLabel" name="label_5205">
 <property name="text"><string>Report: Lift 20 N</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_5186">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_5225">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,10 +79,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_5180">
+<widget class="QWidget" name="widget_5219">
 <property name="minimumSize"><size><width>260</width><height>0</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_5179">
+<layout class="QVBoxLayout" name="layout_5218">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -94,7 +94,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_5174">
+<widget class="QGroupBox" name="groupbox_5213">
 <property name="title"><string>Include</string>
 </property>
 <property name="toolTip"><string>Another person can repeat the result from the report's record.</string>
@@ -103,7 +103,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="req" stdset="0"><string>REQ-OUT-001</string>
 </property>
-<layout class="QFormLayout" name="form_5173">
+<layout class="QFormLayout" name="form_5212">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -115,7 +115,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5167">
+<widget class="QCheckBox" name="checkbox_5206">
 <property name="text"><string>Summary and pictures</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -123,7 +123,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5168">
+<widget class="QCheckBox" name="checkbox_5207">
 <property name="text"><string>Plots and tables</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -131,7 +131,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5169">
+<widget class="QCheckBox" name="checkbox_5208">
 <property name="text"><string>All settings and versions</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -139,7 +139,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="3" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5170">
+<widget class="QCheckBox" name="checkbox_5209">
 <property name="text"><string>Sources of material values</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -147,7 +147,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="4" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5171">
+<widget class="QCheckBox" name="checkbox_5210">
 <property name="text"><string>Trust checks</string>
 </property>
 <property name="checked"><bool>true</bool>
@@ -155,7 +155,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="5" column="0" colspan="2">
-<widget class="QCheckBox" name="checkbox_5172">
+<widget class="QCheckBox" name="checkbox_5211">
 <property name="text"><string>Private items</string>
 </property>
 <property name="checked"><bool>false</bool>
@@ -166,10 +166,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_5177">
+<widget class="QGroupBox" name="groupbox_5216">
 <property name="title"><string>Save as</string>
 </property>
-<layout class="QFormLayout" name="form_5176">
+<layout class="QFormLayout" name="form_5215">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -181,7 +181,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QComboBox" name="combobox_5175">
+<widget class="QComboBox" name="combobox_5214">
 <item>
 <property name="text"><string>PDF</string>
 </property>
@@ -195,7 +195,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_5178">
+<item><spacer name="space_5217">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -205,8 +205,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_5185">
-<layout class="QVBoxLayout" name="layout_5184">
+<widget class="QWidget" name="widget_5224">
+<layout class="QVBoxLayout" name="layout_5223">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -218,7 +218,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_5181">
+<widget class="QLabel" name="label_5220">
 <property name="text"><string>Page 1 of 9</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -226,7 +226,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_5182">
+<widget class="QLabel" name="label_5221">
 <property name="pixmap"><pixmap>images/results.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -238,7 +238,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_5183">
+<widget class="QTableWidget" name="tablewidget_5222">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -299,7 +299,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5189">
+<layout class="QHBoxLayout" name="layout_5228">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -311,14 +311,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_5187">
+<widget class="QPushButton" name="pushbutton_5226">
 <property name="text"><string>Make report</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
 </property>
 </widget>
 </item>
-<item><spacer name="space_5188">
+<item><spacer name="space_5227">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -327,7 +327,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5191">
+<layout class="QHBoxLayout" name="layout_5230">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -338,7 +338,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_5190">
+<item><spacer name="space_5229">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

@@ -1,6 +1,6 @@
 # Test plan
 
-This page gives the levels, tools, and groups. [219 single tests](cases/index.md) give the
+This page gives the levels, tools, and groups. [224 single tests](cases/index.md) give the
 method, the answer to compare with, and the limit.
 
 ## Levels
@@ -360,6 +360,14 @@ Change a file in the tool's own window, and check that every change is noticed.
 :links: DES-IMP-001
 
 Load one room from several formats, and check sizes, looks, and the list of gaps.
+```
+
+```{test} Start anywhere, take everything out
+:id: TST-OPEN-001
+:status: planned
+:links: DES-OPEN-001, DES-OPEN-002
+
+Do single steps on loose files, go back after solving, and read every export with another program.
 ```
 
 ```{test} One muscle, from file to comparison

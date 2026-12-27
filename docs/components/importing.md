@@ -25,7 +25,7 @@ From the command line: `matrix import street.usd --as environment`. In Python:
 | **Environment or scene** | OpenUSD, glTF, FBX, COLLADA | OpenUSD, Assimp |
 | Blender scene | `.blend`, Alembic | Blender, separate program |
 | Recorded movement | BVH, CSV, OpenUSD | Assimp, our importer, OpenUSD |
-| Mesh made elsewhere | Gmsh, VTK, FEBio, OpenFOAM | The tool that owns the format |
+| Mesh made elsewhere | Gmsh, VTK, Abaqus, Nastran, CGNS, MED, SU2, FEBio, OpenFOAM | Gmsh, VTK, meshio, or the tool that owns the format |
 | Results made elsewhere | VTK, HDF5, FEBio, and all that ParaView reads | ParaView |
 | Light, sound, pictures | HDR, EXR, WAV, PNG | Mitsuba 3, our importer |
 | Measurements | CSV, HDF5 | Our importer |
@@ -62,7 +62,64 @@ A street is loaded in pieces, with detail near the robot, as in
 [world view](world-view.md). Repeated objects are stored once. The import report shows memory
 use.
 
+## Start anywhere, stop anywhere
+
+No step needs the one before it. A user who only wants a mesh can stop there.
+
+| To do only this | Command line | Python |
+|---|---|---|
+| Mesh an STL, or any other shape | `matrix mesh scan.stl -o scan.msh` | `mx.mesh("scan.stl", "scan.msh")` |
+| Repair a scan | `matrix repair scan.stl -o clean.stl` | `mx.repair("scan.stl", "clean.stl")` |
+| Change the format | `matrix convert room.fbx room.usda` | `mx.convert("room.fbx", "room.usda")` |
+| Check a shape or mesh | `matrix check part.msh` | `mx.check("part.msh")` |
+| Solve a finished input file | `matrix exec febio -- -i lift.feb` | `mx.solve("lift.feb", "febio")` |
+| Look at finished results | `matrix view flow.vtu` | `mx.show("flow.vtu")` |
+
+In the window, use **File > Work on one file**.
+
+**Which mesher for which file:** STEP, IGES, and BREP go to Netgen. STL, OBJ, PLY, 3MF, and the
+shapes in glTF, FBX, COLLADA, and OpenUSD go to fTetWild, which accepts imperfect surfaces. The
+user can choose another. A surface that is open, such as a wall without thickness, must be closed
+or given a thickness before a volume can be meshed. The program says so and offers both.
+
+**Going back:** any earlier step can be changed at any time. What was made from it is marked out
+of date, and nothing is deleted. Undo makes the old results fit again. Only the steps that
+changed are repeated.
+
+## What can be taken out
+
+| Item | Formats | Cannot be kept |
+|---|---|---|
+| Shape | STEP, IGES, BREP, STL, OBJ, PLY, 3MF, glTF | A scan cannot become an exact CAD shape |
+| Environment, with or without the robot | OpenUSD, glTF, FBX, OBJ, COLLADA, .blend | Only OpenUSD keeps our physical values |
+| Mesh, with named regions | Gmsh, VTK, Abaqus, Nastran, CGNS, MED, SU2, FEBio, OpenFOAM | STL keeps only the surface |
+| Results | VTK, HDF5, CSV, moving OpenUSD or glTF | CSV and glTF keep a part of the values |
+| Pictures, film, sound | OpenEXR, PNG, MP4, WAV | PNG and MP4 hold no true light values |
+| Solver input | FEBio, OpenFOAM, Kratos, MOOSE, and the other tools' own files | Coupling between solvers |
+
+CGNS, MED, SU2, and Nastran need the optional Gmsh pack or meshio, which is a candidate. Reading
+Abaqus files needs meshio. The
+round trip of every format is a planned test, not a proven fact.
+
 ## Designs
+
+```{spec} One step on one file
+:id: DES-OPEN-001
+:status: proposed
+:links: REQ-OPEN-001
+
+Import, repair, mesh, solve, and view each work on a file without a project. In a project, a
+change marks later items out of date and never deletes them.
+```
+
+```{spec} Exporters for every kind of item
+:id: DES-OPEN-002
+:status: proposed
+:links: REQ-OPEN-002
+
+Shapes, environments, meshes, results, and solver cases each have an exporter. Named regions are
+kept where the format allows. A report lists what was lost and which private items were left out.
+```
 
 ```{spec} Whole environments from common formats
 :id: DES-IMP-001

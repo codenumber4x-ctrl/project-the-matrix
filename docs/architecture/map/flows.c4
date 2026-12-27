@@ -11,10 +11,10 @@ views '7. Flows' {
     matrix.geometry.importers -> t_shape.assimp 'if it is glTF, FBX, or COLLADA'
     matrix.geometry.importers -> matrix.adapters.blender 'only for .blend and Alembic'
     matrix.adapters.blender -> t_shape.blenderapp 'convert to OpenUSD'
-    matrix.geometry.importers -> matrix.geometry.prepare_env 'what cannot be simulated yet?' {
+    matrix.geometry.importers -> matrix.geometry.environment 'what cannot be simulated yet?' {
       notes 'A scene made for pictures has colours but no stiffness, no sound absorption, and sometimes walls without thickness.'
     }
-    matrix.geometry.prepare_env -> matrix.core.scene 'own layer, original kept'
+    matrix.geometry.environment -> matrix.core.scene 'own layer, original kept'
     matrix.desktop -> user 'report: read, changed, lost, still missing'
   }
   dynamic view flow02 {
@@ -24,24 +24,25 @@ views '7. Flows' {
     matrix.geometry.importers -> t_shape.occt 'if it is CAD'
     matrix.core.commands -> matrix.geometry.repair 'find and fix faults'
     matrix.geometry.repair -> matrix.geometry.meshing 'closed shapes'
-    matrix.geometry.meshing -> matrix.adapters.mesher 'with every setting chosen'
-    matrix.adapters.mesher -> t_shape.ftetwild 'make elements'
+    matrix.geometry.meshing -> matrix.adapters.ftetwild 'with every setting chosen'
+    matrix.adapters.ftetwild -> t_shape.ftetwild 'make elements'
     matrix.geometry.meshing -> matrix.project_files 'mesh, regions, fibres, quality'
   }
   dynamic view flow03 {
     title 'Flow 3. Pressing Run'
     user -> matrix.desktop 'Run'
-    matrix.desktop -> matrix.engine.study 'run study' {
+    matrix.desktop -> matrix.engine.service 'start_run' {
       notes 'The command line and Python use this same call.'
     }
-    matrix.engine.study -> matrix.core.units 'units and missing values'
+    matrix.engine.service -> matrix.engine.study 'run_study'
+    matrix.engine.study -> matrix.core.validation 'units and missing values'
     matrix.engine.study -> matrix.engine.preflight 'time, memory, tools' {
       notes 'Why: stopping here costs seconds. Failing later costs hours.'
     }
     matrix.engine.preflight -> matrix.engine.jobs 'allowed to run'
     matrix.engine.jobs -> matrix.adapters.contract 'write input, start'
-    matrix.adapters.contract -> matrix.adapters.tissue 'for a tissue step'
-    matrix.adapters.tissue -> t_solve.febio 'solve'
+    matrix.adapters.contract -> matrix.adapters.febio 'for a tissue step'
+    matrix.adapters.febio -> t_solve.febio 'solve'
     matrix.adapters.contract -> matrix.results.writer 'values and saved points'
     matrix.results.reader -> matrix.desktop 'newest result'
   }
@@ -49,11 +50,11 @@ views '7. Flows' {
     title 'Flow 4. One coupling step'
     matrix.engine.jobs -> matrix.engine.coupling 'time t'
     matrix.engine.coupling -> matrix.devices 'read sensors, get the command'
-    matrix.devices -> matrix.adapters.ode 'command to activation, then fatigue'
-    matrix.adapters.ode -> t_solve.sundials 'solve'
+    matrix.devices -> matrix.adapters.sundials 'command to activation, then fatigue'
+    matrix.adapters.sundials -> t_solve.sundials 'solve'
     matrix.engine.coupling -> matrix.adapters.contract 'force balance and contact'
-    matrix.adapters.tissue -> t_solve.febio 'solve movement'
-    matrix.adapters.pde -> t_solve.fenicsx 'solve temperature'
+    matrix.adapters.febio -> t_solve.febio 'solve movement'
+    matrix.adapters.fenicsx -> t_solve.fenicsx 'solve temperature'
     matrix.engine.coupling -> t_solve.precice 'do both sides agree?' {
       notes 'If not, solve again. If still not, go back to t and halve the step.'
     }
@@ -62,12 +63,12 @@ views '7. Flows' {
   dynamic view flow05 {
     title 'Flow 5. The robot steps through a room'
     user -> matrix.desktop 'World > Step'
-    matrix.desktop -> matrix.engine.study 'step 0.04 s'
-    matrix.engine.study -> matrix.engine.world 'one step'
+    matrix.desktop -> matrix.engine.service 'world_step, 0.04 s'
+    matrix.engine.service -> matrix.engine.world 'step_world'
     matrix.engine.world -> matrix.core.scene 'load what is near'
     matrix.engine.world -> matrix.engine.coupling 'move body and room'
-    matrix.engine.world -> matrix.adapters.light 'one eye picture'
-    matrix.engine.world -> matrix.adapters.sound 'sound at each ear'
+    matrix.engine.world -> matrix.adapters.mitsuba 'one eye picture'
+    matrix.engine.world -> matrix.adapters.pyroom 'sound at each ear'
     matrix.engine.world -> matrix.devices.rule 'signals that have arrived by now' {
       notes 'The rule never gets a signal before its true delay has passed.'
     }
@@ -78,12 +79,12 @@ views '7. Flows' {
   }
   dynamic view flow06 {
     title 'Flow 6. What the robot hears and sees'
-    matrix.results.reader -> matrix.adapters.sound 'surface movement'
-    matrix.adapters.sound -> t_sense.pffdtd 'low sounds, as waves'
-    matrix.adapters.sound -> t_sense.pyroom 'high sounds, as rays'
-    matrix.results.reader -> matrix.adapters.light 'shapes at this moment'
-    matrix.adapters.light -> t_sense.optiland 'lens data'
-    matrix.adapters.light -> t_sense.mitsuba 'trace light to the sensor'
+    matrix.results.reader -> matrix.adapters.pffdtd 'surface movement'
+    matrix.adapters.pffdtd -> t_sense.pffdtd 'low sounds, as waves'
+    matrix.adapters.pyroom -> t_sense.pyroom 'high sounds, as rays'
+    matrix.results.reader -> matrix.adapters.mitsuba 'shapes at this moment'
+    matrix.adapters.optiland -> t_sense.optiland 'lens data'
+    matrix.adapters.mitsuba -> t_sense.mitsuba 'trace light to the sensor'
     matrix.adapters.contract -> matrix.results.writer 'WAV and EXR'
     matrix.results.reader -> matrix.desktop.view3d 'show and play'
   }
@@ -93,8 +94,8 @@ views '7. Flows' {
     matrix.cli -> matrix.python.tools_api 'same call as in a script'
     matrix.desktop.tool_window -> matrix.adapters.contract 'same call from a button'
     matrix.python.tools_api -> matrix.adapters.contract 'call'
-    matrix.adapters.contract -> matrix.adapters.mesher 'right tool, right version'
-    matrix.adapters.mesher -> t_shape.gmsh 'runs the function'
+    matrix.adapters.contract -> matrix.adapters.gmsh 'right tool, right version'
+    matrix.adapters.gmsh -> t_shape.gmsh 'runs the function'
     matrix.adapters.contract -> matrix.results.writer 'result, and the call itself' {
       notes 'The call is kept, so the work can be repeated.'
     }
@@ -111,9 +112,10 @@ views '7. Flows' {
   dynamic view flow09 {
     title 'Flow 9. Running on a cluster'
     user -> matrix.cli 'matrix run lift --on lab'
-    matrix.python -> matrix.engine.study 'run'
+    matrix.python -> matrix.engine.service 'start_run'
     matrix.engine.preflight -> matrix.engine.jobs 'cores, memory, time'
-    matrix.engine.jobs -> t_run.slurm 'job script over SSH'
+    matrix.engine.jobs -> matrix.engine.slurm 'submit'
+    matrix.engine.slurm -> t_run.slurm 'job script over SSH'
     matrix.engine.jobs -> t_run.apptainer 'same software as on the laptop'
     matrix.engine.jobs -> matrix.adapters.contract 'solve on the compute computers'
     matrix.results -> matrix.run_files 'copied back when finished'
@@ -122,10 +124,51 @@ views '7. Flows' {
     title 'Flow 10. Comparing with measurements'
     user -> matrix.desktop 'adds measured data'
     matrix.results.reader -> matrix.analysis.compare 'simulated values'
-    matrix.analysis.compare -> t_view.pymc 'which values explain the data?'
-    matrix.analysis.compare -> matrix.engine.study 'run again with new values' {
+    matrix.analysis.compare -> matrix.analysis.fit 'where it differs'
+    matrix.analysis.fit -> t_view.pymc 'which values explain the data?'
+    matrix.analysis.fit -> matrix.engine.study 'run again with new values' {
       notes 'Part of the data is kept back, and judges the final answer.'
     }
     matrix.analysis.compare -> matrix.analysis.report 'error, ranges, report'
+  }
+  dynamic view flow11 {
+    title 'Flow 11. Only mesh an STL'
+    user -> matrix.cli 'matrix mesh scan.stl -o scan.msh' {
+      notes 'No project, no simulation, no other step. The window does the same with File > Open.'
+    }
+    matrix.cli -> matrix.python.file_api 'mesh()'
+    matrix.python.file_api -> matrix.geometry.worker 'one job, own process'
+    matrix.geometry.worker -> matrix.geometry.single_file 'mesh_file()'
+    matrix.geometry.single_file -> matrix.geometry.importers 'read_surface(), ask for the unit'
+    matrix.geometry.single_file -> matrix.geometry.repair 'find_problems()'
+    matrix.geometry.single_file -> matrix.geometry.meshing 'make_mesh()'
+    matrix.geometry.meshing -> matrix.adapters.ftetwild 'mesh()'
+    matrix.geometry.meshing -> matrix.geometry.meshing 'check_quality()'
+    matrix.geometry.single_file -> matrix.geometry.exporters 'export_mesh(): Gmsh, VTK, Abaqus, FEBio, and more'
+    matrix.geometry.exporters -> files_in 'scan.msh'
+  }
+  dynamic view flow12 {
+    title 'Flow 12. Going back after solving'
+    user -> matrix.desktop 'changes a bone after the run'
+    matrix.desktop -> matrix.core.commands 'execute()'
+    matrix.core.commands -> matrix.core.project 'apply_change(), mark_out_of_date()' {
+      notes 'The mesh and results are marked out of date. Nothing is deleted. Undo brings back the old state, and the old results fit again.'
+    }
+    matrix.core.project -> matrix.desktop 'orange marks on the mesh, study, and results'
+    user -> matrix.desktop 'Run again, or keep the old results'
+    matrix.desktop -> matrix.engine.service 'start_run()'
+    matrix.engine.service -> matrix.engine.study 'run_study()'
+    matrix.engine.study -> matrix.engine.study 'find_reusable(): repeat only what changed'
+  }
+  dynamic view flow13 {
+    title 'Flow 13. Taking work out'
+    user -> matrix.desktop 'File > Export'
+    matrix.desktop -> matrix.core.commands 'execute()'
+    matrix.core.commands -> matrix.geometry.exporters 'export_file()'
+    matrix.geometry.exporters -> matrix.core.privacy 'list_private()'
+    matrix.geometry.exporters -> matrix.results.reader 'values, if it is a result'
+    matrix.geometry.exporters -> matrix.adapters.contract 'write_input(), if it is a solver case'
+    matrix.geometry.exporters -> files_in 'shape, environment, mesh, result, or case'
+    matrix.desktop -> user 'report: what the format could not hold'
   }
 }

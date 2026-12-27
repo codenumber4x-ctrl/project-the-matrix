@@ -268,3 +268,70 @@ Shapes must stay true, and bad meshes must be stopped.
 
 **Pass:** All links have shapes. Error below 1e-6 m.
 ```
+
+## Start anywhere, and take everything out
+
+```{test} Mesh an STL alone
+:id: TST-OPEN-101
+:status: planned
+:tags: integration, D2
+:links: TST-OPEN-001, REQ-OPEN-001
+
+**Do:** Run `matrix mesh ball.stl -o ball.msh` in an empty folder, with no project.
+
+**Compare with:** The ball's known volume and radius.
+
+**Pass:** Volume within 1 %. No inverted elements. No project files are made.
+```
+
+```{test} Mesh from every shape format
+:id: TST-OPEN-102
+:status: planned
+:tags: integration, D2
+:links: TST-OPEN-001, REQ-OPEN-001
+
+**Do:** Mesh the same part from STEP, IGES, BREP, STL, OBJ, PLY, 3MF, and glTF.
+
+**Compare with:** The part's known volume.
+
+**Pass:** Volume within 1 % for each.
+```
+
+```{test} Export and read back
+:id: TST-OPEN-103
+:status: planned
+:tags: verification, D2
+:links: TST-OPEN-001, REQ-OPEN-002
+
+**Do:** Export a shape, environment, mesh, and result in every listed format. Read each with another program.
+
+**Compare with:** Sizes, named groups, and values before export.
+
+**Pass:** Same within the format's own precision. Every loss is in the report.
+```
+
+```{test} Solver files run without the platform
+:id: TST-OPEN-104
+:status: planned
+:tags: integration, D2
+:links: TST-OPEN-001, REQ-OPEN-002
+
+**Do:** Export a study as a FEBio file and an OpenFOAM case. Run both directly.
+
+**Compare with:** The same study run in the platform.
+
+**Pass:** Same result within the solver's tolerance.
+```
+
+```{test} Go back after solving
+:id: TST-OPEN-105
+:status: planned
+:tags: integration, D2
+:links: TST-OPEN-001, REQ-OPEN-001
+
+**Do:** Solve, change a shape, look at the old result, undo, then change it again and solve.
+
+**Compare with:** The state before each change.
+
+**Pass:** Old results stay readable and are marked. Undo makes them fit again. Only changed steps run again.
+```

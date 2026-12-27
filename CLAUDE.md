@@ -29,7 +29,9 @@ Read only what the task needs.
 - Order of work, trials, risks: `docs/roadmap.md`
 - How parts fit, flows, files, jobs: `docs/architecture/`. Clickable map: `docs/architecture/map/`,
   update it when a part, tool, or function changes. Overview by topic: `arc42.md`
-- Loading files and environments: `docs/components/importing.md`. Using every function of a tool:
+- Any module, function, command, data record, or error: `docs/modules/`. Edit only
+  `docs/modules/source/`, then run `build_modules.py`. It also writes the map's `platform.c4`
+- Loading, exporting, or working on one file: `docs/components/importing.md`. Using every function of a tool:
   `docs/components/tool-control.md`. Names to use: `docs/interfaces/naming.md`
 - Tests and test tools: `docs/testing/test-plan.md`. Each planned test, with its limit:
   `docs/testing/cases/`

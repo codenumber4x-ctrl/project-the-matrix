@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4772">
+<layout class="QVBoxLayout" name="layout_4811">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4766">
+<widget class="QLabel" name="label_4805">
 <property name="text"><string>✕ Two solvers do not agree</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4767">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4806">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4761">
-<layout class="QVBoxLayout" name="layout_4760">
+<widget class="QWidget" name="widget_4800">
+<layout class="QVBoxLayout" name="layout_4799">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4754">
+<widget class="QLabel" name="label_4793">
 <property name="text"><string>FEBio and FEniCSx repeated 50 times and temperature still differed by 2.3 %.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4755">
+<widget class="QLabel" name="label_4794">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4756">
+<widget class="QPushButton" name="pushbutton_4795">
 <property name="text"><string>Exchange every 5 ms and continue</string>
 </property>
 <property name="opens" stdset="0"><string>coupling</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4757">
+<widget class="QPushButton" name="pushbutton_4796">
 <property name="text"><string>Allow 0.5 %</string>
 </property>
 <property name="opens" stdset="0"><string>coupling</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4758">
+<widget class="QPushButton" name="pushbutton_4797">
 <property name="text"><string>Solve heat afterwards, one way</string>
 </property>
 <property name="opens" stdset="0"><string>coupling</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4759">
+<item><spacer name="space_4798">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4765">
-<layout class="QVBoxLayout" name="layout_4764">
+<widget class="QWidget" name="widget_4804">
+<layout class="QVBoxLayout" name="layout_4803">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4762">
+<widget class="QLabel" name="label_4801">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4763">
+<widget class="QPlainTextEdit" name="plaintextedit_4802">
 <property name="plainText"><string>iterations log, window 41: 50 repeats, not converged
 Temperature  2.3e-02  limit 1.0e-03
 Heat-Made    8.8e-04  limit 1.0e-03
@@ -230,7 +230,7 @@ preCICE itself ended with exit code 0</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4771">
+<layout class="QHBoxLayout" name="layout_4810">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -242,20 +242,20 @@ preCICE itself ended with exit code 0</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4768">
+<widget class="QPushButton" name="pushbutton_4807">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4769">
+<widget class="QPushButton" name="pushbutton_4808">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4770">
+<item><spacer name="space_4809">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

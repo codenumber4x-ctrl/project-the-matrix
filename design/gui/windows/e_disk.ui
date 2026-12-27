@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4829">
+<layout class="QVBoxLayout" name="layout_4868">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4823">
+<widget class="QLabel" name="label_4862">
 <property name="text"><string>✕ The disk is almost full</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4824">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4863">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4818">
-<layout class="QVBoxLayout" name="layout_4817">
+<widget class="QWidget" name="widget_4857">
+<layout class="QVBoxLayout" name="layout_4856">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4811">
+<widget class="QLabel" name="label_4850">
 <property name="text"><string>The run is paused before writing, so no file is damaged. It needs 3.1 GB more, and 0.9 GB is free.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4812">
+<widget class="QLabel" name="label_4851">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4813">
+<widget class="QPushButton" name="pushbutton_4852">
 <property name="text"><string>Free 310 MB cache and 1.7 GB old runs</string>
 </property>
 <property name="opens" stdset="0"><string>projectfiles</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4814">
+<widget class="QPushButton" name="pushbutton_4853">
 <property name="text"><string>Save every 5 ms from now on</string>
 </property>
 <property name="opens" stdset="0"><string>monitor</string>
@@ -170,12 +170,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4815">
+<widget class="QPushButton" name="pushbutton_4854">
 <property name="text"><string>Move results to another disk</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4816">
+<item><spacer name="space_4855">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -185,8 +185,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4822">
-<layout class="QVBoxLayout" name="layout_4821">
+<widget class="QWidget" name="widget_4861">
+<layout class="QVBoxLayout" name="layout_4860">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -198,7 +198,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4819">
+<widget class="QLabel" name="label_4858">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -206,7 +206,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4820">
+<widget class="QPlainTextEdit" name="plaintextedit_4859">
 <property name="plainText"><string>engine: next save needs 3.1 GB, 0.9 GB free
 engine: solver asked to wait at 0.62 s
 engine: last saved point 0.61 s is complete</string>
@@ -227,7 +227,7 @@ engine: last saved point 0.61 s is complete</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4828">
+<layout class="QHBoxLayout" name="layout_4867">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -239,20 +239,20 @@ engine: last saved point 0.61 s is complete</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4825">
+<widget class="QPushButton" name="pushbutton_4864">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4826">
+<widget class="QPushButton" name="pushbutton_4865">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4827">
+<item><spacer name="space_4866">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

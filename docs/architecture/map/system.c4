@@ -1,0 +1,21 @@
+// The platform as one box, its user, and its files. Its inside is in platform.c4.
+model {
+  user = actor 'Engineer or researcher' { description 'Works in the window, the command line, or Python. All three reach the same functions.' }
+  matrix = system 'The Matrix' {
+    description 'Physics engine, renderer, graphics view, and simulation platform in one. Any robot, any environment, offline.'
+    project_files = store 'Project folder' {
+      technology 'YAML, OpenUSD'
+      description 'Settings as text, scene, original files'
+      metadata { path 'arm.matrix/' }
+    }
+    run_files = store 'Run folders' {
+      technology 'HDF5, VTK, EXR, WAV'
+      description 'Results, logs, saved points, settings used'
+      metadata { path 'arm.matrix/runs/' }
+    }
+    user_files = store 'Tools and library' {
+      description 'Installed tools, starter library, cluster settings'
+      metadata { path '~/.local/share/matrix/' }
+    }
+  }
+}

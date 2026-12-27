@@ -142,6 +142,19 @@ Do not rewrite an accepted decision. Add a new one that replaces it.
 On the repository's GitHub page, choose **Issues**, then **New issue**. Write one task per
 issue and include the requirement ID. Use a **Milestone** for each stage in `PLAN.md`.
 
+## 5b. The code design: build_modules.py
+
+Our own small script, for planning only. It reads `modules/source/*.yaml`, checks that every
+function, data type, error, window, and requirement is connected, and writes the [module
+pages](modules/index.md), two files of the map, and the list the mockup shows.
+
+```bash
+.venv-docs/bin/python docs/modules/build_modules.py
+.venv-docs/bin/python docs/modules/build_modules.py --check
+```
+
+The second line changes nothing. It fails if a page is out of date.
+
 ## 6. The GUI mockup: Qt Widgets Designer
 
 To only look at it, open `design/gui/index.html` in a browser. To run or change it, follow the

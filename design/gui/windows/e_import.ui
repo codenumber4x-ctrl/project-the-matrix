@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4712">
+<layout class="QVBoxLayout" name="layout_4751">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4706">
+<widget class="QLabel" name="label_4745">
 <property name="text"><string>✕ The file could not be read completely</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4707">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4746">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4701">
-<layout class="QVBoxLayout" name="layout_4700">
+<widget class="QWidget" name="widget_4740">
+<layout class="QVBoxLayout" name="layout_4739">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4694">
+<widget class="QLabel" name="label_4733">
 <property name="text"><string>arm_scan.stl ends too early. 41 220 of 88 000 triangles were read.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4695">
+<widget class="QLabel" name="label_4734">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4696">
+<widget class="QPushButton" name="pushbutton_4735">
 <property name="text"><string>Copy the file again and retry</string>
 </property>
 <property name="opens" stdset="0"><string>import</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4697">
+<widget class="QPushButton" name="pushbutton_4736">
 <property name="text"><string>Import the readable part</string>
 </property>
 <property name="opens" stdset="0"><string>page_build</string>
@@ -170,12 +170,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4698">
+<widget class="QPushButton" name="pushbutton_4737">
 <property name="text"><string>Ignore</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4699">
+<item><spacer name="space_4738">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -185,8 +185,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4705">
-<layout class="QVBoxLayout" name="layout_4704">
+<widget class="QWidget" name="widget_4744">
+<layout class="QVBoxLayout" name="layout_4743">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -198,7 +198,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4702">
+<widget class="QLabel" name="label_4741">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -206,7 +206,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4703">
+<widget class="QPlainTextEdit" name="plaintextedit_4742">
 <property name="plainText"><string>reader: STL (binary) header says 88000 triangles
 reader: expected 4400084 bytes, found 2061084
 reader: stopped at triangle 41220
@@ -228,7 +228,7 @@ reader process ended normally, project not changed</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4711">
+<layout class="QHBoxLayout" name="layout_4750">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -240,20 +240,20 @@ reader process ended normally, project not changed</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4708">
+<widget class="QPushButton" name="pushbutton_4747">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4709">
+<widget class="QPushButton" name="pushbutton_4748">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4710">
+<item><spacer name="space_4749">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

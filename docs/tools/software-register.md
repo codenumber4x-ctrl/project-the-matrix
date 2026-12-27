@@ -71,6 +71,8 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | Gmsh | More mesh methods | 4.15.2 | GPL-2 | Planned | GPL pack |
 | OpenUSD | Scenes | 26.08 | TOST-1.0 | Planned | Core |
 | OpenVDB | Smoke and dust | 14.0.0 | Apache-2.0 | Planned | Core |
+| meshio | Reads and writes mesh files | 5.3.5 | MIT | Candidate, not tested | Core |
+| PyYAML | Reads the code design files | 6.0.5 | MIT | Planning only | No |
 | Assimp | Reads glTF, FBX, COLLADA, and more | 6.0.6 | BSD-3 | Candidate, not tested | Core |
 | HDF5 | Results | 2.3.1 | BSD-3 | Planned | Core |
 | FEBio | Muscle, tissue, contact | 4.13 | MIT | Planned | Standard pack |

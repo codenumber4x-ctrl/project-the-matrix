@@ -1,0 +1,158 @@
+# name | inputs | undo | command line | Python | windows in the mockup | functions
+groups:
+  Project:
+    - "NewProject | path, name, start from | delete folder, asked first | matrix new NAME | mx.new(path) | newproject, firstrun | project.create_project"
+    - "OpenProject | path | not needed | matrix FILE | mx.open(path) | openfile, start, starting, recover | app.open_project_window, project.open_project"
+    - "TrustProject | path, yes or no | yes | matrix trust PATH | project.trust() | trust | trust.trust_project"
+    - "SaveProject | none | not needed | automatic | project.save() | set_files | project.save_project"
+    - "ShowInfo | none | not needed | matrix info | project.info() | projectfiles | project.list_items"
+    - "SetValue | item, name, value | yes | matrix set ITEM.NAME=VALUE | item.name = value | cfg_project, cfg_study, cfg_material | commands.execute, project.apply_change"
+    - "RenameItem | item, name | yes | matrix rename ITEM NAME | item.rename(name) | main | project.apply_change"
+    - "DeleteItem | item | yes | matrix delete ITEM | item.delete() | main | project.apply_change"
+    - "Undo, Redo | steps | yes | matrix undo 3 | project.undo(3) | history | commands.undo, commands.redo"
+    - "ShowHistory | range, as Python | not needed | matrix history --as-python | project.history() | history | history.as_python, history.compare"
+    - "PackageProject | target, what to include | delete file | matrix package | project.package() | package | report.make_package, report.test_package"
+    - "OpenExample | name | delete folder | matrix new NAME --example lift | mx.example(name) | examples | project.create_project"
+  "One file, no project":
+    - "MeshFile | source, target, options | delete file | matrix mesh scan.stl -o scan.msh | mx.mesh(source, target) | onefile, import, meshers | single_file.mesh_file"
+    - "RepairFile | source, target, options | delete file | matrix repair scan.stl -o clean.stl | mx.repair(source, target) | onefile, repair | single_file.repair_file"
+    - "ConvertFile | source, target | delete file | matrix convert room.fbx room.usda | mx.convert(source, target) | onefile, export | single_file.convert_file"
+    - "CheckFile | source | not needed | matrix check part.msh | mx.check(source) | onefile, quality | single_file.check_file"
+    - "SolveFile | file, tool | delete run | matrix exec febio -- -i lift.feb | mx.solve(file, tool) | onefile, cfg_feb, cfg_foam, cfg_kratos, cfg_moose | file_api.solve"
+    - "ViewFile | file | not needed | matrix view flow.vtu | mx.show(file) | onefile, import | file_api.show"
+  "Shapes, robots, and environments":
+    - "ImportFile | path, kind, units, up | yes | matrix import FILE | project.import_file(path) | import, importreport | importers.import_file, importers.report_import, repair.find_problems"
+    - "ImportEnvironment | path, units, what to load | yes | matrix import FILE --as environment | project.import_file(path, kind=\"environment\") | import_env, environment | importers.read_scene, environment.find_gaps, environment.suggest_material"
+    - "AddLibraryItem | item, place | yes | matrix library add ITEM | project.library.add(item) | places | starter.search, starter.place_item, starter.check_card"
+    - "AddShape | kind, sizes | yes | matrix add box --size 1,1,1 | project.add_box(...) | addpart | parts.make_shape"
+    - "CombineShapes | a, b, how | yes | matrix combine A B --cut | mx.cut(a, b) | addpart | parts.combine"
+    - "MoveItem | item, pose | yes | matrix move ITEM ... | item.pose = ... | main | scene.place"
+    - "AddJoint | a, b, kind, limits | yes | matrix joint A B --kind hinge | project.add_joint(...) | joint | parts.add_joint"
+    - "MakeAirSpace | parts, box | yes | matrix add air ROOM | project.add_air(...) | addpart | parts.make_fluid_space"
+    - "NameRegion | faces, name | yes | matrix region NAME ... | part.region(name, faces) | condition | parts.name_region"
+    - "SetAir | temperature, humidity, wind, dust | yes | matrix set room.air.wind=1m/s | project.air.wind = ... | environment | project.apply_change"
+    - "ExportItem | item, target, options | delete file | matrix export ITEM FILE | project.export_file(item, path) | export | exporters.export_file, exporters.export_scene, exporters.export_mesh, exporters.export_results, exporters.export_solver_case"
+  "Repair and mesh":
+    - "RepairGeometry | part, limits | yes | matrix repair --max-change 1mm | part.repair(...) | repair | repair.repair_shape, repair.measure_change"
+    - "GenerateMesh | part, physics, mesher, options | yes | matrix mesh | part.mesh(...) | meshers, quality | meshing.make_mesh, meshing.check_quality"
+    - "ImportMesh | path, part | yes | matrix import part.msh | project.import_file(path) | import | mesh_input.read_mesh"
+    - "MeshAgain | mesh, options | yes | matrix mesh PART --again | mesh.again(...) | meshers | mesh_input.surface_of, meshing.make_mesh"
+    - "MakeFibres | muscle, start, end | yes | matrix fibres biceps | muscle.make_fibres() | fibres | fibres.make_fibres, fibres.measure_fibres"
+    - "MeshConvergence | study, sizes | delete runs | matrix sweep STUDY --mesh 4mm,3mm,2mm | study.refine(...) | refine | study.refine_study, balance.estimate_error"
+  "Physics and materials":
+    - "AddPhysics | region, feature | yes | matrix physics add REGION FEATURE | part.add_physics(name) | catalogue | catalogue.list_features, project.apply_change"
+    - "AddCondition | kind, region, value | yes | matrix physics load REGION 20N | study.add_load(...) | condition | project.apply_change"
+    - "AddContact | a, b, kind, friction | yes | matrix physics contact A B | study.add_contact(...) | contact | project.apply_change"
+    - "SetMaterial | region, material | yes | matrix material set PART NAME | part.material = name | library, light | materials.find_material"
+    - "EditMaterial | material, values | yes, a new version | matrix material edit NAME | mx.Material(...) | material | validation.check_material, materials.save_material, study.test_material"
+    - "WriteEquation | text, unknowns, conditions | yes | matrix physics equation FILE | study.add_equation(...) | equation | equations.parse_equation, equations.check_equation, equations.make_exact_test"
+    - "SetSolverOption | tool, name, value | yes | matrix tool set TOOL NAME=VALUE | mx.tools.TOOL.options[name] = value | sv_febio, sv_kratos, sv_moose, sv_chrono, sv_fenics, sv_mfem, sv_sundials, sv_foam, sv_pffdtd, sv_pra, sv_mitsuba, sv_touch, sv_pymc | contract.set_option"
+  "Devices and nerves":
+    - "AddSensor | kind, region, density | yes | matrix device add KIND REGION | part.add_sensor(...) | sensor, nerve_in | sensors.place_sensors, touchsim.make_fibres"
+    - "AddMuscleCommand | muscle, source | yes | matrix device muscle biceps | muscle.command = ... | nerve_out | nerves.motor_pool, actuators.activate"
+    - "SetRule | file or function | yes | matrix device rule FILE | world.set_rule(rule) | controller | rule.load_rule"
+    - "EditCircuit | device, parts, wires | yes | matrix device circuit FILE | device.circuit = ... | circuit | circuits.build_equations, circuits.solve_circuit"
+    - "EditLens | camera, lens | yes | matrix device lens FILE | camera.lens = ... | lens | optiland.lens_data, optiland.improve_lens"
+  "Studies and runs":
+    - "NewStudy | name, steps | yes | matrix study new NAME | project.add_study(name) | cfg_study, coupling | study.make_plan, coupling.group_coupled"
+    - "CheckStudy | study | not needed | matrix check STUDY | study.check() | preflight | preflight.check_all, preflight.estimate"
+    - "RunStudy | study, place, limits | delete run | matrix run STUDY | study.run() | monitor | study.run_study, jobs.start_plan, coupling.run_coupled"
+    - "Sweep | study, ranges | delete runs | matrix sweep STUDY ... | study.sweep(...) | sweep | study.sweep"
+    - "StopRun, ResumeRun | run | not needed | matrix stop, matrix continue | run.stop(), run.resume() | monitor, jobdetail | jobs.stop, jobs.resume"
+    - "WatchRun | run | not needed | matrix watch, matrix logs | run.watch() | monitor, jobs | jobs.watch, failures.explain"
+    - "StepWorld | time or condition | go back to a saved moment | matrix world walk --step 0.04 | world.step(dt) | main | world.step_world, world.run_until"
+    - "BranchWorld | time | delete branch | matrix world walk --from 1.2s | world.branch(time) | main | world.branch_from"
+  "Results, sound, and pictures":
+    - "ReadResult | run, field, place, time | not needed | matrix results STUDY | run.field(name) | filters | reader.read_field, reader.value_at, paraview.call"
+    - "Plot | signals | not needed | matrix plot STUDY --value force | run.plot(...) | plot | plots.plot"
+    - "CheckResult | run | not needed | matrix results STUDY --checks | run.checks() | balance | balance.force_balance, balance.energy_balance, balance.mass_balance"
+    - "CompareRuns | runs or data | not needed | matrix compare RUN DATA | run.compare(data) | compare | compare.compare_run, compare.compare_runs"
+    - "FitParameters | study, parameters, data | delete runs | matrix fit STUDY | study.fit(...) | fitting | fit.screen, fit.fit, fit.judge"
+    - "HearSound | run, ear | not needed | matrix render STUDY --sound | run.sound(ear) | sound | pyroom.join_low_and_high, sensors.ear_signal, plots.play_sound"
+    - "RenderImage | run, camera, time, rays | delete file | matrix render STUDY --camera front | run.render(camera) | cfg_mitsuba | mitsuba.convert_scene, mitsuba.render"
+    - "RenderAnimation | run, camera, range | delete files | matrix render STUDY --film | run.film(camera) | film | mitsuba.render_film"
+    - "ComparePhotograph | picture, photograph | not needed | matrix realism PICTURE PHOTO | mx.realism(a, b) | realism | compare.compare_picture"
+    - "MakeReport | runs, parts | delete file | matrix report STUDY | run.report() | report | report.make_report"
+  "Tools, clusters, and plugins":
+    - "InstallTool, RemoveTool | tool | install again | matrix install TOOL | mx.tools.install(name) | tools, installing | registry.install, registry.remove"
+    - "LinkTool | tool, path | yes | matrix tool link TOOL PATH | mx.tools.link(name, path) | tools | registry.link_own"
+    - "CallTool | tool, function, values | depends on the function, said beforehand | matrix tool call TOOL FUNCTION | mx.tools.TOOL.call(...) | tf_gmsh, tf_mitsuba | contract.call"
+    - "OpenTool | tool, file | changes are listed first | matrix tool open TOOL | mx.tools.TOOL.open() | tf_gmsh, tf_mitsuba | contract.open_window, blender.return_scene"
+    - "AddCluster, TestCluster | name, host, limits | yes | matrix cluster add NAME | mx.clusters.add(...) | cluster, cfg_cluster | slurm.test_cluster"
+    - "FetchResults | run, what | delete copy | matrix fetch RUN | run.fetch() | jobs, jobdetail | slurm.fetch"
+    - "ShowInputFiles | step | not needed | matrix run STUDY --write-only | step.files() | cfg_slurm, cfg_precice, cfg_petsc, cfg_pffdtd | contract.render_input, slurm.make_script, coupling.make_precice_config"
+    - "AddPlugin | file or name | remove | matrix plugin add FILE | mx.plugins.add(path) | plugins | plugins.load_plugin, plugins.make_plugin"
+    - "CheckComputer | none | not needed | matrix doctor | mx.doctor() | h_check | registry.check_computer"
+windows_without_command:
+  # these only read or change the user's own settings
+  "layout.set_theme, settings.write_setting": [settings, set_units, set_view, set_access]
+  "layout.bind_key": [set_keys, h_keys]
+  "settings.write_setting": [set_compute, set_privacy, set_update]
+  "problems.make_problem_report": [h_report]
+  "forms.explain_setting": [h_guide, h_reference, h_cli]
+  "registry.list_tools": [h_licences, h_about]
+# Buttons and lists in the mockup that open no window: label -> functions
+controls:
+  "View": [view3d.draw_scene]
+  "Table": [plots.plot]
+  "Slider": [plots.set_time]
+  "Search commands and parts": [commands.list_commands, project.find_item]
+  "This laptop": [preflight.read_computer]
+  "Side view": [view3d.draw_scene]
+  "Units: mm, N, MPa": [units.convert, layout.set_theme]
+  "Measure": [view3d.pick]
+  "Section": [view3d.apply_filter]
+  "Shape check": [repair.find_problems]
+  "Guided settings": [forms.switch_depth, forms.build_form]
+  "Repair all": [repair.repair_shape]
+  "Measured change": [repair.measure_change]
+  "Automatic": [meshing.make_mesh]
+  "Air in room": [parts.make_fluid_space]
+  "Full tissue": [environment.set_detail]
+  "Active muscle force": [actuators.active_stress]
+  "Fatigue": [actuators.tire]
+  "Heat": [fenicsx.heat_step]
+  "Fibres": [touchsim.make_fibres]
+  "FEBio pressure on skin": [sensors.sample]
+  "Hold grip steady": [rule.call_rule]
+  "Ear": [sensors.ear_signal]
+  "Every 10 ms, one way": [coupling.group_coupled]
+  "At the pointer": [reader.value_at]
+  "Total": [reader.extreme]
+  "Link": [plots.set_time]
+  "Step": [world_page.press_step]
+  "Back": [world_page.go_back]
+  "Run until": [world_page.press_run_until]
+  "Change and continue": [world.branch_from]
+  "▶": [plots.set_time, plots.play_sound]
+  "Picture for people": [mitsuba.render]
+  "Processor": [contract.set_option]
+  "Robot's left ear": [pyroom.hear]
+  "Simple lens": [optiland.lens_data]
+  "Picture": [mitsuba.render]
+  "Eye": [sensors.camera_image]
+  "Remove noise": [mitsuba.clean_picture]
+  "Save a copy...": [project.save_project]
+  "Undo": [commands.undo]
+  "Redo": [commands.redo]
+  "Rename": [project.apply_change]
+  "Cut": [project.apply_change]
+  "Copy": [project.find_item]
+  "Paste": [project.apply_change]
+  "Find...": [project.find_item]
+  "Select by rule...": [project.list_items]
+  "Panels": [layout.restore_layout]
+  "Layouts": [layout.restore_layout]
+  "Theme": [layout.set_theme]
+  "Units shown": [settings.write_setting]
+  "Camera views": [view3d.draw_scene]
+  "Sections": [view3d.apply_filter]
+  "Full screen": [layout.restore_layout]
+  "Python console": [console.run_script]
+  "Problems": [problems.show_problems]
+  "Jobs": [service.watch_run]
+  "Plots": [plots.plot]
+  "Timeline": [plots.set_time]
+  "Sound": [plots.play_sound]
+  "Python": [console.show_as_python]
+  "Log": [study_api.watch]

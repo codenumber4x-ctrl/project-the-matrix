@@ -1,0 +1,122 @@
+id: engine
+kind: program
+title: Engine
+process: matrix-engine
+folder: engine
+language: Python, C++ where slow
+does: Runs studies. Keeps going when the window closes.
+modules:
+  service:
+    title: Service
+    files: [service.py, proto/engine.proto]
+    does: What the window and Python may ask of the engine, over gRPC on the same computer.
+    req: [REQ-START-001, REQ-RUN-004]
+    uses: [grpc]
+    functions:
+      - "serve(address: LocalAddress) -> None | Listens only on this computer"
+      - "check_study(study: StudyId) -> list[Problem] | Checks, starts nothing | preflight.check_all"
+      - "start_run(study: StudyId, options: RunOptions) -> RunId | Checks, then starts | study.run_study | E-CHECK"
+      - "watch_run(run: RunId) -> stream[Progress] | Progress until the end | jobs.watch"
+      - "stop_run(run: RunId, how: after_step|now) -> None | Stops and saves | jobs.stop"
+      - "resume_run(run: RunId) -> RunId | Goes on from a saved point | jobs.resume"
+      - "world_step(run: RunId, dt: s, until: Condition) -> WorldMoment | Moves the world on | world.step_world"
+      - "world_branch(run: RunId, time: s) -> RunId | New branch from a saved moment | world.branch_from"
+      - "send_input(run: RunId, command: MuscleCommand) -> None | Commands by hand | rule.queue_input"
+  study:
+    title: Study manager
+    files: [study.py, plan.py]
+    does: Which physics, in which order.
+    req: [REQ-RUN-001, REQ-PHY-001]
+    functions:
+      - "run_study(study: StudyId, options: RunOptions) -> RunId | Runs all steps | study.make_plan, preflight.check_all, origin.record_origin, jobs.start_plan | E-CHECK"
+      - "make_plan(study: StudyId) -> RunPlan | Steps, order, and which results can be used again | coupling.group_coupled, contract.describe, study.find_reusable"
+      - "sweep(study: StudyId, ranges: dict) -> list[RunId] | One run for each set of values | jobs.start_plan"
+      - "refine_study(study: StudyId, sizes: list[m]) -> Convergence | Same study on three or more meshes | meshing.make_mesh, study.run_study, balance.estimate_error"
+      - "test_material(material: Material, test: pull|shear|twitch) -> Curve | One element, solved in seconds | study.run_study, materials.find_material"
+      - "find_reusable(step: Step) -> RunId | An earlier result with the same fingerprints | files.fingerprint"
+  preflight:
+    title: Preflight
+    files: [preflight.py, estimate.py]
+    does: Stops a bad run in seconds, not hours.
+    req: [REQ-RUN-002, REQ-RUN-005]
+    functions:
+      - "check_all(study: StudyId, place: ClusterId) -> list[Problem] | Everything below, in order | validation.validate_study, preflight.check_tools, contract.check, preflight.estimate"
+      - "check_tools(study: StudyId) -> list[Problem] | Installed, right version, fits the others | registry.list_tools, registry.compare_lock | E-MISSING"
+      - "estimate(study: StudyId, place: ClusterId) -> Estimate | Time, memory, disk, graphics memory. Measures one short step where it can | contract.estimate, preflight.read_computer"
+      - "read_computer(place: ClusterId) -> Computer | Cores, memory, disk, graphics cards | ssh.run_command"
+  jobs:
+    title: Job manager
+    files: [jobs.py, local.py]
+    does: Runs work here or on a cluster.
+    req: [REQ-RUN-003, REQ-RUN-004]
+    functions:
+      - "start_plan(plan: RunPlan, place: ClusterId) -> RunId | Here, or through Slurm | jobs.start_local, slurm.submit, writer.create_run"
+      - "start_local(step: Step) -> JobId | Starts within core and memory limits | contract.write_input, contract.start, coupling.run_coupled, world.step_world | E-TOOL"
+      - "watch(run: RunId) -> stream[Progress] | Time, convergence, memory, messages | contract.progress, slurm.read_state, failures.explain, contract.read_results"
+      - "stop(run: RunId, how: after_step|now) -> None | Saves first when it can | contract.save, contract.stop, slurm.cancel"
+      - "resume(run: RunId) -> RunId | Goes on from the last saved point | contract.restore, jobs.start_plan | E-CHECKPOINT"
+  process:
+    title: Programs
+    files: [process.py]
+    does: Starts, limits, and ends other programs safely.
+    req: [REQ-RUN-002, REQ-RUN-005]
+    functions:
+      - "start_process(command: list[str], environment: ToolEnv, limits: Limits) -> ProcessId | In the tool's own environment | registry.find_environment | E-MISSING"
+      - "read_output(process: ProcessId) -> stream[str] | Messages, with a size limit"
+      - "end_process(process: ProcessId, wait: s) -> int | Asks first, then ends it and all it started"
+  slurm:
+    title: Cluster jobs
+    files: [slurm.py, templates/job.sh]
+    does: Turns a run plan into Slurm jobs.
+    req: [REQ-RUN-003]
+    uses: [slurm, apptainer]
+    functions:
+      - "make_script(plan: RunPlan, cluster: Cluster) -> list[Path] | Single, array, chain, or mixed jobs"
+      - "submit(plan: RunPlan, cluster: ClusterId) -> list[JobId] | Copies the inputs, then submits | slurm.make_script, ssh.copy, ssh.run_command | E-SSH, E-SLURM"
+      - "read_state(jobs: list[JobId]) -> list[JobState] | Waiting, running, finished, failed, and why | ssh.run_command"
+      - "cancel(jobs: list[JobId]) -> None | Ends jobs | ssh.run_command"
+      - "fetch(run: RunId, what: Filter) -> Path | Copies back all or chosen results | ssh.copy | E-DISK"
+      - "test_cluster(cluster: ClusterId) -> list[Problem] | Login, disk, image, one tiny job | ssh.run_command, slurm.submit"
+  ssh:
+    title: Connection to a cluster
+    files: [ssh.py]
+    does: Uses the user's own SSH set-up. Stores no passwords.
+    req: [REQ-RUN-003, REQ-OUT-004]
+    functions:
+      - "run_command(cluster: ClusterId, command: list[str]) -> Output | One command | | E-SSH"
+      - "copy(source: Path, target: Path) -> None | Continues after a break, and compares fingerprints | files.fingerprint | E-SSH"
+      - "open_tunnel(cluster: ClusterId, port: int) -> LocalAddress | For ParaView on the cluster | | E-SSH"
+  coupling:
+    title: Coupling
+    files: [coupling.py, step_control.py]
+    does: Joins physics that affect each other.
+    req: [REQ-RUN-001]
+    uses: [precice]
+    functions:
+      - "group_coupled(study: StudyId) -> list[Group] | Which steps must be solved together"
+      - "run_coupled(group: Group, end: s) -> None | Steps all parts to the end | coupling.advance, origin.record_event, coupling.choose_step, writer.write_checkpoint, runtime.save_state"
+      - "advance(dt: s) -> StepResult | Sensors, commands, body, heat, air, until they agree | runtime.run_devices, contract.advance, coupling.exchange, coupling.check_agreement, writer.write_step | E-COUPLE"
+      - "exchange(field: FieldName, source: ToolName, target: ToolName) -> None | Force, movement, temperature, or heat, with units | contract.get_values, contract.set_values, meshing.map_field"
+      - "check_agreement(before: Fields, after: Fields) -> bool | Below the chosen limit?"
+      - "choose_step(history: list[StepResult]) -> s | Halves after a failure, grows after success"
+      - "make_precice_config(group: Group) -> Path | Its config.xml"
+  world:
+    title: World clock
+    files: [world.py, zones.py, delays.py]
+    does: The robot in its surroundings, one step at a time, with real delays.
+    req: [REQ-WLD-001, REQ-WLD-002, REQ-WLD-003]
+    functions:
+      - "step_world(dt: s) -> WorldMoment | Zones, body and room, senses, rule, save | world.choose_zones, scene.load_payloads, coupling.advance, world.make_senses, world.deliver_signals, rule.call_rule, writer.write_moment | E-RULE, E-COUPLE"
+      - "run_until(condition: Condition) -> WorldMoment | Time, contact, sound, or the user's own | world.step_world"
+      - "make_senses(moment: s) -> Senses | Each sense at its own rate | mitsuba.render, optiland.lens_data, sensors.camera_image, pyroom.trace, pffdtd.solve, sensors.sample, pyroom.join_low_and_high, pyroom.hear"
+      - "deliver_signals(time: s) -> Senses | Only what has arrived by now, by its time stamp"
+      - "choose_zones(robot: Pose) -> dict[ItemId, Zone] | Near is detailed, far is simple. Changes before contact, not at it | meshing.map_field, project.find_item, environment.set_detail"
+      - "branch_from(time: s) -> RunId | Goes back to a saved moment | contract.restore, reader.open_run | E-CHECKPOINT"
+  failures:
+    title: Failures
+    files: [failures.py, rules.yaml]
+    does: Turns a solver's message into place, time, cause, and next step.
+    req: [REQ-RUN-005]
+    functions:
+      - "explain(log: Path, tool: ToolName) -> MatrixError | Finds the first real fault | contract.read_error"
+      - "suggest(error: MatrixError) -> list[Action] | What to try. Never changes the physics unasked"

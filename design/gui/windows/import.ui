@@ -128,9 +128,9 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="1" column="1">
 <widget class="QComboBox" name="combobox_3023">
-<property name="toolTip"><string>Any robot or object, without assuming a body type.</string>
+<property name="toolTip"><string>Any shape, scan, mesh, robot, or place. Scans and other surfaces can be meshed just like CAD.</string>
 </property>
-<property name="uses" stdset="0"><string>Open CASCADE, OpenUSD</string>
+<property name="uses" stdset="0"><string>Open CASCADE, OpenUSD, Assimp, VTK</string>
 </property>
 <property name="req" stdset="0"><string>REQ-IMP-001</string>
 </property>
@@ -152,6 +152,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item>
 <property name="text"><string>Blender file</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Mesh: Gmsh, VTK, Abaqus, Nastran, CGNS, MED, SU2, FEBio</string>
 </property>
 </item>
 <item>

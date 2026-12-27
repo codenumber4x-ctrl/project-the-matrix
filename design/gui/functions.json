@@ -1,0 +1,5266 @@
+{
+ "windows": {
+  "newproject": {
+   "commands": [
+    "NewProject"
+   ],
+   "functions": [
+    "project.create_project"
+   ]
+  },
+  "firstrun": {
+   "commands": [
+    "NewProject"
+   ],
+   "functions": [
+    "project.create_project"
+   ]
+  },
+  "openfile": {
+   "commands": [
+    "OpenProject"
+   ],
+   "functions": [
+    "app.open_project_window",
+    "project.open_project"
+   ]
+  },
+  "start": {
+   "commands": [
+    "OpenProject"
+   ],
+   "functions": [
+    "app.open_project_window",
+    "project.open_project"
+   ]
+  },
+  "starting": {
+   "commands": [
+    "OpenProject"
+   ],
+   "functions": [
+    "app.open_project_window",
+    "project.open_project"
+   ]
+  },
+  "recover": {
+   "commands": [
+    "OpenProject"
+   ],
+   "functions": [
+    "app.open_project_window",
+    "project.open_project"
+   ]
+  },
+  "trust": {
+   "commands": [
+    "TrustProject"
+   ],
+   "functions": [
+    "trust.trust_project"
+   ]
+  },
+  "set_files": {
+   "commands": [
+    "SaveProject"
+   ],
+   "functions": [
+    "project.save_project"
+   ]
+  },
+  "projectfiles": {
+   "commands": [
+    "ShowInfo"
+   ],
+   "functions": [
+    "project.list_items"
+   ]
+  },
+  "cfg_project": {
+   "commands": [
+    "SetValue"
+   ],
+   "functions": [
+    "commands.execute",
+    "project.apply_change"
+   ]
+  },
+  "cfg_study": {
+   "commands": [
+    "SetValue",
+    "NewStudy"
+   ],
+   "functions": [
+    "commands.execute",
+    "project.apply_change",
+    "study.make_plan",
+    "coupling.group_coupled"
+   ]
+  },
+  "cfg_material": {
+   "commands": [
+    "SetValue"
+   ],
+   "functions": [
+    "commands.execute",
+    "project.apply_change"
+   ]
+  },
+  "main": {
+   "commands": [
+    "RenameItem",
+    "DeleteItem",
+    "MoveItem",
+    "StepWorld",
+    "BranchWorld"
+   ],
+   "functions": [
+    "project.apply_change",
+    "scene.place",
+    "world.step_world",
+    "world.run_until",
+    "world.branch_from"
+   ]
+  },
+  "history": {
+   "commands": [
+    "Undo, Redo",
+    "ShowHistory"
+   ],
+   "functions": [
+    "commands.undo",
+    "commands.redo",
+    "history.as_python",
+    "history.compare"
+   ]
+  },
+  "package": {
+   "commands": [
+    "PackageProject"
+   ],
+   "functions": [
+    "report.make_package",
+    "report.test_package"
+   ]
+  },
+  "examples": {
+   "commands": [
+    "OpenExample"
+   ],
+   "functions": [
+    "project.create_project"
+   ]
+  },
+  "onefile": {
+   "commands": [
+    "MeshFile",
+    "RepairFile",
+    "ConvertFile",
+    "CheckFile",
+    "SolveFile",
+    "ViewFile"
+   ],
+   "functions": [
+    "single_file.mesh_file",
+    "single_file.repair_file",
+    "single_file.convert_file",
+    "single_file.check_file",
+    "file_api.solve",
+    "file_api.show"
+   ]
+  },
+  "import": {
+   "commands": [
+    "MeshFile",
+    "ViewFile",
+    "ImportFile",
+    "ImportMesh"
+   ],
+   "functions": [
+    "single_file.mesh_file",
+    "file_api.show",
+    "importers.import_file",
+    "importers.report_import",
+    "repair.find_problems",
+    "mesh_input.read_mesh"
+   ]
+  },
+  "meshers": {
+   "commands": [
+    "MeshFile",
+    "GenerateMesh",
+    "MeshAgain"
+   ],
+   "functions": [
+    "single_file.mesh_file",
+    "meshing.make_mesh",
+    "meshing.check_quality",
+    "mesh_input.surface_of"
+   ]
+  },
+  "repair": {
+   "commands": [
+    "RepairFile",
+    "RepairGeometry"
+   ],
+   "functions": [
+    "single_file.repair_file",
+    "repair.repair_shape",
+    "repair.measure_change"
+   ]
+  },
+  "export": {
+   "commands": [
+    "ConvertFile",
+    "ExportItem"
+   ],
+   "functions": [
+    "single_file.convert_file",
+    "exporters.export_file",
+    "exporters.export_scene",
+    "exporters.export_mesh",
+    "exporters.export_results",
+    "exporters.export_solver_case"
+   ]
+  },
+  "quality": {
+   "commands": [
+    "CheckFile",
+    "GenerateMesh"
+   ],
+   "functions": [
+    "single_file.check_file",
+    "meshing.make_mesh",
+    "meshing.check_quality"
+   ]
+  },
+  "cfg_feb": {
+   "commands": [
+    "SolveFile"
+   ],
+   "functions": [
+    "file_api.solve"
+   ]
+  },
+  "cfg_foam": {
+   "commands": [
+    "SolveFile"
+   ],
+   "functions": [
+    "file_api.solve"
+   ]
+  },
+  "cfg_kratos": {
+   "commands": [
+    "SolveFile"
+   ],
+   "functions": [
+    "file_api.solve"
+   ]
+  },
+  "cfg_moose": {
+   "commands": [
+    "SolveFile"
+   ],
+   "functions": [
+    "file_api.solve"
+   ]
+  },
+  "importreport": {
+   "commands": [
+    "ImportFile"
+   ],
+   "functions": [
+    "importers.import_file",
+    "importers.report_import",
+    "repair.find_problems"
+   ]
+  },
+  "import_env": {
+   "commands": [
+    "ImportEnvironment"
+   ],
+   "functions": [
+    "importers.read_scene",
+    "environment.find_gaps",
+    "environment.suggest_material"
+   ]
+  },
+  "environment": {
+   "commands": [
+    "ImportEnvironment",
+    "SetAir"
+   ],
+   "functions": [
+    "importers.read_scene",
+    "environment.find_gaps",
+    "environment.suggest_material",
+    "project.apply_change"
+   ]
+  },
+  "places": {
+   "commands": [
+    "AddLibraryItem"
+   ],
+   "functions": [
+    "starter.search",
+    "starter.place_item",
+    "starter.check_card"
+   ]
+  },
+  "addpart": {
+   "commands": [
+    "AddShape",
+    "CombineShapes",
+    "MakeAirSpace"
+   ],
+   "functions": [
+    "parts.make_shape",
+    "parts.combine",
+    "parts.make_fluid_space"
+   ]
+  },
+  "joint": {
+   "commands": [
+    "AddJoint"
+   ],
+   "functions": [
+    "parts.add_joint"
+   ]
+  },
+  "condition": {
+   "commands": [
+    "NameRegion",
+    "AddCondition"
+   ],
+   "functions": [
+    "parts.name_region",
+    "project.apply_change"
+   ]
+  },
+  "fibres": {
+   "commands": [
+    "MakeFibres"
+   ],
+   "functions": [
+    "fibres.make_fibres",
+    "fibres.measure_fibres"
+   ]
+  },
+  "refine": {
+   "commands": [
+    "MeshConvergence"
+   ],
+   "functions": [
+    "study.refine_study",
+    "balance.estimate_error"
+   ]
+  },
+  "catalogue": {
+   "commands": [
+    "AddPhysics"
+   ],
+   "functions": [
+    "catalogue.list_features",
+    "project.apply_change"
+   ]
+  },
+  "contact": {
+   "commands": [
+    "AddContact"
+   ],
+   "functions": [
+    "project.apply_change"
+   ]
+  },
+  "library": {
+   "commands": [
+    "SetMaterial"
+   ],
+   "functions": [
+    "materials.find_material"
+   ]
+  },
+  "light": {
+   "commands": [
+    "SetMaterial"
+   ],
+   "functions": [
+    "materials.find_material"
+   ]
+  },
+  "material": {
+   "commands": [
+    "EditMaterial"
+   ],
+   "functions": [
+    "validation.check_material",
+    "materials.save_material",
+    "study.test_material"
+   ]
+  },
+  "equation": {
+   "commands": [
+    "WriteEquation"
+   ],
+   "functions": [
+    "equations.parse_equation",
+    "equations.check_equation",
+    "equations.make_exact_test"
+   ]
+  },
+  "sv_febio": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_kratos": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_moose": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_chrono": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_fenics": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_mfem": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_sundials": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_foam": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_pffdtd": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_pra": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_mitsuba": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_touch": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sv_pymc": {
+   "commands": [
+    "SetSolverOption"
+   ],
+   "functions": [
+    "contract.set_option"
+   ]
+  },
+  "sensor": {
+   "commands": [
+    "AddSensor"
+   ],
+   "functions": [
+    "sensors.place_sensors",
+    "touchsim.make_fibres"
+   ]
+  },
+  "nerve_in": {
+   "commands": [
+    "AddSensor"
+   ],
+   "functions": [
+    "sensors.place_sensors",
+    "touchsim.make_fibres"
+   ]
+  },
+  "nerve_out": {
+   "commands": [
+    "AddMuscleCommand"
+   ],
+   "functions": [
+    "nerves.motor_pool",
+    "actuators.activate"
+   ]
+  },
+  "controller": {
+   "commands": [
+    "SetRule"
+   ],
+   "functions": [
+    "rule.load_rule"
+   ]
+  },
+  "circuit": {
+   "commands": [
+    "EditCircuit"
+   ],
+   "functions": [
+    "circuits.build_equations",
+    "circuits.solve_circuit"
+   ]
+  },
+  "lens": {
+   "commands": [
+    "EditLens"
+   ],
+   "functions": [
+    "optiland.lens_data",
+    "optiland.improve_lens"
+   ]
+  },
+  "coupling": {
+   "commands": [
+    "NewStudy"
+   ],
+   "functions": [
+    "study.make_plan",
+    "coupling.group_coupled"
+   ]
+  },
+  "preflight": {
+   "commands": [
+    "CheckStudy"
+   ],
+   "functions": [
+    "preflight.check_all",
+    "preflight.estimate"
+   ]
+  },
+  "monitor": {
+   "commands": [
+    "RunStudy",
+    "StopRun, ResumeRun",
+    "WatchRun"
+   ],
+   "functions": [
+    "study.run_study",
+    "jobs.start_plan",
+    "coupling.run_coupled",
+    "jobs.stop",
+    "jobs.resume",
+    "jobs.watch",
+    "failures.explain"
+   ]
+  },
+  "sweep": {
+   "commands": [
+    "Sweep"
+   ],
+   "functions": [
+    "study.sweep"
+   ]
+  },
+  "jobdetail": {
+   "commands": [
+    "StopRun, ResumeRun",
+    "FetchResults"
+   ],
+   "functions": [
+    "jobs.stop",
+    "jobs.resume",
+    "slurm.fetch"
+   ]
+  },
+  "jobs": {
+   "commands": [
+    "WatchRun",
+    "FetchResults"
+   ],
+   "functions": [
+    "jobs.watch",
+    "failures.explain",
+    "slurm.fetch"
+   ]
+  },
+  "filters": {
+   "commands": [
+    "ReadResult"
+   ],
+   "functions": [
+    "reader.read_field",
+    "reader.value_at",
+    "paraview.call"
+   ]
+  },
+  "plot": {
+   "commands": [
+    "Plot"
+   ],
+   "functions": [
+    "plots.plot"
+   ]
+  },
+  "balance": {
+   "commands": [
+    "CheckResult"
+   ],
+   "functions": [
+    "balance.force_balance",
+    "balance.energy_balance",
+    "balance.mass_balance"
+   ]
+  },
+  "compare": {
+   "commands": [
+    "CompareRuns"
+   ],
+   "functions": [
+    "compare.compare_run",
+    "compare.compare_runs"
+   ]
+  },
+  "fitting": {
+   "commands": [
+    "FitParameters"
+   ],
+   "functions": [
+    "fit.screen",
+    "fit.fit",
+    "fit.judge"
+   ]
+  },
+  "sound": {
+   "commands": [
+    "HearSound"
+   ],
+   "functions": [
+    "pyroom.join_low_and_high",
+    "sensors.ear_signal",
+    "plots.play_sound"
+   ]
+  },
+  "cfg_mitsuba": {
+   "commands": [
+    "RenderImage"
+   ],
+   "functions": [
+    "mitsuba.convert_scene",
+    "mitsuba.render"
+   ]
+  },
+  "film": {
+   "commands": [
+    "RenderAnimation"
+   ],
+   "functions": [
+    "mitsuba.render_film"
+   ]
+  },
+  "realism": {
+   "commands": [
+    "ComparePhotograph"
+   ],
+   "functions": [
+    "compare.compare_picture"
+   ]
+  },
+  "report": {
+   "commands": [
+    "MakeReport"
+   ],
+   "functions": [
+    "report.make_report"
+   ]
+  },
+  "tools": {
+   "commands": [
+    "InstallTool, RemoveTool",
+    "LinkTool"
+   ],
+   "functions": [
+    "registry.install",
+    "registry.remove",
+    "registry.link_own"
+   ]
+  },
+  "installing": {
+   "commands": [
+    "InstallTool, RemoveTool"
+   ],
+   "functions": [
+    "registry.install",
+    "registry.remove"
+   ]
+  },
+  "tf_gmsh": {
+   "commands": [
+    "CallTool",
+    "OpenTool"
+   ],
+   "functions": [
+    "contract.call",
+    "contract.open_window",
+    "blender.return_scene"
+   ]
+  },
+  "tf_mitsuba": {
+   "commands": [
+    "CallTool",
+    "OpenTool"
+   ],
+   "functions": [
+    "contract.call",
+    "contract.open_window",
+    "blender.return_scene"
+   ]
+  },
+  "cluster": {
+   "commands": [
+    "AddCluster, TestCluster"
+   ],
+   "functions": [
+    "slurm.test_cluster"
+   ]
+  },
+  "cfg_cluster": {
+   "commands": [
+    "AddCluster, TestCluster"
+   ],
+   "functions": [
+    "slurm.test_cluster"
+   ]
+  },
+  "cfg_slurm": {
+   "commands": [
+    "ShowInputFiles"
+   ],
+   "functions": [
+    "contract.render_input",
+    "slurm.make_script",
+    "coupling.make_precice_config"
+   ]
+  },
+  "cfg_precice": {
+   "commands": [
+    "ShowInputFiles"
+   ],
+   "functions": [
+    "contract.render_input",
+    "slurm.make_script",
+    "coupling.make_precice_config"
+   ]
+  },
+  "cfg_petsc": {
+   "commands": [
+    "ShowInputFiles"
+   ],
+   "functions": [
+    "contract.render_input",
+    "slurm.make_script",
+    "coupling.make_precice_config"
+   ]
+  },
+  "cfg_pffdtd": {
+   "commands": [
+    "ShowInputFiles"
+   ],
+   "functions": [
+    "contract.render_input",
+    "slurm.make_script",
+    "coupling.make_precice_config"
+   ]
+  },
+  "plugins": {
+   "commands": [
+    "AddPlugin"
+   ],
+   "functions": [
+    "plugins.load_plugin",
+    "plugins.make_plugin"
+   ]
+  },
+  "h_check": {
+   "commands": [
+    "CheckComputer"
+   ],
+   "functions": [
+    "registry.check_computer"
+   ]
+  },
+  "settings": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "layout.set_theme",
+    "settings.write_setting"
+   ]
+  },
+  "set_units": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "layout.set_theme",
+    "settings.write_setting"
+   ]
+  },
+  "set_view": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "layout.set_theme",
+    "settings.write_setting"
+   ]
+  },
+  "set_access": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "layout.set_theme",
+    "settings.write_setting"
+   ]
+  },
+  "set_keys": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "layout.bind_key"
+   ]
+  },
+  "h_keys": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "layout.bind_key"
+   ]
+  },
+  "set_compute": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "settings.write_setting"
+   ]
+  },
+  "set_privacy": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "settings.write_setting"
+   ]
+  },
+  "set_update": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "settings.write_setting"
+   ]
+  },
+  "h_report": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "problems.make_problem_report"
+   ]
+  },
+  "h_guide": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "forms.explain_setting"
+   ]
+  },
+  "h_reference": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "forms.explain_setting"
+   ]
+  },
+  "h_cli": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "forms.explain_setting"
+   ]
+  },
+  "h_licences": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "registry.list_tools"
+   ]
+  },
+  "h_about": {
+   "commands": [
+    "none, it only shows or changes the user's own settings"
+   ],
+   "functions": [
+    "registry.list_tools"
+   ]
+  },
+  "e_file": {
+   "commands": [
+    "none, it opens on error E-FORMAT",
+    "none, it opens on error E-LOCKED",
+    "none, it opens on error E-EXPORT",
+    "none, it opens on error E-CHECKPOINT",
+    "none, it opens on error E-RESULT"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_version": {
+   "commands": [
+    "none, it opens on error E-VERSION"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_config": {
+   "commands": [
+    "none, it opens on error E-CONFIG",
+    "none, it opens on error E-INPUT",
+    "none, it opens on error E-UNIT",
+    "none, it opens on error E-NOTFOUND"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_disk": {
+   "commands": [
+    "none, it opens on error E-DISK"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_import": {
+   "commands": [
+    "none, it opens on error E-READ"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_crash": {
+   "commands": [
+    "none, it opens on error E-WORKER",
+    "none, it opens on error E-TOOL",
+    "none, it opens on error E-ENGINE"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_mesh": {
+   "commands": [
+    "none, it opens on error E-SHAPE",
+    "none, it opens on error E-MESH"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_memory": {
+   "commands": [
+    "none, it opens on error E-MEMORY"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_gpu": {
+   "commands": [
+    "none, it opens on error E-GPU"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_install": {
+   "commands": [
+    "none, it opens on error E-MISSING",
+    "none, it opens on error E-INSTALL"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_converge": {
+   "commands": [
+    "none, it opens on error E-CONVERGE"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_couple": {
+   "commands": [
+    "none, it opens on error E-COUPLE"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_render": {
+   "commands": [
+    "none, it opens on error E-RENDER"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_plugin": {
+   "commands": [
+    "none, it opens on error E-RULE",
+    "none, it opens on error E-PLUGIN"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_equation": {
+   "commands": [
+    "none, it opens on error E-CIRCUIT",
+    "none, it opens on error E-EQUATION"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_fit": {
+   "commands": [
+    "none, it opens on error E-FIT"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_ssh": {
+   "commands": [
+    "none, it opens on error E-SSH"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_slurm": {
+   "commands": [
+    "none, it opens on error E-SLURM"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  },
+  "e_llvm": {
+   "commands": [
+    "none, it opens on error E-LLVM"
+   ],
+   "functions": [
+    "problems.show_error"
+   ]
+  }
+ },
+ "controls": {
+  "View": [
+   "view3d.draw_scene"
+  ],
+  "Table": [
+   "plots.plot"
+  ],
+  "Slider": [
+   "plots.set_time"
+  ],
+  "Search commands and parts": [
+   "commands.list_commands",
+   "project.find_item"
+  ],
+  "This laptop": [
+   "preflight.read_computer"
+  ],
+  "Side view": [
+   "view3d.draw_scene"
+  ],
+  "Units: mm, N, MPa": [
+   "units.convert",
+   "layout.set_theme"
+  ],
+  "Measure": [
+   "view3d.pick"
+  ],
+  "Section": [
+   "view3d.apply_filter"
+  ],
+  "Shape check": [
+   "repair.find_problems"
+  ],
+  "Guided settings": [
+   "forms.switch_depth",
+   "forms.build_form"
+  ],
+  "Repair all": [
+   "repair.repair_shape"
+  ],
+  "Measured change": [
+   "repair.measure_change"
+  ],
+  "Automatic": [
+   "meshing.make_mesh"
+  ],
+  "Air in room": [
+   "parts.make_fluid_space"
+  ],
+  "Full tissue": [
+   "environment.set_detail"
+  ],
+  "Active muscle force": [
+   "actuators.active_stress"
+  ],
+  "Fatigue": [
+   "actuators.tire"
+  ],
+  "Heat": [
+   "fenicsx.heat_step"
+  ],
+  "Fibres": [
+   "touchsim.make_fibres"
+  ],
+  "FEBio pressure on skin": [
+   "sensors.sample"
+  ],
+  "Hold grip steady": [
+   "rule.call_rule"
+  ],
+  "Ear": [
+   "sensors.ear_signal"
+  ],
+  "Every 10 ms, one way": [
+   "coupling.group_coupled"
+  ],
+  "At the pointer": [
+   "reader.value_at"
+  ],
+  "Total": [
+   "reader.extreme"
+  ],
+  "Link": [
+   "plots.set_time"
+  ],
+  "Step": [
+   "world_page.press_step"
+  ],
+  "Back": [
+   "world_page.go_back"
+  ],
+  "Run until": [
+   "world_page.press_run_until"
+  ],
+  "Change and continue": [
+   "world.branch_from"
+  ],
+  "▶": [
+   "plots.set_time",
+   "plots.play_sound"
+  ],
+  "Picture for people": [
+   "mitsuba.render"
+  ],
+  "Processor": [
+   "contract.set_option"
+  ],
+  "Robot's left ear": [
+   "pyroom.hear"
+  ],
+  "Simple lens": [
+   "optiland.lens_data"
+  ],
+  "Picture": [
+   "mitsuba.render"
+  ],
+  "Eye": [
+   "sensors.camera_image"
+  ],
+  "Remove noise": [
+   "mitsuba.clean_picture"
+  ],
+  "Save a copy...": [
+   "project.save_project"
+  ],
+  "Undo": [
+   "commands.undo"
+  ],
+  "Redo": [
+   "commands.redo"
+  ],
+  "Rename": [
+   "project.apply_change"
+  ],
+  "Cut": [
+   "project.apply_change"
+  ],
+  "Copy": [
+   "project.find_item"
+  ],
+  "Paste": [
+   "project.apply_change"
+  ],
+  "Find...": [
+   "project.find_item"
+  ],
+  "Select by rule...": [
+   "project.list_items"
+  ],
+  "Panels": [
+   "layout.restore_layout"
+  ],
+  "Layouts": [
+   "layout.restore_layout"
+  ],
+  "Theme": [
+   "layout.set_theme"
+  ],
+  "Units shown": [
+   "settings.write_setting"
+  ],
+  "Camera views": [
+   "view3d.draw_scene"
+  ],
+  "Sections": [
+   "view3d.apply_filter"
+  ],
+  "Full screen": [
+   "layout.restore_layout"
+  ],
+  "Python console": [
+   "console.run_script"
+  ],
+  "Problems": [
+   "problems.show_problems"
+  ],
+  "Jobs": [
+   "service.watch_run"
+  ],
+  "Plots": [
+   "plots.plot"
+  ],
+  "Timeline": [
+   "plots.set_time"
+  ],
+  "Sound": [
+   "plots.play_sound"
+  ],
+  "Python": [
+   "console.show_as_python"
+  ],
+  "Log": [
+   "study_api.watch"
+  ]
+ },
+ "commands": {
+  "NewProject": [
+   "matrix new NAME",
+   "mx.new(path)"
+  ],
+  "OpenProject": [
+   "matrix FILE",
+   "mx.open(path)"
+  ],
+  "TrustProject": [
+   "matrix trust PATH",
+   "project.trust()"
+  ],
+  "SaveProject": [
+   "automatic",
+   "project.save()"
+  ],
+  "ShowInfo": [
+   "matrix info",
+   "project.info()"
+  ],
+  "SetValue": [
+   "matrix set ITEM.NAME=VALUE",
+   "item.name = value"
+  ],
+  "RenameItem": [
+   "matrix rename ITEM NAME",
+   "item.rename(name)"
+  ],
+  "DeleteItem": [
+   "matrix delete ITEM",
+   "item.delete()"
+  ],
+  "Undo, Redo": [
+   "matrix undo 3",
+   "project.undo(3)"
+  ],
+  "ShowHistory": [
+   "matrix history --as-python",
+   "project.history()"
+  ],
+  "PackageProject": [
+   "matrix package",
+   "project.package()"
+  ],
+  "OpenExample": [
+   "matrix new NAME --example lift",
+   "mx.example(name)"
+  ],
+  "MeshFile": [
+   "matrix mesh scan.stl -o scan.msh",
+   "mx.mesh(source, target)"
+  ],
+  "RepairFile": [
+   "matrix repair scan.stl -o clean.stl",
+   "mx.repair(source, target)"
+  ],
+  "ConvertFile": [
+   "matrix convert room.fbx room.usda",
+   "mx.convert(source, target)"
+  ],
+  "CheckFile": [
+   "matrix check part.msh",
+   "mx.check(source)"
+  ],
+  "SolveFile": [
+   "matrix exec febio -- -i lift.feb",
+   "mx.solve(file, tool)"
+  ],
+  "ViewFile": [
+   "matrix view flow.vtu",
+   "mx.show(file)"
+  ],
+  "ImportFile": [
+   "matrix import FILE",
+   "project.import_file(path)"
+  ],
+  "ImportEnvironment": [
+   "matrix import FILE --as environment",
+   "project.import_file(path, kind=\"environment\")"
+  ],
+  "AddLibraryItem": [
+   "matrix library add ITEM",
+   "project.library.add(item)"
+  ],
+  "AddShape": [
+   "matrix add box --size 1,1,1",
+   "project.add_box(...)"
+  ],
+  "CombineShapes": [
+   "matrix combine A B --cut",
+   "mx.cut(a, b)"
+  ],
+  "MoveItem": [
+   "matrix move ITEM ...",
+   "item.pose = ..."
+  ],
+  "AddJoint": [
+   "matrix joint A B --kind hinge",
+   "project.add_joint(...)"
+  ],
+  "MakeAirSpace": [
+   "matrix add air ROOM",
+   "project.add_air(...)"
+  ],
+  "NameRegion": [
+   "matrix region NAME ...",
+   "part.region(name, faces)"
+  ],
+  "SetAir": [
+   "matrix set room.air.wind=1m/s",
+   "project.air.wind = ..."
+  ],
+  "ExportItem": [
+   "matrix export ITEM FILE",
+   "project.export_file(item, path)"
+  ],
+  "RepairGeometry": [
+   "matrix repair --max-change 1mm",
+   "part.repair(...)"
+  ],
+  "GenerateMesh": [
+   "matrix mesh",
+   "part.mesh(...)"
+  ],
+  "ImportMesh": [
+   "matrix import part.msh",
+   "project.import_file(path)"
+  ],
+  "MeshAgain": [
+   "matrix mesh PART --again",
+   "mesh.again(...)"
+  ],
+  "MakeFibres": [
+   "matrix fibres biceps",
+   "muscle.make_fibres()"
+  ],
+  "MeshConvergence": [
+   "matrix sweep STUDY --mesh 4mm,3mm,2mm",
+   "study.refine(...)"
+  ],
+  "AddPhysics": [
+   "matrix physics add REGION FEATURE",
+   "part.add_physics(name)"
+  ],
+  "AddCondition": [
+   "matrix physics load REGION 20N",
+   "study.add_load(...)"
+  ],
+  "AddContact": [
+   "matrix physics contact A B",
+   "study.add_contact(...)"
+  ],
+  "SetMaterial": [
+   "matrix material set PART NAME",
+   "part.material = name"
+  ],
+  "EditMaterial": [
+   "matrix material edit NAME",
+   "mx.Material(...)"
+  ],
+  "WriteEquation": [
+   "matrix physics equation FILE",
+   "study.add_equation(...)"
+  ],
+  "SetSolverOption": [
+   "matrix tool set TOOL NAME=VALUE",
+   "mx.tools.TOOL.options[name] = value"
+  ],
+  "AddSensor": [
+   "matrix device add KIND REGION",
+   "part.add_sensor(...)"
+  ],
+  "AddMuscleCommand": [
+   "matrix device muscle biceps",
+   "muscle.command = ..."
+  ],
+  "SetRule": [
+   "matrix device rule FILE",
+   "world.set_rule(rule)"
+  ],
+  "EditCircuit": [
+   "matrix device circuit FILE",
+   "device.circuit = ..."
+  ],
+  "EditLens": [
+   "matrix device lens FILE",
+   "camera.lens = ..."
+  ],
+  "NewStudy": [
+   "matrix study new NAME",
+   "project.add_study(name)"
+  ],
+  "CheckStudy": [
+   "matrix check STUDY",
+   "study.check()"
+  ],
+  "RunStudy": [
+   "matrix run STUDY",
+   "study.run()"
+  ],
+  "Sweep": [
+   "matrix sweep STUDY ...",
+   "study.sweep(...)"
+  ],
+  "StopRun, ResumeRun": [
+   "matrix stop, matrix continue",
+   "run.stop(), run.resume()"
+  ],
+  "WatchRun": [
+   "matrix watch, matrix logs",
+   "run.watch()"
+  ],
+  "StepWorld": [
+   "matrix world walk --step 0.04",
+   "world.step(dt)"
+  ],
+  "BranchWorld": [
+   "matrix world walk --from 1.2s",
+   "world.branch(time)"
+  ],
+  "ReadResult": [
+   "matrix results STUDY",
+   "run.field(name)"
+  ],
+  "Plot": [
+   "matrix plot STUDY --value force",
+   "run.plot(...)"
+  ],
+  "CheckResult": [
+   "matrix results STUDY --checks",
+   "run.checks()"
+  ],
+  "CompareRuns": [
+   "matrix compare RUN DATA",
+   "run.compare(data)"
+  ],
+  "FitParameters": [
+   "matrix fit STUDY",
+   "study.fit(...)"
+  ],
+  "HearSound": [
+   "matrix render STUDY --sound",
+   "run.sound(ear)"
+  ],
+  "RenderImage": [
+   "matrix render STUDY --camera front",
+   "run.render(camera)"
+  ],
+  "RenderAnimation": [
+   "matrix render STUDY --film",
+   "run.film(camera)"
+  ],
+  "ComparePhotograph": [
+   "matrix realism PICTURE PHOTO",
+   "mx.realism(a, b)"
+  ],
+  "MakeReport": [
+   "matrix report STUDY",
+   "run.report()"
+  ],
+  "InstallTool, RemoveTool": [
+   "matrix install TOOL",
+   "mx.tools.install(name)"
+  ],
+  "LinkTool": [
+   "matrix tool link TOOL PATH",
+   "mx.tools.link(name, path)"
+  ],
+  "CallTool": [
+   "matrix tool call TOOL FUNCTION",
+   "mx.tools.TOOL.call(...)"
+  ],
+  "OpenTool": [
+   "matrix tool open TOOL",
+   "mx.tools.TOOL.open()"
+  ],
+  "AddCluster, TestCluster": [
+   "matrix cluster add NAME",
+   "mx.clusters.add(...)"
+  ],
+  "FetchResults": [
+   "matrix fetch RUN",
+   "run.fetch()"
+  ],
+  "ShowInputFiles": [
+   "matrix run STUDY --write-only",
+   "step.files()"
+  ],
+  "AddPlugin": [
+   "matrix plugin add FILE",
+   "mx.plugins.add(path)"
+  ],
+  "CheckComputer": [
+   "matrix doctor",
+   "mx.doctor()"
+  ]
+ },
+ "functions": {
+  "app.main": [
+   "main(args: list[str]) -> int",
+   "Starts the window, or explains that there is no screen",
+   [
+    "app.connect_engine",
+    "registry.list_tools",
+    "app.show_start"
+   ],
+   [],
+   "apps/desktop/main.cpp"
+  ],
+  "app.connect_engine": [
+   "connect_engine() -> EngineLink",
+   "Finds a running engine or starts one",
+   [
+    "service.serve"
+   ],
+   [
+    "E-ENGINE"
+   ],
+   "apps/desktop/main.cpp"
+  ],
+  "app.show_start": [
+   "show_start(tools: list[ToolState]) -> None",
+   "Shows recent projects, examples, and missing tools",
+   [
+    "project.recent_projects"
+   ],
+   [],
+   "apps/desktop/main.cpp"
+  ],
+  "app.open_project_window": [
+   "open_project_window(path: Path) -> None",
+   "Asks for trust if needed, opens the project, lists problems",
+   [
+    "trust.is_trusted",
+    "commands.execute",
+    "project.open_project",
+    "registry.compare_lock"
+   ],
+   [
+    "E-FORMAT",
+    "E-VERSION"
+   ],
+   "apps/desktop/main.cpp"
+  ],
+  "app.recover_work": [
+   "recover_work(path: Path) -> bool",
+   "Offers automatic saves after a crash",
+   [
+    "project.list_autosaves"
+   ],
+   [],
+   "apps/desktop/main.cpp"
+  ],
+  "app.close_project": [
+   "close_project() -> bool",
+   "Asks about unsaved changes. Runs go on in the engine",
+   [
+    "project.save_project"
+   ],
+   [],
+   "apps/desktop/main.cpp"
+  ],
+  "pages.open_page": [
+   "open_page(name: PageName) -> None",
+   "Shows a page and restores its layout",
+   [
+    "layout.restore_layout",
+    "pages.show_state"
+   ],
+   [],
+   "apps/desktop/pages/build.cpp"
+  ],
+  "pages.show_state": [
+   "show_state(page: PageName) -> PageState",
+   "Normal, empty, busy, error, or missing tool",
+   [
+    "project.problems",
+    "registry.list_tools"
+   ],
+   [],
+   "apps/desktop/pages/build.cpp"
+  ],
+  "pages.select_item": [
+   "select_item(id: ItemId) -> None",
+   "One selection, shared by the 3D view, outline, and details",
+   [
+    "view3d.highlight",
+    "forms.build_form"
+   ],
+   [],
+   "apps/desktop/pages/build.cpp"
+  ],
+  "pages.refresh_outline": [
+   "refresh_outline(change: ChangeEvent) -> None",
+   "Updates the part tree and its status icons",
+   [
+    "project.list_items"
+   ],
+   [],
+   "apps/desktop/pages/build.cpp"
+  ],
+  "pages.run_action": [
+   "run_action(action: ActionName) -> None",
+   "Turns a button into one command",
+   [
+    "commands.execute"
+   ],
+   [],
+   "apps/desktop/pages/build.cpp"
+  ],
+  "forms.build_form": [
+   "build_form(feature: Feature) -> Form",
+   "Draws one field for each setting a tool reports",
+   [
+    "catalogue.find_feature"
+   ],
+   [],
+   "apps/desktop/forms/form_builder.cpp"
+  ],
+  "forms.read_field": [
+   "read_field(field: Field) -> Quantity",
+   "Reads a value with its unit, and shows a mistake at once",
+   [
+    "units.parse_quantity"
+   ],
+   [
+    "E-UNIT"
+   ],
+   "apps/desktop/forms/form_builder.cpp"
+  ],
+  "forms.explain_setting": [
+   "explain_setting(setting: Setting) -> str",
+   "Meaning, limits, default, and link to the tool's manual",
+   [
+    "catalogue.find_feature"
+   ],
+   [],
+   "apps/desktop/forms/form_builder.cpp"
+  ],
+  "forms.switch_depth": [
+   "switch_depth(depth: guided|full|raw) -> None",
+   "Changes between common settings, all settings, and the tool's own file",
+   [
+    "contract.render_input"
+   ],
+   [],
+   "apps/desktop/forms/form_builder.cpp"
+  ],
+  "forms.apply_form": [
+   "apply_form(form: Form) -> None",
+   "Sends the changed values as one undoable command",
+   [
+    "commands.execute"
+   ],
+   [],
+   "apps/desktop/forms/form_builder.cpp"
+  ],
+  "view3d.draw_scene": [
+   "draw_scene(scene: SceneId, time: s) -> None",
+   "Draws shapes at one moment",
+   [
+    "scene.read_display_shapes",
+    "reader.follow_surface"
+   ],
+   [],
+   "apps/desktop/view/scene_view.cpp"
+  ],
+  "view3d.draw_field": [
+   "draw_field(run: RunId, field: FieldName, time: s) -> None",
+   "Colours the body by a result",
+   [
+    "reader.open_run",
+    "paraview.load_result"
+   ],
+   [],
+   "apps/desktop/view/scene_view.cpp"
+  ],
+  "view3d.apply_filter": [
+   "apply_filter(name: str, settings: dict) -> FilterId",
+   "Adds any ParaView filter, by its own name",
+   [
+    "paraview.call"
+   ],
+   [],
+   "apps/desktop/view/scene_view.cpp"
+  ],
+  "view3d.pick": [
+   "pick(point: ScreenPoint) -> ItemId",
+   "Finds the part, region, or element under the pointer",
+   [
+    "project.find_item"
+   ],
+   [],
+   "apps/desktop/view/scene_view.cpp"
+  ],
+  "view3d.highlight": [
+   "highlight(id: ItemId) -> None",
+   "Marks the selection",
+   [],
+   [],
+   "apps/desktop/view/scene_view.cpp"
+  ],
+  "view3d.save_picture": [
+   "save_picture(path: Path, size: Pixels) -> None",
+   "Saves the view, marked as a quick view",
+   [
+    "origin.stamp"
+   ],
+   [],
+   "apps/desktop/view/scene_view.cpp"
+  ],
+  "view3d.connect_server": [
+   "connect_server(cluster: ClusterId) -> None",
+   "Shows large results from the cluster",
+   [
+    "ssh.open_tunnel"
+   ],
+   [
+    "E-SSH"
+   ],
+   "apps/desktop/view/scene_view.cpp"
+  ],
+  "world_page.press_step": [
+   "press_step(dt: s) -> None",
+   "Moves the world on by one step",
+   [
+    "service.world_step"
+   ],
+   [],
+   "apps/desktop/pages/world.cpp"
+  ],
+  "world_page.press_run_until": [
+   "press_run_until(condition: Condition) -> None",
+   "Runs to a time, contact, or sound",
+   [
+    "service.world_step"
+   ],
+   [],
+   "apps/desktop/pages/world.cpp"
+  ],
+  "world_page.go_back": [
+   "go_back(time: s) -> None",
+   "Opens a saved moment and offers a new branch",
+   [
+    "service.world_branch"
+   ],
+   [],
+   "apps/desktop/pages/world.cpp"
+  ],
+  "world_page.drive_by_hand": [
+   "drive_by_hand(command: MuscleCommand) -> None",
+   "Sends commands with keys or sliders, and records them",
+   [
+    "service.send_input"
+   ],
+   [],
+   "apps/desktop/pages/world.cpp"
+  ],
+  "world_page.show_senses": [
+   "show_senses(moment: WorldMoment) -> None",
+   "Eye picture, ear signal, touch, and commands with their delays",
+   [
+    "reader.read_signal"
+   ],
+   [],
+   "apps/desktop/pages/world.cpp"
+  ],
+  "plots.plot": [
+   "plot(signals: list[SignalId]) -> PlotId",
+   "Draws curves with units",
+   [
+    "reader.read_signal"
+   ],
+   [],
+   "apps/desktop/panels/plot.cpp"
+  ],
+  "plots.play_sound": [
+   "play_sound(signal: SignalId) -> None",
+   "Plays at a safe level, and shows the true loudness",
+   [
+    "reader.read_signal"
+   ],
+   [],
+   "apps/desktop/panels/plot.cpp"
+  ],
+  "plots.set_time": [
+   "set_time(time: s) -> None",
+   "Moves every view to one moment",
+   [
+    "view3d.draw_scene"
+   ],
+   [],
+   "apps/desktop/panels/plot.cpp"
+  ],
+  "plots.export_table": [
+   "export_table(plot: PlotId, path: Path) -> None",
+   "Saves curves as CSV, with units",
+   [
+    "origin.stamp"
+   ],
+   [],
+   "apps/desktop/panels/plot.cpp"
+  ],
+  "console.show_as_python": [
+   "show_as_python(command: Command) -> str",
+   "Writes the Python line for an action",
+   [
+    "history.as_python"
+   ],
+   [],
+   "apps/desktop/panels/console.cpp"
+  ],
+  "console.run_script": [
+   "run_script(path: Path) -> int",
+   "Runs a script against the open project, after a trust check",
+   [
+    "trust.is_trusted",
+    "project_api.open"
+   ],
+   [],
+   "apps/desktop/panels/console.cpp"
+  ],
+  "tool_window.list_functions": [
+   "list_functions(tool: ToolName) -> list[Feature]",
+   "All functions and settings, grouped as the tool groups them",
+   [
+    "catalogue.list_features"
+   ],
+   [],
+   "apps/desktop/windows/tool_functions.cpp"
+  ],
+  "tool_window.call_from_form": [
+   "call_from_form(tool: ToolName, function: str, values: dict) -> CallResult",
+   "Runs one function",
+   [
+    "commands.execute"
+   ],
+   [],
+   "apps/desktop/windows/tool_functions.cpp"
+  ],
+  "tool_window.edit_raw": [
+   "edit_raw(tool: ToolName, file: Path) -> None",
+   "Edits the tool's own file, and marks lines changed by hand",
+   [
+    "contract.render_input",
+    "contract.read_raw"
+   ],
+   [],
+   "apps/desktop/windows/tool_functions.cpp"
+  ],
+  "tool_window.open_native": [
+   "open_native(tool: ToolName) -> None",
+   "Opens the tool's own window on a copy",
+   [
+    "contract.open_window"
+   ],
+   [],
+   "apps/desktop/windows/tool_functions.cpp"
+  ],
+  "problems.show_problems": [
+   "show_problems(list: list[Problem]) -> None",
+   "Lists problems. Each one selects its item",
+   [
+    "pages.select_item"
+   ],
+   [],
+   "apps/desktop/panels/problems.cpp"
+  ],
+  "problems.show_error": [
+   "show_error(error: MatrixError) -> None",
+   "Opens the error window with its next steps",
+   [
+    "failures.suggest"
+   ],
+   [],
+   "apps/desktop/panels/problems.cpp"
+  ],
+  "problems.make_problem_report": [
+   "make_problem_report(error: MatrixError) -> Path",
+   "Text for the user to read, edit, and send. Nothing is sent by itself",
+   [
+    "privacy.remove_private"
+   ],
+   [],
+   "apps/desktop/panels/problems.cpp"
+  ],
+  "layout.restore_layout": [
+   "restore_layout(page: PageName) -> None",
+   "Puts panels where the user left them",
+   [
+    "settings.read_setting"
+   ],
+   [],
+   "apps/desktop/layout.cpp"
+  ],
+  "layout.set_theme": [
+   "set_theme(theme: dark|light, text_scale: float) -> None",
+   "Changes colour and size at once",
+   [
+    "settings.write_setting"
+   ],
+   [],
+   "apps/desktop/layout.cpp"
+  ],
+  "layout.bind_key": [
+   "bind_key(action: ActionName, key: KeySequence) -> None",
+   "Changes a shortcut, and warns of a double use",
+   [
+    "settings.write_setting"
+   ],
+   [],
+   "apps/desktop/layout.cpp"
+  ],
+  "cli_main.run": [
+   "run(argv: list[str]) -> int",
+   "Finds the command, runs it, returns an exit code",
+   [
+    "verbs.do_command",
+    "tool_cmd.do_tool"
+   ],
+   [],
+   "apps/cli/main.py"
+  ],
+  "cli_main.print_result": [
+   "print_result(value: Any, json: bool) -> None",
+   "Text for people, JSON for programs",
+   [],
+   [],
+   "apps/cli/main.py"
+  ],
+  "cli_main.exit_code": [
+   "exit_code(error: MatrixError) -> int",
+   "0 good, 1 fault, 2 wrong command, 3 check failed, 4 solver failed, 5 tool missing",
+   [],
+   [],
+   "apps/cli/main.py"
+  ],
+  "cli_main.ask": [
+   "ask(question: str, yes: bool) -> bool",
+   "Asks before deleting, unless --yes is given",
+   [],
+   [
+    "E-DECLINED"
+   ],
+   "apps/cli/main.py"
+  ],
+  "verbs.do_command": [
+   "do_command(name: str, options: dict) -> Any",
+   "Turns words into one project or engine call",
+   [
+    "project_api.open",
+    "project_api.do",
+    "study_api.run"
+   ],
+   [],
+   "apps/cli/verbs.py"
+  ],
+  "verbs.do_import": [
+   "do_import(file: Path, kind: ImportKind, units: str) -> ImportReport",
+   "Shapes, robots, whole environments, or results",
+   [
+    "project_api.import_file"
+   ],
+   [],
+   "apps/cli/verbs.py"
+  ],
+  "verbs.do_mesh": [
+   "do_mesh(source: Path, target: Path, options: dict) -> Quality",
+   "matrix mesh scan.stl -o scan.msh works alone. Without a file it meshes the project",
+   [
+    "file_api.mesh",
+    "project_api.do"
+   ],
+   [
+    "E-READ",
+    "E-MESH"
+   ],
+   "apps/cli/verbs.py"
+  ],
+  "verbs.do_convert": [
+   "do_convert(source: Path, target: Path) -> ExportReport",
+   "matrix convert room.fbx room.usda",
+   [
+    "file_api.convert"
+   ],
+   [
+    "E-EXPORT"
+   ],
+   "apps/cli/verbs.py"
+  ],
+  "verbs.do_export": [
+   "do_export(item: str, target: Path) -> ExportReport",
+   "Shape, environment, mesh, results, or a solver's case",
+   [
+    "project_api.export_file"
+   ],
+   [
+    "E-EXPORT"
+   ],
+   "apps/cli/verbs.py"
+  ],
+  "verbs.do_run": [
+   "do_run(study: str, on: ClusterId) -> RunId",
+   "Checks, then runs here or on a cluster",
+   [
+    "study_api.check",
+    "study_api.run"
+   ],
+   [],
+   "apps/cli/verbs.py"
+  ],
+  "verbs.do_world": [
+   "do_world(action: walk, step: s, until: Condition, start: s) -> RunId",
+   "Steps the robot without a window",
+   [
+    "world_api.step",
+    "world_api.run_until",
+    "world_api.branch"
+   ],
+   [],
+   "apps/cli/verbs.py"
+  ],
+  "verbs.do_render": [
+   "do_render(study: str, camera: CameraId) -> Path",
+   "Makes pictures or a film in memory, with no screen",
+   [
+    "results_api.render"
+   ],
+   [],
+   "apps/cli/verbs.py"
+  ],
+  "verbs.do_logs": [
+   "do_logs(run: RunId, follow: bool) -> None",
+   "Prints progress and solver messages",
+   [
+    "study_api.watch"
+   ],
+   [],
+   "apps/cli/verbs.py"
+  ],
+  "verbs.do_doctor": [
+   "do_doctor() -> list[Problem]",
+   "Checks the computer, tools, and licences",
+   [
+    "registry.check_computer"
+   ],
+   [],
+   "apps/cli/verbs.py"
+  ],
+  "tool_cmd.do_tool": [
+   "do_tool(action: list|describe|search|get|set|call|open|link, tool: ToolName, rest: list[str]) -> Any",
+   "The matrix tool commands",
+   [
+    "tools_api.describe",
+    "tools_api.option",
+    "tools_api.call_function"
+   ],
+   [],
+   "apps/cli/tool.py"
+  ],
+  "tool_cmd.do_exec": [
+   "do_exec(tool: ToolName, args: list[str]) -> int",
+   "Runs the tool directly with its own arguments",
+   [
+    "tools_api.run_native"
+   ],
+   [],
+   "apps/cli/tool.py"
+  ],
+  "script_cmd.do_python": [
+   "do_python(file: Path, window: bool) -> int",
+   "Runs a script, or opens a console",
+   [
+    "trust.is_trusted",
+    "project_api.open"
+   ],
+   [],
+   "apps/cli/script.py"
+  ],
+  "script_cmd.do_history": [
+   "do_history(as_python: bool) -> str",
+   "Writes past actions as a script",
+   [
+    "history.as_python"
+   ],
+   [],
+   "apps/cli/script.py"
+  ],
+  "project_api.open": [
+   "open(path: Path) -> Project",
+   "mx.open(\"arm.matrix\")",
+   [
+    "project.open_project"
+   ],
+   [
+    "E-FORMAT",
+    "E-VERSION"
+   ],
+   "python/matrix/project.py"
+  ],
+  "project_api.do": [
+   "do(command: Command) -> Result",
+   "Sends any command by name",
+   [
+    "commands.execute"
+   ],
+   [],
+   "python/matrix/project.py"
+  ],
+  "project_api.import_file": [
+   "import_file(path: Path, kind: ImportKind) -> ImportReport",
+   "Same importers as the window",
+   [
+    "commands.execute"
+   ],
+   [],
+   "python/matrix/project.py"
+  ],
+  "project_api.export_file": [
+   "export_file(item: ItemId, path: Path) -> ExportReport",
+   "Any shape, environment, mesh, result, or solver case",
+   [
+    "commands.execute"
+   ],
+   [
+    "E-EXPORT"
+   ],
+   "python/matrix/project.py"
+  ],
+  "project_api.part": [
+   "part(name: str) -> Part",
+   "arm[\"biceps\"]",
+   [
+    "project.find_item"
+   ],
+   [],
+   "python/matrix/project.py"
+  ],
+  "project_api.undo": [
+   "undo(steps: int) -> None",
+   "Goes back",
+   [
+    "commands.undo"
+   ],
+   [],
+   "python/matrix/project.py"
+  ],
+  "file_api.mesh": [
+   "mesh(source: Path, target: Path, options: dict) -> Quality",
+   "mx.mesh(\"scan.stl\", \"scan.msh\", size=\"2 mm\")",
+   [
+    "geometry_link.send"
+   ],
+   [
+    "E-READ",
+    "E-MESH"
+   ],
+   "python/matrix/files.py"
+  ],
+  "file_api.repair": [
+   "repair(source: Path, target: Path) -> RepairReport",
+   "mx.repair(\"scan.stl\", \"clean.stl\")",
+   [
+    "geometry_link.send"
+   ],
+   [
+    "E-READ",
+    "E-SHAPE"
+   ],
+   "python/matrix/files.py"
+  ],
+  "file_api.convert": [
+   "convert(source: Path, target: Path) -> ExportReport",
+   "mx.convert(\"room.fbx\", \"room.usda\")",
+   [
+    "geometry_link.send"
+   ],
+   [
+    "E-EXPORT"
+   ],
+   "python/matrix/files.py"
+  ],
+  "file_api.solve": [
+   "solve(case: Path, tool: ToolName) -> RunId",
+   "Runs a solver's own file, made elsewhere",
+   [
+    "service.start_run"
+   ],
+   [
+    "E-MISSING"
+   ],
+   "python/matrix/files.py"
+  ],
+  "file_api.show": [
+   "show(path: Path) -> None",
+   "Opens a result made elsewhere",
+   [
+    "importers.read_results_file"
+   ],
+   [
+    "E-READ"
+   ],
+   "python/matrix/files.py"
+  ],
+  "study_api.check": [
+   "check(study: StudyId) -> list[Problem]",
+   "Finds problems, starts nothing",
+   [
+    "service.check_study"
+   ],
+   [],
+   "python/matrix/study.py"
+  ],
+  "study_api.run": [
+   "run(study: StudyId, cores: int, on: ClusterId) -> Run",
+   "Starts, and returns at once or waits",
+   [
+    "service.start_run"
+   ],
+   [
+    "E-CHECK"
+   ],
+   "python/matrix/study.py"
+  ],
+  "study_api.watch": [
+   "watch(run: RunId) -> Iterator[Progress]",
+   "Progress as it happens",
+   [
+    "service.watch_run"
+   ],
+   [],
+   "python/matrix/study.py"
+  ],
+  "study_api.stop": [
+   "stop(run: RunId) -> None",
+   "Stops after the present step, and saves",
+   [
+    "service.stop_run"
+   ],
+   [],
+   "python/matrix/study.py"
+  ],
+  "study_api.resume": [
+   "resume(run: RunId) -> Run",
+   "Goes on from the last saved point",
+   [
+    "service.resume_run"
+   ],
+   [],
+   "python/matrix/study.py"
+  ],
+  "study_api.sweep": [
+   "sweep(study: StudyId, ranges: dict) -> list[Run]",
+   "Repeats with other values",
+   [
+    "service.start_run"
+   ],
+   [],
+   "python/matrix/study.py"
+  ],
+  "world_api.step": [
+   "step(dt: s) -> WorldMoment",
+   "One step",
+   [
+    "service.world_step"
+   ],
+   [],
+   "python/matrix/world.py"
+  ],
+  "world_api.run_until": [
+   "run_until(condition: Condition) -> WorldMoment",
+   "Until a time, contact, or sound",
+   [
+    "service.world_step"
+   ],
+   [],
+   "python/matrix/world.py"
+  ],
+  "world_api.branch": [
+   "branch(time: s) -> World",
+   "Continues differently from a saved moment",
+   [
+    "service.world_branch"
+   ],
+   [],
+   "python/matrix/world.py"
+  ],
+  "world_api.set_rule": [
+   "set_rule(rule: Callable[[Senses, s], MuscleCommand]) -> None",
+   "The user's own controller",
+   [
+    "rule.load_rule"
+   ],
+   [],
+   "python/matrix/world.py"
+  ],
+  "results_api.field": [
+   "field(run: RunId, name: FieldName, part: PartId) -> Array",
+   "run[\"biceps\"].stress",
+   [
+    "reader.read_field"
+   ],
+   [],
+   "python/matrix/results.py"
+  ],
+  "results_api.signal": [
+   "signal(run: RunId, sensor: SensorId) -> Array",
+   "Sensor output over time",
+   [
+    "reader.read_signal"
+   ],
+   [],
+   "python/matrix/results.py"
+  ],
+  "results_api.render": [
+   "render(run: RunId, camera: CameraId, time: s) -> Path",
+   "One picture or a film",
+   [
+    "service.start_run"
+   ],
+   [],
+   "python/matrix/results.py"
+  ],
+  "results_api.compare": [
+   "compare(run: RunId, data: DatasetId) -> Comparison",
+   "Error against a measurement",
+   [
+    "compare.compare_run"
+   ],
+   [],
+   "python/matrix/results.py"
+  ],
+  "tools_api.describe": [
+   "describe(tool: ToolName) -> list[Feature]",
+   "All functions and settings",
+   [
+    "catalogue.list_features"
+   ],
+   [],
+   "python/matrix/tools.py"
+  ],
+  "tools_api.option": [
+   "option(tool: ToolName, name: str, value: Any) -> Any",
+   "Reads or changes one setting",
+   [
+    "contract.get_option",
+    "contract.set_option"
+   ],
+   [],
+   "python/matrix/tools.py"
+  ],
+  "tools_api.call_function": [
+   "call_function(tool: ToolName, function: str, values: dict) -> CallResult",
+   "mx.tools.gmsh.call(...)",
+   [
+    "contract.call"
+   ],
+   [
+    "E-TOOL",
+    "E-MISSING"
+   ],
+   "python/matrix/tools.py"
+  ],
+  "tools_api.native": [
+   "native(tool: ToolName) -> module",
+   "The tool's own Python module",
+   [
+    "registry.find_environment"
+   ],
+   [],
+   "python/matrix/tools.py"
+  ],
+  "tools_api.run_native": [
+   "run_native(tool: ToolName, args: list[str]) -> int",
+   "The tool's own command line",
+   [
+    "process.start_process"
+   ],
+   [],
+   "python/matrix/tools.py"
+  ],
+  "numpy_bridge.bind_core": [
+   "bind_core(module: nanobind::module_) -> None",
+   "Makes the core's classes visible",
+   [],
+   [],
+   "python/matrix/_core.cpp"
+  ],
+  "numpy_bridge.as_array": [
+   "as_array(field: Field) -> ndarray",
+   "Shares memory, read only",
+   [
+    "reader.read_field"
+   ],
+   [],
+   "python/matrix/_core.cpp"
+  ],
+  "numpy_bridge.raise_error": [
+   "raise_error(error: MatrixError) -> None",
+   "Turns a returned error into a Python exception",
+   [],
+   [],
+   "python/matrix/_core.cpp"
+  ],
+  "commands.execute": [
+   "execute(command: Command) -> Result",
+   "Checks, applies, records, and tells listeners",
+   [
+    "validation.check_command",
+    "project.apply_change",
+    "history.record",
+    "geometry_link.send"
+   ],
+   [
+    "E-INPUT",
+    "E-LOCKED"
+   ],
+   "core/commands/command.hpp"
+  ],
+  "commands.undo": [
+   "undo(steps: int) -> Result",
+   "Goes back",
+   [
+    "project.apply_change"
+   ],
+   [],
+   "core/commands/command.hpp"
+  ],
+  "commands.redo": [
+   "redo(steps: int) -> Result",
+   "Goes forward again",
+   [
+    "project.apply_change"
+   ],
+   [],
+   "core/commands/command.hpp"
+  ],
+  "commands.list_commands": [
+   "list_commands() -> list[CommandInfo]",
+   "Every command, with inputs and help. The CLI and forms are checked against it",
+   [],
+   [],
+   "core/commands/command.hpp"
+  ],
+  "commands.subscribe": [
+   "subscribe(listener: Listener) -> Token",
+   "Tells the window what changed",
+   [],
+   [],
+   "core/commands/command.hpp"
+  ],
+  "history.record": [
+   "record(command: Command, change: ChangeSet) -> None",
+   "Adds one line",
+   [],
+   [],
+   "core/commands/history.cpp"
+  ],
+  "history.as_python": [
+   "as_python(range: Range) -> str",
+   "Writes past actions as a script",
+   [],
+   [],
+   "core/commands/history.cpp"
+  ],
+  "history.compare": [
+   "compare(a: HistoryId, b: HistoryId) -> list[Change]",
+   "Differences between two moments",
+   [],
+   [],
+   "core/commands/history.cpp"
+  ],
+  "project.create_project": [
+   "create_project(path: Path, name: str) -> Project",
+   "Makes the folder and its first files",
+   [
+    "files.write_safely"
+   ],
+   [
+    "E-DISK"
+   ],
+   "core/project/project.cpp"
+  ],
+  "project.open_project": [
+   "open_project(path: Path) -> OpenResult",
+   "Checks version and settings, then loads",
+   [
+    "files.read_settings",
+    "project.upgrade",
+    "validation.check_ids",
+    "files.lock_project"
+   ],
+   [
+    "E-FORMAT",
+    "E-VERSION"
+   ],
+   "core/project/project.cpp"
+  ],
+  "project.save_project": [
+   "save_project() -> Result",
+   "Saves only what changed",
+   [
+    "files.write_safely",
+    "scene.save_edits"
+   ],
+   [
+    "E-DISK"
+   ],
+   "core/project/project.cpp"
+  ],
+  "project.upgrade": [
+   "upgrade(project: RawProject) -> Project",
+   "Brings an older format up to date, on a copy",
+   [],
+   [
+    "E-VERSION"
+   ],
+   "core/project/project.cpp"
+  ],
+  "project.apply_change": [
+   "apply_change(change: ChangeSet) -> ChangeSet",
+   "Changes the model, and returns the way back",
+   [
+    "project.mark_out_of_date"
+   ],
+   [],
+   "core/project/project.cpp"
+  ],
+  "project.find_item": [
+   "find_item(id: ItemId) -> Item",
+   "Finds anything by its fixed ID",
+   [],
+   [
+    "E-NOTFOUND"
+   ],
+   "core/project/project.cpp"
+  ],
+  "project.list_items": [
+   "list_items(filter: Filter) -> list[Item]",
+   "Tree of parts, with their state",
+   [],
+   [],
+   "core/project/project.cpp"
+  ],
+  "project.problems": [
+   "problems() -> list[Problem]",
+   "Present problems of the project",
+   [
+    "validation.validate_study"
+   ],
+   [],
+   "core/project/project.cpp"
+  ],
+  "project.mark_out_of_date": [
+   "mark_out_of_date(id: ItemId) -> None",
+   "A changed shape makes its mesh and results out of date. Nothing is deleted, and old results stay readable",
+   [],
+   [],
+   "core/project/project.cpp"
+  ],
+  "project.recent_projects": [
+   "recent_projects() -> list[Path]",
+   "For the start screen",
+   [
+    "settings.read_setting"
+   ],
+   [],
+   "core/project/project.cpp"
+  ],
+  "project.list_autosaves": [
+   "list_autosaves(path: Path) -> list[Autosave]",
+   "For recovery after a crash",
+   [],
+   [],
+   "core/project/project.cpp"
+  ],
+  "scene.add_layer": [
+   "add_layer(file: Path, kind: robot|environment|object) -> LayerId",
+   "Joins a file without changing it",
+   [
+    "scene.convert_units"
+   ],
+   [],
+   "core/scene/scene.cpp"
+  ],
+  "scene.convert_units": [
+   "convert_units(layer: LayerId) -> Transform",
+   "To metres, kilograms, and Z up",
+   [],
+   [],
+   "core/scene/scene.cpp"
+  ],
+  "scene.place": [
+   "place(item: ItemId, pose: Pose) -> None",
+   "Moves an object, in the edits layer",
+   [],
+   [],
+   "core/scene/scene.cpp"
+  ],
+  "scene.load_payloads": [
+   "load_payloads(zone: Zone) -> list[ItemId]",
+   "Loads detail near the robot, and frees what is far",
+   [],
+   [],
+   "core/scene/scene.cpp"
+  ],
+  "scene.read_display_shapes": [
+   "read_display_shapes(time: s) -> list[Surface]",
+   "Shapes for the 3D view and renderer",
+   [],
+   [],
+   "core/scene/scene.cpp"
+  ],
+  "scene.surfaces_and_materials": [
+   "surfaces_and_materials() -> list[SurfaceInfo]",
+   "Every surface, with its material link",
+   [
+    "materials.find_material"
+   ],
+   [],
+   "core/scene/scene.cpp"
+  ],
+  "scene.save_edits": [
+   "save_edits() -> None",
+   "Keeps the user's changes apart from imported files",
+   [
+    "files.write_safely"
+   ],
+   [],
+   "core/scene/scene.cpp"
+  ],
+  "materials.find_material": [
+   "find_material(name: str) -> Material",
+   "From the project, then the library",
+   [],
+   [
+    "E-NOTFOUND"
+   ],
+   "core/materials/library.cpp"
+  ],
+  "materials.save_material": [
+   "save_material(material: Material) -> None",
+   "Adds a new version. Old runs keep the old one",
+   [
+    "files.write_safely",
+    "validation.check_material"
+   ],
+   [],
+   "core/materials/library.cpp"
+  ],
+  "materials.missing_for": [
+   "missing_for(material: Material, physics: Physics) -> list[str]",
+   "Values still needed",
+   [],
+   [],
+   "core/materials/library.cpp"
+  ],
+  "units.parse_quantity": [
+   "parse_quantity(text: str, expected: Dimension) -> Quantity",
+   "Reads 20 N or 1.5 mm",
+   [],
+   [
+    "E-UNIT"
+   ],
+   "core/units/quantity.hpp"
+  ],
+  "units.convert": [
+   "convert(value: Quantity, unit: Unit) -> float",
+   "Changes units",
+   [],
+   [
+    "E-UNIT"
+   ],
+   "core/units/quantity.hpp"
+  ],
+  "units.dimension_of": [
+   "dimension_of(expression: Expression) -> Dimension",
+   "For the user's own equations",
+   [],
+   [
+    "E-UNIT"
+   ],
+   "core/units/quantity.hpp"
+  ],
+  "validation.check_command": [
+   "check_command(command: Command) -> list[Problem]",
+   "Types, units, limits",
+   [
+    "units.convert"
+   ],
+   [],
+   "core/validation/validate.cpp"
+  ],
+  "validation.check_ids": [
+   "check_ids(project: Project) -> list[Problem]",
+   "Missing or repeated IDs",
+   [],
+   [],
+   "core/validation/validate.cpp"
+  ],
+  "validation.check_material": [
+   "check_material(material: Material) -> list[Problem]",
+   "Units, sources, and valid range",
+   [
+    "materials.missing_for"
+   ],
+   [],
+   "core/validation/validate.cpp"
+  ],
+  "validation.validate_study": [
+   "validate_study(study: StudyId) -> list[Problem]",
+   "Regions, materials, holds, mesh, units",
+   [
+    "materials.missing_for",
+    "scene.surfaces_and_materials"
+   ],
+   [],
+   "core/validation/validate.cpp"
+  ],
+  "validation.make_schema": [
+   "make_schema(kind: FileKind) -> JsonSchema",
+   "One source for file checks, forms, and reference",
+   [],
+   [],
+   "core/validation/validate.cpp"
+  ],
+  "files.read_settings": [
+   "read_settings(path: Path) -> Tree",
+   "Reads YAML, and names the line of a mistake",
+   [
+    "validation.make_schema"
+   ],
+   [
+    "E-CONFIG"
+   ],
+   "core/files/atomic_write.cpp"
+  ],
+  "files.write_safely": [
+   "write_safely(path: Path, data: bytes) -> None",
+   "Writes beside it, checks, then replaces",
+   [],
+   [
+    "E-DISK"
+   ],
+   "core/files/atomic_write.cpp"
+  ],
+  "files.lock_project": [
+   "lock_project(path: Path) -> Lock",
+   "Stops two programs changing one project",
+   [],
+   [
+    "E-LOCKED"
+   ],
+   "core/files/atomic_write.cpp"
+  ],
+  "files.fingerprint": [
+   "fingerprint(path: Path) -> Hash",
+   "SHA-256, to know if a file changed",
+   [],
+   [],
+   "core/files/atomic_write.cpp"
+  ],
+  "settings.read_setting": [
+   "read_setting(name: str) -> Any",
+   "The winning value",
+   [],
+   [],
+   "core/settings/settings.cpp"
+  ],
+  "settings.write_setting": [
+   "write_setting(name: str, value: Any, level: Level) -> None",
+   "Saves at one level",
+   [
+    "files.write_safely"
+   ],
+   [],
+   "core/settings/settings.cpp"
+  ],
+  "settings.combined": [
+   "combined(study: StudyId) -> Tree",
+   "All final values, saved with each run",
+   [
+    "files.read_settings"
+   ],
+   [],
+   "core/settings/settings.cpp"
+  ],
+  "trust.is_trusted": [
+   "is_trusted(project: Path) -> bool",
+   "False for a new project from someone else",
+   [
+    "settings.read_setting"
+   ],
+   [],
+   "core/security/trust.cpp"
+  ],
+  "trust.trust_project": [
+   "trust_project(project: Path) -> None",
+   "Remembers the user's choice",
+   [
+    "settings.write_setting"
+   ],
+   [],
+   "core/security/trust.cpp"
+  ],
+  "privacy.list_private": [
+   "list_private(project: Project) -> list[ItemId]",
+   "Everything marked as private",
+   [],
+   [],
+   "core/security/private_items.cpp"
+  ],
+  "privacy.remove_private": [
+   "remove_private(files: list[Path]) -> list[Path]",
+   "Leaves marked items out, and lists them",
+   [
+    "privacy.list_private"
+   ],
+   [],
+   "core/security/private_items.cpp"
+  ],
+  "geometry_link.send": [
+   "send(job: GeometryJob) -> GeometryResult",
+   "Starts the worker if needed, sends one job, returns its result",
+   [
+    "worker.serve_jobs",
+    "geometry_link.cancel"
+   ],
+   [
+    "E-WORKER"
+   ],
+   "core/links/geometry_client.cpp"
+  ],
+  "geometry_link.cancel": [
+   "cancel(job: JobId) -> None",
+   "Ends the worker, project unchanged",
+   [],
+   [],
+   "core/links/geometry_client.cpp"
+  ],
+  "worker.serve_jobs": [
+   "serve_jobs(channel: Channel) -> None",
+   "Waits for import, repair, and mesh jobs",
+   [
+    "importers.import_file",
+    "repair.repair_shape",
+    "meshing.make_mesh",
+    "exporters.export_file",
+    "single_file.mesh_file"
+   ],
+   [
+    "E-MEMORY"
+   ],
+   "core/geometry/worker_main.cpp"
+  ],
+  "worker.report_progress": [
+   "report_progress(done: float, text: str) -> None",
+   "Progress for the window",
+   [],
+   [],
+   "core/geometry/worker_main.cpp"
+  ],
+  "importers.import_file": [
+   "import_file(path: Path, kind: ImportKind, options: ImportOptions) -> ImportReport",
+   "Copies the original, finds the kind, calls its reader",
+   [
+    "files.fingerprint",
+    "importers.read_cad",
+    "importers.read_surface",
+    "importers.read_robot",
+    "importers.read_scene",
+    "importers.read_through_blender",
+    "importers.read_results_file",
+    "mesh_input.read_mesh",
+    "importers.report_import",
+    "worker.report_progress",
+    "importers.read_motion"
+   ],
+   [
+    "E-READ",
+    "E-UNIT"
+   ],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.read_cad": [
+   "read_cad(path: Path) -> list[Part]",
+   "STEP, IGES, BREP: exact shapes, names, colours, assembly",
+   [],
+   [
+    "E-READ"
+   ],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.read_surface": [
+   "read_surface(path: Path, unit: Unit) -> list[Part]",
+   "STL, OBJ, PLY, 3MF: triangles and textures",
+   [],
+   [
+    "E-READ",
+    "E-UNIT"
+   ],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.read_robot": [
+   "read_robot(path: Path) -> Robot",
+   "URDF: links, joints, limits, masses, shapes",
+   [
+    "importers.read_surface",
+    "importers.read_scene"
+   ],
+   [
+    "E-READ"
+   ],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.read_scene": [
+   "read_scene(path: Path) -> SceneData",
+   "OpenUSD, glTF, FBX, COLLADA: objects, lights, cameras, looks",
+   [
+    "environment.find_gaps",
+    "scene.add_layer"
+   ],
+   [
+    "E-READ"
+   ],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.read_through_blender": [
+   "read_through_blender(path: Path) -> SceneData",
+   ".blend and Alembic, changed to OpenUSD first",
+   [
+    "blender.convert",
+    "importers.read_scene"
+   ],
+   [
+    "E-MISSING"
+   ],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.read_motion": [
+   "read_motion(path: Path) -> Motion",
+   "BVH, CSV: recorded movement",
+   [],
+   [
+    "E-READ"
+   ],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.read_results_file": [
+   "read_results_file(path: Path) -> RunId",
+   "VTK, HDF5: results made elsewhere",
+   [
+    "writer.store_foreign"
+   ],
+   [
+    "E-READ"
+   ],
+   "core/geometry/import/import.cpp"
+  ],
+  "importers.report_import": [
+   "report_import(data: ImportData) -> ImportReport",
+   "What was read, changed, and lost",
+   [],
+   [],
+   "core/geometry/import/import.cpp"
+  ],
+  "exporters.export_file": [
+   "export_file(item: ItemId, path: Path, options: ExportOptions) -> ExportReport",
+   "Finds the kind from the item and the file ending, and lists what the format cannot hold",
+   [
+    "exporters.export_shape",
+    "exporters.export_scene",
+    "exporters.export_mesh",
+    "exporters.export_results",
+    "privacy.list_private",
+    "origin.stamp"
+   ],
+   [
+    "E-DISK",
+    "E-EXPORT"
+   ],
+   "core/geometry/export/export.cpp"
+  ],
+  "exporters.export_shape": [
+   "export_shape(part: PartId, path: Path) -> ExportReport",
+   "STEP, IGES, BREP, STL, OBJ, PLY, 3MF, glTF. Exact CAD only if the part came as CAD",
+   [],
+   [
+    "E-EXPORT"
+   ],
+   "core/geometry/export/export.cpp"
+  ],
+  "exporters.export_scene": [
+   "export_scene(scene: SceneId, path: Path) -> ExportReport",
+   "Whole environment, with or without the robot: OpenUSD, glTF, OBJ, FBX, COLLADA, .blend",
+   [
+    "scene.read_display_shapes",
+    "blender.convert"
+   ],
+   [
+    "E-EXPORT"
+   ],
+   "core/geometry/export/export.cpp"
+  ],
+  "exporters.export_mesh": [
+   "export_mesh(mesh: MeshId, path: Path) -> ExportReport",
+   "Gmsh, VTK, Abaqus, Nastran, CGNS, MED, SU2, FEBio, OpenFOAM, STL. Regions are kept as named groups",
+   [
+    "gmsh.mesh_io",
+    "meshio.convert_mesh"
+   ],
+   [
+    "E-EXPORT"
+   ],
+   "core/geometry/export/export.cpp"
+  ],
+  "exporters.export_results": [
+   "export_results(run: RunId, path: Path, time: Range) -> ExportReport",
+   "VTK, HDF5, CSV, moving OpenUSD or glTF, pictures, film, WAV",
+   [
+    "reader.read_field",
+    "reader.follow_surface",
+    "reader.write_results_layer"
+   ],
+   [
+    "E-EXPORT"
+   ],
+   "core/geometry/export/export.cpp"
+  ],
+  "exporters.export_solver_case": [
+   "export_solver_case(study: StudyId, tool: ToolName, path: Path) -> ExportReport",
+   "The tool's own input files, ready to run without this platform",
+   [
+    "contract.write_input"
+   ],
+   [
+    "E-EXPORT"
+   ],
+   "core/geometry/export/export.cpp"
+  ],
+  "single_file.mesh_file": [
+   "mesh_file(source: Path, target: Path, options: MeshOptions) -> Quality",
+   "Mesh an STL, STEP, OBJ, or other shape, and save the mesh",
+   [
+    "importers.import_file",
+    "repair.find_problems",
+    "meshing.make_mesh",
+    "exporters.export_mesh"
+   ],
+   [
+    "E-READ",
+    "E-UNIT",
+    "E-MESH"
+   ],
+   "core/geometry/single_file.cpp"
+  ],
+  "single_file.repair_file": [
+   "repair_file(source: Path, target: Path, options: RepairOptions) -> RepairReport",
+   "Repair a scan and save it",
+   [
+    "importers.import_file",
+    "repair.repair_shape",
+    "exporters.export_shape"
+   ],
+   [
+    "E-READ",
+    "E-SHAPE"
+   ],
+   "core/geometry/single_file.cpp"
+  ],
+  "single_file.convert_file": [
+   "convert_file(source: Path, target: Path) -> ExportReport",
+   "From one format to another",
+   [
+    "importers.import_file",
+    "exporters.export_file"
+   ],
+   [
+    "E-READ",
+    "E-EXPORT"
+   ],
+   "core/geometry/single_file.cpp"
+  ],
+  "single_file.check_file": [
+   "check_file(source: Path) -> list[Problem]",
+   "Quality of any mesh or shape",
+   [
+    "importers.import_file",
+    "meshing.check_quality",
+    "repair.find_problems"
+   ],
+   [
+    "E-READ"
+   ],
+   "core/geometry/single_file.cpp"
+  ],
+  "environment.find_gaps": [
+   "find_gaps(scene: SceneData) -> list[Gap]",
+   "Open shapes, missing thickness, material, size, light strength",
+   [
+    "repair.find_problems",
+    "materials.missing_for",
+    "environment.check_size",
+    "environment.find_floor"
+   ],
+   [],
+   "core/geometry/environment/gaps.cpp"
+  ],
+  "environment.suggest_material": [
+   "suggest_material(object: ItemId) -> list[Suggestion]",
+   "By name and look. The user confirms",
+   [
+    "materials.find_material"
+   ],
+   [],
+   "core/geometry/environment/gaps.cpp"
+  ],
+  "environment.check_size": [
+   "check_size(scene: SceneData) -> list[Gap]",
+   "Compares doors and chairs with usual sizes",
+   [],
+   [],
+   "core/geometry/environment/gaps.cpp"
+  ],
+  "environment.find_floor": [
+   "find_floor(scene: SceneData) -> Surface",
+   "Floor, steps, and gaps, for walking",
+   [],
+   [],
+   "core/geometry/environment/gaps.cpp"
+  ],
+  "environment.set_detail": [
+   "set_detail(object: ItemId, level: DetailLevel) -> None",
+   "Fixed, rigid, or flexible, and its part in air and sound",
+   [
+    "project.apply_change"
+   ],
+   [],
+   "core/geometry/environment/gaps.cpp"
+  ],
+  "mesh_input.read_mesh": [
+   "read_mesh(path: Path) -> MeshId",
+   "Gmsh, VTK, Abaqus, Nastran, CGNS, MED, SU2, FEBio, OpenFOAM, with their named groups",
+   [
+    "gmsh.mesh_io",
+    "meshing.check_quality",
+    "meshing.store_mesh",
+    "meshio.convert_mesh"
+   ],
+   [
+    "E-READ"
+   ],
+   "core/geometry/import/mesh.cpp"
+  ],
+  "mesh_input.surface_of": [
+   "surface_of(mesh: MeshId) -> Part",
+   "Outer surface of a volume mesh, so it can be meshed again",
+   [
+    "repair.find_problems"
+   ],
+   [],
+   "core/geometry/import/mesh.cpp"
+  ],
+  "parts.make_shape": [
+   "make_shape(kind: box|ball|tube|cone|text, sizes: dict) -> Part",
+   "Simple shapes",
+   [],
+   [],
+   "core/geometry/parts/shapes.cpp"
+  ],
+  "parts.combine": [
+   "combine(a: PartId, b: PartId, how: join|cut|common) -> Part",
+   "Joins or cuts shapes",
+   [],
+   [
+    "E-SHAPE"
+   ],
+   "core/geometry/parts/shapes.cpp"
+  ],
+  "parts.add_joint": [
+   "add_joint(a: PartId, b: PartId, kind: JointKind) -> Joint",
+   "Ideal, compliant, or real surfaces",
+   [],
+   [],
+   "core/geometry/parts/shapes.cpp"
+  ],
+  "parts.name_region": [
+   "name_region(faces: FaceSet, name: str) -> RegionId",
+   "Loads attach to names, so they survive a new mesh",
+   [],
+   [],
+   "core/geometry/parts/shapes.cpp"
+  ],
+  "parts.find_attachments": [
+   "find_attachments(muscle: PartId, bone: PartId) -> list[RegionId]",
+   "Where a muscle meets bone. A person checks it",
+   [],
+   [],
+   "core/geometry/parts/shapes.cpp"
+  ],
+  "parts.make_fluid_space": [
+   "make_fluid_space(solid: list[PartId], box: Box) -> Part",
+   "Air around, or space inside",
+   [
+    "parts.combine"
+   ],
+   [
+    "E-SHAPE"
+   ],
+   "core/geometry/parts/shapes.cpp"
+  ],
+  "repair.find_problems": [
+   "find_problems(part: PartId) -> list[ShapeProblem]",
+   "Holes, crossings, overlaps, thin gaps",
+   [],
+   [],
+   "core/geometry/repair/find.cpp"
+  ],
+  "repair.repair_shape": [
+   "repair_shape(part: PartId, options: RepairOptions) -> RepairReport",
+   "Closes holes, turns faces, removes crossings and overlaps, on a copy",
+   [
+    "repair.find_problems",
+    "repair.measure_change",
+    "repair.remove_overlap"
+   ],
+   [
+    "E-SHAPE"
+   ],
+   "core/geometry/repair/find.cpp"
+  ],
+  "repair.remove_overlap": [
+   "remove_overlap(a: PartId, b: PartId) -> RepairReport",
+   "Between muscles or parts",
+   [
+    "parts.combine"
+   ],
+   [],
+   "core/geometry/repair/find.cpp"
+  ],
+  "repair.measure_change": [
+   "measure_change(before: Surface, after: Surface) -> Change",
+   "Largest movement and change of volume",
+   [],
+   [],
+   "core/geometry/repair/find.cpp"
+  ],
+  "meshing.make_mesh": [
+   "make_mesh(part: PartId, physics: Physics, options: MeshOptions) -> MeshId",
+   "Chooses the mesher, runs it, checks, stores",
+   [
+    "ftetwild.mesh",
+    "netgen.mesh",
+    "gmsh.mesh",
+    "meshing.make_layers",
+    "meshing.check_quality",
+    "meshing.store_mesh",
+    "worker.report_progress",
+    "meshing.make_path",
+    "meshing.make_grid"
+   ],
+   [
+    "E-MESH"
+   ],
+   "core/geometry/mesh/make.cpp"
+  ],
+  "meshing.make_layers": [
+   "make_layers(region: RegionId, layers: Layers) -> Mesh",
+   "Thin layers for skin and for air at walls",
+   [],
+   [],
+   "core/geometry/mesh/make.cpp"
+  ],
+  "meshing.make_path": [
+   "make_path(muscle: PartId) -> Polyline",
+   "Line muscle, tendon, or cable for the whole body",
+   [],
+   [],
+   "core/geometry/mesh/make.cpp"
+  ],
+  "meshing.make_grid": [
+   "make_grid(space: PartId, cell: m) -> Grid",
+   "Regular grid for sound",
+   [],
+   [],
+   "core/geometry/mesh/make.cpp"
+  ],
+  "meshing.check_quality": [
+   "check_quality(mesh: Mesh, physics: Physics) -> Quality",
+   "Refuses inverted elements, and warns of poor ones",
+   [],
+   [
+    "E-MESH"
+   ],
+   "core/geometry/mesh/make.cpp"
+  ],
+  "meshing.store_mesh": [
+   "store_mesh(mesh: Mesh) -> MeshId",
+   "Keeps it in the cache, by fingerprint of shape and options",
+   [
+    "files.fingerprint",
+    "writer.write_mesh"
+   ],
+   [],
+   "core/geometry/mesh/make.cpp"
+  ],
+  "meshing.map_field": [
+   "map_field(field: Field, target: MeshId) -> Field",
+   "Moves values between two meshes, keeping the total",
+   [],
+   [],
+   "core/geometry/mesh/make.cpp"
+  ],
+  "fibres.make_fibres": [
+   "make_fibres(muscle: MeshId, start: RegionId, end: RegionId) -> FibreField",
+   "Follows a flow-like field between the ends",
+   [
+    "fenicsx.solve",
+    "parts.find_attachments",
+    "fibres.measure_fibres"
+   ],
+   [],
+   "core/geometry/mesh/fibres.cpp"
+  ],
+  "fibres.measure_fibres": [
+   "measure_fibres(fibres: FibreField) -> FibreFacts",
+   "Length and angle, to compare with published values",
+   [],
+   [],
+   "core/geometry/mesh/fibres.cpp"
+  ],
+  "service.serve": [
+   "serve(address: LocalAddress) -> None",
+   "Listens only on this computer",
+   [],
+   [],
+   "engine/service.py"
+  ],
+  "service.check_study": [
+   "check_study(study: StudyId) -> list[Problem]",
+   "Checks, starts nothing",
+   [
+    "preflight.check_all"
+   ],
+   [],
+   "engine/service.py"
+  ],
+  "service.start_run": [
+   "start_run(study: StudyId, options: RunOptions) -> RunId",
+   "Checks, then starts",
+   [
+    "study.run_study"
+   ],
+   [
+    "E-CHECK"
+   ],
+   "engine/service.py"
+  ],
+  "service.watch_run": [
+   "watch_run(run: RunId) -> stream[Progress]",
+   "Progress until the end",
+   [
+    "jobs.watch"
+   ],
+   [],
+   "engine/service.py"
+  ],
+  "service.stop_run": [
+   "stop_run(run: RunId, how: after_step|now) -> None",
+   "Stops and saves",
+   [
+    "jobs.stop"
+   ],
+   [],
+   "engine/service.py"
+  ],
+  "service.resume_run": [
+   "resume_run(run: RunId) -> RunId",
+   "Goes on from a saved point",
+   [
+    "jobs.resume"
+   ],
+   [],
+   "engine/service.py"
+  ],
+  "service.world_step": [
+   "world_step(run: RunId, dt: s, until: Condition) -> WorldMoment",
+   "Moves the world on",
+   [
+    "world.step_world"
+   ],
+   [],
+   "engine/service.py"
+  ],
+  "service.world_branch": [
+   "world_branch(run: RunId, time: s) -> RunId",
+   "New branch from a saved moment",
+   [
+    "world.branch_from"
+   ],
+   [],
+   "engine/service.py"
+  ],
+  "service.send_input": [
+   "send_input(run: RunId, command: MuscleCommand) -> None",
+   "Commands by hand",
+   [
+    "rule.queue_input"
+   ],
+   [],
+   "engine/service.py"
+  ],
+  "study.run_study": [
+   "run_study(study: StudyId, options: RunOptions) -> RunId",
+   "Runs all steps",
+   [
+    "study.make_plan",
+    "preflight.check_all",
+    "origin.record_origin",
+    "jobs.start_plan"
+   ],
+   [
+    "E-CHECK"
+   ],
+   "engine/study.py"
+  ],
+  "study.make_plan": [
+   "make_plan(study: StudyId) -> RunPlan",
+   "Steps, order, and which results can be used again",
+   [
+    "coupling.group_coupled",
+    "contract.describe",
+    "study.find_reusable"
+   ],
+   [],
+   "engine/study.py"
+  ],
+  "study.sweep": [
+   "sweep(study: StudyId, ranges: dict) -> list[RunId]",
+   "One run for each set of values",
+   [
+    "jobs.start_plan"
+   ],
+   [],
+   "engine/study.py"
+  ],
+  "study.refine_study": [
+   "refine_study(study: StudyId, sizes: list[m]) -> Convergence",
+   "Same study on three or more meshes",
+   [
+    "meshing.make_mesh",
+    "study.run_study",
+    "balance.estimate_error"
+   ],
+   [],
+   "engine/study.py"
+  ],
+  "study.test_material": [
+   "test_material(material: Material, test: pull|shear|twitch) -> Curve",
+   "One element, solved in seconds",
+   [
+    "study.run_study",
+    "materials.find_material"
+   ],
+   [],
+   "engine/study.py"
+  ],
+  "study.find_reusable": [
+   "find_reusable(step: Step) -> RunId",
+   "An earlier result with the same fingerprints",
+   [
+    "files.fingerprint"
+   ],
+   [],
+   "engine/study.py"
+  ],
+  "preflight.check_all": [
+   "check_all(study: StudyId, place: ClusterId) -> list[Problem]",
+   "Everything below, in order",
+   [
+    "validation.validate_study",
+    "preflight.check_tools",
+    "contract.check",
+    "preflight.estimate"
+   ],
+   [],
+   "engine/preflight.py"
+  ],
+  "preflight.check_tools": [
+   "check_tools(study: StudyId) -> list[Problem]",
+   "Installed, right version, fits the others",
+   [
+    "registry.list_tools",
+    "registry.compare_lock"
+   ],
+   [
+    "E-MISSING"
+   ],
+   "engine/preflight.py"
+  ],
+  "preflight.estimate": [
+   "estimate(study: StudyId, place: ClusterId) -> Estimate",
+   "Time, memory, disk, graphics memory. Measures one short step where it can",
+   [
+    "contract.estimate",
+    "preflight.read_computer"
+   ],
+   [],
+   "engine/preflight.py"
+  ],
+  "preflight.read_computer": [
+   "read_computer(place: ClusterId) -> Computer",
+   "Cores, memory, disk, graphics cards",
+   [
+    "ssh.run_command"
+   ],
+   [],
+   "engine/preflight.py"
+  ],
+  "jobs.start_plan": [
+   "start_plan(plan: RunPlan, place: ClusterId) -> RunId",
+   "Here, or through Slurm",
+   [
+    "jobs.start_local",
+    "slurm.submit",
+    "writer.create_run"
+   ],
+   [],
+   "engine/jobs.py"
+  ],
+  "jobs.start_local": [
+   "start_local(step: Step) -> JobId",
+   "Starts within core and memory limits",
+   [
+    "contract.write_input",
+    "contract.start",
+    "coupling.run_coupled",
+    "world.step_world"
+   ],
+   [
+    "E-TOOL"
+   ],
+   "engine/jobs.py"
+  ],
+  "jobs.watch": [
+   "watch(run: RunId) -> stream[Progress]",
+   "Time, convergence, memory, messages",
+   [
+    "contract.progress",
+    "slurm.read_state",
+    "failures.explain",
+    "contract.read_results"
+   ],
+   [],
+   "engine/jobs.py"
+  ],
+  "jobs.stop": [
+   "stop(run: RunId, how: after_step|now) -> None",
+   "Saves first when it can",
+   [
+    "contract.save",
+    "contract.stop",
+    "slurm.cancel"
+   ],
+   [],
+   "engine/jobs.py"
+  ],
+  "jobs.resume": [
+   "resume(run: RunId) -> RunId",
+   "Goes on from the last saved point",
+   [
+    "contract.restore",
+    "jobs.start_plan"
+   ],
+   [
+    "E-CHECKPOINT"
+   ],
+   "engine/jobs.py"
+  ],
+  "process.start_process": [
+   "start_process(command: list[str], environment: ToolEnv, limits: Limits) -> ProcessId",
+   "In the tool's own environment",
+   [
+    "registry.find_environment"
+   ],
+   [
+    "E-MISSING"
+   ],
+   "engine/process.py"
+  ],
+  "process.read_output": [
+   "read_output(process: ProcessId) -> stream[str]",
+   "Messages, with a size limit",
+   [],
+   [],
+   "engine/process.py"
+  ],
+  "process.end_process": [
+   "end_process(process: ProcessId, wait: s) -> int",
+   "Asks first, then ends it and all it started",
+   [],
+   [],
+   "engine/process.py"
+  ],
+  "slurm.make_script": [
+   "make_script(plan: RunPlan, cluster: Cluster) -> list[Path]",
+   "Single, array, chain, or mixed jobs",
+   [],
+   [],
+   "engine/slurm.py"
+  ],
+  "slurm.submit": [
+   "submit(plan: RunPlan, cluster: ClusterId) -> list[JobId]",
+   "Copies the inputs, then submits",
+   [
+    "slurm.make_script",
+    "ssh.copy",
+    "ssh.run_command"
+   ],
+   [
+    "E-SSH",
+    "E-SLURM"
+   ],
+   "engine/slurm.py"
+  ],
+  "slurm.read_state": [
+   "read_state(jobs: list[JobId]) -> list[JobState]",
+   "Waiting, running, finished, failed, and why",
+   [
+    "ssh.run_command"
+   ],
+   [],
+   "engine/slurm.py"
+  ],
+  "slurm.cancel": [
+   "cancel(jobs: list[JobId]) -> None",
+   "Ends jobs",
+   [
+    "ssh.run_command"
+   ],
+   [],
+   "engine/slurm.py"
+  ],
+  "slurm.fetch": [
+   "fetch(run: RunId, what: Filter) -> Path",
+   "Copies back all or chosen results",
+   [
+    "ssh.copy"
+   ],
+   [
+    "E-DISK"
+   ],
+   "engine/slurm.py"
+  ],
+  "slurm.test_cluster": [
+   "test_cluster(cluster: ClusterId) -> list[Problem]",
+   "Login, disk, image, one tiny job",
+   [
+    "ssh.run_command",
+    "slurm.submit"
+   ],
+   [],
+   "engine/slurm.py"
+  ],
+  "ssh.run_command": [
+   "run_command(cluster: ClusterId, command: list[str]) -> Output",
+   "One command",
+   [],
+   [
+    "E-SSH"
+   ],
+   "engine/ssh.py"
+  ],
+  "ssh.copy": [
+   "copy(source: Path, target: Path) -> None",
+   "Continues after a break, and compares fingerprints",
+   [
+    "files.fingerprint"
+   ],
+   [
+    "E-SSH"
+   ],
+   "engine/ssh.py"
+  ],
+  "ssh.open_tunnel": [
+   "open_tunnel(cluster: ClusterId, port: int) -> LocalAddress",
+   "For ParaView on the cluster",
+   [],
+   [
+    "E-SSH"
+   ],
+   "engine/ssh.py"
+  ],
+  "coupling.group_coupled": [
+   "group_coupled(study: StudyId) -> list[Group]",
+   "Which steps must be solved together",
+   [],
+   [],
+   "engine/coupling.py"
+  ],
+  "coupling.run_coupled": [
+   "run_coupled(group: Group, end: s) -> None",
+   "Steps all parts to the end",
+   [
+    "coupling.advance",
+    "origin.record_event",
+    "coupling.choose_step",
+    "writer.write_checkpoint",
+    "runtime.save_state"
+   ],
+   [],
+   "engine/coupling.py"
+  ],
+  "coupling.advance": [
+   "advance(dt: s) -> StepResult",
+   "Sensors, commands, body, heat, air, until they agree",
+   [
+    "runtime.run_devices",
+    "contract.advance",
+    "coupling.exchange",
+    "coupling.check_agreement",
+    "writer.write_step"
+   ],
+   [
+    "E-COUPLE"
+   ],
+   "engine/coupling.py"
+  ],
+  "coupling.exchange": [
+   "exchange(field: FieldName, source: ToolName, target: ToolName) -> None",
+   "Force, movement, temperature, or heat, with units",
+   [
+    "contract.get_values",
+    "contract.set_values",
+    "meshing.map_field"
+   ],
+   [],
+   "engine/coupling.py"
+  ],
+  "coupling.check_agreement": [
+   "check_agreement(before: Fields, after: Fields) -> bool",
+   "Below the chosen limit?",
+   [],
+   [],
+   "engine/coupling.py"
+  ],
+  "coupling.choose_step": [
+   "choose_step(history: list[StepResult]) -> s",
+   "Halves after a failure, grows after success",
+   [],
+   [],
+   "engine/coupling.py"
+  ],
+  "coupling.make_precice_config": [
+   "make_precice_config(group: Group) -> Path",
+   "Its config.xml",
+   [],
+   [],
+   "engine/coupling.py"
+  ],
+  "world.step_world": [
+   "step_world(dt: s) -> WorldMoment",
+   "Zones, body and room, senses, rule, save",
+   [
+    "world.choose_zones",
+    "scene.load_payloads",
+    "coupling.advance",
+    "world.make_senses",
+    "world.deliver_signals",
+    "rule.call_rule",
+    "writer.write_moment"
+   ],
+   [
+    "E-RULE",
+    "E-COUPLE"
+   ],
+   "engine/world.py"
+  ],
+  "world.run_until": [
+   "run_until(condition: Condition) -> WorldMoment",
+   "Time, contact, sound, or the user's own",
+   [
+    "world.step_world"
+   ],
+   [],
+   "engine/world.py"
+  ],
+  "world.make_senses": [
+   "make_senses(moment: s) -> Senses",
+   "Each sense at its own rate",
+   [
+    "mitsuba.render",
+    "optiland.lens_data",
+    "sensors.camera_image",
+    "pyroom.trace",
+    "pffdtd.solve",
+    "sensors.sample",
+    "pyroom.join_low_and_high",
+    "pyroom.hear"
+   ],
+   [],
+   "engine/world.py"
+  ],
+  "world.deliver_signals": [
+   "deliver_signals(time: s) -> Senses",
+   "Only what has arrived by now, by its time stamp",
+   [],
+   [],
+   "engine/world.py"
+  ],
+  "world.choose_zones": [
+   "choose_zones(robot: Pose) -> dict[ItemId, Zone]",
+   "Near is detailed, far is simple. Changes before contact, not at it",
+   [
+    "meshing.map_field",
+    "project.find_item",
+    "environment.set_detail"
+   ],
+   [],
+   "engine/world.py"
+  ],
+  "world.branch_from": [
+   "branch_from(time: s) -> RunId",
+   "Goes back to a saved moment",
+   [
+    "contract.restore",
+    "reader.open_run"
+   ],
+   [
+    "E-CHECKPOINT"
+   ],
+   "engine/world.py"
+  ],
+  "failures.explain": [
+   "explain(log: Path, tool: ToolName) -> MatrixError",
+   "Finds the first real fault",
+   [
+    "contract.read_error"
+   ],
+   [],
+   "engine/failures.py"
+  ],
+  "failures.suggest": [
+   "suggest(error: MatrixError) -> list[Action]",
+   "What to try. Never changes the physics unasked",
+   [],
+   [],
+   "engine/failures.py"
+  ],
+  "contract.describe": [
+   "describe(tool: ToolName) -> list[Feature]",
+   "Every function, setting, unit, and limit",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.call": [
+   "call(tool: ToolName, function: str, values: dict) -> CallResult",
+   "Any one function of the tool",
+   [
+    "origin.record_event"
+   ],
+   [
+    "E-TOOL",
+    "E-MISSING"
+   ],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.get_option": [
+   "get_option(tool: ToolName, name: str) -> Any",
+   "Value, default, and who changed it",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.set_option": [
+   "set_option(tool: ToolName, name: str, value: Any) -> None",
+   "Kept in the project, under the tool's own name",
+   [
+    "settings.write_setting"
+   ],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.check": [
+   "check(step: Step) -> list[Problem]",
+   "What this tool cannot do, or still needs",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.estimate": [
+   "estimate(step: Step) -> Estimate",
+   "Time and memory from the mesh size or one short step",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.write_input": [
+   "write_input(step: Step, folder: Path) -> list[Path]",
+   "The tool's own files, with units changed",
+   [
+    "units.convert"
+   ],
+   [
+    "E-INPUT"
+   ],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.render_input": [
+   "render_input(step: Step) -> str",
+   "The same files as text, to read or edit",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.read_raw": [
+   "read_raw(file: Path) -> list[Change]",
+   "Finds lines changed by hand, and keeps them",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.start": [
+   "start(step: Step, limits: Limits) -> ProcessId",
+   "Starts the program, or loads the library",
+   [
+    "process.start_process"
+   ],
+   [
+    "E-MISSING",
+    "E-TOOL"
+   ],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.stop": [
+   "stop(process: ProcessId) -> None",
+   "Ends it",
+   [
+    "process.end_process"
+   ],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.progress": [
+   "progress(process: ProcessId) -> stream[Progress]",
+   "Time, convergence, memory",
+   [
+    "process.read_output"
+   ],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.read_error": [
+   "read_error(log: Path) -> MatrixError",
+   "The tool's message in our form",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.read_results": [
+   "read_results(folder: Path) -> Fields",
+   "Our form and units",
+   [
+    "writer.write_step"
+   ],
+   [
+    "E-RESULT"
+   ],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.advance": [
+   "advance(dt: s) -> StepResult",
+   "One step, for coupling",
+   [],
+   [
+    "E-CONVERGE"
+   ],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.get_values": [
+   "get_values(field: FieldName, region: RegionId) -> Field",
+   "Values at a shared surface",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.set_values": [
+   "set_values(field: FieldName, region: RegionId, values: Field) -> None",
+   "Values from another solver",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.save": [
+   "save() -> bytes",
+   "State at this moment",
+   [],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.restore": [
+   "restore(state: bytes) -> None",
+   "Back to a saved moment",
+   [],
+   [
+    "E-CHECKPOINT"
+   ],
+   "adapters/contract/adapter.hpp"
+  ],
+  "contract.open_window": [
+   "open_window(tool: ToolName, file: Path) -> None",
+   "The tool's own window, on a copy. Changes are listed afterwards",
+   [
+    "process.start_process"
+   ],
+   [],
+   "adapters/contract/adapter.hpp"
+  ],
+  "catalogue.build": [
+   "build(tool: ToolName) -> Catalogue",
+   "Asks the tool when it is installed or changes",
+   [
+    "contract.describe"
+   ],
+   [],
+   "adapters/catalogue/catalogue.py"
+  ],
+  "catalogue.find_feature": [
+   "find_feature(tool: ToolName, name: str) -> Feature",
+   "One feature, with its settings",
+   [],
+   [
+    "E-NOTFOUND"
+   ],
+   "adapters/catalogue/catalogue.py"
+  ],
+  "catalogue.list_features": [
+   "list_features(tool: ToolName, words: str) -> list[Feature]",
+   "Search in one tool or in all",
+   [],
+   [],
+   "adapters/catalogue/catalogue.py"
+  ],
+  "catalogue.compare_with_tool": [
+   "compare_with_tool(tool: ToolName) -> list[str]",
+   "Names missing on either side",
+   [
+    "contract.describe"
+   ],
+   [],
+   "adapters/catalogue/catalogue.py"
+  ],
+  "catalogue.set_label": [
+   "set_label(feature: Feature, label: Available|Tested|Validated, proof: TestId) -> None",
+   "Only with a passed test",
+   [],
+   [],
+   "adapters/catalogue/catalogue.py"
+  ],
+  "febio.write_feb": [
+   "write_feb(step: Step) -> Path",
+   "Mesh, materials, fibres, contact, loads, steps",
+   [
+    "materials.find_material",
+    "febio.add_muscle"
+   ],
+   [],
+   "adapters/febio/write_feb.py"
+  ],
+  "febio.add_muscle": [
+   "add_muscle(muscle: MuscleId) -> XmlNode",
+   "Active stress along the fibres, with force and speed curves",
+   [
+    "actuators.active_stress"
+   ],
+   [],
+   "adapters/febio/write_feb.py"
+  ],
+  "febio.read_xplt": [
+   "read_xplt(path: Path) -> Fields",
+   "Movement, stress, contact pressure, fluid pressure",
+   [],
+   [
+    "E-RESULT"
+   ],
+   "adapters/febio/write_feb.py"
+  ],
+  "febio.step_library": [
+   "step_library(dt: s) -> StepResult",
+   "Keeps FEBio in memory, for coupling",
+   [],
+   [
+    "E-CONVERGE"
+   ],
+   "adapters/febio/write_feb.py"
+  ],
+  "chrono.build_system": [
+   "build_system(step: Step) -> ChronoSystem",
+   "Bodies, joints, flexible parts, contact sizes",
+   [
+    "chrono.add_line_muscle"
+   ],
+   [
+    "E-INPUT"
+   ],
+   "adapters/chrono/build_system.py"
+  ],
+  "chrono.add_line_muscle": [
+   "add_line_muscle(muscle: MuscleId) -> None",
+   "Our level H1 muscle along its path",
+   [
+    "actuators.line_force"
+   ],
+   [],
+   "adapters/chrono/build_system.py"
+  ],
+  "chrono.step_system": [
+   "step_system(dt: s) -> StepResult",
+   "Moves on, returns positions and joint forces",
+   [],
+   [
+    "E-CONVERGE"
+   ],
+   "adapters/chrono/build_system.py"
+  ],
+  "kratos.write_case": [
+   "write_case(step: Step) -> Path",
+   "Parameters, materials, and mesh",
+   [],
+   [],
+   "adapters/kratos/write_case.py"
+  ],
+  "kratos.run_stage": [
+   "run_stage(folder: Path) -> Fields",
+   "Runs and reads the results",
+   [],
+   [
+    "E-CONVERGE"
+   ],
+   "adapters/kratos/write_case.py"
+  ],
+  "moose.write_input_i": [
+   "write_input_i(step: Step) -> Path",
+   "Mesh, variables, contact with named blocks",
+   [],
+   [],
+   "adapters/moose/write_input.py"
+  ],
+  "moose.read_exodus": [
+   "read_exodus(path: Path) -> Fields",
+   "Through VTK",
+   [],
+   [
+    "E-RESULT"
+   ],
+   "adapters/moose/write_input.py"
+  ],
+  "openfoam.write_case_folder": [
+   "write_case_folder(step: Step) -> Path",
+   "Air values, walls, wind, dust, turbulence model",
+   [
+    "materials.find_material",
+    "openfoam.make_air_mesh"
+   ],
+   [],
+   "adapters/openfoam/write_case.py"
+  ],
+  "openfoam.make_air_mesh": [
+   "make_air_mesh(space: PartId, layers: Layers) -> MeshId",
+   "With layers at walls, then checkMesh",
+   [
+    "process.start_process",
+    "parts.make_fluid_space"
+   ],
+   [
+    "E-MESH"
+   ],
+   "adapters/openfoam/write_case.py"
+  ],
+  "openfoam.run_case": [
+   "run_case(folder: Path, cores: int) -> Fields",
+   "Splits, solves, joins",
+   [
+    "process.start_process",
+    "openfoam.wall_heat"
+   ],
+   [
+    "E-CONVERGE"
+   ],
+   "adapters/openfoam/write_case.py"
+  ],
+  "openfoam.wall_heat": [
+   "wall_heat(folder: Path) -> Field",
+   "Heat and force at the skin, for the other solvers",
+   [],
+   [],
+   "adapters/openfoam/write_case.py"
+  ],
+  "fenicsx.build_problem": [
+   "build_problem(equation: Equation, mesh: MeshId) -> PdeProblem",
+   "Unknowns, conditions, materials",
+   [
+    "equations.check_equation"
+   ],
+   [
+    "E-EQUATION"
+   ],
+   "adapters/fenicsx/problem.py"
+  ],
+  "fenicsx.solve": [
+   "solve(problem: PdeProblem, dt: s) -> StepResult",
+   "One step or a steady answer",
+   [],
+   [
+    "E-CONVERGE"
+   ],
+   "adapters/fenicsx/problem.py"
+  ],
+  "fenicsx.heat_step": [
+   "heat_step(heat: Field, dt: s) -> Field",
+   "Body temperature from muscle and friction heat",
+   [
+    "actuators.heat_made",
+    "fenicsx.build_problem",
+    "fenicsx.solve"
+   ],
+   [],
+   "adapters/fenicsx/problem.py"
+  ],
+  "mfem.solve_large": [
+   "solve_large(equation: Equation, mesh: MeshId) -> Fields",
+   "Same equations as FEniCSx, larger meshes",
+   [],
+   [
+    "E-CONVERGE"
+   ],
+   "adapters/mfem/run.cpp"
+  ],
+  "sundials.solve_ode": [
+   "solve_ode(system: OdeSystem, start: s, end: s, state: Array) -> Signal",
+   "With a chosen error limit, and event times",
+   [],
+   [
+    "E-CONVERGE"
+   ],
+   "adapters/sundials/ode.cpp"
+  ],
+  "mitsuba.convert_scene": [
+   "convert_scene(scene: SceneId, time: s) -> MitsubaScene",
+   "Shapes, materials, lights, cameras, smoke. Lists what could not be converted",
+   [
+    "scene.read_display_shapes",
+    "scene.surfaces_and_materials",
+    "reader.follow_surface"
+   ],
+   [
+    "E-RENDER"
+   ],
+   "adapters/mitsuba/convert_scene.py"
+  ],
+  "mitsuba.render": [
+   "render(scene: MitsubaScene, camera: CameraId, rays: int) -> Image",
+   "True light values, with noise kept for eyes",
+   [],
+   [
+    "E-RENDER",
+    "E-GPU",
+    "E-LLVM"
+   ],
+   "adapters/mitsuba/convert_scene.py"
+  ],
+  "mitsuba.clean_picture": [
+   "clean_picture(image: Image) -> Image",
+   "Removes noise, for people only. Never for a robot eye",
+   [],
+   [],
+   "adapters/mitsuba/convert_scene.py"
+  ],
+  "mitsuba.render_film": [
+   "render_film(run: RunId, camera: CameraId, times: Range) -> list[Path]",
+   "One picture for each moment, in parallel on a cluster",
+   [
+    "mitsuba.clean_picture",
+    "mitsuba.convert_scene",
+    "mitsuba.render"
+   ],
+   [],
+   "adapters/mitsuba/convert_scene.py"
+  ],
+  "optiland.lens_data": [
+   "lens_data(lens: Lens) -> LensData",
+   "Focus, blur, distortion, and loss, for the renderer",
+   [],
+   [],
+   "adapters/optiland/lens.py"
+  ],
+  "optiland.improve_lens": [
+   "improve_lens(lens: Lens, goals: list[Goal]) -> Lens",
+   "Changes shapes and distances toward the goals",
+   [],
+   [],
+   "adapters/optiland/lens.py"
+  ],
+  "pffdtd.write_room": [
+   "write_room(scene: SceneId, limit: Hz) -> Path",
+   "Surfaces, sources, ears, absorption",
+   [
+    "scene.surfaces_and_materials",
+    "meshing.make_grid"
+   ],
+   [],
+   "adapters/pffdtd/setup.py"
+  ],
+  "pffdtd.solve": [
+   "solve(room: Path) -> Signal",
+   "Pressure at each ear",
+   [
+    "process.start_process",
+    "pffdtd.write_room"
+   ],
+   [
+    "E-MEMORY",
+    "E-GPU"
+   ],
+   "adapters/pffdtd/setup.py"
+  ],
+  "pyroom.trace": [
+   "trace(scene: SceneId, source: Pose, ears: list[Pose]) -> Signal",
+   "Echo pattern of the room",
+   [
+    "scene.surfaces_and_materials"
+   ],
+   [],
+   "adapters/pyroom/room.py"
+  ],
+  "pyroom.join_low_and_high": [
+   "join_low_and_high(low: Signal, high: Signal, border: Hz) -> Signal",
+   "One full signal from waves and rays",
+   [],
+   [],
+   "adapters/pyroom/room.py"
+  ],
+  "pyroom.hear": [
+   "hear(room: Signal, sound: Signal, loudness: dB) -> Signal",
+   "What arrives at the ear",
+   [],
+   [],
+   "adapters/pyroom/room.py"
+  ],
+  "touchsim.make_fibres": [
+   "make_fibres(region: RegionId, density: Density) -> list[Fibre]",
+   "SA1, RA, and PC fibres with their places",
+   [],
+   [],
+   "adapters/touchsim/run.py"
+  ],
+  "touchsim.spikes": [
+   "spikes(stress: Field, fibres: list[Fibre]) -> SpikeTrains",
+   "Our skin stress in, spike times out",
+   [],
+   [],
+   "adapters/touchsim/run.py"
+  ],
+  "neuron.step_network": [
+   "step_network(input: SpikeTrains, dt: s) -> SpikeTrains",
+   "One step of the user's network",
+   [],
+   [],
+   "adapters/neuron/run.py"
+  ],
+  "ftetwild.mesh": [
+   "mesh(surface: Path, options: dict) -> Mesh",
+   "Four-sided elements, then our element order",
+   [
+    "process.start_process"
+   ],
+   [
+    "E-MESH",
+    "E-MEMORY"
+   ],
+   "adapters/ftetwild/run.cpp"
+  ],
+  "netgen.mesh": [
+   "mesh(shape: Path, options: dict) -> Mesh",
+   "From STEP or STL. Joins touching parts first",
+   [],
+   [
+    "E-MESH"
+   ],
+   "adapters/netgen/run.cpp"
+  ],
+  "gmsh.mesh": [
+   "mesh(shape: Path, options: dict) -> Mesh",
+   "From STEP, IGES, BREP, or a closed STL",
+   [
+    "process.start_process"
+   ],
+   [
+    "E-MESH",
+    "E-MISSING"
+   ],
+   "adapters/gmsh/run.py"
+  ],
+  "gmsh.mesh_io": [
+   "mesh_io(source: Path, target: Path) -> Path",
+   "Reads and writes other programs' mesh files",
+   [
+    "process.start_process"
+   ],
+   [
+    "E-READ",
+    "E-EXPORT"
+   ],
+   "adapters/gmsh/run.py"
+  ],
+  "meshio.convert_mesh": [
+   "convert_mesh(source: Path, target: Path) -> Path",
+   "Keeps named groups where both formats have them",
+   [],
+   [
+    "E-READ",
+    "E-EXPORT"
+   ],
+   "adapters/meshio/convert.py"
+  ],
+  "paraview.load_result": [
+   "load_result(run: RunId) -> SourceId",
+   "Our result file, opened by ParaView's own reader",
+   [],
+   [],
+   "adapters/paraview/filters.cpp"
+  ],
+  "paraview.call": [
+   "call(filter: str, settings: dict) -> FilterId",
+   "By ParaView's own name",
+   [],
+   [
+    "E-TOOL"
+   ],
+   "adapters/paraview/filters.cpp"
+  ],
+  "paraview.save_state": [
+   "save_state(path: Path) -> Path",
+   "Opens later in ParaView itself",
+   [],
+   [],
+   "adapters/paraview/filters.cpp"
+  ],
+  "blender.convert": [
+   "convert(source: Path, target: Path) -> Path",
+   "Between .blend, Alembic, and OpenUSD, without its window",
+   [
+    "process.start_process"
+   ],
+   [
+    "E-MISSING",
+    "E-READ"
+   ],
+   "adapters/blender/convert_script.py"
+  ],
+  "blender.return_scene": [
+   "return_scene(path: Path) -> list[Change]",
+   "After the user worked in Blender: what moved, came, or went",
+   [],
+   [],
+   "adapters/blender/convert_script.py"
+  ],
+  "pymc.sample": [
+   "sample(parameters: list[Parameter], quick: QuickModel, data: DatasetId) -> FitResult",
+   "Likely values and their range",
+   [],
+   [
+    "E-FIT"
+   ],
+   "adapters/pymc/model.py"
+  ],
+  "runtime.run_devices": [
+   "run_devices(start: s, end: s) -> DeviceStep",
+   "Sensors, circuits, rule, actuators, in order",
+   [
+    "sensors.sample",
+    "circuits.solve_circuit",
+    "rule.call_rule",
+    "actuators.activate",
+    "runtime.load_device",
+    "sensors.to_signal",
+    "nerves.nerve_delay",
+    "nerves.motor_pool"
+   ],
+   [],
+   "devices/runtime.py"
+  ],
+  "runtime.load_device": [
+   "load_device(name: str) -> Device",
+   "Built-in, the user's own, or a plugin",
+   [
+    "plugins.load_plugin",
+    "actuators.register_actuator"
+   ],
+   [
+    "E-PLUGIN"
+   ],
+   "devices/runtime.py"
+  ],
+  "runtime.save_state": [
+   "save_state() -> bytes",
+   "For saved points, with the random seed",
+   [],
+   [],
+   "devices/runtime.py"
+  ],
+  "sensors.place_sensors": [
+   "place_sensors(region: RegionId, density: Density) -> list[SensorId]",
+   "Even, from a picture, or painted",
+   [
+    "project.apply_change"
+   ],
+   [],
+   "devices/sensors/touch.py"
+  ],
+  "sensors.sample": [
+   "sample(sensor: SensorId, time: s) -> Quantity",
+   "Reads the physics where the sensor sits",
+   [
+    "reader.value_at"
+   ],
+   [],
+   "devices/sensors/touch.py"
+  ],
+  "sensors.to_signal": [
+   "to_signal(value: Quantity, sensor: SensorId) -> Signal",
+   "Response, noise, limits, digitiser",
+   [
+    "circuits.solve_circuit",
+    "nerves.touch_spikes",
+    "nerves.spindle_rate",
+    "nerves.tendon_rate",
+    "sensors.ear_signal"
+   ],
+   [],
+   "devices/sensors/touch.py"
+  ],
+  "sensors.camera_image": [
+   "camera_image(light: Image, camera: CameraId) -> Image",
+   "Photons to electrons to numbers, with noise and exposure",
+   [],
+   [],
+   "devices/sensors/touch.py"
+  ],
+  "sensors.ear_signal": [
+   "ear_signal(pressure: Signal, ear: SensorId) -> Signal",
+   "Direction, membrane, voltage",
+   [],
+   [],
+   "devices/sensors/touch.py"
+  ],
+  "nerves.touch_spikes": [
+   "touch_spikes(stress: Field, fibres: list[Fibre]) -> SpikeTrains",
+   "Skin pressure to spikes",
+   [
+    "touchsim.spikes"
+   ],
+   [],
+   "devices/nerves/touch.py"
+  ],
+  "nerves.spindle_rate": [
+   "spindle_rate(length: Signal, speed: Signal) -> Signal",
+   "Muscle length and speed",
+   [],
+   [],
+   "devices/nerves/touch.py"
+  ],
+  "nerves.tendon_rate": [
+   "tendon_rate(force: Signal) -> Signal",
+   "Muscle force",
+   [],
+   [],
+   "devices/nerves/touch.py"
+  ],
+  "nerves.motor_pool": [
+   "motor_pool(drive: Signal, pool: MotorPool) -> Signal",
+   "Drive to motor neurons to muscle command",
+   [],
+   [],
+   "devices/nerves/touch.py"
+  ],
+  "nerves.nerve_delay": [
+   "nerve_delay(signal: Signal, length: m, speed: m/s) -> Signal",
+   "When it arrives",
+   [],
+   [],
+   "devices/nerves/touch.py"
+  ],
+  "rule.load_rule": [
+   "load_rule(source: Path|Callable) -> Rule",
+   "Python, C++, table, or private plugin",
+   [
+    "trust.is_trusted",
+    "plugins.load_plugin"
+   ],
+   [
+    "E-PLUGIN"
+   ],
+   "devices/rule.py"
+  ],
+  "rule.call_rule": [
+   "call_rule(senses: Senses, time: s) -> MuscleCommand",
+   "on_step(senses, time). Limits are checked",
+   [
+    "plugins.call_plugin"
+   ],
+   [
+    "E-RULE"
+   ],
+   "devices/rule.py"
+  ],
+  "rule.queue_input": [
+   "queue_input(command: MuscleCommand) -> None",
+   "Commands by hand",
+   [],
+   [],
+   "devices/rule.py"
+  ],
+  "actuators.activate": [
+   "activate(command: Signal, muscle: MuscleId) -> Signal",
+   "Command to activation",
+   [
+    "sundials.solve_ode",
+    "actuators.tire"
+   ],
+   [],
+   "devices/actuators/muscle.py"
+  ],
+  "actuators.tire": [
+   "tire(activation: Signal, muscle: MuscleId) -> Signal",
+   "Fatigue lowers the force available",
+   [
+    "sundials.solve_ode"
+   ],
+   [],
+   "devices/actuators/muscle.py"
+  ],
+  "actuators.line_force": [
+   "line_force(activation: float, length: m, speed: m/s) -> N",
+   "Level H1, along a path",
+   [],
+   [],
+   "devices/actuators/muscle.py"
+  ],
+  "actuators.active_stress": [
+   "active_stress(activation: Field, stretch: Field) -> Field",
+   "Level H2, given to the tissue solver",
+   [],
+   [],
+   "devices/actuators/muscle.py"
+  ],
+  "actuators.heat_made": [
+   "heat_made(activation: Signal, speed: Signal) -> Signal",
+   "Heat from work",
+   [],
+   [],
+   "devices/actuators/muscle.py"
+  ],
+  "actuators.register_actuator": [
+   "register_actuator(kind: ActuatorKind) -> None",
+   "For other actuators later",
+   [],
+   [],
+   "devices/actuators/muscle.py"
+  ],
+  "circuits.build_equations": [
+   "build_equations(circuit: Circuit) -> OdeSystem",
+   "From parts and wires, with a unit check",
+   [
+    "units.dimension_of"
+   ],
+   [
+    "E-CIRCUIT"
+   ],
+   "devices/circuits/netlist.py"
+  ],
+  "circuits.solve_circuit": [
+   "solve_circuit(circuit: Circuit, input: Signal) -> Signal",
+   "Voltage over time",
+   [
+    "circuits.build_equations",
+    "sundials.solve_ode"
+   ],
+   [],
+   "devices/circuits/netlist.py"
+  ],
+  "writer.create_run": [
+   "create_run(plan: RunPlan) -> RunId",
+   "Makes the run folder",
+   [
+    "origin.record_origin"
+   ],
+   [
+    "E-DISK"
+   ],
+   "core/results/writer.cpp"
+  ],
+  "writer.write_mesh": [
+   "write_mesh(mesh: Mesh) -> MeshId",
+   "Points, elements, regions, fibres",
+   [],
+   [],
+   "core/results/writer.cpp"
+  ],
+  "writer.write_step": [
+   "write_step(fields: Fields, time: s) -> None",
+   "Adds one moment, readable while running",
+   [],
+   [
+    "E-DISK"
+   ],
+   "core/results/writer.cpp"
+  ],
+  "writer.write_moment": [
+   "write_moment(moment: WorldMoment) -> None",
+   "World state, senses, commands",
+   [
+    "writer.write_step"
+   ],
+   [],
+   "core/results/writer.cpp"
+  ],
+  "writer.write_checkpoint": [
+   "write_checkpoint(states: list[bytes], time: s) -> CheckpointId",
+   "All parts at one moment",
+   [
+    "files.fingerprint"
+   ],
+   [
+    "E-DISK"
+   ],
+   "core/results/writer.cpp"
+  ],
+  "writer.store_foreign": [
+   "store_foreign(data: Data) -> RunId",
+   "Results made elsewhere, marked as such",
+   [],
+   [],
+   "core/results/writer.cpp"
+  ],
+  "reader.open_run": [
+   "open_run(run: RunId) -> RunInfo",
+   "Opens it, also while running or damaged at the end",
+   [],
+   [
+    "E-RESULT"
+   ],
+   "core/results/reader.cpp"
+  ],
+  "reader.read_field": [
+   "read_field(run: RunId, name: FieldName, part: PartId, time: s) -> Field",
+   "Whole field, with its unit",
+   [],
+   [],
+   "core/results/reader.cpp"
+  ],
+  "reader.read_signal": [
+   "read_signal(run: RunId, id: SignalId) -> Signal",
+   "Values over time",
+   [],
+   [],
+   "core/results/reader.cpp"
+  ],
+  "reader.value_at": [
+   "value_at(point: Point, time: s, name: FieldName) -> Quantity",
+   "One value",
+   [],
+   [],
+   "core/results/reader.cpp"
+  ],
+  "reader.follow_surface": [
+   "follow_surface(run: RunId, time: s) -> list[Surface]",
+   "Moves the fine display surface with the body",
+   [],
+   [],
+   "core/results/reader.cpp"
+  ],
+  "reader.write_results_layer": [
+   "write_results_layer(run: RunId, time: s) -> LayerId",
+   "Temporary layer that moves shapes with the results",
+   [
+    "reader.follow_surface",
+    "scene.add_layer"
+   ],
+   [],
+   "core/results/reader.cpp"
+  ],
+  "reader.extreme": [
+   "extreme(run: RunId, name: FieldName, how: max|min|total) -> Quantity",
+   "With its place and time",
+   [],
+   [],
+   "core/results/reader.cpp"
+  ],
+  "origin.record_origin": [
+   "record_origin(study: StudyId) -> Origin",
+   "Settings, fingerprints, tool versions, computer, seeds",
+   [
+    "settings.combined",
+    "files.fingerprint",
+    "registry.list_tools"
+   ],
+   [],
+   "core/results/origin.cpp"
+  ],
+  "origin.record_event": [
+   "record_event(event: RunEvent) -> None",
+   "Step halved, detail changed, warning",
+   [],
+   [],
+   "core/results/origin.cpp"
+  ],
+  "origin.stamp": [
+   "stamp(path: Path, run: RunId) -> None",
+   "Puts the run's ID into a picture or table",
+   [],
+   [],
+   "core/results/origin.cpp"
+  ],
+  "balance.force_balance": [
+   "force_balance(run: RunId) -> Balance",
+   "Loads against reactions",
+   [
+    "reader.read_field"
+   ],
+   [],
+   "core/results/balance.cpp"
+  ],
+  "balance.energy_balance": [
+   "energy_balance(run: RunId) -> Balance",
+   "Work, stored energy, heat",
+   [
+    "reader.read_field"
+   ],
+   [],
+   "core/results/balance.cpp"
+  ],
+  "balance.mass_balance": [
+   "mass_balance(run: RunId) -> Balance",
+   "Air, dust, and fluid",
+   [
+    "reader.read_field"
+   ],
+   [],
+   "core/results/balance.cpp"
+  ],
+  "balance.estimate_error": [
+   "estimate_error(runs: list[RunId]) -> Convergence",
+   "From three mesh sizes or more",
+   [
+    "reader.extreme"
+   ],
+   [],
+   "core/results/balance.cpp"
+  ],
+  "compare.load_dataset": [
+   "load_dataset(path: Path) -> DatasetId",
+   "Measured data, with units, error, and source",
+   [
+    "units.parse_quantity"
+   ],
+   [
+    "E-READ"
+   ],
+   "engine/analysis/compare.py"
+  ],
+  "compare.compare_run": [
+   "compare_run(run: RunId, data: DatasetId) -> Comparison",
+   "Error over time and place, with its range",
+   [
+    "reader.read_signal",
+    "compare.load_dataset"
+   ],
+   [],
+   "engine/analysis/compare.py"
+  ],
+  "compare.compare_runs": [
+   "compare_runs(runs: list[RunId]) -> Comparison",
+   "Differences between runs",
+   [
+    "reader.read_field",
+    "history.compare"
+   ],
+   [],
+   "engine/analysis/compare.py"
+  ],
+  "compare.compare_picture": [
+   "compare_picture(image: Path, photograph: Path) -> PictureError",
+   "Where a render differs from a photograph",
+   [],
+   [],
+   "engine/analysis/compare.py"
+  ],
+  "equations.parse_equation": [
+   "parse_equation(text: str) -> Equation",
+   "Reads the weak form or an ODE",
+   [],
+   [
+    "E-EQUATION"
+   ],
+   "engine/analysis/equations.py"
+  ],
+  "equations.check_equation": [
+   "check_equation(equation: Equation) -> list[Problem]",
+   "Units, unknowns, missing conditions",
+   [
+    "units.dimension_of"
+   ],
+   [
+    "E-EQUATION"
+   ],
+   "engine/analysis/equations.py"
+  ],
+  "equations.make_exact_test": [
+   "make_exact_test(equation: Equation) -> Comparison",
+   "Tests it against a made-up exact answer",
+   [
+    "fenicsx.solve",
+    "sundials.solve_ode"
+   ],
+   [],
+   "engine/analysis/equations.py"
+  ],
+  "fit.choose_parameters": [
+   "choose_parameters(study: StudyId) -> list[Parameter]",
+   "With range and source",
+   [],
+   [],
+   "engine/analysis/fit.py"
+  ],
+  "fit.screen": [
+   "screen(parameters: list[Parameter]) -> list[Influence]",
+   "Which ones matter",
+   [
+    "study.sweep",
+    "fit.choose_parameters"
+   ],
+   [],
+   "engine/analysis/fit.py"
+  ],
+  "fit.make_quick_model": [
+   "make_quick_model(runs: list[RunId]) -> QuickModel",
+   "Stands in for slow runs, with its error",
+   [],
+   [],
+   "engine/analysis/fit.py"
+  ],
+  "fit.fit": [
+   "fit(parameters: list[Parameter], data: DatasetId) -> FitResult",
+   "Values with ranges",
+   [
+    "pymc.sample",
+    "study.sweep",
+    "compare.compare_run",
+    "fit.make_quick_model"
+   ],
+   [
+    "E-FIT"
+   ],
+   "engine/analysis/fit.py"
+  ],
+  "fit.judge": [
+   "judge(fit: FitResult, kept: DatasetId) -> Comparison",
+   "On data not used for the fit",
+   [
+    "compare.compare_run"
+   ],
+   [],
+   "engine/analysis/fit.py"
+  ],
+  "report.make_report": [
+   "make_report(runs: list[RunId], parts: list[str]) -> Path",
+   "HTML or PDF",
+   [
+    "origin.stamp",
+    "balance.force_balance"
+   ],
+   [],
+   "engine/analysis/report.py"
+  ],
+  "report.make_package": [
+   "make_package(project: Path, options: PackageOptions) -> Path",
+   "One file. Private items are left out and listed",
+   [
+    "privacy.remove_private",
+    "files.fingerprint"
+   ],
+   [],
+   "engine/analysis/report.py"
+  ],
+  "report.test_package": [
+   "test_package(package: Path) -> list[Problem]",
+   "Opens it in a clean folder",
+   [
+    "project.open_project"
+   ],
+   [],
+   "engine/analysis/report.py"
+  ],
+  "registry.list_tools": [
+   "list_tools() -> list[ToolState]",
+   "Installed, missing, broken, or the user's own copy",
+   [],
+   [],
+   "core/manager/registry.py"
+  ],
+  "registry.install": [
+   "install(tool: ToolName) -> ToolState",
+   "Fixed version, own environment, small known test, then its feature list",
+   [
+    "registry.verify_download",
+    "registry.test_tool",
+    "catalogue.build",
+    "catalogue.compare_with_tool"
+   ],
+   [
+    "E-INSTALL"
+   ],
+   "core/manager/registry.py"
+  ],
+  "registry.remove": [
+   "remove(tool: ToolName) -> None",
+   "Projects keep their settings for it",
+   [],
+   [],
+   "core/manager/registry.py"
+  ],
+  "registry.link_own": [
+   "link_own(tool: ToolName, path: Path) -> ToolState",
+   "Uses the user's own copy",
+   [
+    "registry.test_tool"
+   ],
+   [
+    "E-VERSION"
+   ],
+   "core/manager/registry.py"
+  ],
+  "registry.test_tool": [
+   "test_tool(tool: ToolName) -> TestResult",
+   "Runs one small case with a known answer",
+   [
+    "process.start_process",
+    "catalogue.set_label"
+   ],
+   [],
+   "core/manager/registry.py"
+  ],
+  "registry.verify_download": [
+   "verify_download(file: Path, hash: Hash) -> bool",
+   "Refuses a changed file",
+   [
+    "files.fingerprint"
+   ],
+   [],
+   "core/manager/registry.py"
+  ],
+  "registry.find_environment": [
+   "find_environment(tool: ToolName) -> ToolEnv",
+   "Where it lives, and how to start it",
+   [],
+   [
+    "E-MISSING"
+   ],
+   "core/manager/registry.py"
+  ],
+  "registry.compare_lock": [
+   "compare_lock(project: Project) -> list[Problem]",
+   "Versions wanted against versions present",
+   [],
+   [],
+   "core/manager/registry.py"
+  ],
+  "registry.check_computer": [
+   "check_computer() -> list[Problem]",
+   "System, graphics, disk, tools",
+   [],
+   [],
+   "core/manager/registry.py"
+  ],
+  "plugins.load_plugin": [
+   "load_plugin(name: str) -> Plugin",
+   "Reads its card, starts it in its own process",
+   [
+    "process.start_process",
+    "trust.is_trusted",
+    "plugins.call_plugin"
+   ],
+   [
+    "E-PLUGIN"
+   ],
+   "core/manager/plugins.py"
+  ],
+  "plugins.call_plugin": [
+   "call_plugin(plugin: Plugin, function: str, values: dict) -> Any",
+   "With a time limit",
+   [],
+   [
+    "E-PLUGIN"
+   ],
+   "core/manager/plugins.py"
+  ],
+  "plugins.make_plugin": [
+   "make_plugin(kind: PluginKind, folder: Path) -> Path",
+   "A small example to start from",
+   [],
+   [],
+   "core/manager/plugins.py"
+  ],
+  "starter.search": [
+   "search(words: str) -> list[Card]",
+   "By name, kind, or size",
+   [],
+   [],
+   "core/manager/starter.py"
+  ],
+  "starter.place_item": [
+   "place_item(card: Card, pose: Pose) -> ItemId",
+   "Puts it in the scene, with its materials",
+   [
+    "scene.add_layer",
+    "materials.save_material"
+   ],
+   [],
+   "core/manager/starter.py"
+  ],
+  "starter.check_card": [
+   "check_card(card: Card) -> list[Problem]",
+   "Licence, source, size, closed shape, materials",
+   [
+    "repair.find_problems"
+   ],
+   [],
+   "core/manager/starter.py"
+  ]
+ }
+}

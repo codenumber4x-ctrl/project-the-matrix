@@ -3,3 +3,4 @@ furo==2025.12.19
 myst-parser==5.2.1
 sphinx-needs==9.4.0
 sphinxcontrib-mermaid==2.1.1
+pyyaml==6.0.5

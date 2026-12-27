@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_5428">
+<layout class="QVBoxLayout" name="layout_5467">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_5419">
+<widget class="QLabel" name="label_5458">
 <property name="text"><string>Installing PFFDTD</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QTableWidget" name="tablewidget_5420">
+<widget class="QTableWidget" name="tablewidget_5459">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -135,13 +135,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QProgressBar" name="progressbar_5421">
+<widget class="QProgressBar" name="progressbar_5460">
 <property name="value"><number>70</number>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_5422">
+<widget class="QPlainTextEdit" name="plaintextedit_5461">
 <property name="plainText"><string>$ matrix install pffdtd
 [5/6] testing: box 2.4 x 1.7 x 1.3 m
       tone 1  expected 71.5 Hz  found 71.4 Hz</string>
@@ -153,7 +153,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5425">
+<layout class="QHBoxLayout" name="layout_5464">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -165,12 +165,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_5423">
+<widget class="QPushButton" name="pushbutton_5462">
 <property name="text"><string>Continue in background</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_5424">
+<item><spacer name="space_5463">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -179,7 +179,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5427">
+<layout class="QHBoxLayout" name="layout_5466">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -190,7 +190,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_5426">
+<item><spacer name="space_5465">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

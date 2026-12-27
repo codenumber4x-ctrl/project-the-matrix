@@ -1,0 +1,90 @@
+# Records that pass between modules. Fields: name type, separated by commas. "file" says where it is kept.
+records:
+  Project: {does: Everything about one robot and its studies, file: project.yaml, fields: "id ProjectId, name str, format int, units UnitSet, parts list[Part], joints list[Joint], devices list[Device], studies list[StudyId], lock Path"}
+  Part: {does: One body, file: scene/robot/, fields: "id PartId, name str, source Path, surface Surface, exact_shape bool, material str, detail DetailLevel, regions list[RegionId], private bool"}
+  Region: {does: "A named set of faces or elements, such as biceps.origin", file: project.yaml, fields: "id RegionId, name str, part PartId, faces FaceSet"}
+  Joint: {does: How two parts are joined, file: project.yaml, fields: "id ItemId, a PartId, b PartId, kind JointKind, axis Pose, limits Range, stiffness Quantity, friction float"}
+  Robot: {does: What a robot file holds, file: scene/robot/, fields: "name str, parts list[Part], joints list[Joint], not_read list[str]"}
+  SceneData: {does: What a scene file holds, file: scene/environment/, fields: "layer LayerId, objects list[ItemId], lights list[Light], cameras list[CameraId], looks int, unit Unit, up str"}
+  SurfaceInfo: {does: One surface and its material, file: scene/, fields: "item ItemId, area m2, material str, closed bool"}
+  Gap: {does: What a scene still lacks, file: import report, fields: "item ItemId, missing str, needed_for list[Physics], suggestion str"}
+  Suggestion: {does: A proposed value, file: none, fields: "material str, reason str, certainty float"}
+  Material: {does: Values for every kind of physics, file: materials/NAME.yaml, fields: "name str, version int, density Quantity, mechanical dict, thermal dict, optical dict, acoustic dict, friction dict, valid_for dict, sources list[str], private bool"}
+  Quantity: {does: A number with its unit, file: anywhere, fields: "value float, unit Unit, uncertainty float, source str"}
+  Mesh: {does: A shape split into elements, file: cache/MESH.vtkhdf, fields: "id MeshId, part PartId, points Array, elements Array, kind str, order int, regions list[RegionId], fibres FibreField, fingerprint Hash"}
+  MeshOptions: {does: How to mesh, file: project.yaml, fields: "mesher ToolName, size Quantity, near_size dict, max_move Quantity, order int, layers Layers, all_settings dict"}
+  Layers: {does: Thin layers at a surface, file: project.yaml, fields: "count int, first Quantity, growth float"}
+  Quality: {does: How good a mesh is, file: "cache, beside the mesh", fields: "elements int, inverted int, worst_shape float, smallest_angle float, surface_error Quantity, worst list[int]"}
+  FibreField: {does: Direction of muscle fibres, file: with the mesh, fields: "mesh MeshId, directions Array"}
+  FibreFacts: {does: Measured fibres, file: none, fields: "length Quantity, angle Quantity"}
+  Study: {does: "What to calculate, and in which order", file: studies/NAME.yaml, fields: "id StudyId, name str, steps list[Step], coupling list[Group], outputs list[FieldName], resources Limits"}
+  Step: {does: One solver doing one job, file: studies/NAME.yaml, fields: "id str, solver ToolName, physics list[Physics], regions list[RegionId], conditions list[Condition], end Quantity, after list[str], settings dict"}
+  Condition: {does: "A hold, load, contact, or stopping rule", file: studies/NAME.yaml, fields: "kind str, where RegionId, value Quantity, over_time Curve, native_name str"}
+  Group: {does: Steps solved together, file: studies/NAME.yaml, fields: "steps list[str], fields list[FieldName], limit float, tries int"}
+  RunPlan: {does: Jobs in order, file: runs/ID/plan.json, fields: "study StudyId, jobs list[Step], reuse list[RunId], estimate Estimate"}
+  Estimate: {does: What a run will need, file: runs/ID/plan.json, fields: "time Quantity, memory Quantity, disk Quantity, graphics_memory Quantity, certainty str"}
+  Limits: {does: What a run may use, file: studies/NAME.yaml, fields: "cores int, memory Quantity, time Quantity, gpus int"}
+  RunOptions: {does: Choices at the start of a run, file: runs/ID/settings.yaml, fields: "place ClusterId, limits Limits, note str"}
+  RunInfo: {does: One finished or running run, file: runs/ID/run.json, fields: "id RunId, study StudyId, state str, times list[s], fields list[FieldName], origin Origin, parent RunId"}
+  Origin: {does: How a result was made, file: runs/ID/origin.json, fields: "settings Tree, inputs dict[Path, Hash], tools dict[ToolName, str], computer Computer, seeds list[int], date str"}
+  RunEvent: {does: Something worth knowing during a run, file: runs/ID/events.jsonl, fields: "time s, kind str, text str"}
+  Progress: {does: How a run is doing, file: runs/ID/progress.jsonl, fields: "run RunId, time s, end s, step int, residual float, memory Quantity, left Quantity, message str"}
+  StepResult: {does: Result of one step, file: none, fields: "time s, solved bool, tries int, fields Fields, residual float"}
+  Field: {does: Values over a body, file: runs/ID/results.vtkhdf, fields: "name FieldName, unit Unit, mesh MeshId, place point|element, values Array, time s"}
+  Fields: {does: Several fields at one moment, file: runs/ID/results.vtkhdf, fields: "time s, items dict[FieldName, Field]"}
+  Signal: {does: Values over time, file: runs/ID/signals.h5, fields: "id SignalId, unit Unit, rate Hz, start s, values Array"}
+  Image: {does: Light at each point of a sensor, file: "runs/ID/*.exr", fields: "width int, height int, channels list[str], unit str, values Array, kind quick|picture|measurement"}
+  SpikeTrains: {does: Times of nerve pulses, file: runs/ID/signals.h5, fields: "fibres list[Fibre], times list[Array]"}
+  Fibre: {does: One nerve fibre, file: devices/, fields: "kind SA1|RA|PC, place Point, length Quantity"}
+  Senses: {does: What the rule receives, file: runs/ID/signals.h5, fields: "time s, eyes dict[str, Image], ears dict[str, Signal], touch SpikeTrains, muscles Signal, sent s, arrived s"}
+  MuscleCommand: {does: What the rule gives, file: runs/ID/signals.h5, fields: "time s, values dict[MuscleId, float]"}
+  WorldMoment: {does: One saved moment of the world, file: runs/ID/moments/, fields: "time s, robot Pose, senses Senses, command MuscleCommand, zones dict[ItemId, Zone], checkpoint CheckpointId"}
+  Device: {does: A sensor or actuator, file: devices/NAME.yaml, fields: "id ItemId, kind str, where RegionId, density Density, circuit Circuit, delay Quantity, private bool"}
+  Circuit: {does: Parts and wires, file: devices/NAME.yaml, fields: "parts list[dict], wires list[list[str]], input str, output str"}
+  MotorPool: {does: Motor neurons of one muscle, file: devices/NAME.yaml, fields: "count int, slowest Hz, fastest Hz, strongest float"}
+  Lens: {does: A lens made of surfaces, file: devices/NAME.yaml, fields: "surfaces list[dict], opening Quantity, wavelengths list[Quantity]"}
+  LensData: {does: What a lens does to light, file: cache/, fields: "focal_length Quantity, blur Array, distortion Array, loss Array"}
+  Light: {does: A lamp, file: scene/lights.usda, fields: "kind str, strength Quantity, colour Curve, pose Pose, for_looks_only bool"}
+  Feature: {does: One thing a tool can do, file: catalogue/TOOL.json, fields: "tool ToolName, name str, kind function|setting|part, group str, settings list[Setting], label Available|Tested|Validated, manual str"}
+  Setting: {does: One setting of a feature, file: catalogue/TOOL.json, fields: "name str, type str, unit Unit, default Any, limits Range, choices list[str], help str"}
+  Catalogue: {does: All features of one tool, file: catalogue/TOOL.json, fields: "tool ToolName, version str, features list[Feature]"}
+  CallResult: {does: Answer of one tool function, file: runs/ID/calls.jsonl, fields: "tool ToolName, version str, function str, values dict, output Any, files list[Path]"}
+  ToolState: {does: One tool on this computer, file: user folder, fields: "name ToolName, version str, state installed|missing|broken|own, path Path, licence str, size Quantity"}
+  ToolEnv: {does: How to start a tool, file: user folder, fields: "tool ToolName, folder Path, start list[str], variables dict"}
+  Cluster: {does: A cluster, file: "user folder, clusters/NAME.yaml", fields: "name ClusterId, host str, scheduler str, scratch Path, container str, partitions dict, account str"}
+  Computer: {does: What a computer has, file: runs/ID/origin.json, fields: "cores int, memory Quantity, disk Quantity, gpus list[str], system str"}
+  JobState: {does: One cluster job, file: runs/ID/jobs.json, fields: "id JobId, state str, reason str, node str"}
+  Command: {does: One change to the project, file: history.jsonl, fields: "name str, inputs dict, from window|cli|python, time str"}
+  ChangeSet: {does: "What changed, with the way back", file: history.jsonl, fields: "before Tree, after Tree, items list[ItemId]"}
+  Result: {does: Answer of a command, file: none, fields: "ok bool, change ChangeSet, problems list[Problem]"}
+  Problem: {does: Something to fix, file: none, fields: "level stop|warn|note, item ItemId, text str, fix str, code str"}
+  MatrixError: {does: A fault, file: runs/ID/error.json, fields: "code str, what str, where str, cause str, next list[Action], log Path"}
+  Action: {does: A step to try, file: none, fields: "text str, command Command, window str"}
+  ImportReport: {does: What an import did, file: "geometry/, beside the original", fields: "read list[ItemId], changed list[str], lost list[str], gaps list[Gap], unit Unit"}
+  ExportReport: {does: What an export did, file: beside the new file, fields: "files list[Path], lost list[str], private_left_out list[ItemId]"}
+  ImportOptions: {does: Choices for an import, file: none, fields: "unit Unit, up str, join_parts bool, keep_names bool, load_detail_near bool"}
+  ExportOptions: {does: Choices for an export, file: none, fields: "unit Unit, up str, with_robot bool, time Range, binary bool"}
+  ShapeProblem: {does: A fault in a shape, file: none, fields: "kind hole|crossing|overlap|gap|flipped, place Point, size Quantity"}
+  RepairOptions: {does: Limits for a repair, file: none, fields: "largest_hole Quantity, max_move Quantity, by_hand bool"}
+  RepairReport: {does: What a repair did, file: history.jsonl, fields: "fixed list[ShapeProblem], left list[ShapeProblem], change Change"}
+  Change: {does: A difference, file: none, fields: "what str, before Any, after Any, largest_move Quantity, volume_change float"}
+  Equation: {does: The user's own PDE or ODE, file: studies/NAME.yaml, fields: "text str, unknowns dict, parameters dict[str, Parameter], conditions list[Condition]"}
+  OdeSystem: {does: Equations ready to solve, file: none, fields: "states list[str], function Callable, events list[Callable]"}
+  Parameter: {does: A value to find, file: studies/NAME.yaml, fields: "name str, unit Unit, low float, high float, source str"}
+  Influence: {does: How much a parameter matters, file: none, fields: "parameter str, share float"}
+  FitResult: {does: Found values, file: runs/ID/fit.json, fields: "values dict[str, Quantity], ranges dict[str, Range], linked list[str], certain bool"}
+  Comparison: {does: Model against data, file: runs/ID/comparison.json, fields: "error float, over_time Curve, in_range float, limit float, passed bool"}
+  PictureError: {does: Render against photograph, file: runs/ID/comparison.json, fields: "map Image, mean float, edges float, colour float"}
+  Balance: {does: "Does everything add up?", file: runs/ID/checks.json, fields: "in Quantity, out Quantity, difference float, passed bool"}
+  Convergence: {does: Answer against mesh size, file: runs/ID/checks.json, fields: "sizes list[m], values list[float], order float, error float"}
+  Card: {does: Facts about a library item, file: library/ITEM/card.yaml, fields: "name str, size list[m], licence str, source str, changes list[str], surfaces dict, complete dict"}
+  Plugin: {does: An extension, file: plugin.yaml, fields: "name str, version str, licence str, adds list[PluginKind], permissions list[str], private bool"}
+  ChangeEvent: {does: Tells the window what changed, file: none, fields: "command Command, items list[ItemId]"}
+  Motion: {does: Recorded movement, file: scene/, fields: "joints list[str], times Array, angles Array"}
+# Short names. IDs are fixed text that never changes when an item is renamed.
+simple:
+  "Fixed IDs": [ProjectId, ItemId, PartId, RegionId, MeshId, MuscleId, SensorId, CameraId, SceneId, LayerId, StudyId, RunId, CheckpointId, JobId, ProcessId, SignalId, DatasetId, ClusterId, HistoryId, FilterId, SourceId, PlotId, TestId]
+  "Names": [ToolName, FieldName, PageName, ActionName, KeySequence, FileKind]
+  "Choices": [ImportKind, JointKind, ActuatorKind, PluginKind, Physics, DetailLevel, Zone, Level, Unit, UnitSet, Dimension, Density]
+  "Basic values": [Path, Hash, Array, Range, Curve, Point, Pose, Box, Transform, Polyline, Grid, Surface, FaceSet, Pixels, ScreenPoint, Tree, Filter, Goal, Token, Lock, Channel, LocalAddress, Output, JsonSchema, XmlNode, ItemEnv, Expression]
+  "Inside one module": [Form, PageState, EngineLink, Listener, CommandInfo, OpenResult, RawProject, Autosave, Item, GeometryJob, GeometryResult, ImportData, PackageOptions, ToolState, TestResult, DeviceStep, Rule, QuickModel, ChronoSystem, MitsubaScene, PdeProblem, Data, Run, World, Callable, Iterator, Any]

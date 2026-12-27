@@ -29,6 +29,7 @@ button:focus-visible,select:focus-visible,.s:focus-visible{outline:3px solid var
 .cap{position:absolute;left:0;right:0;bottom:100%;background:#17191c;color:#e8eaed;font-size:max(11px,1cqw);padding:.35em .8em}
 #info{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:4px 28px;padding:14px 0 28px;min-height:120px}
 #info h2{font-size:20px;margin:0;grid-column:1/-1}#info p{margin:0}#info span{display:block;color:var(--soft);font-size:14px}
+#info code{display:block;font-size:14px;margin:2px 0;overflow-wrap:anywhere}#info .wide{grid-column:1/-1;margin-top:10px}#info details{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding:6px 0;overflow-wrap:anywhere}#info summary{cursor:pointer;padding:4px 0}#info details p{margin:4px 0}
 @media(max-width:700px){#info{grid-template-columns:minmax(0,1fr)}.push{margin-left:0}}
 @media(max-width:800px){#views{flex-wrap:nowrap;overflow-x:auto}#views button,#views label{flex:none}}
 </style></head><body>
@@ -45,7 +46,12 @@ function place(e,b,w,h){e.style.left=pc(b[0],w);e.style.top=pc(b[1],h);e.style.w
 function info(s){const i=$('info');i.replaceChildren();const h=el('h2');h.textContent=s.name;i.append(h);
  for(const [k,v] of [['What it does',s.tip],['Done by',s.uses],['Requirement',s.req]])if(v){const p=el('p'),l=el('span');l.textContent=k;p.append(l,v);i.append(p)}
  if(!s.tip&&s.go){const p=el('p');p.textContent=s.go.startsWith('page')?'Opens this page.':s.go.startsWith('open')?'Opens a window.':s.go=='close'?'Closes this window.':'Shows this tab.';i.append(p)}
- if(!s.tip&&!s.go){const p=el('p');p.textContent='A simple command without its own window.';i.append(p)}}
+ if(!s.tip&&!s.go){const p=el('p');p.textContent='A simple command without its own window.';i.append(p)}code(s,i)}
+function code(s,i){const C=D.code;if(!C)return;let w=(s.go||'').startsWith('open:')?s.go.slice(5):'',names=[],cmds=[];const label=(s.name||'').replace(/ *\(\d+\)$/,'').replace(/ {2,}.*$/,'');
+ if(st.win&&w!=st.win&&C.windows[st.win]&&/^(Run|Import|Export|Repair|Create|Add|Install|Start|Save|Apply|Render|Mesh)/.test(label))w=st.win;if(w&&C.windows[w]){names=C.windows[w].functions;cmds=C.windows[w].commands}else if(C.controls[label])names=C.controls[label];else if(st.win&&C.windows[st.win]){names=C.windows[st.win].functions;cmds=C.windows[st.win].commands}
+ cmds=cmds.filter(c=>C.commands[c]);if(cmds.length){const p=el('p'),l=el('span');l.textContent='Without the window';p.append(l);for(const c of cmds.slice(0,4))for(const t of C.commands[c]){const k=el('code');k.textContent=t;p.append(k)}i.append(p)}
+ if(names.length){const h=el('p','wide'),l=el('span');l.textContent='Functions that run';h.append(l);i.append(h);for(const n of names){const f=C.functions[n];if(!f)continue;const d=el('details'),q=el('summary'),t=el('p');q.textContent=n;t.textContent=f[1]+'.';const a=el('code');a.textContent=f[0];d.append(q,t,a);
+   for(const [k,v] of [['Calls',f[2].join(', ')],['Can fail with',f[3].join(', ')],['File',f[4]]])if(v){const x=el('p'),y=el('span');y.textContent=k;x.append(y,v);d.append(x)}i.append(d)}}}
 function setView(p,v){st.page=p;st.view=v;st.lower=D.pages[p].views[v].tab;st.win='';st.size=-1}
 function go(g){const [k,v]=g.split(':');st.menu=-1;
  if(k=='page')setView(+v,0);else if(k=='lower')st.lower=+v;else if(k=='open'){if(v.startsWith('page_'))setView(D.pages.findIndex(p=>p.name.toLowerCase()==v.slice(5)),0);else if(D.windows[v])st.win=v}else if(k=='close')st.win='';draw()}
@@ -69,11 +75,11 @@ function nav(){const n=$('nav'),u=$('views');n.replaceChildren();u.replaceChildr
  const s=el('select');s.setAttribute('aria-label','Choose a window');s.append(new Option('Main window',''));
  for(const [name,keys] of D.groups){const o=el('optgroup');o.label=name;for(const k of keys)o.append(new Option(D.windows[k].name,k));s.append(o)}
  const o=el('optgroup');o.label='Other screen sizes';D.sizes.forEach((z,i)=>o.append(new Option(z.name,'size'+i)));s.append(o);
- s.value=st.size>=0?'size'+st.size:st.win;s.onchange=()=>{const v=s.value;st.size=-1;st.win='';if(v.startsWith('size'))st.size=+v.slice(4);else st.win=v;st.menu=-1;draw();$('nav').querySelector('select').focus();info({name:v?s.selectedOptions[0].text:'Main window',tip:v?'Point at a part to read what it does.':'The seven pages of the program.'})};
+ s.value=st.size>=0?'size'+st.size:st.win;s.onchange=()=>{const v=s.value;st.size=-1;st.win='';if(v.startsWith('size'))st.size=+v.slice(4);else st.win=v;st.menu=-1;draw();$('nav').querySelector('select').focus();info({name:v?s.selectedOptions[0].text:'Main window',tip:v?'Point at a part to read what it does.':'The eight pages of the program.'})};
  n.append(s);
  if(st.win||st.size>=0)add(n,'Close window',null,()=>{st.size=-1;go('close')});
  add(n,'Outline all parts',st.show,()=>{st.show=!st.show;draw()},'push');add(n,'Actual size',st.full,()=>{st.full=!st.full;draw()});add(n,'Light theme',st.theme=='light',()=>{st.theme=st.theme=='dark'?'light':'dark';draw()});
  if(!st.win&&st.size<0){const l=el('label');l.textContent=D.pages[st.page].name+' page:';u.append(l);D.pages[st.page].views.forEach((v,i)=>add(u,v.name,st.view==i,()=>{setView(st.page,i);draw()}))}}
 addEventListener('keydown',e=>{if(e.key=='Escape'&&(st.win||st.menu>=0||st.size>=0)){st.size=-1;go('close')}});
-draw();info({name:'Build page',tip:'Point at or tap any part to read what it does. The seven pages follow the work from shape to final picture.'});
+draw();info({name:'Build page',tip:'Point at or tap any part to read what it does. The eight pages follow the work from shape to final picture.'});
 }</script></body></html>

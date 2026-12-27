@@ -1,0 +1,50 @@
+id: cli
+kind: program
+title: Command line
+process: matrix COMMAND
+folder: apps/cli
+language: Python, Typer
+does: A thin layer. It holds no rules or calculations.
+modules:
+  cli_main:
+    title: Entry and output
+    files: [main.py, output.py]
+    does: Reads the command, calls Python, and prints text or JSON.
+    req: [REQ-START-001]
+    functions:
+      - "run(argv: list[str]) -> int | Finds the command, runs it, returns an exit code | verbs.do_command, tool_cmd.do_tool"
+      - "print_result(value: Any, json: bool) -> None | Text for people, JSON for programs"
+      - "exit_code(error: MatrixError) -> int | 0 good, 1 fault, 2 wrong command, 3 check failed, 4 solver failed, 5 tool missing"
+      - "ask(question: str, yes: bool) -> bool | Asks before deleting, unless --yes is given | | E-DECLINED"
+  verbs:
+    title: Single commands
+    files: [verbs.py]
+    does: "One short command for each common task. All are listed in the command table."
+    req: [REQ-START-001, REQ-RUN-005]
+    functions:
+      - "do_command(name: str, options: dict) -> Any | Turns words into one project or engine call | project_api.open, project_api.do, study_api.run"
+      - "do_import(file: Path, kind: ImportKind, units: str) -> ImportReport | Shapes, robots, whole environments, or results | project_api.import_file"
+      - "do_mesh(source: Path, target: Path, options: dict) -> Quality | matrix mesh scan.stl -o scan.msh works alone. Without a file it meshes the project | file_api.mesh, project_api.do | E-READ, E-MESH"
+      - "do_convert(source: Path, target: Path) -> ExportReport | matrix convert room.fbx room.usda | file_api.convert | E-EXPORT"
+      - "do_export(item: str, target: Path) -> ExportReport | Shape, environment, mesh, results, or a solver's case | project_api.export_file | E-EXPORT"
+      - "do_run(study: str, on: ClusterId) -> RunId | Checks, then runs here or on a cluster | study_api.check, study_api.run"
+      - "do_world(action: walk, step: s, until: Condition, start: s) -> RunId | Steps the robot without a window | world_api.step, world_api.run_until, world_api.branch"
+      - "do_render(study: str, camera: CameraId) -> Path | Makes pictures or a film in memory, with no screen | results_api.render"
+      - "do_logs(run: RunId, follow: bool) -> None | Prints progress and solver messages | study_api.watch"
+      - "do_doctor() -> list[Problem] | Checks the computer, tools, and licences | registry.check_computer"
+  tool_cmd:
+    title: Tool commands
+    files: [tool.py]
+    does: Every function of every tool.
+    req: [REQ-TOOL-001]
+    functions:
+      - "do_tool(action: list|describe|search|get|set|call|open|link, tool: ToolName, rest: list[str]) -> Any | The matrix tool commands | tools_api.describe, tools_api.option, tools_api.call_function"
+      - "do_exec(tool: ToolName, args: list[str]) -> int | Runs the tool directly with its own arguments | tools_api.run_native"
+  script_cmd:
+    title: Script command
+    files: [script.py]
+    does: Main way for repeated and large work.
+    req: [REQ-START-001]
+    functions:
+      - "do_python(file: Path, window: bool) -> int | Runs a script, or opens a console | trust.is_trusted, project_api.open"
+      - "do_history(as_python: bool) -> str | Writes past actions as a script | history.as_python"

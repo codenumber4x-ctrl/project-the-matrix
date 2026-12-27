@@ -16,6 +16,8 @@ will look. It does not prove that it works, which is the job of the [tests](../t
 | REQ-IMP-002 Assembly structure is kept | Build page: Another robot from URDF. Windows: Import report, Import |
 | REQ-IMP-003 Originals are never changed | Build page: Room and imported objects. Mesh page: Repair: problems found. Windows: Project files |
 | REQ-IMP-004 Whole environments can be loaded | File menu. Windows: Import environment, Environment, Starter library |
+| REQ-OPEN-001 Start and stop anywhere | Window: Work on one file |
+| REQ-OPEN-002 Everything can leave the platform | Windows: Export, Work on one file |
 | REQ-REP-001 Problems are found and shown | Mesh page. Windows: Repair geometry |
 | REQ-REP-002 Repairs are measured | Build page: Arm. Mesh page: Repair: problems found, Repair: what changed. Windows: Repair geometry |
 | REQ-REP-003 Fluid spaces can be extracted | Mesh page: air around the Arm. Windows: Repair geometry |
@@ -74,7 +76,7 @@ will look. It does not prove that it works, which is the job of the [tests](../t
 | Group | Windows |
 |---|---|
 | Start and files | Start screen, While starting, First start, New project, Open project, Do you trust this project?, Project files, Import report, Import, Export, Package project, Unsaved work found, History, Examples |
-| Shapes and mesh | Add part, Joint, Import environment, Environment, Starter library, Repair geometry, Meshers, Fibre directions, Mesh quality, Refinement study |
+| Shapes and mesh | Work on one file, Add part, Joint, Import environment, Environment, Starter library, Repair geometry, Meshers, Fibre directions, Mesh quality, Refinement study |
 | Physics and materials | Add physics, Load or boundary condition, Contact, Material editor, Material library, Equation editor |
 | Nerves and devices | Nerve input, Computation and commands, Nerve output, Sensor, Circuit editor |
 | Solver settings | FEBio, Kratos, MOOSE, Project Chrono, FEniCSx, PETSc, MFEM, SUNDIALS, OpenFOAM, PFFDTD, Pyroomacoustics, Mitsuba 3, TouchSim, PyMC |

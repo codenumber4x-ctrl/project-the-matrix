@@ -1,0 +1,131 @@
+id: core
+kind: library
+title: Core
+process: inside the window, Python, geometry worker, and engine
+folder: core
+language: C++20
+does: The project and its rules. Knows nothing about windows or particular solvers.
+modules:
+  commands:
+    title: Command layer
+    files: [commands/command.hpp, commands/command_stack.cpp, commands/command_list.cpp]
+    does: Every change is a command with a name, inputs, and an undo.
+    req: [REQ-START-001, REQ-START-003]
+    functions:
+      - "execute(command: Command) -> Result | Checks, applies, records, and tells listeners | validation.check_command, project.apply_change, history.record, geometry_link.send | E-INPUT, E-LOCKED"
+      - "undo(steps: int) -> Result | Goes back | project.apply_change"
+      - "redo(steps: int) -> Result | Goes forward again | project.apply_change"
+      - "list_commands() -> list[CommandInfo] | Every command, with inputs and help. The CLI and forms are checked against it"
+      - "subscribe(listener: Listener) -> Token | Tells the window what changed"
+  history:
+    title: History
+    files: [commands/history.cpp]
+    does: What was done, when, and from where.
+    req: [REQ-START-001]
+    functions:
+      - "record(command: Command, change: ChangeSet) -> None | Adds one line"
+      - "as_python(range: Range) -> str | Writes past actions as a script"
+      - "compare(a: HistoryId, b: HistoryId) -> list[Change] | Differences between two moments"
+  project:
+    title: Project model
+    files: [project/project.cpp, project/project_io.cpp, project/upgrade.cpp]
+    does: Parts, regions, joints, materials, conditions, devices, and studies.
+    req: [REQ-START-002, REQ-START-003]
+    functions:
+      - "create_project(path: Path, name: str) -> Project | Makes the folder and its first files | files.write_safely | E-DISK"
+      - "open_project(path: Path) -> OpenResult | Checks version and settings, then loads | files.read_settings, project.upgrade, validation.check_ids, files.lock_project | E-FORMAT, E-VERSION"
+      - "save_project() -> Result | Saves only what changed | files.write_safely, scene.save_edits | E-DISK"
+      - "upgrade(project: RawProject) -> Project | Brings an older format up to date, on a copy | | E-VERSION"
+      - "apply_change(change: ChangeSet) -> ChangeSet | Changes the model, and returns the way back | project.mark_out_of_date"
+      - "find_item(id: ItemId) -> Item | Finds anything by its fixed ID | | E-NOTFOUND"
+      - "list_items(filter: Filter) -> list[Item] | Tree of parts, with their state"
+      - "problems() -> list[Problem] | Present problems of the project | validation.validate_study"
+      - "mark_out_of_date(id: ItemId) -> None | A changed shape makes its mesh and results out of date. Nothing is deleted, and old results stay readable"
+      - "recent_projects() -> list[Path] | For the start screen | settings.read_setting"
+      - "list_autosaves(path: Path) -> list[Autosave] | For recovery after a crash"
+  scene:
+    title: Scene
+    files: [scene/scene.cpp, scene/layers.cpp, scene/zones.cpp]
+    does: The robot and its surroundings in one OpenUSD scene made of layers.
+    req: [REQ-ENV-001, REQ-IMP-004, REQ-WLD-003]
+    uses: [openusd]
+    functions:
+      - "add_layer(file: Path, kind: robot|environment|object) -> LayerId | Joins a file without changing it | scene.convert_units"
+      - "convert_units(layer: LayerId) -> Transform | To metres, kilograms, and Z up"
+      - "place(item: ItemId, pose: Pose) -> None | Moves an object, in the edits layer"
+      - "load_payloads(zone: Zone) -> list[ItemId] | Loads detail near the robot, and frees what is far"
+      - "read_display_shapes(time: s) -> list[Surface] | Shapes for the 3D view and renderer"
+      - "surfaces_and_materials() -> list[SurfaceInfo] | Every surface, with its material link | materials.find_material"
+      - "save_edits() -> None | Keeps the user's changes apart from imported files | files.write_safely"
+  materials:
+    title: Materials
+    files: [materials/library.cpp, materials/material.cpp]
+    does: Values with units, sources, and valid ranges, for every kind of physics.
+    req: [REQ-ENV-002, REQ-PHY-001]
+    functions:
+      - "find_material(name: str) -> Material | From the project, then the library | | E-NOTFOUND"
+      - "save_material(material: Material) -> None | Adds a new version. Old runs keep the old one | files.write_safely, validation.check_material"
+      - "missing_for(material: Material, physics: Physics) -> list[str] | Values still needed"
+  units:
+    title: Units
+    files: [units/quantity.hpp, units/parse.cpp]
+    does: SI inside, any unit outside.
+    req: [REQ-IMP-001, REQ-PHY-004]
+    functions:
+      - "parse_quantity(text: str, expected: Dimension) -> Quantity | Reads 20 N or 1.5 mm | | E-UNIT"
+      - "convert(value: Quantity, unit: Unit) -> float | Changes units | | E-UNIT"
+      - "dimension_of(expression: Expression) -> Dimension | For the user's own equations | | E-UNIT"
+  validation:
+    title: Checks on the model
+    files: [validation/validate.cpp, validation/schema.cpp]
+    does: Finds missing or impossible values before anything runs.
+    req: [REQ-ENV-002, REQ-MESH-002, REQ-RUN-005]
+    functions:
+      - "check_command(command: Command) -> list[Problem] | Types, units, limits | units.convert"
+      - "check_ids(project: Project) -> list[Problem] | Missing or repeated IDs"
+      - "check_material(material: Material) -> list[Problem] | Units, sources, and valid range | materials.missing_for"
+      - "validate_study(study: StudyId) -> list[Problem] | Regions, materials, holds, mesh, units | materials.missing_for, scene.surfaces_and_materials"
+      - "make_schema(kind: FileKind) -> JsonSchema | One source for file checks, forms, and reference"
+  files:
+    title: Files and settings
+    files: [files/atomic_write.cpp, files/yaml.cpp, files/lock.cpp]
+    does: Reads and writes safely.
+    req: [REQ-START-003, REQ-OUT-001]
+    functions:
+      - "read_settings(path: Path) -> Tree | Reads YAML, and names the line of a mistake | validation.make_schema | E-CONFIG"
+      - "write_safely(path: Path, data: bytes) -> None | Writes beside it, checks, then replaces | | E-DISK"
+      - "lock_project(path: Path) -> Lock | Stops two programs changing one project | | E-LOCKED"
+      - "fingerprint(path: Path) -> Hash | SHA-256, to know if a file changed"
+  settings:
+    title: User settings
+    files: [settings/settings.cpp]
+    does: "Which value wins: defaults, cluster, user, project, study, command line."
+    req: [REQ-OUT-001]
+    functions:
+      - "read_setting(name: str) -> Any | The winning value"
+      - "write_setting(name: str, value: Any, level: Level) -> None | Saves at one level | files.write_safely"
+      - "combined(study: StudyId) -> Tree | All final values, saved with each run | files.read_settings"
+  trust:
+    title: Trust and privacy
+    files: [security/trust.cpp, security/privacy.cpp]
+    does: Unknown code never runs unasked.
+    req: [REQ-OUT-002, REQ-OUT-004]
+    functions:
+      - "is_trusted(project: Path) -> bool | False for a new project from someone else | settings.read_setting"
+      - "trust_project(project: Path) -> None | Remembers the user's choice | settings.write_setting"
+  privacy:
+    title: Private items
+    files: [security/private_items.cpp]
+    does: Keeps marked items inside.
+    req: [REQ-OUT-002, REQ-OUT-004]
+    functions:
+      - "list_private(project: Project) -> list[ItemId] | Everything marked as private"
+      - "remove_private(files: list[Path]) -> list[Path] | Leaves marked items out, and lists them | privacy.list_private"
+  geometry_link:
+    title: Link to the geometry worker
+    files: [links/geometry_client.cpp]
+    does: Sends shape work to its own process, and survives its crash.
+    req: [REQ-IMP-003]
+    functions:
+      - "send(job: GeometryJob) -> GeometryResult | Starts the worker if needed, sends one job, returns its result | worker.serve_jobs, geometry_link.cancel | E-WORKER"
+      - "cancel(job: JobId) -> None | Ends the worker, project unchanged"

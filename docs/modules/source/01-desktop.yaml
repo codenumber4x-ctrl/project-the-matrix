@@ -1,0 +1,113 @@
+# One entry per function:  name(inputs) -> output | what it does | calls | errors
+id: desktop
+kind: program
+title: Desktop application
+process: matrix
+folder: apps/desktop
+language: C++20, Qt 6, ParaView
+does: The native window. It sends commands and shows results. It holds no physics.
+modules:
+  app:
+    title: Start and session
+    files: [main.cpp, session.cpp]
+    does: Starts the program, connects to the engine, and brings back unsaved work.
+    req: [REQ-START-002, REQ-START-003]
+    functions:
+      - "main(args: list[str]) -> int | Starts the window, or explains that there is no screen | app.connect_engine, registry.list_tools, app.show_start"
+      - "connect_engine() -> EngineLink | Finds a running engine or starts one | service.serve | E-ENGINE"
+      - "show_start(tools: list[ToolState]) -> None | Shows recent projects, examples, and missing tools | project.recent_projects"
+      - "open_project_window(path: Path) -> None | Asks for trust if needed, opens the project, lists problems | trust.is_trusted, commands.execute, project.open_project, registry.compare_lock | E-FORMAT, E-VERSION"
+      - "recover_work(path: Path) -> bool | Offers automatic saves after a crash | project.list_autosaves"
+      - "close_project() -> bool | Asks about unsaved changes. Runs go on in the engine | project.save_project"
+  pages:
+    title: Pages
+    files: [pages/build.cpp, pages/mesh.cpp, pages/physics.cpp, pages/devices.cpp, pages/study.cpp, pages/results.cpp, pages/world.cpp, pages/render.cpp]
+    does: "Eight pages, one for each kind of work: Build, Mesh, Physics, Devices, Study, Results, World, Render."
+    req: [REQ-START-004, REQ-START-005]
+    functions:
+      - "open_page(name: PageName) -> None | Shows a page and restores its layout | layout.restore_layout, pages.show_state"
+      - "show_state(page: PageName) -> PageState | Normal, empty, busy, error, or missing tool | project.problems, registry.list_tools"
+      - "select_item(id: ItemId) -> None | One selection, shared by the 3D view, outline, and details | view3d.highlight, forms.build_form"
+      - "refresh_outline(change: ChangeEvent) -> None | Updates the part tree and its status icons | project.list_items"
+      - "run_action(action: ActionName) -> None | Turns a button into one command | commands.execute"
+  forms:
+    title: Settings forms
+    files: [forms/form_builder.cpp, forms/unit_field.cpp, forms/curve_editor.cpp]
+    does: Built from the catalogue, so a new tool gets its forms without new window code.
+    req: [REQ-PHY-002, REQ-TOOL-001]
+    functions:
+      - "build_form(feature: Feature) -> Form | Draws one field for each setting a tool reports | catalogue.find_feature"
+      - "read_field(field: Field) -> Quantity | Reads a value with its unit, and shows a mistake at once | units.parse_quantity | E-UNIT"
+      - "explain_setting(setting: Setting) -> str | Meaning, limits, default, and link to the tool's manual | catalogue.find_feature"
+      - "switch_depth(depth: guided|full|raw) -> None | Changes between common settings, all settings, and the tool's own file | contract.render_input"
+      - "apply_form(form: Form) -> None | Sends the changed values as one undoable command | commands.execute"
+  view3d:
+    title: 3D view
+    files: [view/scene_view.cpp, view/results_view.cpp, view/pick.cpp]
+    does: Quick view of shapes, meshes, and results. Never used as an eye picture.
+    req: [REQ-VIEW-001, REQ-MESH-002]
+    functions:
+      - "draw_scene(scene: SceneId, time: s) -> None | Draws shapes at one moment | scene.read_display_shapes, reader.follow_surface"
+      - "draw_field(run: RunId, field: FieldName, time: s) -> None | Colours the body by a result | reader.open_run, paraview.load_result"
+      - "apply_filter(name: str, settings: dict) -> FilterId | Adds any ParaView filter, by its own name | paraview.call"
+      - "pick(point: ScreenPoint) -> ItemId | Finds the part, region, or element under the pointer | project.find_item"
+      - "highlight(id: ItemId) -> None | Marks the selection"
+      - "save_picture(path: Path, size: Pixels) -> None | Saves the view, marked as a quick view | origin.stamp"
+      - "connect_server(cluster: ClusterId) -> None | Shows large results from the cluster | ssh.open_tunnel | E-SSH"
+  world_page:
+    title: World controls
+    files: [pages/world.cpp, view/senses_panel.cpp]
+    does: Steps the robot through its surroundings and shows what it sees, hears, and feels.
+    req: [REQ-WLD-001, REQ-WLD-002]
+    functions:
+      - "press_step(dt: s) -> None | Moves the world on by one step | service.world_step"
+      - "press_run_until(condition: Condition) -> None | Runs to a time, contact, or sound | service.world_step"
+      - "go_back(time: s) -> None | Opens a saved moment and offers a new branch | service.world_branch"
+      - "drive_by_hand(command: MuscleCommand) -> None | Sends commands with keys or sliders, and records them | service.send_input"
+      - "show_senses(moment: WorldMoment) -> None | Eye picture, ear signal, touch, and commands with their delays | reader.read_signal"
+  plots:
+    title: Plots, sound, and timeline
+    files: [panels/plot.cpp, panels/sound_player.cpp, panels/timeline.cpp]
+    does: Curves, sound, and the shared time.
+    req: [REQ-VIEW-001, REQ-VIEW-002]
+    functions:
+      - "plot(signals: list[SignalId]) -> PlotId | Draws curves with units | reader.read_signal"
+      - "play_sound(signal: SignalId) -> None | Plays at a safe level, and shows the true loudness | reader.read_signal"
+      - "set_time(time: s) -> None | Moves every view to one moment | view3d.draw_scene"
+      - "export_table(plot: PlotId, path: Path) -> None | Saves curves as CSV, with units | origin.stamp"
+  console:
+    title: Python console and recorder
+    files: [panels/console.cpp]
+    does: Shows each action as a Python line and runs scripts.
+    req: [REQ-START-001]
+    functions:
+      - "show_as_python(command: Command) -> str | Writes the Python line for an action | history.as_python"
+      - "run_script(path: Path) -> int | Runs a script against the open project, after a trust check | trust.is_trusted, project_api.open"
+  tool_window:
+    title: Tool windows
+    files: [windows/tool_functions.cpp, windows/raw_editor.cpp]
+    does: Every function of every tool, and the tool's own window when it has one.
+    req: [REQ-TOOL-001]
+    functions:
+      - "list_functions(tool: ToolName) -> list[Feature] | All functions and settings, grouped as the tool groups them | catalogue.list_features"
+      - "call_from_form(tool: ToolName, function: str, values: dict) -> CallResult | Runs one function | commands.execute"
+      - "edit_raw(tool: ToolName, file: Path) -> None | Edits the tool's own file, and marks lines changed by hand | contract.render_input, contract.read_raw"
+      - "open_native(tool: ToolName) -> None | Opens the tool's own window on a copy | contract.open_window"
+  problems:
+    title: Problems and errors
+    files: [panels/problems.cpp, windows/error_window.cpp]
+    does: Says what happened, where, the likely cause, and what to do.
+    req: [REQ-RUN-005]
+    functions:
+      - "show_problems(list: list[Problem]) -> None | Lists problems. Each one selects its item | pages.select_item"
+      - "show_error(error: MatrixError) -> None | Opens the error window with its next steps | failures.suggest"
+      - "make_problem_report(error: MatrixError) -> Path | Text for the user to read, edit, and send. Nothing is sent by itself | privacy.remove_private"
+  layout:
+    title: Layout and settings
+    files: [layout.cpp, windows/settings.cpp]
+    does: Panels, theme, text size, keys, and language.
+    req: [REQ-START-004]
+    functions:
+      - "restore_layout(page: PageName) -> None | Puts panels where the user left them | settings.read_setting"
+      - "set_theme(theme: dark|light, text_scale: float) -> None | Changes colour and size at once | settings.write_setting"
+      - "bind_key(action: ActionName, key: KeySequence) -> None | Changes a shortcut, and warns of a double use | settings.write_setting"

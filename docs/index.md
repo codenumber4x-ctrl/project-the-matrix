@@ -36,6 +36,13 @@ architecture/security
 ```
 
 ```{toctree}
+:caption: Code design
+:maxdepth: 2
+
+modules/index
+```
+
+```{toctree}
 :caption: Parts we build
 :maxdepth: 1
 

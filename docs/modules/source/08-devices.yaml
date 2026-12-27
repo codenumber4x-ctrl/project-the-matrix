@@ -1,0 +1,68 @@
+id: devices
+kind: program
+title: Device runtime
+process: matrix-devices
+folder: devices
+language: Python
+does: Sensors, nerves, controllers, and muscle commands, at the rate of real electronics.
+modules:
+  runtime:
+    title: Runtime
+    files: [runtime.py]
+    does: Runs every device at its own rate inside each physics step.
+    req: [REQ-DEV-003, REQ-DEV-004]
+    functions:
+      - "run_devices(start: s, end: s) -> DeviceStep | Sensors, circuits, rule, actuators, in order | sensors.sample, circuits.solve_circuit, rule.call_rule, actuators.activate, runtime.load_device, sensors.to_signal, nerves.nerve_delay, nerves.motor_pool"
+      - "load_device(name: str) -> Device | Built-in, the user's own, or a plugin | plugins.load_plugin, actuators.register_actuator | E-PLUGIN"
+      - "save_state() -> bytes | For saved points, with the random seed"
+  sensors:
+    title: Sensors
+    files: [sensors/touch.py, sensors/camera.py, sensors/ear.py, sensors/body.py]
+    does: Physics to signal.
+    req: [REQ-DEV-002, REQ-DEV-003, REQ-VIEW-002, REQ-VIEW-003]
+    functions:
+      - "place_sensors(region: RegionId, density: Density) -> list[SensorId] | Even, from a picture, or painted | project.apply_change"
+      - "sample(sensor: SensorId, time: s) -> Quantity | Reads the physics where the sensor sits | reader.value_at"
+      - "to_signal(value: Quantity, sensor: SensorId) -> Signal | Response, noise, limits, digitiser | circuits.solve_circuit, nerves.touch_spikes, nerves.spindle_rate, nerves.tendon_rate, sensors.ear_signal"
+      - "camera_image(light: Image, camera: CameraId) -> Image | Photons to electrons to numbers, with noise and exposure"
+      - "ear_signal(pressure: Signal, ear: SensorId) -> Signal | Direction, membrane, voltage"
+  nerves:
+    title: Nerves
+    files: [nerves/touch.py, nerves/muscle_senses.py, nerves/motor.py]
+    does: Signals as real nerves carry them.
+    req: [REQ-DEV-003, REQ-DEV-004]
+    functions:
+      - "touch_spikes(stress: Field, fibres: list[Fibre]) -> SpikeTrains | Skin pressure to spikes | touchsim.spikes"
+      - "spindle_rate(length: Signal, speed: Signal) -> Signal | Muscle length and speed"
+      - "tendon_rate(force: Signal) -> Signal | Muscle force"
+      - "motor_pool(drive: Signal, pool: MotorPool) -> Signal | Drive to motor neurons to muscle command"
+      - "nerve_delay(signal: Signal, length: m, speed: m/s) -> Signal | When it arrives"
+  rule:
+    title: Controller
+    files: [rule.py, rule_host.py]
+    does: The user's own rule, in its own process.
+    req: [REQ-DEV-003, REQ-WLD-002]
+    functions:
+      - "load_rule(source: Path|Callable) -> Rule | Python, C++, table, or private plugin | trust.is_trusted, plugins.load_plugin | E-PLUGIN"
+      - "call_rule(senses: Senses, time: s) -> MuscleCommand | on_step(senses, time). Limits are checked | plugins.call_plugin | E-RULE"
+      - "queue_input(command: MuscleCommand) -> None | Commands by hand"
+  actuators:
+    title: Actuators
+    files: [actuators/muscle.py, actuators/base.py]
+    does: Command to force. Muscle comes first, and others use the same form.
+    req: [REQ-DEV-001, REQ-DEV-004]
+    functions:
+      - "activate(command: Signal, muscle: MuscleId) -> Signal | Command to activation | sundials.solve_ode, actuators.tire"
+      - "tire(activation: Signal, muscle: MuscleId) -> Signal | Fatigue lowers the force available | sundials.solve_ode"
+      - "line_force(activation: float, length: m, speed: m/s) -> N | Level H1, along a path"
+      - "active_stress(activation: Field, stretch: Field) -> Field | Level H2, given to the tissue solver"
+      - "heat_made(activation: Signal, speed: Signal) -> Signal | Heat from work"
+      - "register_actuator(kind: ActuatorKind) -> None | For other actuators later"
+  circuits:
+    title: Circuits
+    files: [circuits/netlist.py, circuits/solve.py]
+    does: Resistors, capacitors, amplifiers, and digitisers.
+    req: [REQ-DEV-001, REQ-DEV-003]
+    functions:
+      - "build_equations(circuit: Circuit) -> OdeSystem | From parts and wires, with a unit check | units.dimension_of | E-CIRCUIT"
+      - "solve_circuit(circuit: Circuit, input: Signal) -> Signal | Voltage over time | circuits.build_equations, sundials.solve_ode"

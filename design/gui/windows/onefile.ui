@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>onefile</class>
+
+<widget class="QDialog" name="onefile">
+<property name="geometry"><rect><x>0</x><y>0</y><width>1040</width><height>640</height></rect>
+</property>
+<property name="windowTitle"><string>Work on one file</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 5px 26px 5px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_3093">
+<property name="leftMargin"><number>16</number>
+</property>
+<property name="topMargin"><number>16</number>
+</property>
+<property name="rightMargin"><number>16</number>
+</property>
+<property name="bottomMargin"><number>16</number>
+</property>
+<property name="spacing"><number>12</number>
+</property>
+<item>
+<widget class="QLabel" name="label_3055">
+<property name="text"><string>Work on one file, no project needed</string>
+</property>
+<property name="role" stdset="0"><string>title</string>
+</property>
+<property name="maximumSize"><size><width>16777215</width><height>40</height></size>
+</property>
+</widget>
+</item>
+<item>
+<layout stretch="0,1" class="QHBoxLayout" name="layout_3085">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>18</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_3080">
+<property name="minimumSize"><size><width>430</width><height>0</height></size>
+</property>
+<layout class="QVBoxLayout" name="layout_3079">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QGroupBox" name="groupbox_3063">
+<property name="title"><string>File</string>
+</property>
+<layout class="QFormLayout" name="form_3059">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0">
+<widget class="QLabel" name="label_3060">
+<property name="text"><string>From</string>
+</property>
+</widget>
+</item>
+<item row="0" column="1">
+<widget class="QLineEdit" name="lineedit_3056">
+<property name="text"><string>~/scans/femur.stl</string>
+</property>
+</widget>
+</item>
+<item row="1" column="0">
+<widget class="QLabel" name="label_3061">
+<property name="text"><string>Units</string>
+</property>
+</widget>
+</item>
+<item row="1" column="1">
+<widget class="QComboBox" name="combobox_3057">
+<property name="toolTip"><string>STL files hold no units, so the program asks.</string>
+</property>
+<property name="uses" stdset="0"><string>Importers</string>
+</property>
+<property name="req" stdset="0"><string>REQ-IMP-001</string>
+</property>
+<item>
+<property name="text"><string>mm</string>
+</property>
+</item>
+<item>
+<property name="text"><string>m</string>
+</property>
+</item>
+<item>
+<property name="text"><string>cm</string>
+</property>
+</item>
+<item>
+<property name="text"><string>inch</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="2" column="0">
+<widget class="QLabel" name="label_3062">
+<property name="text"><string>Found</string>
+</property>
+</widget>
+</item>
+<item row="2" column="1">
+<widget class="QLabel" name="label_3058">
+<property name="text"><string>Triangles: 184 220   ✓ closed</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QGroupBox" name="groupbox_3071">
+<property name="title"><string>Do</string>
+</property>
+<layout class="QFormLayout" name="form_3068">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0" colspan="2">
+<widget class="QComboBox" name="combobox_3064">
+<property name="toolTip"><string>One step alone, on a file made anywhere. Nothing else has to be done before or after.</string>
+</property>
+<property name="uses" stdset="0"><string>Work on one file</string>
+</property>
+<property name="req" stdset="0"><string>REQ-OPEN-001</string>
+</property>
+<item>
+<property name="text"><string>Mesh it</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Repair it</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Convert it</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Check it</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Solve it: finished input file</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Look at it: finished results</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="1" column="0">
+<widget class="QLabel" name="label_3069">
+<property name="text"><string>Mesher</string>
+</property>
+</widget>
+</item>
+<item row="1" column="1">
+<widget class="QComboBox" name="combobox_3065">
+<item>
+<property name="text"><string>Automatic: fTetWild for scans</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Netgen</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Gmsh</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="2" column="0">
+<widget class="QLabel" name="label_3070">
+<property name="text"><string>Element size</string>
+</property>
+</widget>
+</item>
+<item row="2" column="1">
+<widget class="QLineEdit" name="lineedit_3066">
+<property name="text"><string>2 mm</string>
+</property>
+</widget>
+</item>
+<item row="3" column="0" colspan="2">
+<widget class="QPushButton" name="pushbutton_3067">
+<property name="text"><string>All mesher settings</string>
+</property>
+<property name="opens" stdset="0"><string>meshers</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QGroupBox" name="groupbox_3077">
+<property name="title"><string>Save as</string>
+</property>
+<layout class="QFormLayout" name="form_3074">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0">
+<widget class="QLabel" name="label_3075">
+<property name="text"><string>To</string>
+</property>
+</widget>
+</item>
+<item row="0" column="1">
+<widget class="QLineEdit" name="lineedit_3072">
+<property name="text"><string>~/scans/femur.msh</string>
+</property>
+</widget>
+</item>
+<item row="1" column="0">
+<widget class="QLabel" name="label_3076">
+<property name="text"><string>Format</string>
+</property>
+</widget>
+</item>
+<item row="1" column="1">
+<widget class="QComboBox" name="combobox_3073">
+<property name="toolTip"><string>The report says what the chosen format cannot hold.</string>
+</property>
+<property name="uses" stdset="0"><string>Exporters</string>
+</property>
+<property name="req" stdset="0"><string>REQ-OPEN-002</string>
+</property>
+<item>
+<property name="text"><string>Gmsh .msh</string>
+</property>
+</item>
+<item>
+<property name="text"><string>VTK .vtu</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Abaqus .inp</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Nastran .bdf</string>
+</property>
+</item>
+<item>
+<property name="text"><string>FEBio .feb</string>
+</property>
+</item>
+<item>
+<property name="text"><string>CGNS</string>
+</property>
+</item>
+<item>
+<property name="text"><string>MED</string>
+</property>
+</item>
+<item>
+<property name="text"><string>SU2</string>
+</property>
+</item>
+<item>
+<property name="text"><string>STL, surface only</string>
+</property>
+</item>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item><spacer name="space_3078">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QWidget" name="widget_3084">
+<layout class="QVBoxLayout" name="layout_3083">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_3081">
+<property name="pixmap"><pixmap>images/mesh.png</pixmap>
+</property>
+<property name="alignment"><set>Qt::AlignCenter</set>
+</property>
+<property name="sizePolicy"><sizepolicy hsizetype="Ignored" vsizetype="Ignored"><horstretch>1</horstretch><verstretch>1</verstretch></sizepolicy>
+</property>
+<property name="minimumSize"><size><width>200</width><height>120</height></size>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="label_3082">
+<property name="text"><string>Also: matrix mesh femur.stl -o femur.msh --size 2mm</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_3090">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_3086">
+<property name="text"><string>Run</string>
+</property>
+<property name="opens" stdset="0"><string>quality</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3087">
+<property name="text"><string>Put in a project</string>
+</property>
+<property name="opens" stdset="0"><string>newproject</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_3088">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QLabel" name="label_3089">
+<property name="text"><string>The original file is never changed.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_3092">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item><spacer name="space_3091">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QPushButton" name="close_onefile">
+<property name="text"><string>Close</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>

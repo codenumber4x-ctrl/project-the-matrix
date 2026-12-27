@@ -675,6 +675,11 @@
      "name": "Import"
     },
     {
+     "key": "onefile",
+     "file": "windows/onefile.ui",
+     "name": "Work on one file"
+    },
+    {
      "key": "export",
      "file": "windows/export.ui",
      "name": "Export"

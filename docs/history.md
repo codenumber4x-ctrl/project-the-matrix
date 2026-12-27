@@ -36,6 +36,7 @@ reason for each choice is in `decisions/`.
 | 29 | Realistic scenes | Users bring their own, and realism is judged by eye | Owner: near real scenes are needed | A starter library with physical values, and a measured comparison with photographs |
 | 30 | First tests and muscle | 68 tests proposed, muscle not chosen | Owner approved the tests. One muscle has direct human measurements | Tests fixed. Gracilis proposed, with its data and weak spots |
 | 31 | Whole map, imports, tool control | A map of 40 boxes. Import looked like STEP only. All features promised for solvers | Owner: see the whole system, load whole environments, control every tool, use familiar names | A map down to functions, scene formats and their gaps, one list of functions for every tool, established names, arc42 pages |
+| 32 | Code design and no lock-in | A map with 116 loose functions, and work that seemed to flow only forward | Owner: the plan must be as complete as the code, and one step alone must be possible | One source for 387 functions and their calls, shown in the manual, map, and mockup; single-file work; exports at every step |
 
 ## Lessons for later work
 

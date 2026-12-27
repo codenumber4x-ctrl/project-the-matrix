@@ -1,0 +1,54 @@
+id: results
+kind: library
+title: Results
+process: inside the engine, window, and Python
+folder: core/results
+language: C++, HDF5
+does: One form for every solver.
+modules:
+  writer:
+    title: Result writer
+    files: [writer.cpp, mesh_file.cpp]
+    does: Saves safely while running.
+    req: [REQ-RUN-004, REQ-OUT-001]
+    uses: [hdf5, openvdb]
+    functions:
+      - "create_run(plan: RunPlan) -> RunId | Makes the run folder | origin.record_origin | E-DISK"
+      - "write_mesh(mesh: Mesh) -> MeshId | Points, elements, regions, fibres"
+      - "write_step(fields: Fields, time: s) -> None | Adds one moment, readable while running | | E-DISK"
+      - "write_moment(moment: WorldMoment) -> None | World state, senses, commands | writer.write_step"
+      - "write_checkpoint(states: list[bytes], time: s) -> CheckpointId | All parts at one moment | files.fingerprint | E-DISK"
+      - "store_foreign(data: Data) -> RunId | Results made elsewhere, marked as such"
+  reader:
+    title: Result reader
+    files: [reader.cpp, surface_map.cpp]
+    does: Gives values to every other part.
+    req: [REQ-VIEW-001, REQ-VIEW-002]
+    uses: [hdf5, vtk]
+    functions:
+      - "open_run(run: RunId) -> RunInfo | Opens it, also while running or damaged at the end | | E-RESULT"
+      - "read_field(run: RunId, name: FieldName, part: PartId, time: s) -> Field | Whole field, with its unit"
+      - "read_signal(run: RunId, id: SignalId) -> Signal | Values over time"
+      - "value_at(point: Point, time: s, name: FieldName) -> Quantity | One value"
+      - "follow_surface(run: RunId, time: s) -> list[Surface] | Moves the fine display surface with the body"
+      - "write_results_layer(run: RunId, time: s) -> LayerId | Temporary layer that moves shapes with the results | reader.follow_surface, scene.add_layer"
+      - "extreme(run: RunId, name: FieldName, how: max|min|total) -> Quantity | With its place and time"
+  origin:
+    title: Origin of results
+    files: [origin.cpp]
+    does: How each number was made.
+    req: [REQ-OUT-001]
+    functions:
+      - "record_origin(study: StudyId) -> Origin | Settings, fingerprints, tool versions, computer, seeds | settings.combined, files.fingerprint, registry.list_tools"
+      - "record_event(event: RunEvent) -> None | Step halved, detail changed, warning"
+      - "stamp(path: Path, run: RunId) -> None | Puts the run's ID into a picture or table"
+  balance:
+    title: Result checks
+    files: [balance.cpp]
+    does: Can this result be trusted?
+    req: [REQ-MESH-003, REQ-VIEW-001]
+    functions:
+      - "force_balance(run: RunId) -> Balance | Loads against reactions | reader.read_field"
+      - "energy_balance(run: RunId) -> Balance | Work, stored energy, heat | reader.read_field"
+      - "mass_balance(run: RunId) -> Balance | Air, dust, and fluid | reader.read_field"
+      - "estimate_error(runs: list[RunId]) -> Convergence | From three mesh sizes or more | reader.extreme"
