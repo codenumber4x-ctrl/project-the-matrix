@@ -1,5 +1,9 @@
 # Flexible multibody mechanics, muscle, and contact
 
+![Physics page of the mockup](../../design/gui/screens/physics-normal-dark.webp)
+
+*Physics page in the mockup, with sample data.*
+
 ## The equation
 
 ```text

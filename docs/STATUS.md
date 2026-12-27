@@ -12,7 +12,7 @@ Green is done, yellow is in progress or waiting for approval, and grey is not st
 flowchart TD
   S0["0 Requirements<br/>written, waiting for approval"]:::now
   S1["1 Design<br/>documents and first mockup written"]:::now
-  S2["2 Trials: 0 of 11"]:::todo
+  S2["2 Trials: 0 of 13"]:::todo
   S3["3 Foundation"]:::todo
   S4["4 Geometry and mesh"]:::todo
   S5["5 First physics: tissue"]:::todo

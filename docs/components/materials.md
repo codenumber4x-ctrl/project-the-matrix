@@ -1,5 +1,9 @@
 # Material library, fatigue, and wear
 
+![Material library window of the mockup](../../design/gui/screens/window-library-dark.webp)
+
+*Material library window in the mockup, with sample data.*
+
 ## One material, many properties
 
 ```yaml

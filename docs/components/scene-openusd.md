@@ -4,6 +4,10 @@ OpenUSD describes the robot, its surroundings, cameras, and lights in one scene 
 made of many files. It is used for layout and appearance. It does not hold the physics
 set-up or large results.
 
+![Environment window of the mockup](../../design/gui/screens/window-environment-dark.webp)
+
+*Environment window in the mockup, with sample data.*
+
 ## What goes where
 
 | Information | Stored in | Why |

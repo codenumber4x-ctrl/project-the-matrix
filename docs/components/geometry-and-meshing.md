@@ -1,5 +1,9 @@
 # Geometry and meshing
 
+![Mesh page of the mockup](../../design/gui/screens/mesh-normal-dark.webp)
+
+*Mesh page in the mockup, with sample data.*
+
 ## Import
 
 | Source | Read with | Notes |

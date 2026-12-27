@@ -7,6 +7,10 @@ Two jobs use the same scene:
 
 The first may be adjusted to look good. The second must be physically correct.
 
+![Render page of the mockup](../../design/gui/screens/render-normal-dark.webp)
+
+*Render page in the mockup, with sample data.*
+
 ## The equation
 
 Light leaving a point is what it emits plus what it reflects:

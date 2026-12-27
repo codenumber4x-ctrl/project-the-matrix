@@ -8,32 +8,66 @@ Commands are for Linux and WSL2 (Ubuntu). Run them from the repository's main fo
 | Mermaid | Flow charts written as text inside `.md` files | No, GitHub draws them |
 | MADR | One-page format for recording a decision | No |
 | GitHub Issues | Task list on the GitHub website | No |
-| Sphinx, Sphinx-Needs | Build one searchable manual and link requirements | Yes, section 1 |
+| Sphinx, Furo, Sphinx-Needs | Build one searchable manual and link requirements | Yes, section 1 |
 | LikeC4 | Clickable map of the system | Yes, section 2 |
 | Qt Widgets Designer | Draws the GUI mockup without code | Yes, section 6 |
 
 To only read the documents, install nothing: open them on GitHub.
 
-## 1. The manual: Sphinx and Sphinx-Needs
+## 1. The manual: Sphinx, Furo, and Sphinx-Needs
 
-Install once:
+The manual is every page of the plan in one place, with a menu, a search box, and tables that
+GitHub leaves empty. You need Python 3.12 or later, Git, and an internet connection for the
+installation.
+
+**Get the files, once.** The repository is private, so sign in to GitHub when asked:
 
 ```bash
-sudo apt install python3-venv
+sudo apt update
+sudo apt install git gh python3-venv
+gh auth login
+gh repo clone codenumber4x-ctrl/project-the-matrix
+cd project-the-matrix
+```
+
+**Install, once:**
+
+```bash
 python3 -m venv .venv-docs
 .venv-docs/bin/pip install -r docs/requirements.txt
 ```
 
-Build the manual, and repeat after any change:
+**Build, about a minute:**
 
 ```bash
 .venv-docs/bin/sphinx-build -W -b html docs site
 ```
 
-Open `site/index.html`. On WSL2, `explorer.exe site` opens the folder in Windows.
+**Open it:**
+
+| System | Command |
+|---|---|
+| Ubuntu | `xdg-open site/index.html` |
+| WSL2 | `explorer.exe site`, then double-click `index.html` |
+
+**Update it later:**
+
+```bash
+git pull
+.venv-docs/bin/pip install -r docs/requirements.txt
+.venv-docs/bin/sphinx-build -W -b html docs site
+```
+
 `-W` stops the build on any warning, such as a link to a requirement that does not exist.
-`site/` is not saved in Git, because it can always be rebuilt.
-Flow charts in the built manual need an internet connection to appear.
+`site/` is not saved in Git, because it can always be rebuilt. Flow charts and formulas need an
+internet connection to appear. The rest works without one.
+
+| Problem | What to do |
+|---|---|
+| `ensurepip is not available` | Run `sudo apt install python3-venv`, then try again |
+| No matching version found | Check `python3 --version`. It must be 3.12 or later |
+| Old pages or menu still show | Add `-E` after `sphinx-build` to rebuild everything |
+| A chart shows as text | Connect to the internet and reload |
 
 **Add a page:** create the `.md` file, then add its name to the list in `docs/index.md`.
 
@@ -117,6 +151,7 @@ guide in `design/gui/README.md`, which lists every program to install.
 - [Markdown on GitHub](https://docs.github.com/en/get-started/writing-on-github)
 - [Mermaid](https://mermaid.js.org/)
 - [Sphinx](https://www.sphinx-doc.org/)
+- [Furo](https://pradyunsg.me/furo/)
 - [MyST, Markdown for Sphinx](https://myst-parser.readthedocs.io/)
 - [Sphinx-Needs](https://sphinx-needs.readthedocs.io/)
 - [LikeC4](https://likec4.dev/)

@@ -5,6 +5,10 @@ has the physical values that a study needs.
 
 It is a separate download, so the program stays small: `matrix install library`.
 
+![Starter library window of the mockup](../../design/gui/screens/window-places-dark.webp)
+
+*Starter library window in the mockup, with sample data.*
+
 ## What is in it
 
 | Set | First contents | Deliverable |

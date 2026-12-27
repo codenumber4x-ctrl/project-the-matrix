@@ -22,7 +22,8 @@ same commit that first uses it. Checked on 27 December 2026.
 |---|---|---|---|---|---|
 | Git, GitHub | History, sharing, tasks | Git 2.43, service | GPL-2, service | In use | No |
 | Markdown, MyST | Format of all pages | myst-parser 5.2.1 | MIT | In use | No |
-| Sphinx | Builds the manual | 9.2.0 | BSD-2 | In use | Its output, later |
+| Sphinx | Builds the manual | 9.1.0, for Python 3.12 | BSD-2 | In use | Its output, later |
+| Furo | Look and menu of the manual | 2025.12.19 | MIT | In use | Its output, later |
 | Sphinx-Needs | Links requirements, designs, tests | 9.4.0 | MIT | In use | No |
 | Mermaid | Charts written as text | Service on GitHub; sphinxcontrib-mermaid 2.1.1 | MIT, BSD-2 | In use | No |
 | LikeC4, on Node.js | Clickable system map | 1.62.0, Node 22 | MIT | In use | No |

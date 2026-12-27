@@ -1,5 +1,9 @@
 # Sensors, actuators, and controllers
 
+![Devices page of the mockup](../../design/gui/screens/devices-normal-dark.webp)
+
+*Devices page in the mockup, with sample data.*
+
 ## Sensors
 
 ```text

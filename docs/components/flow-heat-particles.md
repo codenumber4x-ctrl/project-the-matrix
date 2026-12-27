@@ -1,5 +1,9 @@
 # Flow, heat, and particles
 
+![OpenFOAM settings window of the mockup](../../design/gui/screens/window-sv_foam-dark.webp)
+
+*OpenFOAM settings window in the mockup, with sample data.*
+
 ## Flow
 
 | Where | Simple | Advanced |

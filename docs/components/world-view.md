@@ -7,6 +7,10 @@ inside of the body.
 It joins parts planned elsewhere: [scenes](scene-openusd.md), [body mechanics](mechanics.md),
 [light](light-and-rendering.md), [sound](acoustics.md), and [nerves](nerves.md).
 
+![World page of the mockup](../../design/gui/screens/world-normal-dark.webp)
+
+*World page in the mockup, with sample data.*
+
 ## Two views of one run
 
 | | Results page | World page |

@@ -1,5 +1,9 @@
 # Adapters, capability catalogue, and plugins
 
+![Tool manager window of the mockup](../../design/gui/screens/window-tools-dark.webp)
+
+*Tool manager window in the mockup, with sample data.*
+
 ## The adapter contract
 
 Every solver is connected through the same functions:

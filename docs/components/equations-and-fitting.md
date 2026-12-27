@@ -1,5 +1,9 @@
 # Custom equations and parameter fitting
 
+![Own equation window of the mockup](../../design/gui/screens/window-equation-dark.webp)
+
+*Own equation window in the mockup, with sample data.*
+
 ## Writing an equation
 
 PDEs are written in Python in the form FEniCSx uses. This is heat flow:

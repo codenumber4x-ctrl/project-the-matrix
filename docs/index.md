@@ -1,11 +1,13 @@
 # The Matrix documentation
 
-Start with the [master plan](PLAN.md).
+New here? Start with [read this first](read-first.md). Every subject is listed in the
+[master plan](PLAN.md).
 
 ```{toctree}
 :caption: Plan
 :maxdepth: 1
 
+read-first
 PLAN
 STATUS
 first-deliverable

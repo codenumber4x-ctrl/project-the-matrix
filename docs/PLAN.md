@@ -145,6 +145,7 @@ docs/
   STATUS.md           what is done, and what is next
   roadmap.md          order of work, trials, risks
   history.md          how the design developed
+  read-first.md       short introduction, with pictures
   planning-tools.md   how to install and use the planning tools
   index.md, conf.py   contents page and settings for the built manual
   requirements/       what the platform must do

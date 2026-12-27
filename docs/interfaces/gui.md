@@ -3,6 +3,10 @@
 This is the written design. The mockup in `design/gui/` follows it, and both need approval
 before GUI code starts.
 
+![Build page of the mockup](../../design/gui/screens/build-normal-dark.webp)
+
+*Build page in the mockup, with sample data.*
+
 ## Ideas taken from other tools
 
 | Idea | From | Why |

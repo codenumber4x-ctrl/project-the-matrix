@@ -16,6 +16,10 @@ flowchart LR
   H --> I[WAV, plots, controller]
 ```
 
+![Sound window of the mockup](../../design/gui/screens/window-sound-dark.webp)
+
+*Sound window in the mockup, with sample data.*
+
 ## The equations
 
 Sound in still air is a small pressure change `p`:

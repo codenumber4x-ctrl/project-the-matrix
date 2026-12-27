@@ -13,6 +13,10 @@ flowchart LR
   I --> C
 ```
 
+![Touch nerve window of the mockup](../../design/gui/screens/window-nerve_in-dark.webp)
+
+*Touch nerve window in the mockup, with sample data.*
+
 ## Nerve input
 
 | Sense | Model | Goes in | Comes out |

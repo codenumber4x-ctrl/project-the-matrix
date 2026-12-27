@@ -1,5 +1,9 @@
 # Results and post-processing
 
+![Results page of the mockup](../../design/gui/screens/results-normal-dark.webp)
+
+*Results page in the mockup, with sample data.*
+
 ## What ParaView provides and what we add
 
 | ParaView | We add |

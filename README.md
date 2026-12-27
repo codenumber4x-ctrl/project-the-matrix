@@ -15,6 +15,7 @@ a mockup of the program.
 
 | To see | Open |
 |---|---|
+| The idea in five minutes, with pictures | [Read this first](docs/read-first.md) |
 | The whole plan | [Master plan](docs/PLAN.md) |
 | What is done and what is next | [Status](docs/STATUS.md) |
 | What will be built first | [First deliverable](docs/first-deliverable.md) |
@@ -26,8 +27,20 @@ a mockup of the program.
 | Why things were chosen | [Decisions](docs/decisions/index.md) |
 | The mockup, and how to run it | [Mockup guide](design/gui/README.md) |
 
-Some tables are filled in only when the manual is built, so they look empty on GitHub. See
-[planning tools](docs/planning-tools.md) to build it.
+## Read it as one manual
+
+The plan can be built into one manual, with a menu, a search box, and all tables filled in.
+GitHub shows some of those tables empty. On Ubuntu or WSL2, from this folder:
+
+```bash
+sudo apt install python3-venv
+python3 -m venv .venv-docs
+.venv-docs/bin/pip install -r docs/requirements.txt
+.venv-docs/bin/sphinx-build -W -b html docs site
+```
+
+Then open `site/index.html`. The [full guide](docs/planning-tools.md) covers getting the
+files, updating, Windows, and common problems.
 
 ## Folders
 
