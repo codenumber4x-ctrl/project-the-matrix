@@ -1,7 +1,8 @@
 # Tests
 
-No test code exists yet. This folder shows where it will go. What each test does, its answer,
-and its limit are in [the planned tests](../docs/testing/cases/index.md).
+`pixi run test` builds the program and runs all tests. What each planned test does, its answer, and its
+limit are in [the planned tests](../docs/testing/cases/index.md). `python3 tests/check_ids.py` lists
+those that have code. Folders without code show where it will go.
 
 | Folder | Holds | Planned tests |
 |---|---|---|
@@ -18,7 +19,8 @@ and its limit are in [the planned tests](../docs/testing/cases/index.md).
 
 Rules:
 
-- A test file carries the ID of its planned test, for example `TST-MUS-104`.
+- The name of a test carries the ID of its planned test, for example `TST-MUS-104`. It says `part of` when
+  something of the planned test is still missing.
 - A test is written before the part that it checks.
 - A limit changes only as [decision 0017](../docs/decisions/0017-tests-first.md) allows.
-- Anatomy shapes are CC BY-SA 4.0. They are downloaded when needed and never stored here.
+- Shapes are real anatomy: Z-Anatomy (CC BY-SA 4.0) and BodyParts3D (CC BY 4.0). They are downloaded when needed and never stored here.

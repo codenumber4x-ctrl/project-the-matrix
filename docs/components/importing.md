@@ -105,7 +105,7 @@ round trip of every format is a planned test, not a proven fact.
 
 ```{spec} One step on one file
 :id: DES-OPEN-001
-:status: proposed
+:status: approved
 :links: REQ-OPEN-001
 
 Import, repair, mesh, solve, and view each work on a file without a project. In a project, a
@@ -114,7 +114,7 @@ change marks later items out of date and never deletes them.
 
 ```{spec} Exporters for every kind of item
 :id: DES-OPEN-002
-:status: proposed
+:status: approved
 :links: REQ-OPEN-002
 
 Shapes, environments, meshes, results, and solver cases each have an exporter. Named regions are
@@ -123,7 +123,7 @@ kept where the format allows. A report lists what was lost and which private ite
 
 ```{spec} Whole environments from common formats
 :id: DES-IMP-001
-:status: proposed
+:status: approved
 :links: REQ-IMP-004, REQ-ENV-001
 
 Every scene format is changed into one OpenUSD layer, with the original kept. Hierarchy,

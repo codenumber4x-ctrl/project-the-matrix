@@ -1,6 +1,6 @@
 # 0010. C++20 and Python 3.13
 
-**Status:** proposed
+**Status:** accepted on 27 December 2026
 
 **Problem:** Which languages we use.
 

@@ -206,7 +206,7 @@ in [languages and compatibility](../build/language-and-compatibility.md).
 
 ```{spec} One written flow for every interface
 :id: DES-CORE-010
-:status: proposed
+:status: approved
 :links: REQ-START-001, REQ-RUN-005
 
 Window, command line, and Python use the same commands and pass through the same 18 steps.

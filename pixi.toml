@@ -1,0 +1,54 @@
+# Exact tools for building and testing. Install with `pixi install`, then see docs/build/.
+[workspace]
+name = "project-the-matrix"
+channels = ["conda-forge"]
+platforms = [{ name = "matrix-linux", subdir = "linux-64", glibc = "2.34" }]
+requires-pixi = ">=0.87.0"
+
+[dependencies]
+gxx_linux-64 = "14.*"
+cmake = "4.5.1.*"
+ninja = "1.13.2.*"
+ccache = "4.14.*"
+clang-format = "23.1.*"
+catch2 = "3.16.1.*"
+nanobind = "3.1.0.*"
+python = "3.13.*"
+numpy = "*"
+pytest = "*"
+pyyaml = "*"
+typer = "*"
+eigen = "5.*"
+
+[tasks]
+configure = "cmake --preset release"
+build = { cmd = "cmake --build --preset release", depends-on = ["configure"] }
+test = { cmd = "ctest --preset release -j 4", depends-on = ["build"] }
+test-sanitize = "cmake --preset sanitize && cmake --build --preset sanitize && ctest --preset sanitize -j 4"
+format = "clang-format -i $(git ls-files '*.cpp' '*.hpp')"
+check = "clang-format --dry-run --Werror $(git ls-files '*.cpp' '*.hpp')"
+
+# The program itself, after `pixi run build`. The last two settings keep Python away from files in the
+# current folder and from packages outside this environment.
+[tasks.matrix]
+cmd = "python -m matrix"
+env = { PYTHONPATH = "$PIXI_PROJECT_ROOT/build/release/python", PYTHONSAFEPATH = "1", PYTHONNOUSERSITE = "1" }
+
+# fTetWild and FEBio expect an older CMake, so they are built apart from our own code.
+[feature.tools.dependencies]
+gxx_linux-64 = "14.*"
+cmake = "3.29.*"
+ninja = "1.13.2.*"
+git = "*"
+gmp = "*"
+zlib = "*"
+mkl-devel = "2025.*"
+mkl-static = "2025.*"
+_openmp_mutex = { version = "*", build = "*_llvm" }
+
+[feature.tools.tasks]
+ftetwild = "bash packaging/ftetwild/build.sh"
+febio = "bash packaging/febio/build.sh"
+
+[environments]
+tools = { features = ["tools"], no-default-feature = true }

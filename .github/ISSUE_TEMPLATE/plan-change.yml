@@ -1,0 +1,36 @@
+name: Change of the plan
+description: Something in docs/ should be different. Nothing changes until the project owner agrees
+labels: [plan-change]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page of the plan?
+      placeholder: "docs/modules/source/07-adapters.yaml, module febio"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change?
+      description: What the plan says now, and what it should say.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What was tried, and what was measured.
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: Cost
+      description: Work, money, and which tests, modules, or promises to the user it touches.
+    validations:
+      required: true
+  - type: textarea
+    id: otherwise
+    attributes:
+      label: What if we leave it as it is?

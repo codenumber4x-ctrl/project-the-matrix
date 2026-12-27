@@ -1,6 +1,8 @@
 # The Matrix: master plan
 
-Status: **planning**. Everything here is a draft until approved. No product code yet.
+Status: **approved as a starting point** by the project owner on 27 December 2026. Code has begun and
+follows this plan. A change to the plan is suggested first, as a `proposed`
+[decision](decisions/index.md), and counts only when the owner accepts it.
 
 ## What it is
 
@@ -38,7 +40,8 @@ Nothing leaves this list without the project owner's decision.
 
 **Current focus:** a human-like body with human-like muscles, so results can be compared
 with the many published human measurements. Motors, batteries, and ROS come later. See
-[decision 0016](decisions/0016-human-first.md).
+[decision 0016](decisions/0016-human-first.md). Work starts with the whole Z-Anatomy body, as in
+[decision 0020](decisions/0020-whole-body-first.md).
 
 ## Main parts
 
@@ -53,7 +56,8 @@ with the many published human measurements. Motors, batteries, and ROS come late
 | Plugins | Extensions, including private ones |
 
 We build these parts. Solvers, meshers, and renderers are existing tools, installed as
-separate packages and listed in [external tools](tools/index.md).
+separate packages and listed in [external tools](tools/index.md). We use them [as they
+are](decisions/0022-dependencies-unchanged.md), and never change their source.
 
 ## From opening the platform to the final result
 
@@ -140,10 +144,14 @@ separate packages and listed in [external tools](tools/index.md).
 
 ## Decisions that need the owner
 
-1. Approve or change the decisions marked `proposed` in [decisions](decisions/index.md).
-2. Answer the five questions in the [user journey](requirements/user-journey.md).
-3. Provide a Linux GPU computer and access to a Slurm cluster for trials T5 and T10.
-4. Offer a room that we may photograph, with a camera that saves raw pictures, for trial T13.
+1. Accept or refuse the two suggested changes: [0021](decisions/0021-bodyparts3d-for-tests.md) and
+   [0023](decisions/0023-adapter-files-in-cpp.md).
+2. Approve the new wording of the [first deliverable](first-deliverable.md), `DES-PLAN-001`.
+3. Choose whose [measurements](references/muscle-data.md) judge the muscle model.
+4. Answer the five questions in the [user journey](requirements/user-journey.md).
+5. Settle the [licence](decisions/0001-open-source-licence.md) before any release.
+6. Provide a Linux GPU computer and access to a Slurm cluster for trials T5 and T10.
+7. Offer a room that we may photograph, with a camera that saves raw pictures, for trial T13.
 
 ## Folder architecture
 
@@ -183,13 +191,17 @@ adapters/             one folder per external tool
 devices/              sensors, actuators, circuits
 python/               Python interface
 plugins/              example plugins
-packaging/            installers and containers
+packaging/            installers and containers; scripts that build tools and fetch anatomy
 tests/                one folder per kind of test; planned tests are in docs/testing/cases/
 examples/             sample projects
+pixi.toml, pixi.lock  exact compiler, libraries, and commands
+CMakeLists.txt        build of our C++, with CMakePresets.json
+.tools/, .anatomy/    built tools and downloaded shapes, never in Git
+build/                made by the build, never in Git
 ```
 
 ## Stages
 
 Plan, GUI mockup, trials, then the build one part at a time with its tests. The
 [roadmap](roadmap.md) gives the full order. A stage starts only when the project owner
-approves the one before it.
+approves the one before it. The owner asked to begin the foundation before all trials are done.

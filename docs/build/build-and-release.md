@@ -1,7 +1,6 @@
 # Build and release
 
-These are the planned versions and steps. Exact commands are written when the first code
-exists, because they cannot be tested before then.
+Versions and steps. The developer steps are in use. Packs, containers, and releases are planned.
 
 ## Base versions
 
@@ -14,7 +13,7 @@ that work together, used by graphics software. Our base is its 2027 list.
 | Python | 3.13 |
 | Lowest glibc | 2.34 |
 | Qt | 6.12.1. The list gives 6.8, but ParaView 6.2 needs 6.9 or newer |
-| CMake, Ninja | 4.5.1, 1.13.2 |
+| CMake, Ninja | 4.5.1, 1.13.2. CMake 3.29 for building FEBio and fTetWild only |
 | Pixi | 0.87.0 |
 | nanobind, gRPC | 3.1.0, 1.86.1 |
 | Pydantic, Typer | 2.14.4, 0.30.1 |
@@ -49,13 +48,28 @@ and host packages for them.
 
 ## Developer steps
 
-1. Install Git and Pixi.
-2. Get the source.
-3. `pixi install` creates the exact environment.
-4. `pixi run build`, then `pixi run test`.
-5. `pixi run matrix` opens the application.
+Install Git and [Pixi](https://pixi.prefix.dev/), get the source, then run in its folder:
 
-The same steps work on Linux and WSL2.
+| Step | Command | What it does |
+|---|---|---|
+| 1 | `pixi install` | Gets the exact compiler, libraries, and Python |
+| 2 | `pixi run -e tools ftetwild` | Builds the mesher into `.tools/`, once |
+| 3 | `pixi run -e tools febio` | Builds the tissue solver into `.tools/`, once. This takes long |
+| 4 | `bash packaging/anatomy/fetch_bodyparts3d.sh` | Downloads real shapes for the tests into `.anatomy/`, 137 MB |
+| 5 | `pixi run test` | Builds our code and runs its tests |
+| 6 | `pixi run matrix doctor` | Shows whether everything is here. `pixi run matrix` runs the program |
+
+- `MATRIX_TOOLS` names another folder where the program looks for the tools, and `MATRIX_ANATOMY`
+  another folder for the shapes. Tools are never taken from the folder you work in, because a folder
+  from someone else could hold a harmful program.
+- `.tools/`, `.anatomy/`, `build/`, and results in `runs/` never enter Git.
+- The steps are the same on Linux and WSL2. Only Linux has been tried.
+- There is no window yet.
+
+## What users do
+
+Users will not build anything. `matrix install febio` will download our ready package. This is
+planned and does not exist yet.
 
 ## Containers
 
@@ -93,6 +107,8 @@ The desktop application is not run from a container.
 | LGPL (Qt, Open CASCADE, preCICE) | Linked as replaceable libraries |
 | GPL, AGPL (OpenFOAM, Gmsh, Blender) | Separate programs, in their own download |
 | BSD-4 (Kratos) | Separate program. Its notice must be shown, and it conflicts with GPL |
+| Intel MKL, Intel Simplified Software License | Not open source, but may be passed on. Used only inside the FEBio program, which also works without it |
 | Z-Anatomy, CC BY-SA 4.0 | Its own download, with credit, outside our code |
+| BodyParts3D, CC BY 4.0 | Its own download for tests, with credit, outside our code |
 
 A lawyer should review this before the first public release.

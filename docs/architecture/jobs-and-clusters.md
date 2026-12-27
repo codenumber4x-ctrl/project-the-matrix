@@ -58,7 +58,7 @@ finished runs on the same computer.
 
 ```{spec} Studies are steps that can stand alone
 :id: DES-RUN-001
-:status: proposed
+:status: approved
 :links: REQ-RUN-001
 
 A study is a list of steps. Each step can run alone, use saved results from an earlier
@@ -67,7 +67,7 @@ step, or be joined with others in a coupled group.
 
 ```{spec} Preflight before every run
 :id: DES-RUN-002
-:status: proposed
+:status: approved
 :links: REQ-RUN-002
 
 Run all checks above and show memory, disk, and hardware before starting.
@@ -75,7 +75,7 @@ Run all checks above and show memory, disk, and hardware before starting.
 
 ```{spec} One job manager for laptop and cluster
 :id: DES-RUN-003
-:status: proposed
+:status: approved
 :links: REQ-RUN-003
 
 The project does not change between computers. Cluster details, such as partitions and
@@ -84,7 +84,7 @@ accounts, live in a separate settings file for that cluster.
 
 ```{spec} Runs can continue
 :id: DES-RUN-004
-:status: proposed
+:status: approved
 :links: REQ-RUN-004
 
 Use the solver's own restart files where they exist. Otherwise continue from the last
@@ -93,7 +93,7 @@ finished step. A coupled group saves all its solvers at the same simulated time.
 
 ```{spec} Failures are translated
 :id: DES-RUN-005
-:status: proposed
+:status: approved
 :links: REQ-RUN-005
 
 Each adapter lists its solver's known errors with a plain explanation and what to try. The
@@ -102,7 +102,7 @@ original log stays available. A retry never changes physics settings without ask
 
 ```{spec} Coupling in three strengths
 :id: DES-RUN-006
-:status: proposed
+:status: approved
 :links: REQ-RUN-001
 
 One-way: results pass once. Two-way: solvers exchange at each step. Repeated: solvers

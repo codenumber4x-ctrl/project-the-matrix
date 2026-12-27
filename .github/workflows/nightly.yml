@@ -1,0 +1,93 @@
+# The whole body and the long tests. Every night on main if the code has not passed yet, or by hand
+# on any branch. Plan: docs/build/build-and-release.md
+# A test that needs Z-Anatomy, or takes over a minute, carries the tag [night] and runs only here.
+name: Night
+on:
+  schedule:
+    - cron: "23 2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: night-${{ github.ref }}
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  changed:
+    name: Is there anything new?
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.code.outputs.hash }}
+      passed: ${{ steps.passed.outputs.cache-hit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fingerprint of the code
+        id: code
+        env:
+          HASH: ${{ hashFiles('CMakeLists.txt', 'CMakePresets.json', 'pixi.toml', 'pixi.lock', 'adapters/**', 'apps/**', 'core/**', 'devices/**', 'engine/**', 'examples/**', 'docs/modules/source/errors.yaml', 'packaging/**', 'plugins/**', 'python/**', 'tests/**', '.github/actions/**', '.github/workflows/nightly.yml', '!**/*.md') }}
+        run: echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+      - name: Has this code passed a night before?
+        id: passed
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .passed
+          key: passed-night-${{ steps.code.outputs.hash }}
+          lookup-only: true
+
+  body:
+    name: Whole body, long tests, memory checks
+    needs: changed
+    if: github.event_name == 'workflow_dispatch' || needs.changed.outputs.passed != 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 500M
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+        with:
+          z-anatomy: "true"
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-night-${{ needs.changed.outputs.code }}
+          restore-keys: |
+            ccache-night-
+            ccache-release-
+      - name: Build, then every test, also those with the whole body
+        timeout-minutes: 80
+        run: pixi run --locked test
+      - name: How many whole-body and long tests were there?
+        run: |
+          count=$(pixi run --locked ctest --test-dir build/release -N -L '^night$' | grep -o 'Total Tests: [0-9]*')
+          echo "Whole-body and long tests: ${count#Total Tests: }" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Memory checks
+        timeout-minutes: 45
+        run: pixi run --locked test-sanitize -LE '^night$'
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-night-${{ needs.changed.outputs.code }}
+      - name: Remember that this code passed
+        run: mkdir -p .passed && date --utc > .passed/night
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .passed
+          key: passed-night-${{ needs.changed.outputs.code }}
+      - name: Keep the messages of the tests
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: night-messages
+          path: build/*/Testing/Temporary/*.log
+          if-no-files-found: ignore
+          retention-days: 7

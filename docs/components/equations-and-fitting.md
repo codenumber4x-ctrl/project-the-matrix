@@ -44,7 +44,7 @@ answer is checked with the full model.
 
 ```{spec} Equations checked before solving
 :id: DES-EQN-001
-:status: proposed
+:status: approved
 :links: REQ-PHY-004
 
 Custom equations use the same regions, conditions, and results as built-in physics, and
@@ -53,7 +53,7 @@ can be coupled to them.
 
 ```{spec} Fitting with uncertainty
 :id: DES-FIT-001
-:status: proposed
+:status: approved
 :links: REQ-FIT-002, REQ-FIT-003
 
 Report a range for every parameter, not one number. Keep part of the data for testing.

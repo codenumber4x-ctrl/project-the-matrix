@@ -224,7 +224,7 @@ AMD users use the CPU or, if it is added, Cycles.
 
 ```{spec} One scene for work and final images
 :id: DES-LGT-001
-:status: proposed
+:status: approved
 :links: REQ-VIEW-004, REQ-PHY-001
 
 A converter turns the OpenUSD scene and the chosen result into a Mitsuba 3 scene, and lists
@@ -233,7 +233,7 @@ anything it could not convert.
 
 ```{spec} Camera as a chain of models
 :id: DES-LGT-002
-:status: proposed
+:status: approved
 :links: REQ-VIEW-003, REQ-DEV-003
 
 Window, lens, chip, and electronics are separate models. The lens comes from Optiland, or
@@ -242,7 +242,7 @@ from the user, and is applied to light computed by wavelength.
 
 ```{spec} Environments are physical scenes
 :id: DES-ENV-001
-:status: proposed
+:status: approved
 :links: REQ-ENV-001, REQ-ENV-002
 
 Each surface refers to one material that holds its mechanical, thermal, optical, and
@@ -251,7 +251,7 @@ acoustic properties. A study lists the ones it needs that are missing.
 
 ```{spec} Pictures and measurements kept apart
 :id: DES-LGT-003
-:status: proposed
+:status: approved
 :links: REQ-VIEW-003, REQ-VIEW-004
 
 Every image is marked as presentation or measurement. Noise removal and colour adjustment
@@ -260,7 +260,7 @@ are not allowed in a measurement.
 
 ```{spec} Realism is measured
 :id: DES-LGT-005
-:status: proposed
+:status: approved
 :links: REQ-VIEW-005, REQ-VIEW-004
 
 A photograph and a render of the same place are compared by brightness, colour, FLIP, and
@@ -269,7 +269,7 @@ people's guesses. The same comparison is available to users for their own places
 
 ```{spec} Film on many computers
 :id: DES-LGT-004
-:status: proposed
+:status: approved
 :links: REQ-VIEW-004, REQ-RUN-003
 
 One job per frame, with failed frames repeated alone.

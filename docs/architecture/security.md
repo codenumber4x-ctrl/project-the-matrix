@@ -26,7 +26,7 @@ The platform works without internet and has no usage tracking.
 
 ```{spec} Trust before running code
 :id: DES-SEC-001
-:status: proposed
+:status: approved
 :links: REQ-OUT-004
 
 A new project opens with its scripts, equations, and plugins switched off until trusted.
@@ -34,7 +34,7 @@ A new project opens with its scripts, equations, and plugins switched off until 
 
 ```{spec} Nothing leaves silently
 :id: DES-SEC-002
-:status: proposed
+:status: approved
 :links: REQ-OUT-002, REQ-OUT-004
 
 No automatic reports or tracking. Exports list what is included and what was left out.

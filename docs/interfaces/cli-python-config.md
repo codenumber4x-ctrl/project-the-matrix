@@ -149,7 +149,7 @@ It holds no passwords. Login uses the user's existing SSH set-up.
 
 ```{spec} Command line and Python equal the GUI
 :id: DES-CLI-001
-:status: proposed
+:status: approved
 :links: REQ-START-001, REQ-OUT-001
 
 A test compares the list of commands in the core with those reachable from each
@@ -158,7 +158,7 @@ interface, and fails if one is missing.
 
 ```{spec} Record and replay without a window
 :id: DES-CLI-002
-:status: proposed
+:status: approved
 :links: REQ-START-001, REQ-OUT-001
 
 Every change made in the window can be written as a Python script. Running that script
@@ -167,7 +167,7 @@ without a window gives the same project and the same result.
 
 ```{spec} One command per task
 :id: DES-CLI-003
-:status: proposed
+:status: approved
 :links: REQ-START-001, REQ-RUN-005
 
 Each common task has one command, with help, output for programs, and a fixed set of exit
@@ -176,7 +176,7 @@ codes, so other scripts can react to a failure.
 
 ```{spec} Clear without a screen
 :id: DES-CLI-004
-:status: proposed
+:status: approved
 :links: REQ-START-002, REQ-RUN-003
 
 On a computer without a screen, every command works, and pictures are drawn in memory. A

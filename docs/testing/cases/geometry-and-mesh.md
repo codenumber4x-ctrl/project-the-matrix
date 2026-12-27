@@ -145,9 +145,9 @@ Shapes must stay true, and bad meshes must be stopped.
 :tags: verification, D1
 :links: TST-GEO-002, REQ-MESH-001
 
-**Do:** Calculate fibres in a straight and in a spindle-shaped muscle.
+**Do:** Calculate fibres in a real biceps.
 
-**Compare with:** Exact direction in the straight one.
+**Compare with:** A separate solution of the same equation.
 
 **Pass:** Below 1 degree. Every element has one direction.
 ```

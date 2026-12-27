@@ -83,7 +83,7 @@ pages were read. Fusion and SolidWorks were not checked, and no item relies on A
 
 ```{spec} Editing through commands
 :id: DES-EDIT-001
-:status: proposed
+:status: approved
 :links: REQ-EDIT-001, REQ-IMP-005
 
 Save, revert, duplicate, suppress, tag, comment, take, and refresh are commands in the core, so each
@@ -92,7 +92,7 @@ has an undo and works in all three interfaces. Refresh matches regions by place,
 
 ```{spec} One selection service
 :id: DES-EDIT-002
-:status: proposed
+:status: approved
 :links: REQ-EDIT-002, REQ-PHY-005
 
 The geometry worker answers every selection by area, rule, or value. The same rule finds the region
@@ -101,7 +101,7 @@ again after a new import. Contact search uses it to list close surfaces.
 
 ```{spec} Axes belong to parts
 :id: DES-EDIT-003
-:status: proposed
+:status: approved
 :links: REQ-EDIT-003
 
 Local axes are stored with a part and move with it. Joints, loads, placing, and results refer to
@@ -110,7 +110,7 @@ them by ID.
 
 ```{spec} One kind of parameter
 :id: DES-EDIT-004
-:status: proposed
+:status: approved
 :links: REQ-EDIT-004
 
 Fields, sweeps, and fits use the same parameter record. Formulas are worked out in the core with
@@ -119,7 +119,7 @@ their units, before a solver sees them.
 
 ```{spec} Macros are Python scripts
 :id: DES-EDIT-005
-:status: proposed
+:status: approved
 :links: REQ-EDIT-005
 
 A macro is made from the history and saved as an ordinary script. It runs from a key, a button, or
@@ -128,7 +128,7 @@ the command line.
 
 ```{spec} View state apart from the model
 :id: DES-VIEW-001
-:status: proposed
+:status: approved
 :links: REQ-VIEW-006, REQ-VIEW-007
 
 What is hidden, see-through, or taken apart belongs to the view and never to the project's parts.
@@ -137,7 +137,7 @@ Saved views hold camera, hidden parts, colours, and time.
 
 ```{spec} Chosen and live values
 :id: DES-RUN-007
-:status: proposed
+:status: approved
 :links: REQ-RUN-006
 
 A study lists the values to store. Those needed by a sensor, check, or fit are added by themselves.
@@ -146,7 +146,7 @@ Live values come from the result reader after each step.
 
 ```{spec} One settings store with levels
 :id: DES-SET-001
-:status: proposed
+:status: approved
 :links: REQ-START-006
 
 All settings pages read one store with levels: default, cluster, user, project, study, command line.
@@ -155,7 +155,7 @@ Each shows which level set the value, and can be reset alone.
 
 ```{spec} Messages, logs, and connections
 :id: DES-SET-002
-:status: proposed
+:status: approved
 :links: REQ-START-007
 
 One module sends messages, one writes logs, and one makes connections. Email is off until set up and

@@ -38,6 +38,13 @@ reason for each choice is in `decisions/`.
 | 31 | Whole map, imports, tool control | A map of 40 boxes. Import looked like STEP only. All features promised for solvers | Owner: see the whole system, load whole environments, control every tool, use familiar names | A map down to functions, scene formats and their gaps, one list of functions for every tool, established names, arc42 pages |
 | 32 | Code design and no lock-in | A map with 116 loose functions, and work that seemed to flow only forward | Owner: the plan must be as complete as the code, and one step alone must be possible | One source for 387 functions and their calls, shown in the manual, map, and mockup; single-file work; exports at every step |
 | 33 | Menus compared | Five short menus, no Save, nine settings pages | Owner: check ANSYS, Blender, Unreal, and others for what we missed | 31 items and seven settings pages added, each tied to a window, function, requirement, and test. The checker now also compares the older pages |
+| 34 | Plan approval | Code only after every trial and every open decision | Owner: start implementing the plan | Approved as a starting point on 27 December 2026. Decisions 0006, 0008 to 0012, 0015, and 0018 accepted. Trials go on beside the first code, and T1 comes before the window |
+| 35 | Where to start | One muscle, the gracilis | Owner: the whole system, starting with Z-Anatomy, its shapes or their original, and no 3D shapes of our own | [Whole body first](decisions/0020-whole-body-first.md), in four steps. Gracilis rejected, its data kept as a reference. Which muscle's data judges the model is open |
+| 36 | Shapes for tests | Z-Anatomy, read through Blender | Its files do not state their own size. The scans it came from do | [BodyParts3D for tests](decisions/0021-bodyparts3d-for-tests.md), proposed. Z-Anatomy stays the reference body |
+| 37 | Dependencies | Behind adapters, with nothing said about changing them | Owner: do not change their code, and ask first. Everything modular and pluggable | [Used as they are](decisions/0022-dependencies-unchanged.md). Only build settings differ |
+| 38 | Language of the FEBio adapter and program runner | Python files | Owner: C++ is the program, Python is for scripting | [C++ files](decisions/0023-adapter-files-in-cpp.md), proposed. Text logs first, `.xplt` later |
+| 39 | Settings format | TOML on the page about languages, YAML everywhere else | Decision 0012 says YAML and is now accepted | YAML. The page is corrected |
+| 40 | Tests with an exact answer | A block, a beam, a membrane, a ball, and a straight muscle | Owner: use real bones and muscles for these too | Six tests reworded, every limit unchanged. Later tests follow before their deliverable |
 
 ## Lessons for later work
 

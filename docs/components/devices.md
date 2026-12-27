@@ -61,7 +61,7 @@ copes.
 
 ```{spec} Devices are chains of replaceable stages
 :id: DES-DEV-001
-:status: proposed
+:status: approved
 :links: REQ-DEV-001, REQ-DEV-003
 
 Each stage states its inputs, outputs, and units. Any stage can be replaced or viewed.
@@ -69,7 +69,7 @@ Each stage states its inputs, outputs, and units. Any stage can be replaced or v
 
 ```{spec} Placement by point or density
 :id: DES-DEV-002
-:status: proposed
+:status: approved
 :links: REQ-DEV-002
 
 Place devices singly, in a pattern, or with a density painted on a surface. Each keeps its
@@ -78,7 +78,7 @@ place on the body as it deforms.
 
 ```{spec} Recorded and driven motion
 :id: DES-DEV-003
-:status: proposed
+:status: approved
 :links: REQ-DEV-004
 
 Both use the same robot. Recorded motion is applied at joints or on surfaces.
@@ -86,7 +86,7 @@ Both use the same robot. Recorded motion is applied at joints or on surfaces.
 
 ```{spec} Controller in simulated time
 :id: DES-DEV-004
-:status: proposed
+:status: approved
 :links: REQ-DEV-003
 
 The engine stops at each controller sample, passes signals, waits for commands, and

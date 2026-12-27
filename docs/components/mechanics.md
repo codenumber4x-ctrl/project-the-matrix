@@ -91,7 +91,7 @@ plasticity, and growth. It also has contact, rigid joints, and an explicit solve
 
 ```{spec} Detail chosen per part and per study
 :id: DES-MECH-001
-:status: proposed
+:status: approved
 :links: REQ-PHY-001, REQ-PHY-003
 
 A part keeps all its representations. A study chooses one. Changing it does not change the
@@ -100,7 +100,7 @@ robot.
 
 ```{spec} Three muscle levels behind one interface
 :id: DES-MECH-002
-:status: proposed
+:status: approved
 :links: REQ-PHY-001, REQ-DEV-004
 
 All levels take a command from 0 to 1 and return force or active stress, length, speed,
@@ -109,7 +109,7 @@ and heat.
 
 ```{spec} Contact as a field
 :id: DES-MECH-003
-:status: proposed
+:status: approved
 :links: REQ-PHY-001
 
 Contact results are stored as pressure and sliding stress over each surface at each saved
@@ -118,7 +118,7 @@ time, with the total force as a check.
 
 ```{spec} A solver for each scale
 :id: DES-MECH-004
-:status: proposed
+:status: approved
 :links: REQ-PHY-003, REQ-RUN-003
 
 Motion from the whole-body model drives detailed models of chosen regions. The same
@@ -127,7 +127,7 @@ material is tested in each solver that offers it.
 
 ```{spec} Vibration studies
 :id: DES-MECH-005
-:status: proposed
+:status: approved
 :links: REQ-PHY-001
 
 Frequencies and shapes can be computed for a part or the whole robot, around a loaded

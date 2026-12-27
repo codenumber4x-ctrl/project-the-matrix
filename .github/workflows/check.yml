@@ -1,0 +1,141 @@
+# Runs on every push, and the memory checks on every pull request. Plan: docs/build/build-and-release.md
+# The C++ jobs are skipped when exactly the same code has passed before, so a change of documents
+# costs two minutes. Pushes to a branch cancel its older runs.
+name: Check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  documents:
+    name: Documents and test IDs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      code: ${{ steps.code.outputs.hash }}
+      built: ${{ steps.built.outputs.cache-hit }}
+      sanitized: ${{ steps.sanitized.outputs.cache-hit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fingerprint of the code
+        id: code
+        env:
+          HASH: ${{ hashFiles('CMakeLists.txt', 'CMakePresets.json', 'pixi.toml', 'pixi.lock', '.clang-format', 'adapters/**', 'apps/**', 'core/**', 'devices/**', 'engine/**', 'examples/**', 'docs/modules/source/errors.yaml', 'packaging/**', 'plugins/**', 'python/**', 'tests/**', '.github/**', '!**/*.md', '!.github/ISSUE_TEMPLATE/**') }}
+        run: echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+      - name: Has this code been built and tested before?
+        id: built
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .passed
+          key: passed-build-${{ steps.code.outputs.hash }}
+          lookup-only: true
+      - name: Has this code passed the memory checks before?
+        id: sanitized
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .passed
+          key: passed-sanitize-${{ steps.code.outputs.hash }}
+          lookup-only: true
+      - name: Test IDs exist in the plan
+        run: python3 tests/check_ids.py
+      - name: Install the document tools
+        run: |
+          python3 -m venv .venv-docs
+          .venv-docs/bin/pip install --quiet -r docs/requirements.txt
+      - name: Module pages are up to date
+        run: .venv-docs/bin/python docs/modules/build_modules.py --check
+      - name: Build the manual
+        run: .venv-docs/bin/sphinx-build -W -b html docs site
+
+  build:
+    name: Format, build, tests
+    needs: documents
+    # A pull request from this repository was already checked by its push.
+    if: >-
+      !cancelled() && needs.documents.outputs.code != '' && needs.documents.outputs.built != 'true' &&
+      (github.event_name == 'push' || github.event.pull_request.head.repo.fork)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 300M
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-release-${{ needs.documents.outputs.code }}
+          restore-keys: ccache-release-
+      - name: Format
+        run: pixi run --locked check
+      - name: Build and test
+        timeout-minutes: 30
+        run: pixi run --locked test -LE '^night$'
+      - name: The matrix command starts as the guide says
+        run: pixi run --locked matrix doctor
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-release-${{ needs.documents.outputs.code }}
+      - name: Remember that this code passed
+        run: mkdir -p .passed && date --utc > .passed/build
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .passed
+          key: passed-build-${{ needs.documents.outputs.code }}
+      - name: Keep the messages of a failed test
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-messages
+          path: build/release/Testing/Temporary/*.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  sanitize:
+    name: Memory and undefined behaviour
+    needs: documents
+    if: >-
+      !cancelled() && needs.documents.outputs.code != '' && needs.documents.outputs.sanitized != 'true' &&
+      github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 300M
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-sanitize-${{ needs.documents.outputs.code }}
+          restore-keys: ccache-sanitize-
+      - name: Build and test with memory checks
+        timeout-minutes: 45
+        run: pixi run --locked test-sanitize -LE '^night$'
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-sanitize-${{ needs.documents.outputs.code }}
+      - name: Remember that this code passed
+        run: mkdir -p .passed && date --utc > .passed/sanitize
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .passed
+          key: passed-sanitize-${{ needs.documents.outputs.code }}

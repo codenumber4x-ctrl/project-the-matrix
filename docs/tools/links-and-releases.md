@@ -26,7 +26,7 @@ not packaged yet.
 | [ParaView and VTK](paraview.md) | Results and 3D view | 6.2.1 (VTK 9.7) | 6.2.1 | BSD-3 | [source](https://github.com/Kitware/ParaView) | [documentation](https://docs.paraview.org/) | [releases](https://github.com/Kitware/ParaView/tags) |
 | [Qt](qt.md) | Desktop windows | 6.12.1 | 6.12.1 | LGPL-3 | [source](https://doc.qt.io/) | In the source | [releases](https://doc.qt.io/qt-6/whatsnewqt6.html) |
 | [Open CASCADE](opencascade.md) | CAD | 8.0 | 8.0.2 | LGPL-2.1 with exception | [source](https://github.com/Open-Cascade-SAS/OCCT) | [documentation](https://occt3d.com/dev/doc/overview/html/index.html) | [releases](https://github.com/Open-Cascade-SAS/OCCT/releases) |
-| [fTetWild](ftetwild.md) | Volume meshes from imperfect surfaces | Fixed commit, wrapper 0.4.2 | No releases. We fix a commit | MPL-2.0 | [source](https://github.com/wildmeshing/fTetWild) | In the source | [releases](https://github.com/wildmeshing/fTetWild/commits/master) |
+| [fTetWild](ftetwild.md) | Volume meshes from imperfect surfaces | Commit `8118f810478e` | No releases. We fix a commit | MPL-2.0 | [source](https://github.com/wildmeshing/fTetWild) | In the source | [releases](https://github.com/wildmeshing/fTetWild/commits/master) |
 | [Netgen](netgen.md) | Volume meshes from clean CAD | 6.2 | 6.2.2604 | LGPL-2.1 | [source](https://github.com/NGSolve/netgen) | [documentation](https://docu.ngsolve.org/latest/) | [releases](https://github.com/NGSolve/netgen/releases) |
 | [Gmsh](gmsh.md) | Extra meshing methods | 4.15.2 | 5.0.0 on PyPI | GPL-2 or later. Version 5.0's Python package is listed as AGPL | [source](https://gmsh.info/) | [documentation](https://gmsh.info/doc/texinfo/gmsh.html) | [releases](https://gmsh.info/) |
 | [Manifold](manifold.md) | Joining and cutting surfaces | 4.0.0 | 4.0.0 | Apache-2.0 | [source](https://github.com/elalish/manifold) | In the source | [releases](https://github.com/elalish/manifold/releases) |
@@ -87,10 +87,14 @@ most others come ready built from [conda-forge](https://conda-forge.org/packages
 
 | Tool | Job | Planned | Links |
 |---|---|---|---|
-| CMake | Builds C++ | 4.5.1 | [documentation](https://cmake.org/documentation/) |
+| CMake | Builds C++ | 4.5.1, and 3.29 for FEBio and fTetWild only | [documentation](https://cmake.org/documentation/) |
 | Ninja | Runs the build | 1.13.2 | [documentation](https://ninja-build.org/manual.html) |
+| Eigen | Vectors, matrices, equations | 5.0.1 | [source](https://gitlab.com/libeigen/eigen), [documentation](https://libeigen.gitlab.io/) |
+| Intel MKL | Fast equation solver inside FEBio | 2025.3.1 | [page](https://www.intel.com/content/www/us/en/developer/tools/oneapi/onemkl.html), [licence questions](https://www.intel.com/content/www/us/en/developer/articles/license/onemkl-license-faq.html) |
 | Python | Scripts, devices, fitting | 3.13 | [documentation](https://docs.python.org/3.13/) |
 | nanobind | Joins C++ and Python | 3.1.0 | [documentation](https://nanobind.readthedocs.io/) |
+| NumPy | Tables of numbers in Python | 2.5.5 | [documentation](https://numpy.org/doc/stable/) |
+| PyYAML | Reads YAML files | 6.0.5 | [documentation](https://pyyaml.org/wiki/PyYAMLDocumentation) |
 | gRPC | Joins the GUI and engine | 1.86.1 | [documentation](https://grpc.io/docs/) |
 | Pydantic | Checks settings | 2.14.4 | [documentation](https://docs.pydantic.dev/) |
 | Typer | Command line | 0.30.1 | [documentation](https://typer.tiangolo.com/) |

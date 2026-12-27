@@ -4,8 +4,9 @@ An open-source desktop platform for simulating any robot in any environment: sha
 flexible bodies, air, heat, sound, light, sensors, and muscles. It will run on a laptop or a
 cluster, with a window, a command line, and Python.
 
-**Current stage: planning.** There is no product code yet. This repository holds the plan and
-a mockup of the program.
+**Current stage: the foundation has begun.** The plan was approved on 27 December 2026. The first
+code reads bones and muscles, meshes them, and connects to the solver FEBio. No part is
+finished, and there is no window yet. To try the code, see [build and test](#build-and-test).
 
 ![Mockup of the World page: a sample arm in an office, with its eye view and muscle stress](design/gui/screens/world-normal-dark.webp)
 
@@ -30,6 +31,24 @@ a mockup of the program.
 | Planned tests | [Tests](docs/testing/cases/index.md) |
 | Why things were chosen | [Decisions](docs/decisions/index.md) |
 | The mockup, and how to run it | [Mockup guide](design/gui/README.md) |
+
+## Build and test
+
+On Linux, with Git and [Pixi](https://pixi.prefix.dev/) installed, in this folder:
+
+```bash
+pixi install                                      # compiler, libraries, Python
+pixi run -e tools ftetwild                        # builds the mesher, once
+pixi run -e tools febio                           # builds the solver, once, takes long
+bash packaging/anatomy/fetch_bodyparts3d.sh       # real bones and muscles for the tests, 137 MB
+pixi run test
+pixi run matrix run examples/femur-stance.yaml    # a first study, about a minute
+```
+
+What the `matrix` command does so far is in the [examples](examples/README.md). This is for
+developers. Users will later install a ready program and add FEBio with
+`matrix install febio`, without building anything. That is planned and does not exist yet. More is in
+[build and release](docs/build/build-and-release.md).
 
 ## Four ways to look at the plan
 
@@ -163,7 +182,14 @@ mockup's pictures page, follow "Change it" in the [mockup guide](design/gui/READ
 |---|---|
 | `docs/` | The plan |
 | `design/` | The mockup |
-| All others | Almost empty until the plan is approved |
+| `core/` | C++: units, files, shapes, meshes |
+| `engine/`, `adapters/` | C++: starts outside programs, and connects fTetWild and FEBio |
+| `packaging/` | Scripts that build the tools and fetch the shapes |
+| `tests/` | Tests, one folder per kind |
+| `apps/`, `python/` | The `matrix` command, and `import matrix` in Python |
+| `examples/` | Two studies, and how to run them |
+| `devices/`, `plugins/` | Empty so far |
+| `.tools/`, `.anatomy/`, `build/` | Made on your computer, never in Git |
 
 ## Licence
 this code is meant to be mostly open source atleast the first iteration and we are looking at apache 2 but this is still tentative 

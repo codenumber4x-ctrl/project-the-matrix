@@ -3,6 +3,13 @@
 What is built, in what order, and the test that ends each stage. A stage starts only after
 the one before it is approved. There are no dates, because the team size is not known.
 
+**Begun early:** on 27 December 2026 the owner approved the plan as a starting point and asked to
+begin before all trials are done. Stage 3 has begun beside stage 2. Trial T1 must still be answered
+before work on the window starts.
+
+**Whole body first:** inside these stages, work follows the four steps of the [first
+deliverable](first-deliverable.md), as in [decision 0020](decisions/0020-whole-body-first.md).
+
 ```mermaid
 flowchart TD
   S0[0 Requirements] --> S1[1 Design and GUI mockup]
@@ -23,7 +30,7 @@ flowchart TD
 | 1 Design | These documents, then the full GUI mockup | Owner approves both, and users complete five tasks in the mockup |
 | 2 Trials | T1 to T13 below | Each trial has a written answer and any changed decision |
 | 3 Foundation | Build system, project files, commands, tool installer, command line, Python, empty window | A project is created in one interface and opened in the others; TST-CORE pass |
-| 4 Geometry and mesh | Import, repair, regions, meshes, quality, Z-Anatomy arm | TST-GEO and TST-MESH pass |
+| 4 Geometry and mesh | Import, repair, regions, meshes, quality, every part of Z-Anatomy | TST-GEO and TST-MESH pass |
 | 5 First physics | Adapter contract, catalogue, FEBio, results view, muscle H2 | TST-ADP, TST-VIS, and the tissue part of TST-MECH pass |
 | 6 Body and devices | Chrono, muscle H1, circuits, sensors, controllers, custom PDEs | E2 runs; TST-DEV, TST-NRV, and TST-EQN (custom equations) pass |
 | 7 Environment | Air, heat, dust, sound, light, camera, realistic images, starter library | E3, E4, and E5 run; TST-FLOW, TST-SND, TST-LGT, and TST-LIB pass |
@@ -57,7 +64,7 @@ built and ran, but no ParaView view was embedded in it. T2 is answered with limi
 FEBio features and 3,011 settings are [listed](inventories/febio-materials.md), 653 carry units,
 and 182 have no real default, so our adapter must always write them.
 
-T1, T3, and T5 come first, because a failure there changes the plan most.
+T1, T3, and T5 come first among the trials, because a failure there changes the plan most.
 
 ## Main risks
 
@@ -67,7 +74,8 @@ T1, T3, and T5 come first, because a failure there changes the plan most.
 | Very wide scope | Nothing finishes | Stages with a test at each end |
 | Detailed contact at whole-body size | No existing tool does it | T5, then decide with evidence |
 | Coupled solvers become unstable | Wrong or failed runs | Combined solve where the link is strong |
-| Z-Anatomy surfaces overlap or have gaps | Long manual repair | Start with one arm |
+| Z-Anatomy surfaces overlap or have gaps | Long manual repair | Take all parts through one path, one by one, and list those that fail |
+| The whole body in full detail is too large for a laptop | It cannot be solved at once there | One by one, or simplified with one region in detail. A cluster for the rest |
 | Missing material data | Precise-looking but wrong results | Source and uncertainty stored with every value |
 | A tool changes licence or stops | Part of the platform is lost | Adapters, and fixed versions |
 | Two versions of one library | Crashes | Each tool in its own environment |

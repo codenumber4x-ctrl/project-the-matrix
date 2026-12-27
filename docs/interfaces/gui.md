@@ -164,7 +164,7 @@ true menus, docking, and text size, which a drawing cannot.
 
 ```{spec} Eight-page desktop window
 :id: DES-GUI-001
-:status: proposed
+:status: approved
 :links: REQ-START-001, REQ-START-002
 
 One window with eight pages, a shared outline, 3D view, details panel, and lower tabs.
@@ -172,7 +172,7 @@ One window with eight pages, a shared outline, 3D view, details panel, and lower
 
 ```{spec} Forms built from the catalogue
 :id: DES-GUI-002
-:status: proposed
+:status: approved
 :links: REQ-PHY-002
 
 Settings for solver features are generated from the capability catalogue. Common ones get
@@ -181,7 +181,7 @@ hand-made guided forms on top.
 
 ```{spec} Problems panel
 :id: DES-GUI-003
-:status: proposed
+:status: approved
 :links: REQ-RUN-005, REQ-REP-001, REQ-MESH-002
 
 One list of everything that blocks or weakens a study. Each entry selects its item and
@@ -190,7 +190,7 @@ offers a fix where one exists.
 
 ```{spec} Usable without mouse or colour
 :id: DES-GUI-004
-:status: proposed
+:status: approved
 :links: REQ-START-004
 
 Keyboard use, scaling, contrast, and names for screen readers are checked on every page of

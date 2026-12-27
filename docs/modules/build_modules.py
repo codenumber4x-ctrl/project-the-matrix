@@ -194,7 +194,7 @@ for ident, title, links, words in [
     ("DES-RUN-007", "Chosen and live values", "REQ-RUN-006", "A study lists the values to store. Those needed by a sensor, check, or fit are added by themselves.\nLive values come from the result reader after each step."),
     ("DES-SET-001", "One settings store with levels", "REQ-START-006", "All settings pages read one store with levels: default, cluster, user, project, study, command line.\nEach shows which level set the value, and can be reset alone."),
     ("DES-SET-002", "Messages, logs, and connections", "REQ-START-007", "One module sends messages, one writes logs, and one makes connections. Email is off until set up and\ncarries only a run's name and state. Certificates are always checked.")]:
-    o += [f"```{{spec}} {title}", f":id: {ident}", ":status: proposed", f":links: {links}", "", words.replace("\\n", "\n"), "```", ""]
+    o += [f"```{{spec}} {title}", f":id: {ident}", ":status: approved", f":links: {links}", "", words.replace("\\n", "\n"), "```", ""]
 out[docs / "interfaces/compared-menus.md"] = "\n".join(o)
 total = len(functions)
 links = sum(len(f["calls"]) for f in functions.values())

@@ -131,7 +131,7 @@ OpenUSD.
 
 ```{spec} Scene layout and layers
 :id: DES-USD-001
-:status: proposed
+:status: approved
 :links: REQ-ENV-001, REQ-IMP-002, REQ-IMP-003
 
 Imported scenes are kept unchanged. All edits go to our own layer.
@@ -139,7 +139,7 @@ Imported scenes are kept unchanged. All edits go to our own layer.
 
 ```{spec} Physics linked by name
 :id: DES-USD-002
-:status: proposed
+:status: approved
 :links: REQ-ENV-002, REQ-DEV-002
 
 Each part and region has a fixed ID in the scene. Materials, conditions, devices, and
@@ -148,7 +148,7 @@ results refer to it. A missing or repeated ID is an error when opening.
 
 ```{spec} Results layer for display
 :id: DES-USD-003
-:status: proposed
+:status: approved
 :links: REQ-VIEW-001, REQ-VIEW-004
 
 A temporary layer moves the display surface with the results, and is used by both the 3D

@@ -14,7 +14,7 @@ measurements exist to check it against.
 
 ![World page of the mockup: an arm in an office, what its eye sees, and the stress in its muscles](../design/gui/screens/world-normal-dark.webp)
 
-*A mockup with sample data. The program itself does not exist yet.*
+*A mockup with sample data. The window itself does not exist yet.*
 
 ## What a user does
 
@@ -48,33 +48,39 @@ the input, and explains problems. See [external tools](tools/index.md).
 
 ## What is built, in order
 
-| Deliverable | What it shows |
+We start with the whole [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) body, not
+with one muscle.
+
+| Step | What it shows |
 |---|---|
-| 1 | One muscle pulls, and its force is compared with human data |
-| 2 | An elbow lifts a weight |
-| 3 | Skin feels touch, and nerves answer |
-| 4 | The arm warms up and tires |
-| 5 | The arm in a room, with sound, light, and realistic pictures |
-| 6 | A whole body, on a cluster |
+| 1 | Any bone or muscle goes from file to mesh to a solved result |
+| 2 | The whole body is loaded and meshed |
+| 3 | Muscles move bones |
+| 4 | Heat, touch, and surroundings: skin, nerves, sound, light, and realistic pictures |
+
+A laptop does all parts one by one, or the whole body simplified with one region in detail. The
+whole body in full detail needs a cluster.
 
 [First deliverable](first-deliverable.md) and [roadmap](roadmap.md) give the details.
 
 ## How we know it is right
 
-Tests are agreed before any code is written. Each has a method, something to compare with, and
-a limit. Of the [245 planned tests](testing/cases/index.md), 68 belong to the first deliverable
-and are approved.
+Tests are agreed before the part they check is built. Each has a method, something to compare with,
+and a limit. Of the [245 planned tests](testing/cases/index.md), the first 68 are approved. A limit
+is never loosened to make a test pass.
 
 ## Where we are
 
-Planning. No product code exists. The [status page](STATUS.md) shows what is done.
+The owner approved the plan on 27 December 2026, and code has begun with the core, the meshing, and
+the FEBio connection. There is no window yet. The [status page](STATUS.md) shows what is done.
 
 ## What the project owner decides next
 
-1. The [first muscle](decisions/0019-gracilis-first.md), and its
-   [human data](references/muscle-data.md).
-2. The nine [proposed decisions](decisions/index.md).
-3. Five questions in the [user journey](requirements/user-journey.md).
+1. Two suggested plan changes: [BodyParts3D for tests](decisions/0021-bodyparts3d-for-tests.md), and
+   [adapter files in C++](decisions/0023-adapter-files-in-cpp.md).
+2. The new wording of the [first deliverable](first-deliverable.md).
+3. Whose [measurements](references/muscle-data.md) judge the muscle model.
+4. Five questions in the [user journey](requirements/user-journey.md).
 
 ## Finding your way
 

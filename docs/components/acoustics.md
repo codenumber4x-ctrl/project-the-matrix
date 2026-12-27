@@ -185,7 +185,7 @@ method is well documented.
 
 ```{spec} Waves and rays joined
 :id: DES-SND-001
-:status: proposed
+:status: approved
 :links: REQ-PHY-001, REQ-VIEW-002
 
 Both methods produce the response from each source to each ear. They are joined so that
@@ -194,7 +194,7 @@ timing and level match where they meet, and the mismatch is reported.
 
 ```{spec} Sources with a known loudness
 :id: DES-SND-002
-:status: proposed
+:status: approved
 :links: REQ-ENV-003
 
 A recording is stored with its level at a stated distance. Without one, results are marked
@@ -203,7 +203,7 @@ as relative.
 
 ```{spec} From pressure to signal
 :id: DES-SND-003
-:status: proposed
+:status: approved
 :links: REQ-VIEW-002, REQ-DEV-003
 
 Pressure at the ear passes through a microphone model. Users can play the sound before and
@@ -212,7 +212,7 @@ after it.
 
 ```{spec} Acoustic surfaces
 :id: DES-SND-004
-:status: proposed
+:status: approved
 :links: REQ-ENV-002
 
 One set of absorption and scattering data feeds both methods. The fitted impedance and its
@@ -221,7 +221,7 @@ error are stored.
 
 ```{spec} Moving robot
 :id: DES-SND-005
-:status: proposed
+:status: approved
 :links: REQ-VIEW-002, REQ-DEV-004
 
 Responses along the path are blended, with smooth delay. The platform checks that points

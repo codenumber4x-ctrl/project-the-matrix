@@ -4,8 +4,8 @@ Small, real runs of the outside tools, made on 27 December 2026 on one Linux com
 processor cores, 15 GB of memory, and no graphics card. Look here before installing or using
 a tool, so that known troubles are not met twice.
 
-The test scripts are kept outside this repository, because it holds no code yet. Where a page
-says `inputs/`, it means that separate folder.
+The scripts of these checks are kept outside this repository. Where a page says `inputs/`, it
+means that separate folder.
 
 "Works" and "works with limits" describe these small runs only. Large runs, graphics cards,
 and several computers were not tested.

@@ -121,9 +121,9 @@ checks](../../tool-checks/index.md).
 :tags: contract, D1
 :links: TST-ADP-001, REQ-MESH-002
 
-**Do:** Mesh a ball.
+**Do:** Mesh a real bone.
 
-**Compare with:** Exact volume.
+**Compare with:** Volume of its surface.
 
 **Pass:** Positive volume for every element.
 ```

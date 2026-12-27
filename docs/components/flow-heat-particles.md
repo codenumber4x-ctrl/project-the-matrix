@@ -46,7 +46,7 @@ source also has a thermal-fluid module, with heat in liquids, gases, and vapour.
 
 ```{spec} Flow from networks to 3D
 :id: DES-FLOW-001
-:status: proposed
+:status: approved
 :links: REQ-PHY-001, REQ-PHY-003
 
 A 1D pipe network can be joined to a 3D section where detail matters. Flow and pressure
@@ -55,7 +55,7 @@ must match where they meet.
 
 ```{spec} Heat over the whole body
 :id: DES-FLOW-002
-:status: proposed
+:status: approved
 :links: REQ-PHY-001, REQ-ENV-002
 
 Solve heat in solids and air, joined at the surface. Total heat in and out must balance.
@@ -63,7 +63,7 @@ Solve heat in solids and air, joined at the surface. Total heat in and out must 
 
 ```{spec} Particles and deposits
 :id: DES-FLOW-003
-:status: proposed
+:status: approved
 :links: REQ-PHY-001
 
 Follow particles through a solved air flow, and store impacts and deposits on the body's

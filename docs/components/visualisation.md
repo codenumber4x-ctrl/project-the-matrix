@@ -43,7 +43,7 @@ is, so exports include the study's status.
 
 ```{spec} Results view on ParaView
 :id: DES-VIS-001
-:status: proposed
+:status: approved
 :links: REQ-VIEW-001
 
 Small results load on the desktop. Large ones stay on the cluster, and a ParaView server
@@ -52,7 +52,7 @@ sends images. The user sees the same tools either way.
 
 ```{spec} Compare runs
 :id: DES-VIS-002
-:status: proposed
+:status: approved
 :links: REQ-FIT-001
 
 Show changed settings as a list, and results side by side, as a difference, or as plots.
@@ -60,7 +60,7 @@ Show changed settings as a list, and results side by side, as a difference, or a
 
 ```{spec} Open exports
 :id: DES-VIS-003
-:status: proposed
+:status: approved
 :links: REQ-OUT-003
 
 Data as VTKHDF and CSV, images as OpenEXR and PNG, sound as WAV, and reports as PDF.
@@ -68,7 +68,7 @@ Data as VTKHDF and CSV, images as OpenEXR and PNG, sound as WAV, and reports as 
 
 ```{spec} Results stay three-dimensional
 :id: DES-VIS-004
-:status: proposed
+:status: approved
 :links: REQ-VIEW-001
 
 Solvers keep the full 3D field. Slices, flow lines, and equal-value surfaces are views of

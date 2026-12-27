@@ -1,0 +1,108 @@
+# What every C++ job needs: Pixi, the anatomy, and the built tools. Anatomy and tools are kept in
+# GitHub's cache of this private repository and are downloaded or built only when their script changes.
+name: Prepare
+description: Pixi, anatomy, fTetWild, and FEBio
+inputs:
+  z-anatomy:
+    description: Also take the whole body out of Z-Anatomy ("true" or "false")
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Install Pixi
+      shell: bash
+      env:
+        VERSION: 0.87.0
+        SUM: 8b101f60fcd7a3792e5788f92477f9e5d77ab7aa57f30ab25e244fbf7bac6aa7
+      run: |
+        file="$RUNNER_TEMP/pixi.tar.gz"
+        curl -fsSL --retry 4 -o "$file" "https://github.com/prefix-dev/pixi/releases/download/v$VERSION/pixi-x86_64-unknown-linux-musl.tar.gz"
+        echo "$SUM  $file" | sha256sum --check --quiet
+        mkdir -p "$RUNNER_TEMP/bin"
+        tar -xzf "$file" -C "$RUNNER_TEMP/bin" pixi
+        echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+    - name: Look for BodyParts3D
+      id: bodyparts
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .anatomy/bodyparts3d
+        key: bodyparts3d-${{ hashFiles('packaging/anatomy/fetch_bodyparts3d.sh') }}
+    - name: Download BodyParts3D
+      if: steps.bodyparts.outputs.cache-hit != 'true'
+      shell: bash
+      run: bash packaging/anatomy/fetch_bodyparts3d.sh
+    - name: Keep BodyParts3D
+      if: steps.bodyparts.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .anatomy/bodyparts3d
+        key: ${{ steps.bodyparts.outputs.cache-primary-key }}
+
+    - name: Look for Z-Anatomy
+      if: inputs.z-anatomy == 'true'
+      id: body
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .anatomy/z-anatomy
+        key: z-anatomy-${{ hashFiles('packaging/anatomy/fetch_z_anatomy.sh', 'adapters/blender/export_anatomy.py') }}
+    - name: Take the body out of Z-Anatomy
+      if: inputs.z-anatomy == 'true' && steps.body.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq libx11-6 libxext6 libxrender1 libxfixes3 libxi6 libxkbcommon0 libsm6 libice6 libgl1
+        bash packaging/anatomy/fetch_z_anatomy.sh
+    - name: Keep Z-Anatomy
+      if: inputs.z-anatomy == 'true' && steps.body.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .anatomy/z-anatomy
+        key: ${{ steps.body.outputs.cache-primary-key }}
+
+    # The two programs look for a few libraries in the place where they were built, so those
+    # libraries are kept too. The same list must stand in both steps.
+    - name: Look for the built tools
+      id: tools
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          .tools/ftetwild
+          .tools/febio
+          .pixi/envs/tools/lib/libgomp.so*
+          .pixi/envs/tools/lib/libiomp5.so
+          .pixi/envs/tools/lib/libomp.so
+          .pixi/envs/tools/lib/libgmp.so*
+          .pixi/envs/tools/lib/libtbb.so*
+          .pixi/envs/tools/lib/libz.so*
+          .pixi/envs/tools/lib/libstdc++.so*
+          .pixi/envs/tools/lib/libgcc_s.so*
+        key: tools-${{ hashFiles('packaging/ftetwild/build.sh', 'packaging/febio/build.sh', 'pixi.lock') }}
+    - name: Build the tools
+      if: steps.tools.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        pixi run --locked -e tools ftetwild
+        pixi run --locked -e tools febio
+    - name: Keep the built tools
+      if: steps.tools.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          .tools/ftetwild
+          .tools/febio
+          .pixi/envs/tools/lib/libgomp.so*
+          .pixi/envs/tools/lib/libiomp5.so
+          .pixi/envs/tools/lib/libomp.so
+          .pixi/envs/tools/lib/libgmp.so*
+          .pixi/envs/tools/lib/libtbb.so*
+          .pixi/envs/tools/lib/libz.so*
+          .pixi/envs/tools/lib/libstdc++.so*
+          .pixi/envs/tools/lib/libgcc_s.so*
+        key: ${{ steps.tools.outputs.cache-primary-key }}
+    - name: Check that the tools find their libraries
+      shell: bash
+      run: |
+        for program in .tools/ftetwild/bin/FloatTetwild_bin .tools/febio/bin/febio4; do
+          if ldd "$program" | grep 'not found'; then echo "$program cannot start" >&2; exit 1; fi
+        done

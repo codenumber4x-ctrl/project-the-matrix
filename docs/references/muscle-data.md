@@ -1,7 +1,12 @@
-# Muscle data for the first deliverable
+# Muscle data for the gracilis
 
-Which published human data judges the first muscle, what it says, and where it is weak. Checked
-on 27 December 2026. The choice is [decision 0019](../decisions/0019-gracilis-first.md).
+Published human data that could judge the muscle model, what it says, and where it is weak. Checked
+on 27 December 2026.
+
+This page is a reference. The owner did not take the gracilis as the [first
+muscle](../decisions/0019-gracilis-first.md) and starts with the [whole
+body](../decisions/0020-whole-body-first.md). Which muscle's measurements judge the model is still
+open.
 
 ## The muscle: gracilis
 
@@ -10,7 +15,7 @@ bend the elbow after a nerve injury. During that operation, one research group m
 force directly in living people. We found no other human muscle with resting force, active
 force, length, and twitch measured on the whole muscle.
 
-The mockup shows a biceps as a sample. The first real study would show the gracilis.
+The mockup shows a biceps as a sample.
 
 ## Source for each test
 

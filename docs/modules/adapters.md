@@ -66,9 +66,9 @@ What every installed tool can do. Forms, commands, checks, and reference pages c
 (febio)=
 ## FEBio adapter: `febio`
 
-Muscle, tendon, skin, contact, and fluid inside tissue.
+Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, not the planned Python: a change that waits for approval, decision 0023. Results come from the text logs first, and from .xplt later.
 
-**Files:** `febio/write_feb.py`, `febio/read_xplt.py`, `febio/run.cpp`  
+**Files:** `febio/write_feb.cpp`, `febio/run.cpp`  
 **Uses these parts of the tool:** .feb input, XML; febio4 -i lift.feb; .xplt results, .log messages; FECoreKernel, to list features  
 **For:** {need}`REQ-PHY-001`, {need}`REQ-PHY-003`
 

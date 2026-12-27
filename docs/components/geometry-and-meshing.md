@@ -67,7 +67,7 @@ These steps are general. A robot with cables or artificial muscles uses the same
 
 ```{spec} Import keeps originals and structure
 :id: DES-GEO-001
-:status: proposed
+:status: approved
 :links: REQ-IMP-001, REQ-IMP-002, REQ-IMP-003
 
 Copy the source file into the project unchanged. Build our own part tree from it and list
@@ -76,7 +76,7 @@ anything that could not be read.
 
 ```{spec} Repair with measured change
 :id: DES-GEO-002
-:status: proposed
+:status: approved
 :links: REQ-REP-001, REQ-REP-002
 
 Each repair is an undoable command that reports the largest surface movement and the
@@ -85,7 +85,7 @@ volume change. Above a limit set by the user, it asks first.
 
 ```{spec} Named regions and fluid spaces
 :id: DES-GEO-003
-:status: proposed
+:status: approved
 :links: REQ-REP-003
 
 Conditions attach to named regions, not mesh elements, so they survive remeshing. Fluid
@@ -94,7 +94,7 @@ spaces are made by closing openings and subtracting the solid.
 
 ```{spec} Body preparation workflow
 :id: DES-GEO-004
-:status: proposed
+:status: approved
 :links: REQ-IMP-001, REQ-REP-001
 
 Attachments, tendon separation, and fibre directions are general tools, tested first on
@@ -103,7 +103,7 @@ the Z-Anatomy arm.
 
 ```{spec} Several linked meshes
 :id: DES-MESH-001
-:status: proposed
+:status: approved
 :links: REQ-MESH-001
 
 Meshes made from one geometry share region names, so results can pass between them.
@@ -111,7 +111,7 @@ Meshes made from one geometry share region names, so results can pass between th
 
 ```{spec} Quality gate
 :id: DES-MESH-002
-:status: proposed
+:status: approved
 :links: REQ-MESH-002
 
 Every element must have a positive Jacobian. Other measures have warning limits for each
@@ -120,7 +120,7 @@ kind of physics, and the worst elements are shown in the 3D view.
 
 ```{spec} Mesh refinement study
 :id: DES-MESH-003
-:status: proposed
+:status: approved
 :links: REQ-MESH-003
 
 Repeat a study on at least three mesh sizes, and plot a chosen result with its estimated

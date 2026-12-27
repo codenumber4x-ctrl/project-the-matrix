@@ -1,0 +1,53 @@
+format: 1
+study: femur-stance
+description: Right thigh bone of a standing person, held at the knee and pressed at the hip
+
+part:
+  name: femur
+  file: $MATRIX_ANATOMY/bodyparts3d/obj/FJ3365.obj
+  units: mm
+  credit: BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+mesh:
+  size: 6 mm
+  max_change: 0.5 mm
+
+# Shares of the length of the part, from its low end (0) to its high end (1)
+regions:
+  knee: {along: [0, 0.05]}
+  hip: {along: [0.96, 1]}    # only the head of the bone, not the bump beside it
+
+# A real thigh bone is hollow, has a spongy core at both ends, and is stiffer along its length than
+# across it. This one is solid and the same everywhere, so it bends less than a real one.
+material:
+  name: compact bone
+  density:
+    value: 1900 kg/m^3
+    source: https://doi.org/10.1016/j.jmbbm.2008.08.005 (one human femur, table 1, all places)
+    uncertainty: 70 kg/m^3
+  mechanical:
+    model: neo-Hookean
+    parameters:
+      youngs_modulus:
+        value: 19.9 GPa
+        source: https://doi.org/10.1016/S0021-9290(03)00257-4 (human femoral shaft, 34 donors, without its pores)
+        uncertainty: 1.8 GPa
+      poisson_ratio:
+        value: 0.3
+        source: Assumed. Common in models of bone, not measured here
+
+steps:
+  - id: press
+    solver: febio
+    physics: [structure]
+    conditions:
+      - {kind: hold, where: knee}
+      # Standing still on two legs: 93 % of the body weight on each hip, for a person of 75 kg.
+      # Measured in 6 people with an artificial hip: https://doi.org/10.1371/journal.pone.0077807
+      # Pressed straight down here. A real hip also pushes inwards, and muscles pull.
+      - {kind: load, where: hip, value: [0 N, 0 N, -684 N]}
+    settings: {steps: 5}
+
+resources:
+  cores: 2
+  time: 20 min

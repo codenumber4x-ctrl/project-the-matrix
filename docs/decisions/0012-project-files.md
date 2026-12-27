@@ -1,6 +1,6 @@
 # 0012. A project is an ordinary folder
 
-**Status:** proposed
+**Status:** accepted on 27 December 2026
 
 **Problem:** How work is stored.
 

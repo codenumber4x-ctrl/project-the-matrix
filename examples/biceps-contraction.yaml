@@ -1,0 +1,60 @@
+format: 1
+study: biceps-contraction
+description: Long head of the right biceps, held at both ends and fully active
+
+part:
+  name: biceps
+  file: $MATRIX_ANATOMY/bodyparts3d/obj/FJ1478.obj
+  units: mm
+  credit: BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International
+
+mesh:
+  size: 5 mm
+  max_change: 0.3 mm
+
+# Shares of the length of the part, from its low end (0) to its high end (1). The two thin tendons lie
+# in these regions. One study has one material so far, so they are held and cannot stretch.
+regions:
+  low_tendon: {along: [0, 0.25]}
+  high_tendon: {along: [0.72, 1]}
+
+# Not a measured biceps. The stiffness is a choice, and the peak stress is from another muscle.
+material:
+  name: muscle, simple
+  density:
+    value: 1055.8 kg/m^3
+    source: https://doi.org/10.1038/s41598-021-81489-w (muscles of adult rabbits)
+  mechanical:
+    model: [neo-Hookean, active fiber stress]
+    parameters:
+      youngs_modulus:
+        value: 500 kPa
+        source: >-
+          Chosen, not measured. Resting muscle is softer. A softer solid without its own fibre stiffness
+          cannot carry the full active stress, and the run then ends in impossible shapes
+      poisson_ratio:
+        value: 0.45
+        source: Chosen. Muscle hardly changes its volume, near 0.5, but our elements are too stiff there
+      active_stress:
+        value: 171 kPa
+        source: https://doi.org/10.1113/JP284092 (human gracilis, 12 people, not biceps)
+        uncertainty: 84 kPa
+      force_length_width:
+        value: 0.45
+        source: https://doi.org/10.1115/1.1531112, value as in OpenSim's Thelen2003Muscle
+
+fibres: {start: low_tendon, end: high_tendon}
+
+steps:
+  - id: contract
+    solver: febio
+    physics: [structure]
+    conditions:
+      - {kind: hold, where: low_tendon}
+      - {kind: hold, where: high_tendon}
+      - {kind: activation, value: 1}
+    settings: {steps: 10}
+
+resources:
+  cores: 2
+  time: 20 min

@@ -4,7 +4,7 @@
 
 | | |
 |---|---|
-| Planned version | Fixed commit, wrapper 0.4.2 |
+| Version in use | Commit `8118f810478e`, built unchanged with `pixi run -e tools ftetwild` |
 | Licence | MPL-2.0 |
 | Official links | [source](https://github.com/wildmeshing/fTetWild), documentation is in the source page, [releases](https://github.com/wildmeshing/fTetWild/commits/master) |
 | Delivered in | Core |

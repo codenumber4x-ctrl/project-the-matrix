@@ -91,7 +91,7 @@ If no street has a clear licence, we build one from CC0 parts.
 
 ```{spec} Library items are complete
 :id: DES-LIB-001
-:status: proposed
+:status: approved
 :links: REQ-ENV-004, REQ-ENV-002
 
 Each item has a fine shape, a simple closed shape, real size, materials, and a list of the
@@ -100,7 +100,7 @@ physics it is complete for.
 
 ```{spec} Every item carries its licence
 :id: DES-LIB-002
-:status: proposed
+:status: approved
 :links: REQ-ENV-004, REQ-OUT-003
 
 A card records author, source, licence, and changes. Reports and exports list the credits

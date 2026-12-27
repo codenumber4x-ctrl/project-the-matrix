@@ -1,6 +1,6 @@
 # 0008. Which solver does which mechanics
 
-**Status:** proposed
+**Status:** accepted on 27 December 2026. Trials T3 to T5 still have to confirm it.
 
 **Problem:** No tool found does tissue, whole-body motion, and multi-node contact.
 

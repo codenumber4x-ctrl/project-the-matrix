@@ -22,28 +22,29 @@ Tissue, joints, and touch must follow known mechanics.
 **Pass:** Error below 1e-6 for each element type we offer.
 ```
 
-```{test} Bending beam
+```{test} Bending a real bone
 :id: TST-MECH-102
 :status: approved
 :tags: verification, D1
 :links: TST-MECH-001, REQ-PHY-001
 
-**Do:** Load the end of a long beam.
+**Do:** Bend a femur: give every point of its surface the movement of pure bending, small enough
+to stay linear.
 
-**Compare with:** Beam formula, F L³ / 3 E I.
+**Compare with:** Exact movement and stress inside, which hold for any shape.
 
 **Pass:** Within 1 % on the finest mesh.
 ```
 
-```{test} Nearly incompressible block
+```{test} Nearly incompressible bone shape
 :id: TST-MECH-103
 :status: approved
 :tags: verification, D1
 :links: TST-MECH-001, REQ-PHY-001
 
-**Do:** Load Cook's membrane with a stiffness ratio near rubber.
+**Do:** Repeat the bending with a stiffness ratio near rubber, on three meshes.
 
-**Compare with:** Published tip movement.
+**Compare with:** Exact movement and stress inside.
 
 **Pass:** Within 2 %. No locking.
 ```

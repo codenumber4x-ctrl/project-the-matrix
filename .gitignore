@@ -11,3 +11,17 @@
 *.blend
 .venv-gui/
 map-site/
+
+# Tools, builds, and downloaded anatomy
+/.pixi/
+/.tools/
+/build/
+/.anatomy/
+__pycache__/
+
+# Results hold the shape of the anatomy too
+/runs/
+/cache/
+*.feb
+points.txt
+elements.txt

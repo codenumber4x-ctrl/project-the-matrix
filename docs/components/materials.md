@@ -71,7 +71,7 @@ or scaled, and the result is marked as an estimate.
 
 ```{spec} Shared material library
 :id: DES-MAT-001
-:status: proposed
+:status: approved
 :links: REQ-PHY-001, REQ-ENV-002, REQ-OUT-001
 
 Each value has a unit, source, uncertainty, and valid range. Runs keep their own copy.
@@ -79,7 +79,7 @@ Each value has a unit, source, uncertainty, and valid range. Runs keep their own
 
 ```{spec} Muscle fatigue and heat
 :id: DES-MAT-002
-:status: proposed
+:status: approved
 :links: REQ-PHY-001, REQ-DEV-001
 
 Three-state fatigue limits activation at every muscle level. Heat enters the body's heat
@@ -88,7 +88,7 @@ study.
 
 ```{spec} Wear and life estimates
 :id: DES-MAT-003
-:status: proposed
+:status: approved
 :links: REQ-PHY-001
 
 Calculated from stored contact and stress results, and always marked as estimates.

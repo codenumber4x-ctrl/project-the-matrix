@@ -140,7 +140,7 @@ measures one step of each part, then shows the estimate before a run.
 
 ```{spec} One stepping loop for body and senses
 :id: DES-WLD-001
-:status: proposed
+:status: approved
 :links: REQ-WLD-001, REQ-WLD-002, REQ-DEV-003
 
 The engine moves body, surroundings, senses, and the user's rule forward together. Each has
@@ -149,7 +149,7 @@ its own rate, and each signal carries the time at which it becomes available.
 
 ```{spec} Two views share one run
 :id: DES-WLD-002
-:status: proposed
+:status: approved
 :links: REQ-WLD-001, REQ-VIEW-001
 
 World and Results read the same saved run and the same moment. Choosing a part or time in one
@@ -158,7 +158,7 @@ chooses it in the other.
 
 ```{spec} Branch from a saved moment
 :id: DES-WLD-003
-:status: proposed
+:status: approved
 :links: REQ-WLD-001, REQ-RUN-004
 
 A saved moment holds the state of the body, senses, rule, and random numbers. Continuing from
@@ -167,7 +167,7 @@ it without a change gives the same run. A change starts a new branch.
 
 ```{spec} Detail follows the robot
 :id: DES-WLD-004
-:status: proposed
+:status: approved
 :links: REQ-WLD-003, REQ-ENV-001, REQ-RUN-002
 
 Touching, near, and far zones use different detail for each physics. The zones move with the
@@ -176,7 +176,7 @@ robot, are shown in the view, and report the error found when one changes.
 
 ```{spec} Only measurements reach the robot
 :id: DES-WLD-005
-:status: proposed
+:status: approved
 :links: REQ-WLD-002, REQ-VIEW-003
 
 The rule receives eye and ear signals only from the camera and microphone models. Quick views

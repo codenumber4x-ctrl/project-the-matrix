@@ -1,0 +1,92 @@
+# Examples
+
+Studies only. The shapes are real human anatomy, downloaded on your computer and never stored here.
+
+| Study | Shows |
+|---|---|
+| [femur-stance.yaml](femur-stance.yaml) | A thigh bone, held at the knee, pressed at the hip with the load of standing on two legs |
+| [biceps-contraction.yaml](biceps-contraction.yaml) | A muscle with fibres, held at both ends, that pulls when it is active |
+
+## Before the first run
+
+In the folder of the project, once:
+
+```bash
+pixi install
+pixi run -e tools ftetwild                        # the mesher
+pixi run -e tools febio                           # the solver, takes long
+bash packaging/anatomy/fetch_bodyparts3d.sh       # the shapes, 137 MB
+pixi run build
+```
+
+## Run
+
+```bash
+pixi run matrix doctor                            # is everything here?
+pixi run matrix check examples/femur-stance.yaml  # mistakes, with line and field
+pixi run matrix run examples/femur-stance.yaml
+pixi run matrix run examples/biceps-contraction.yaml
+```
+
+Each takes about half a minute. A new folder in `runs/` then holds:
+
+| File | Holds |
+|---|---|
+| `result.vtu` | Movement, reactions, stress, volume ratio, fibres. Open it in ParaView |
+| `summary.json` | Main numbers, balance of forces, versions, fingerprints of the inputs, warnings |
+| `study.yaml`, `settings.yaml` | The study as it was, and all values that were used, in SI units |
+| `mesh.msh` | The mesh, for Gmsh, or for the next run |
+| `model.feb`, `points.txt`, `elements.txt`, `model.log`, `messages.txt` | FEBio's own input, output, and messages |
+
+The mesher makes a slightly different mesh each time, so numbers differ a little between runs. To
+repeat a run, use its mesh. On one core, the numbers are then identical:
+
+```bash
+pixi run matrix run examples/femur-stance.yaml --mesh runs/FOLDER/mesh.msh --cores 1
+```
+
+Read the warnings at the end of a run, which also stand in `summary.json`. They name holes in the shape,
+places where the skin moved further than allowed, and studies in which nothing acts.
+
+A run folder may not lie in the folder of the original shape, and old results are never replaced.
+
+## One file, without a study
+
+```bash
+pixi run matrix check .anatomy/bodyparts3d/obj/FJ3368.obj --units mm
+pixi run matrix mesh .anatomy/bodyparts3d/obj/FJ3368.obj --units mm --size "6 mm" -o humerus.msh
+pixi run matrix check humerus.msh
+```
+
+The mesher stops after 10 minutes. `--time "1 h"` gives it longer.
+
+## The same in Python
+
+```python
+import matrix as mx
+
+print(mx.check(".anatomy/bodyparts3d/obj/FJ3368.obj", unit="mm").volume_m3)
+mx.mesh(".anatomy/bodyparts3d/obj/FJ3368.obj", "humerus.msh", unit="mm", size="6 mm")
+
+run = mx.run("examples/femur-stance.yaml", "runs/first")
+print(run.von_mises_Pa.max(), run.summary["balance"])
+```
+
+Start it with `PYTHONPATH=build/release/python pixi run python SCRIPT.py`.
+
+## What these results are not
+
+Neither was compared with a measurement.
+
+| Study | Different from a real body |
+|---|---|
+| Thigh bone | A real one is hollow, spongy at the ends, and stiffer along its length than across. Muscles pull on it, and the hip also pushes inwards. This one is solid, and carries one straight force |
+| Biceps | The peak stress was measured in another muscle, the gracilis. The stiffness is a choice, higher than in resting muscle. Tendons are held and cannot stretch. Some elements beside the held ends change their volume by far too much |
+| Both | Our elements with four corners bend too little. In our trials, the thigh bone moved 18 % less than with better elements of about the same size |
+
+Sources of all values are in the study files.
+
+## Shapes
+
+"BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0
+International". Say so wherever you show a result. `summary.json` repeats it.

@@ -12,9 +12,13 @@ Clone's robot is the first use case, not the limit. Keep every design general.
 **Current focus:** a human-like body with human-like muscles only. Leave out motors,
 batteries, hydraulic drives, and ROS until the project owner brings them back.
 
-## Current stage: planning
+## Current stage: foundation, code has begun
 
-- Do not write product code until the project owner approves the plan.
+- The project owner approved the plan as a starting point on 27 December 2026. Code follows it.
+- Suggest a change to the plan as a `proposed` decision, and wait for the owner. Small libraries
+  nobody had seen are the only exception.
+- Never change the source code of a dependency. Ask the owner first.
+- Make no 3D models of our own, also not for tests. Use Z-Anatomy or BodyParts3D.
 - Check proposals against the coverage list in `docs/PLAN.md`. Do not drop or narrow an
   item without asking.
 - The GUI is a native desktop application, not a browser application.
@@ -35,6 +39,7 @@ Read only what the task needs.
   `docs/components/tool-control.md`. Names to use: `docs/interfaces/naming.md`
 - Tests and test tools: `docs/testing/test-plan.md`. Each planned test, with its limit:
   `docs/testing/cases/`
+- Building, testing, and getting the tools: `README.md`, with commands in `pixi.toml`
 - Versions, packaging, containers, licences: `docs/build/build-and-release.md`
 - What the platform must do: `docs/requirements/`, starting with `user-journey.md`
 - Writing or building documents: `docs/planning-tools.md`

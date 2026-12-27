@@ -1,6 +1,6 @@
 # 0015. GPU optional, CPU always supported
 
-**Status:** proposed
+**Status:** accepted on 27 December 2026
 
 **Problem:** Whether a GPU is needed to solve.
 

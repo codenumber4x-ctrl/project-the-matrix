@@ -1,0 +1,35 @@
+name: Something is wrong
+description: A wrong number, a crash, or an unclear message
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repeat
+    attributes:
+      label: How to repeat it
+      description: The commands or clicks, and the input. Name a public part, such as FJ3365, if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: messages
+    attributes:
+      label: Messages
+      description: The error code, such as E-MESH, and the last lines of the log. Remove private values first.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: "commit 1a2b3c4, Ubuntu 24.04"
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send it
+      options:
+        - label: It holds no unpublished designs, values, or measurements
+          required: true

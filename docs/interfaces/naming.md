@@ -57,7 +57,7 @@ detail level, rule (the user's own controller), branch of a run, and zone.
 
 ```{spec} Established names
 :id: DES-GUI-005
-:status: proposed
+:status: approved
 :links: REQ-START-005
 
 A checked list holds each label and its meaning. The window, command line, Python, and help

@@ -378,7 +378,7 @@ views '4. Functions and what they call' {
   }
   view fn_process of matrix.engine.process {
     title 'Engine: Programs'
-    description 'Starts, limits, and ends other programs safely.'
+    description 'Starts, limits, and ends other programs safely. Written in C++, not the planned Python: a change that waits for approval, decision 0023.'
     include *
     include matrix.adapters.blender, matrix.adapters.blender.convert, matrix.adapters.contract, matrix.adapters.contract.open_window, matrix.adapters.contract.progress, matrix.adapters.contract.start, matrix.adapters.contract.stop, matrix.adapters.ftetwild, matrix.adapters.ftetwild.mesh, matrix.adapters.gmsh, matrix.adapters.gmsh.mesh, matrix.adapters.gmsh.mesh_io, matrix.adapters.openfoam, matrix.adapters.openfoam.make_air_mesh, matrix.adapters.openfoam.run_case, matrix.adapters.pffdtd, matrix.adapters.pffdtd.solve, matrix.manager.plugins, matrix.manager.plugins.load_plugin, matrix.manager.registry, matrix.manager.registry.find_environment, matrix.manager.registry.test_tool, matrix.python.tools_api, matrix.python.tools_api.run_native
   }
@@ -432,7 +432,7 @@ views '4. Functions and what they call' {
   }
   view fn_febio of matrix.adapters.febio {
     title 'Adapters: FEBio adapter'
-    description 'Muscle, tendon, skin, contact, and fluid inside tissue.'
+    description 'Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, not the planned Python: a change that waits for approval, decision 0023. Results come from the text logs first, and from .xplt later.'
     include *
     include matrix.adapters.contract, matrix.adapters.contract.advance, matrix.adapters.contract.read_results, matrix.adapters.contract.write_input, matrix.core.materials, matrix.core.materials.find_material, matrix.devices.actuators, matrix.devices.actuators.active_stress
   }

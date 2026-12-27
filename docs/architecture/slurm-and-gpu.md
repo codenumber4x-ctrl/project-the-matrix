@@ -189,7 +189,7 @@ PBS and LSF can be added as plugins.
 
 ```{spec} Generated job scripts
 :id: DES-SLM-001
-:status: proposed
+:status: approved
 :links: REQ-RUN-003, REQ-RUN-002
 
 Scripts are generated from the study and the cluster file, saved with the run, and can be
@@ -198,7 +198,7 @@ edited. Slurm checks them before they are sent.
 
 ```{spec} Survive time limits and lost connections
 :id: DES-SLM-002
-:status: proposed
+:status: approved
 :links: REQ-RUN-004
 
 Save before the time limit, continue in a new job, and keep running when the desktop
@@ -207,7 +207,7 @@ disconnects.
 
 ```{spec} GPU chosen from needs
 :id: DES-SLM-003
-:status: proposed
+:status: approved
 :links: REQ-RUN-002, REQ-RUN-003
 
 Match the tool's supported makers and estimated memory with the GPUs available. Use the CPU
@@ -216,7 +216,7 @@ where the tool allows it, and always say which was used.
 
 ```{spec} Only changed files travel
 :id: DES-SLM-004
-:status: proposed
+:status: approved
 :links: REQ-RUN-003
 
 Files are identified by content. Results stay on the cluster unless requested.

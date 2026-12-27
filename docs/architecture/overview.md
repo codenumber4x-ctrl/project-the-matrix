@@ -68,7 +68,7 @@ may use a library directly inside its own process.
 
 ```{spec} One project model and one command layer
 :id: DES-CORE-001
-:status: proposed
+:status: approved
 :links: REQ-START-001, REQ-START-003
 
 Every change is a command with a name, inputs, and an undo. The GUI, command line, and
@@ -77,7 +77,7 @@ Python only send commands. The GUI can show any action as a Python line.
 
 ```{spec} Units are kept with every value
 :id: DES-CORE-004
-:status: proposed
+:status: approved
 :links: REQ-PHY-004, REQ-IMP-001
 
 Users may enter any unit. The project stores SI. Only adapters convert, into the units

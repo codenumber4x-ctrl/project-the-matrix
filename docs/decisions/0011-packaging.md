@@ -1,6 +1,6 @@
 # 0011. A core plus installable tools
 
-**Status:** proposed
+**Status:** accepted on 27 December 2026
 
 **Problem:** How the tools reach the user.
 

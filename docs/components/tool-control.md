@@ -74,7 +74,7 @@ and trial T2 checks them.
 
 ```{spec} Every tool, every function, three ways
 :id: DES-TOOL-001
-:status: proposed
+:status: approved
 :links: REQ-TOOL-001
 
 Each adapter lists the functions and settings of its tool, and can call any of them. The
@@ -84,7 +84,7 @@ version.
 
 ```{spec} The tool's own window
 :id: DES-TOOL-002
-:status: proposed
+:status: approved
 :links: REQ-TOOL-001
 
 A tool that has a window can be opened on a copy of the project's file. When it closes, the

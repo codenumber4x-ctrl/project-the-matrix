@@ -1,0 +1,26 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "base", "hidden": true, "generator": "Ninja", "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": { "CMAKE_CXX_COMPILER_LAUNCHER": "ccache" }
+    },
+    { "name": "release", "inherits": "base",
+      "cacheVariables": { "CMAKE_CXX_FLAGS_RELEASE": "-O2 -g -DNDEBUG", "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "debug", "inherits": "base",
+      "cacheVariables": { "CMAKE_CXX_FLAGS_DEBUG": "-O0 -g", "CMAKE_BUILD_TYPE": "Debug" } },
+    { "name": "sanitize", "inherits": "base",
+      "cacheVariables": { "CMAKE_CXX_FLAGS": "-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined", "CMAKE_BUILD_TYPE": "None" } }
+  ],
+  "buildPresets": [
+    { "name": "release", "configurePreset": "release" },
+    { "name": "debug", "configurePreset": "debug" },
+    { "name": "sanitize", "configurePreset": "sanitize" }
+  ],
+  "testPresets": [
+    { "name": "base", "hidden": true, "output": { "outputOnFailure": true }, "execution": { "noTestsAction": "error" } },
+    { "name": "release", "inherits": "base", "configurePreset": "release" },
+    { "name": "debug", "inherits": "base", "configurePreset": "debug" },
+    { "name": "sanitize", "inherits": "base", "configurePreset": "sanitize" }
+  ]
+}

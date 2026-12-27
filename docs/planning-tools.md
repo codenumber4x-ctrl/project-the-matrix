@@ -127,7 +127,7 @@ Create one file per decision in `docs/decisions/`, numbered in order, such as
 
 ```text
 # Short title
-Status: proposed, accepted, or replaced by 0007
+Status: proposed, accepted, rejected, or replaced by 0007
 Problem: what we need to decide
 Options: what we considered
 Choice: what we chose

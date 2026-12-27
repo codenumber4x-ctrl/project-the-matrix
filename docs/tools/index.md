@@ -24,7 +24,7 @@ The packs are explained in [build and release](../build/build-and-release.md).
 | [ParaView and VTK](paraview.md) | Results and 3D view | 6.2.1 (VTK 9.7) | Core |
 | [Qt](qt.md) | Desktop windows | 6.12.1 | Core |
 | [Open CASCADE](opencascade.md) | CAD | 8.0 | Core |
-| [fTetWild](ftetwild.md) | Volume meshes from imperfect surfaces | Fixed commit, wrapper 0.4.2 | Core |
+| [fTetWild](ftetwild.md) | Volume meshes from imperfect surfaces | Commit `8118f810478e` | Core |
 | [Netgen](netgen.md) | Volume meshes from clean CAD | 6.2 | Core |
 | [Gmsh](gmsh.md) | Extra meshing methods | 4.15.2 | GPL pack |
 | [Manifold](manifold.md) | Joining and cutting surfaces | 4.0.0 | Core |

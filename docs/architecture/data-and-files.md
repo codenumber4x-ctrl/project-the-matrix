@@ -83,7 +83,7 @@ so 1,000 steps need about 0.8 TB. The preflight check shows this before a run.
 
 ```{spec} Projects are saved safely
 :id: DES-CORE-002
-:status: proposed
+:status: approved
 :links: REQ-START-003, REQ-OUT-001
 
 Write to a temporary file, check it, then replace the old one. Settings save
@@ -92,7 +92,7 @@ automatically. An older format is upgraded on a copy, never in place.
 
 ```{spec} Projects open with missing tools
 :id: DES-CORE-003
-:status: proposed
+:status: approved
 :links: REQ-START-002
 
 The project keeps settings for unknown tools unchanged, marks the affected items, and
@@ -101,7 +101,7 @@ offers to install what is missing.
 
 ```{spec} Every result carries its origin
 :id: DES-OUT-001
-:status: proposed
+:status: approved
 :links: REQ-OUT-001
 
 A run folder holds the combined settings, input fingerprints, tool versions, computer

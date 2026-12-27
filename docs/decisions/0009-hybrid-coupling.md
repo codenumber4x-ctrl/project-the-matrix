@@ -1,6 +1,6 @@
 # 0009. Hybrid coupling
 
-**Status:** proposed
+**Status:** accepted on 27 December 2026
 
 **Problem:** How different physics exchange results.
 

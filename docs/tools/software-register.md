@@ -3,11 +3,12 @@
 Every piece of software we use or plan to use, for any purpose. A tool is added here in the
 same commit that first uses it. Checked on 27 December 2026.
 
-**Use now:** the project is still in requirements and design, so most entries are plans.
+Code has begun, so some tools are now in use. Most entries are still plans.
 
 | Mark | Meaning |
 |---|---|
-| In use | Already used for the documents, mockup, or checks |
+| In use | Already used for the code, tests, documents, mockup, or checks |
+| Installed | Comes with `pixi install`, but no code uses it yet |
 | Planned | Chosen for the program, not used in it yet |
 | Candidate | Still being compared |
 
@@ -46,15 +47,19 @@ same commit that first uses it. Checked on 27 December 2026.
 
 | Software | Used for | Version | Licence | State | To the user? |
 |---|---|---|---|---|---|
-| Pixi, micromamba | Install exact versions of everything | 0.87.0, 2.3.3 | BSD-3 | In use for checks | Pixi, yes |
-| conda-forge | Source of ready-built packages | Service | Per package | In use for checks | Yes |
-| GCC | Main C++ compiler | 14.4.0 | GPL-3 with exception | In use for checks | Its small libraries |
-| Clang, clang-tidy, clang-format | Second compiler, style | 23.1 | Apache-2.0 | Planned | No |
-| CMake, Ninja, ccache | Describe, run, and shorten builds | 4.5.1, 1.13.2, 4.14.4 | BSD-3, Apache-2.0, GPL-3 | In use for checks | No |
+| Pixi | Installs exact versions of everything | 0.87.0 | BSD-3 | In use | Yes |
+| micromamba | Installs tools for the checks | 2.3.3 | BSD-3 | In use for checks | No |
+| conda-forge | Source of ready-built packages | Service | Per package | In use | Yes |
+| GCC | Main C++ compiler | 14.4.0 | GPL-3 with exception | In use | Its small libraries |
+| clang-format | Style of our C++ | 23.1.7 | Apache-2.0 | In use | No |
+| Clang, clang-tidy | Second compiler, mistakes | 23.1 | Apache-2.0 | Planned | No |
+| CMake, Ninja, ccache | Describe, run, and shorten builds | 4.5.1, 1.13.2, 4.14.4 | BSD-3, Apache-2.0, GPL-3 | In use | No |
+| CMake, older | Only for building FEBio and fTetWild, whose files do not work with 4.5 | 3.29.6 | BSD-3 | In use | No |
 | Python | Scripts, devices, fitting | 3.13 | PSF | In use | Yes |
-| nanobind | Joins C++ and Python | 3.1.0 | BSD-3 | Planned | Yes |
+| nanobind | Joins C++ and Python | 3.1.0 | BSD-3 | In use | Yes |
 | gRPC | Window and engine talk | 1.86.1 | Apache-2.0 | Planned | Yes |
-| Pydantic, Typer | Settings, command line | 2.14.4, 0.30.1 | MIT | Planned | Yes |
+| Typer | Command line | 0.30.1 | MIT | In use | Yes |
+| Pydantic | Settings | 2.14.4 | MIT | Planned | Yes |
 | Podman or Docker, Apptainer | Containers | System, 1.6.1 | Apache-2.0, BSD-3 | Planned | Apptainer image |
 | GitHub Actions | Automatic checks | Service | Service | Planned | No |
 
@@ -67,15 +72,19 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | Qt | Windows, menus, forms | 6.12.1 | LGPL-3 | Planned | Core |
 | ParaView, VTK | 3D view, plots, filters | 6.2.1, 9.7 | BSD-3 | Planned | Core |
 | Open CASCADE, Manifold | CAD, joining and cutting | 8.0.2, 4.0.0 | LGPL-2.1, Apache-2.0 | Planned | Core |
-| fTetWild, Netgen | Meshes | Fixed commit, 6.2 | MPL-2.0, LGPL-2.1 | Planned | Core |
+| Eigen | Vectors, matrices, and systems of equations in our C++ | 5.0.1 | MPL-2.0 | In use | Core |
+| fTetWild | Meshes from imperfect surfaces | Commit `8118f810478e` | MPL-2.0 | In use | Core |
+| Netgen | Meshes from clean shapes | 6.2 | LGPL-2.1 | Planned | Core |
 | Gmsh | More mesh methods | 4.15.2 | GPL-2 | Planned | GPL pack |
 | OpenUSD | Scenes | 26.08 | TOST-1.0 | Planned | Core |
 | OpenVDB | Smoke and dust | 14.0.0 | Apache-2.0 | Planned | Core |
 | meshio | Reads and writes mesh files | 5.3.5 | MIT | Candidate, not tested | Core |
-| PyYAML | Reads the code design files | 6.0.5 | MIT | Planning only | No |
+| PyYAML | Reads study files, and the code design files | 6.0.5 | MIT | In use | Core |
+| NumPy, with OpenBLAS | Tables of numbers in Python | 2.5.5, 0.3.34 | BSD-3 | In use | Core |
 | Assimp | Reads glTF, FBX, COLLADA, and more | 6.0.6 | BSD-3 | Candidate, not tested | Core |
 | HDF5 | Results | 2.3.1 | BSD-3 | Planned | Core |
-| FEBio | Muscle, tissue, contact | 4.13 | MIT | Planned | Standard pack |
+| FEBio | Muscle, tissue, contact | 4.13, commit `32ae206ff` | MIT | In use | Standard pack |
+| Intel MKL | Fast equation solver, only inside the FEBio program. FEBio also works without it | 2025.3.1 | Intel Simplified Software License. Not open source, may be passed on | In use | With FEBio |
 | Project Chrono | Whole body | 10.0.0 | BSD-3 | Planned | Standard pack |
 | FEniCSx | Own PDEs, heat | 0.11 | LGPL-3 | Planned | Standard pack |
 | preCICE | Joins solvers | 3.4.0 | LGPL-3 | Planned | Standard pack |
@@ -90,17 +99,18 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | MFEM | Large PDEs | 4.8 | BSD-3 | Planned | Large pack |
 | MOOSE | Contact on clusters | Set in T5 | LGPL-2.1 | Candidate | Large pack |
 | OpenFOAM | Air, heat, dust | v2606 | GPL-3 | Planned | GPL pack |
-| Blender | Reads Z-Anatomy | 5.3 | GPL-3 | Planned | GPL pack |
+| Blender | Reads Z-Anatomy | 5.3 | GPL-3 | In use | GPL pack |
 | Steam Audio, IPC Toolkit | Sound rays, contact | 4.8.1, 1.6.2 | Apache-2.0, MIT | Candidate | Not decided |
 
 ## Testing
 
 | Software | Used for | Version | Licence | State | To the user? |
 |---|---|---|---|---|---|
-| Catch2, CTest | C++ tests | 3.16.1, with CMake | BSL-1.0, BSD-3 | In use for checks | No |
+| Catch2, CTest | C++ tests | 3.16.1, with CMake | BSL-1.0, BSD-3 | In use | No |
+| pytest | Python tests | 9.2.0 | MIT | In use | No |
 | FLIP | Comparing renders with photographs | 1.7 | BSD-3 | Planned | Optional |
 | Sanitizers | Memory errors | With GCC | GPL-3 with exception | In use for checks | No |
-| Others: pytest, Hypothesis, Qt Test, ReFrame, Ruff, and more | See the [test plan](../testing/test-plan.md) | Listed there | Listed there | Planned | No |
+| Others: Hypothesis, Qt Test, ReFrame, Ruff, and more | See the [test plan](../testing/test-plan.md) | Listed there | Listed there | Planned | No |
 | OpenSim | Reference arm and muscle values | 4.6 | Apache-2.0 | Planned | No |
 
 ## Data and models
@@ -108,11 +118,12 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | Item | Used for | Licence | Rule |
 |---|---|---|---|
 | Z-Anatomy | Reference body | CC BY-SA 4.0 | Credit it, and keep it and its copies outside our code. No inner-ear or kidney models |
+| [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) | Shapes for tests, [proposed](../decisions/0021-bodyparts3d-for-tests.md) | CC BY 4.0 | Credit: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". Keep it outside our code |
 | Poly Haven, ambientCG | Starter library: shapes, textures, light | CC0 | Check each item. Record its source |
 | RGL materials, refractiveindex.info | Optical values | CC0, unless noted | Record the source with each value |
-| [Published muscle data](../references/muscle-data.md) | Judging the first deliverable | Per paper | Record the source with each value |
+| [Published muscle data](../references/muscle-data.md) | Judging the muscle model | Per paper | Record the source with each value |
 
-## Small libraries found while testing
+## Small libraries found while testing the tools
 
 | Software | Why it is needed |
 |---|---|

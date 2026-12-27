@@ -9,26 +9,28 @@ The first deliverable is finished when these pass.
 :sort: id
 ```
 
-```{test} Known answer: stretched block
+```{test} Known answer: stretched bone
 :id: TST-MUS-101
 :status: approved
 :tags: verification, D1
 :links: TST-PLAN-001, TST-MECH-001, REQ-PHY-001
 
-**Do:** Stretch one neo-Hookean block to 1.5 times its length.
+**Do:** Stretch a neo-Hookean femur to 1.5 times its length: give its surface the lengthening
+and the exact shrinking of its sides.
 
-**Compare with:** Exact stress and side stretch.
+**Compare with:** Exact stress along the stretch, and no stress sideways.
 
 **Pass:** Error below 0.1 %.
 ```
 
-```{test} Active block at fixed length
+```{test} Active muscle at fixed length
 :id: TST-MUS-102
 :status: approved
 :tags: verification, D1
 :links: TST-PLAN-001, TST-MECH-002, REQ-PHY-001
 
-**Do:** Hold one muscle block at fixed length and set activation to 0, 0.5, and 1.
+**Do:** Hold the surface of a real biceps still, with fibres in one known direction, and set
+activation to 0, 0.5, and 1.
 
 **Compare with:** Peak stress times activation, added to the passive stress.
 

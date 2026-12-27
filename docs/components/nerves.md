@@ -76,7 +76,7 @@ and MyoGen is AGPL-3.0, so neither is used.
 
 ```{spec} Touch from the simulated skin
 :id: DES-NRV-001
-:status: proposed
+:status: approved
 :links: REQ-DEV-001, REQ-DEV-002, REQ-DEV-003
 
 Skin stress from FEBio drives the nerve part of TouchSim. TouchSim's own flat skin stays
@@ -85,7 +85,7 @@ available, so the two can be compared.
 
 ```{spec} Muscle and tendon senses
 :id: DES-NRV-002
-:status: proposed
+:status: approved
 :links: REQ-DEV-001, REQ-DEV-003
 
 Spindle and tendon organ models read fibre length, speed, and tendon force, and give spike
@@ -94,7 +94,7 @@ rates.
 
 ```{spec} Replaceable computation
 :id: DES-NRV-003
-:status: proposed
+:status: approved
 :links: REQ-DEV-003, REQ-OUT-002
 
 The rule between input and output can be a table, reflex, function, or private plugin. All
@@ -103,7 +103,7 @@ use the same inputs, outputs, and simulated time.
 
 ```{spec} Motor neurons drive muscle
 :id: DES-NRV-004
-:status: proposed
+:status: approved
 :links: REQ-DEV-001, REQ-DEV-004
 
 A motor neuron pool turns a drive into spikes and activation, with a delay set by nerve

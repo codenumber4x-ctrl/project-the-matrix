@@ -7,7 +7,7 @@
 | Window, core, engine, adapters | **C++20**, GNU extensions off | ParaView, Qt, FEBio, and Open CASCADE are C++. DOLFINx and Kratos already need C++20 |
 | Scripts, devices, fitting, command line | **Python 3.13** | Every main tool has a Python interface for it |
 | Build files | CMake | Used by nearly every tool here |
-| Data files | TOML for settings, JSON Schema for checks | Readable, and safe to open |
+| Data files | YAML for settings, JSON Schema for checks | Readable, takes comments, and safe to open. See [decision 0012](../decisions/0012-project-files.md) |
 
 **Not C++23:** support is not complete in every compiler and tool we must build with.
 **Not C++17:** DOLFINx headers would not compile.
@@ -25,18 +25,20 @@
 
 | Job | Tool | Version | Status |
 |---|---|---|---|
-| Main compiler | GCC, from conda-forge | 14.4.0 | Tested here |
+| Main compiler | GCC, from conda-forge | 14.4.0 | In use |
 | Second compiler, finds other mistakes | Clang | 23.1 | Tool installed, build not tested |
 | Lowest system library | glibc | 2.34 | Tested: our sample program needs exactly 2.34 |
-| Describes the build | CMake | 4.5.1 | Tested |
-| Runs the build | Ninja | 1.13.2 | Tested |
-| Skips repeated work | ccache | 4.14.4 | Tested |
-| Style and mistakes | clang-format, clang-tidy | 23.1 | Installed |
+| Describes the build | CMake | 4.5.1 | In use |
+| Describes the build of FEBio and fTetWild only | CMake | 3.29.6 | In use. Their build files do not work with 4.5 |
+| Runs the build | Ninja | 1.13.2 | In use |
+| Skips repeated work | ccache | 4.14.4 | In use |
+| Style | clang-format | 23.1 | In use |
+| Mistakes | clang-tidy | 23.1 | Not in the build yet |
 | Memory and undefined behaviour | Sanitizers in GCC | 14.4.0 | Tested |
-| C++ tests | Catch2 | 3.16.1 | Tested |
+| C++ tests | Catch2 | 3.16.1 | In use |
 | Joins C++ and Python | nanobind | 3.1.0 | See [tool checks](../tool-checks/index.md) |
 | GPU code, optional | CUDA compiler | Set with the cluster in T10 | Not tested |
-| Installs all of the above | Pixi | 0.87.0 | See tool checks |
+| Installs the tools in use | Pixi | 0.87.0 | In use |
 
 The compiler comes from conda-forge rather than from Ubuntu, so everyone has the same one,
 and it matches the libraries we link with.
@@ -61,27 +63,31 @@ flowchart LR
 | `debug` | `-O0 -g` | Finding faults step by step |
 | `release` | `-O2 -g -DNDEBUG` | Daily work and packages |
 | `sanitize` | `-O1 -g -fsanitize=address,undefined` | Every pull request |
-| `threads` | `-O1 -g -fsanitize=thread` | Nightly |
-| `coverage` | `--coverage` | Weekly |
-| `clang` | Clang, same flags as release | Nightly |
+| `threads`, planned | `-O1 -g -fsanitize=thread` | Nightly |
+| `coverage`, planned | `--coverage` | Weekly |
+| `clang`, planned | Clang, same flags as release | Nightly |
 
 We do not use `-march=native` or `-ffast-math` in packages. The first can fail on another
 computer, and the second can change results.
 
-### Tentative build scripts
+### Build scripts
 
-Each is one Pixi task, the same on a laptop and in automatic checks.
+Each is one Pixi task from `pixi.toml`, the same on a laptop and in automatic checks.
 
-| Command | What it runs |
-|---|---|
-| `pixi run configure` | `cmake --preset release` |
-| `pixi run build` | `cmake --build --preset release` |
-| `pixi run test` | `ctest --preset release` |
-| `pixi run check` | Format, clang-tidy, licences, secrets |
-| `pixi run docs` | Sphinx, with warnings as errors |
-| `pixi run mockup` | `design/gui/build_mockup.py` |
-| `pixi run febio` | Builds the FEBio package from its fixed commit |
-| `pixi run package` | Makes the installer packs |
+| Command | What it runs | State |
+|---|---|---|
+| `pixi run configure` | `cmake --preset release` | Set up |
+| `pixi run build` | Configure, then `cmake --build --preset release` | Set up |
+| `pixi run test` | Build, then `ctest --preset release` | Set up |
+| `pixi run matrix` | The program itself, as `python -m matrix`, after a build | Set up |
+| `pixi run test-sanitize` | The same with the `sanitize` preset | Set up |
+| `pixi run format` | clang-format changes our C++ files | Set up |
+| `pixi run check` | clang-format, changes nothing. Later also clang-tidy, licences, secrets | Partly |
+| `pixi run -e tools ftetwild` | Builds fTetWild from its fixed commit into `.tools/ftetwild/` | Set up |
+| `pixi run -e tools febio` | Builds FEBio from its fixed commit into `.tools/febio/` | Set up |
+| `pixi run docs` | Sphinx, with warnings as errors | Planned |
+| `pixi run mockup` | `design/gui/build_mockup.py` | Planned |
+| `pixi run package` | Makes the installer packs | Planned |
 
 ### Order of building
 
@@ -103,6 +109,8 @@ passed, also with memory checks on.
 | Window stopped: `undefined symbol: PyTuple_SetItem` | Link `Python3::Python` with `-Wl,--no-as-needed` |
 | ParaView failed to draw without a screen | Use a virtual screen (Xvfb) in automatic checks |
 | FEBio build is long: about 17 minutes of processor time | Build once, store as a package |
+| GCC 14 stops on FEBio: `std::find_if` is used without `<algorithm>` | Compiler option `-include algorithm`. FEBio's source stays [unchanged](../decisions/0022-dependencies-unchanged.md) |
+| FEBio and fTetWild do not configure with CMake 4.5 | Build only these two with CMake 3.29 |
 
 ## What each tool requires
 

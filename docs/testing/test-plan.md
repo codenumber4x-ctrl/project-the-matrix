@@ -94,7 +94,7 @@ Every adapter must pass the same list:
 | E7: Fit a material | Data, fit, uncertainty, check on unused data |
 | E8: Hold and feel | Touch nerves, a user's rule, motor neurons, grip |
 
-Before E2, the [first deliverable](../first-deliverable.md) tests one muscle alone. A robot
+Before E2, step 1 of the [first deliverable](../first-deliverable.md) tests single parts. A robot
 without muscles is tested later, under [decision 0016](../decisions/0016-human-first.md).
 
 Each runs from the GUI, command line, and Python, on a laptop, and from stage 8 on a

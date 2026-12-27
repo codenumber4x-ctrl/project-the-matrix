@@ -46,8 +46,8 @@ modules:
       - "set_label(feature: Feature, label: Available|Tested|Validated, proof: TestId) -> None | Only with a passed test"
   febio:
     title: FEBio adapter
-    files: [febio/write_feb.py, febio/read_xplt.py, febio/run.cpp]
-    does: Muscle, tendon, skin, contact, and fluid inside tissue.
+    files: [febio/write_feb.cpp, febio/run.cpp]
+    does: "Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, not the planned Python: a change that waits for approval, decision 0023. Results come from the text logs first, and from .xplt later."
     req: [REQ-PHY-001, REQ-PHY-003]
     uses: [febio]
     separate: true

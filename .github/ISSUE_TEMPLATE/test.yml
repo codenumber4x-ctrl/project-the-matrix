@@ -1,0 +1,37 @@
+name: Test to write or change
+description: Turn a planned test into code, or propose a new one
+labels: []
+body:
+  - type: input
+    id: test
+    attributes:
+      label: ID in docs/testing/cases
+      placeholder: "TST-GEO-110, or new"
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: What is done, and with which input?
+      description: Real anatomy or published data. A faulty input is made by damaging a real one.
+    validations:
+      required: true
+  - type: textarea
+    id: compare
+    attributes:
+      label: Compared with what?
+      description: An independent answer - an exact value, published data, or another program.
+    validations:
+      required: true
+  - type: input
+    id: limit
+    attributes:
+      label: Limit
+      description: Decided before the test runs. An approved limit changes only with a written reason and the owner's agreement.
+    validations:
+      required: true
+  - type: dropdown
+    id: when
+    attributes:
+      label: When it runs
+      options: [Every push, Every pull request, Every night, By hand]

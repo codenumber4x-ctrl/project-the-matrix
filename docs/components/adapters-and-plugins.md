@@ -61,7 +61,7 @@ process. A private plugin is installed from a local file and is never sent anywh
 
 ```{spec} One contract for every tool
 :id: DES-ADP-001
-:status: proposed
+:status: approved
 :links: REQ-PHY-001, REQ-RUN-001
 
 All adapters pass the same set of tests, so one solver can replace another.
@@ -69,7 +69,7 @@ All adapters pass the same set of tests, so one solver can replace another.
 
 ```{spec} Capability catalogue
 :id: DES-ADP-002
-:status: proposed
+:status: approved
 :links: REQ-PHY-002
 
 Built when a tool is installed, and rebuilt when it changes. A test compares it with the
@@ -78,7 +78,7 @@ tool's own list.
 
 ```{spec} Plugins, including private ones
 :id: DES-ADP-003
-:status: proposed
+:status: approved
 :links: REQ-OUT-002, REQ-START-002
 
 Private items are marked. Export leaves them out unless the user includes them, and lists

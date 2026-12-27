@@ -1,6 +1,6 @@
 # 0006. Build the desktop application on ParaView
 
-**Status:** proposed
+**Status:** accepted on 27 December 2026. Trial T1 still has to confirm it.
 
 **Problem:** How to show results and 3D scenes.
 

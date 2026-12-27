@@ -1,6 +1,6 @@
 # 0018. World view inside our own program
 
-**Status:** proposed. The owner has approved adding a World view. This page is about how.
+**Status:** accepted on 27 December 2026
 
 **Problem:** The robot must step through a realistic room or street, seeing and hearing. What
 draws it, and what moves it?
