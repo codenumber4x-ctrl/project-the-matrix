@@ -1,6 +1,6 @@
 # 0021. BodyParts3D for tests
 
-**Status:** proposed. A suggested change to the plan.
+**Status:** accepted on 27 December 2026
 
 **Problem:** Tests need real shapes with known sizes. Z-Anatomy needs Blender to read it, and does
 not state the size of its parts.

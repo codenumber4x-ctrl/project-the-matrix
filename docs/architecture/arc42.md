@@ -13,7 +13,7 @@ system. This page shows where each is covered, so nothing is forgotten.
 | 6 | What happens when it runs | [Program flow](program-flow.md), [flows](flows.md); system map, flows 1 to 14 | Written |
 | 7 | Where it runs | [Where each part runs](where-it-runs.md), [Slurm and GPU](slurm-and-gpu.md) | Written |
 | 8 | Ideas used everywhere | [Below](#ideas-used-everywhere); [data records](../modules/data.md), [errors](../modules/errors.md) | Written |
-| 9 | Decisions | [Decisions](../decisions/index.md) | 19 accepted, 2 proposed, 1 tentative, 1 rejected |
+| 9 | Decisions | [Decisions](../decisions/index.md) | 23 accepted, 1 tentative, 1 rejected |
 | 10 | Quality | [Quality goals](quality-goals.md), [tests](../testing/test-plan.md) | Written |
 | 11 | Risks | [Roadmap](../roadmap.md) | Written |
 | 12 | Glossary | [Glossary](../glossary.md) | Written |

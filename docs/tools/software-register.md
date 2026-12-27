@@ -120,7 +120,7 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | Item | Used for | Licence | Rule |
 |---|---|---|---|
 | Z-Anatomy | Reference body | CC BY-SA 4.0 | Credit it, and keep it and its copies outside our code. No inner-ear or kidney models |
-| [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) | Shapes for tests, [proposed](../decisions/0021-bodyparts3d-for-tests.md) | CC BY 4.0 | Credit: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". Keep it outside our code |
+| [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) | Shapes for tests, [accepted](../decisions/0021-bodyparts3d-for-tests.md) | CC BY 4.0 | Credit: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". Keep it outside our code |
 | Poly Haven, ambientCG | Starter library: shapes, textures, light | CC0 | Check each item. Record its source |
 | RGL materials, refractiveindex.info | Optical values | CC0, unless noted | Record the source with each value |
 | [Published muscle data](../references/muscle-data.md) | Judging the muscle model | Per paper | Record the source with each value |

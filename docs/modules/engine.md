@@ -94,7 +94,7 @@ Runs work here or on a cluster.
 (process)=
 ## Programs: `process`
 
-Starts, limits, and ends other programs safely. Written in C++, not the planned Python: a change that waits for approval, decision 0023.
+Starts, limits, and ends other programs safely. Written in C++, decision 0023.
 
 **Files:** `process/process.cpp`  
 **For:** {need}`REQ-RUN-002`, {need}`REQ-RUN-005`

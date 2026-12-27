@@ -518,7 +518,7 @@ model {
         live_values = func 'live_values()' { description 'Chosen values after each step. Stops the run at a limit if asked' metadata { signature 'live_values(run: RunId, probes: list[Probe]) gives stream[Signal]' } }
       }
       process = component 'Programs' {
-        description 'Starts, limits, and ends other programs safely. Written in C++, not the planned Python: a change that waits for approval, decision 0023.'
+        description 'Starts, limits, and ends other programs safely. Written in C++, decision 0023.'
         metadata { files 'process/process.cpp' requirements 'REQ-RUN-002, REQ-RUN-005' }
         start_process = func 'start_process()' { description 'In the tool\'s own environment' metadata { signature 'start_process(command: list[str], environment: ToolEnv, limits: Limits) gives ProcessId' errors 'E-MISSING' } }
         read_output = func 'read_output()' { description 'Messages, with a size limit' metadata { signature 'read_output(process: ProcessId) gives stream[str]' } }
@@ -613,7 +613,7 @@ model {
         set_label = func 'set_label()' { description 'Only with a passed test' metadata { signature 'set_label(feature: Feature, label: Available|Tested|Validated, proof: TestId) gives None' } }
       }
       febio = component 'FEBio adapter' {
-        description 'Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, not the planned Python: a change that waits for approval, decision 0023. Results come from the text logs first, and from .xplt later.'
+        description 'Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later.'
         metadata { files 'febio/write_feb.cpp, febio/run.cpp' requirements 'REQ-PHY-001, REQ-PHY-003' }
         write_feb = func 'write_feb()' { description 'Mesh, materials, fibres, contact, loads, steps' metadata { signature 'write_feb(step: Step) gives Path' } }
         add_muscle = func 'add_muscle()' { description 'Active stress along the fibres, with force and speed curves' metadata { signature 'add_muscle(muscle: MuscleId) gives XmlNode' } }

@@ -26,10 +26,11 @@ decided against it. The page stays, with the reason.
 | 0018 | [World view inside our own program](0018-world-view.md) | accepted |
 | 0019 | [Gracilis as the first muscle](0019-gracilis-first.md) | rejected |
 | 0020 | [Start with the whole Z-Anatomy body](0020-whole-body-first.md) | accepted |
-| 0021 | [BodyParts3D for tests](0021-bodyparts3d-for-tests.md) | proposed |
+| 0021 | [BodyParts3D for tests](0021-bodyparts3d-for-tests.md) | accepted |
 | 0022 | [Dependencies are used as they are](0022-dependencies-unchanged.md) | accepted |
-| 0023 | [Adapter files and the program runner in C++](0023-adapter-files-in-cpp.md) | proposed |
-| 0024 | [Study files, checks, and results of the first version](0024-checks-in-python-first.md) | proposed |
+| 0023 | [Adapter files and the program runner in C++](0023-adapter-files-in-cpp.md) | accepted |
+| 0024 | [Study files, checks, and results of the first version](0024-checks-in-python-first.md) | accepted |
+| 0025 | [A shape with holes stops a run](0025-holes-stop-a-run.md) | accepted |
 
 ```{toctree}
 :hidden:

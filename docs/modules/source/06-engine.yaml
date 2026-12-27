@@ -61,7 +61,7 @@ modules:
   process:
     title: Programs
     files: [process/process.cpp]
-    does: "Starts, limits, and ends other programs safely. Written in C++, not the planned Python: a change that waits for approval, decision 0023."
+    does: "Starts, limits, and ends other programs safely. Written in C++, decision 0023."
     req: [REQ-RUN-002, REQ-RUN-005]
     functions:
       - "start_process(command: list[str], environment: ToolEnv, limits: Limits) -> ProcessId | In the tool's own environment | registry.find_environment | E-MISSING"

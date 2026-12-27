@@ -144,14 +144,12 @@ are](decisions/0022-dependencies-unchanged.md), and never change their source.
 
 ## Decisions that need the owner
 
-1. Accept or refuse the two suggested changes: [0021](decisions/0021-bodyparts3d-for-tests.md) and
-   [0023](decisions/0023-adapter-files-in-cpp.md).
-2. Approve the new wording of the [first deliverable](first-deliverable.md), `DES-PLAN-001`.
-3. Choose whose [measurements](references/muscle-data.md) judge the muscle model.
-4. Answer the five questions in the [user journey](requirements/user-journey.md).
-5. Settle the [licence](decisions/0001-open-source-licence.md) before any release.
-6. Provide a Linux GPU computer and access to a Slurm cluster for trials T5 and T10.
-7. Offer a room that we may photograph, with a camera that saves raw pictures, for trial T13.
+1. Approve the new wording of the [first deliverable](first-deliverable.md), `DES-PLAN-001`.
+2. Choose whose [measurements](references/muscle-data.md) judge the muscle model.
+3. Answer the five questions in the [user journey](requirements/user-journey.md).
+4. Settle the [licence](decisions/0001-open-source-licence.md) before any release.
+5. Provide a Linux GPU computer and access to a Slurm cluster for trials T5 and T10.
+6. Offer a room that we may photograph, with a camera that saves raw pictures, for trial T13.
 
 ## Folder architecture
 

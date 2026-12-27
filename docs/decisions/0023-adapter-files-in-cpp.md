@@ -1,6 +1,6 @@
 # 0023. Adapter files and the program runner in C++
 
-**Status:** proposed. A suggested change to the plan. The files below exist, and wait for approval.
+**Status:** accepted on 27 December 2026
 
 **Problem:** The code design listed Python files for parts of the program itself. The owner asked for
 C++ as the program and Python as the scripting language.

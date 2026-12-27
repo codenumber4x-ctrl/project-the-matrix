@@ -76,11 +76,9 @@ the FEBio connection. There is no window yet. The [status page](STATUS.md) shows
 
 ## What the project owner decides next
 
-1. Two suggested plan changes: [BodyParts3D for tests](decisions/0021-bodyparts3d-for-tests.md), and
-   [adapter files in C++](decisions/0023-adapter-files-in-cpp.md).
-2. The new wording of the [first deliverable](first-deliverable.md).
-3. Whose [measurements](references/muscle-data.md) judge the muscle model.
-4. Five questions in the [user journey](requirements/user-journey.md).
+1. The new wording of the [first deliverable](first-deliverable.md).
+2. Whose [measurements](references/muscle-data.md) judge the muscle model.
+3. Five questions in the [user journey](requirements/user-journey.md).
 
 ## Finding your way
 

@@ -101,7 +101,7 @@ tests have passed.
 | Requirements | 62 approved |
 | Designs | 97 approved, 1 proposed: the new wording of `DES-PLAN-001` |
 | Planned tests | 245 in 39 groups. The first 68 are approved. Code for them is being written. `python3 tests/check_ids.py` counts those that have it |
-| Decisions | 19 accepted, 3 proposed, 1 tentative, 1 rejected |
+| Decisions | 23 accepted, 1 tentative, 1 rejected |
 | Tools documented | 31 |
 | File formats documented | 43 |
 | FEBio features listed | 1,429, with 3,011 settings |
@@ -128,10 +128,7 @@ Every requirement has a design, and every design has a planned test. The
 
 **The owner decides:**
 
-1. The suggested changes [0021](decisions/0021-bodyparts3d-for-tests.md),
-   [0023](decisions/0023-adapter-files-in-cpp.md), and
-   [0024](decisions/0024-checks-in-python-first.md), and the new wording of the [first
-   deliverable](first-deliverable.md).
+1. The new wording of the [first deliverable](first-deliverable.md).
 2. Whose measurements judge the muscle model. The papers and raw data still missing for the
    gracilis are listed in [muscle data](references/muscle-data.md).
 3. The five questions in the [user journey](requirements/user-journey.md).
