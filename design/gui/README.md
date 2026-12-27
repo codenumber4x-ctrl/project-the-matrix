@@ -6,7 +6,7 @@ simulated. The written design is in [`docs/interfaces/gui.md`](../../docs/interf
 | Shown | Count |
 |---|---|
 | Pages, each in normal, empty, busy, error, and missing-tool states | 8 pages, 61 views |
-| Windows: files, clean-up, solvers, settings files, clusters, errors, results, settings, help | 115 |
+| Windows: files, clean-up, solvers, settings files, clusters, errors, results, settings, help | 117 |
 | Screen sizes besides 1440 by 900 | 3 |
 | Themes | Dark and light |
 

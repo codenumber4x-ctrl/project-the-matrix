@@ -720,6 +720,11 @@
      "name": "Environment"
     },
     {
+     "key": "places",
+     "file": "windows/places.ui",
+     "name": "Starter library"
+    },
+    {
      "key": "repair",
      "file": "windows/repair.ui",
      "name": "Clean up shapes"
@@ -1143,6 +1148,11 @@
      "key": "film",
      "file": "windows/film.ui",
      "name": "Film"
+    },
+    {
+     "key": "realism",
+     "file": "windows/realism.ui",
+     "name": "Compare with a photograph"
     }
    ]
   },

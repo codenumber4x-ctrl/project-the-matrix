@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4727">
+<layout class="QVBoxLayout" name="layout_4755">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4721">
+<widget class="QLabel" name="label_4749">
 <property name="text"><string>✕ FEBio ended without a message</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4722">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4750">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4716">
-<layout class="QVBoxLayout" name="layout_4715">
+<widget class="QWidget" name="widget_4744">
+<layout class="QVBoxLayout" name="layout_4743">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4709">
+<widget class="QLabel" name="label_4737">
 <property name="text"><string>The solver process was closed by the system. This window and your project are not affected.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4710">
+<widget class="QLabel" name="label_4738">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4711">
+<widget class="QPushButton" name="pushbutton_4739">
 <property name="text"><string>Continue from 0.45 s with less memory</string>
 </property>
 <property name="opens" stdset="0"><string>monitor</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4712">
+<widget class="QPushButton" name="pushbutton_4740">
 <property name="text"><string>Run on the cluster</string>
 </property>
 <property name="opens" stdset="0"><string>jobs</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4713">
+<widget class="QPushButton" name="pushbutton_4741">
 <property name="text"><string>Use straight elements</string>
 </property>
 <property name="opens" stdset="0"><string>meshers</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4714">
+<item><spacer name="space_4742">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4720">
-<layout class="QVBoxLayout" name="layout_4719">
+<widget class="QWidget" name="widget_4748">
+<layout class="QVBoxLayout" name="layout_4747">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4717">
+<widget class="QLabel" name="label_4745">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4718">
+<widget class="QPlainTextEdit" name="plaintextedit_4746">
 <property name="plainText"><string>signal 9 (killed)
 memory at the end: 14.8 GB of 16 GB
 last saved point: 0.450 s, checked and readable</string>
@@ -229,7 +229,7 @@ last saved point: 0.450 s, checked and readable</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4726">
+<layout class="QHBoxLayout" name="layout_4754">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -241,20 +241,20 @@ last saved point: 0.450 s, checked and readable</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4723">
+<widget class="QPushButton" name="pushbutton_4751">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4724">
+<widget class="QPushButton" name="pushbutton_4752">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4725">
+<item><spacer name="space_4753">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

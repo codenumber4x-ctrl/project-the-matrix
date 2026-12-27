@@ -91,6 +91,7 @@ separate packages and listed in [external tools](tools/index.md).
 | Scenes and OpenUSD | [Scenes](components/scene-openusd.md) |
 | Room acoustics and robot hearing | [Sound](components/acoustics.md) |
 | Robot in a room or street, seeing and reacting | [World view](components/world-view.md) |
+| Ready-made rooms, streets, and materials | [Starter library](components/starter-library.md) |
 | Realistic images and robot cameras | [Light and rendering](components/light-and-rendering.md) |
 | Materials, muscle fatigue, wear | [Materials](components/materials.md) |
 | Security and privacy | [Security](architecture/security.md) |
@@ -112,7 +113,7 @@ separate packages and listed in [external tools](tools/index.md).
 | 2 | Geometry and meshing |
 | 3 | Mechanics |
 | 4 | Flow, heat, and particles |
-| 5 | Sound; light and rendering; scenes |
+| 5 | Sound; light and rendering; scenes; starter library |
 | 6 | Devices |
 | 7 | Equations and fitting |
 | 8 | Jobs and clusters |
@@ -130,6 +131,7 @@ separate packages and listed in [external tools](tools/index.md).
 1. Approve or change the decisions marked `proposed` in [decisions](decisions/index.md).
 2. Answer the five questions in the [user journey](requirements/user-journey.md).
 3. Provide a Linux GPU computer and access to a Slurm cluster for trials T5 and T10.
+4. Offer a room that we may photograph, with a camera that saves raw pictures, for trial T13.
 
 ## Folder architecture
 

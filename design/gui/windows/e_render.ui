@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4955">
+<layout class="QVBoxLayout" name="layout_4983">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4949">
+<widget class="QLabel" name="label_4977">
 <property name="text"><string>✕ A material could not be converted</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4950">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4978">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4944">
-<layout class="QVBoxLayout" name="layout_4943">
+<widget class="QWidget" name="widget_4972">
+<layout class="QVBoxLayout" name="layout_4971">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4937">
+<widget class="QLabel" name="label_4965">
 <property name="text"><string>Desk lamp uses painted metal with a coating layer. The renderer has no exact match.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4938">
+<widget class="QLabel" name="label_4966">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4939">
+<widget class="QPushButton" name="pushbutton_4967">
 <property name="text"><string>Use rough plastic, looks similar</string>
 </property>
 <property name="opens" stdset="0"><string>material</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4940">
+<widget class="QPushButton" name="pushbutton_4968">
 <property name="text"><string>Mark it pink and render</string>
 </property>
 <property name="opens" stdset="0"><string>page_render</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4941">
+<widget class="QPushButton" name="pushbutton_4969">
 <property name="text"><string>Choose another material</string>
 </property>
 <property name="opens" stdset="0"><string>material</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4942">
+<item><spacer name="space_4970">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4948">
-<layout class="QVBoxLayout" name="layout_4947">
+<widget class="QWidget" name="widget_4976">
+<layout class="QVBoxLayout" name="layout_4975">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4945">
+<widget class="QLabel" name="label_4973">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4946">
+<widget class="QPlainTextEdit" name="plaintextedit_4974">
 <property name="plainText"><string>converter: UsdPreviewSurface clearcoat 0.8 on metallic 1.0
 converter: no matching Mitsuba material
 converter: 41 of 42 materials converted</string>
@@ -229,7 +229,7 @@ converter: 41 of 42 materials converted</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4954">
+<layout class="QHBoxLayout" name="layout_4982">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -241,20 +241,20 @@ converter: 41 of 42 materials converted</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4951">
+<widget class="QPushButton" name="pushbutton_4979">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4952">
+<widget class="QPushButton" name="pushbutton_4980">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4953">
+<item><spacer name="space_4981">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

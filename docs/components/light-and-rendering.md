@@ -121,6 +121,57 @@ photon noise = sqrt(electrons)
 Changing the lens shape, glass, coating, or housing changes the image directly. Light
 strength must be in physical units, or the noise will be wrong.
 
+## Realism test
+
+"Looks real" is an opinion, so we measure it. We photograph a real place, rebuild it, and
+compare the two pictures.
+
+| Level | Place | Question |
+|---|---|---|
+| 1 | White box with one lamp and two blocks | Is the light right? |
+| 2 | Corner of a room with a few objects | Are the materials right? |
+| 3 | Whole furnished room | Is it right when everything is together? |
+| 4 | Part of a street by day | Is it right with sun and sky? |
+
+```mermaid
+flowchart LR
+  A[Real place] --> B[Measure sizes, lamps, and surfaces]
+  A --> C[Photographs, raw, several exposures]
+  B --> D[Rebuild in OpenUSD]
+  D --> E[Render with the same camera]
+  C --> F[Compare]
+  E --> F
+  F --> G[Error map and numbers]
+  F --> H[People guess which is real]
+```
+
+**Rules**
+
+- A colour chart is in each scene. The camera and its lens are measured first.
+- Surfaces and lamps are measured on their own, never adjusted until the picture fits.
+- The render is stored before anyone compares it.
+- Two photographs of the same place are compared too. No render can be expected to do better
+  than that.
+
+| Measure | What it tells | First limit |
+|---|---|---|
+| Brightness of plain patches | Physical correctness | Half of the patches within 10 %, and 9 of 10 within 20 % |
+| Colour difference, CIEDE2000 | Visible colour error | Median of 3 or less |
+| [FLIP](https://github.com/NVlabs/flip) error map | Where a person would notice a difference | At most twice that of two photographs |
+| People choosing the real picture | Whether it convinces | At most 60 % correct. Guessing gives 50 % |
+
+These limits are proposals. They can change only before a comparison is made, as
+[decision 0017](../decisions/0017-tests-first.md) requires.
+
+**For the guessing test:** 20 people see 10 pairs each, for as long as they like. They agree
+beforehand, and no personal data is kept.
+
+**What a pass means:** this kind of place, light, and material can be rendered convincingly.
+It does not prove that every scene will look real.
+
+**What we need:** a room that we may photograph, a camera that saves raw pictures, a colour
+chart, and a way to measure lamp strength. FLIP is a separate program under BSD-3-Clause.
+
 ## Settings a user sees
 
 | Guided | Full |
@@ -163,7 +214,7 @@ AMD users use the CPU or, if it is added, Cycles.
 | Noise against brightness | Expected curve |
 | Same scene, CPU and GPU | Equal within noise |
 | Standard scenes | Stored images, checked when a tool is updated |
-| Real camera and colour chart | Photograph, when equipment is available |
+| Real box, corner, room, and street | Photographs, in the realism test above |
 
 ## Designs
 
@@ -201,6 +252,15 @@ acoustic properties. A study lists the ones it needs that are missing.
 
 Every image is marked as presentation or measurement. Noise removal and colour adjustment
 are not allowed in a measurement.
+```
+
+```{spec} Realism is measured
+:id: DES-LGT-005
+:status: proposed
+:links: REQ-VIEW-005, REQ-VIEW-004
+
+A photograph and a render of the same place are compared by brightness, colour, FLIP, and
+people's guesses. The same comparison is available to users for their own places.
 ```
 
 ```{spec} Film on many computers

@@ -42,8 +42,9 @@ because they do not change the project.
 | Shapes and mesh | `import`, `repair`, `mesh` |
 | Physics and devices | `material`, `physics`, `device` |
 | Run | `check`, `run`, `world`, `sweep`, `status`, `watch`, `logs`, `stop`, `continue` |
-| Results | `results`, `plot`, `compare`, `fit`, `render`, `export`, `report` |
+| Results | `results`, `plot`, `compare`, `fit`, `render`, `realism`, `export`, `report` |
 | Clusters | `cluster add`, `cluster test`, `fetch` |
+| Library | `install library`, `library list`, `library add` |
 | Tools | `tools`, `tools link`, `install`, `update`, `remove`, `plugin` |
 | Help | `doctor`, `exec` |
 

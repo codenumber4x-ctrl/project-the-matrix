@@ -316,6 +316,16 @@ Place a recorded sound with a stated loudness.
 **Check:** level at a known distance is correct in open air.
 ```
 
+```{req} Realistic places are ready to use
+:id: REQ-ENV-004
+:status: proposed
+:tags: C1, C10, C13
+
+Offer openly licensed rooms, streets, objects, and materials that have physical values as well as textures.
+
+**Check:** contact, heat, sound, and light studies run in a library room without adding a value.
+```
+
 ## 8. Solve
 
 **The user:** Chooses which physics to run, in what order, and where: laptop or cluster.
@@ -416,6 +426,16 @@ Trace light through the camera's lens to its sensor, and show how changes to the
 Render the scene with control of cameras, lights, and materials.
 
 **Check:** a finished study renders without rebuilding the scene.
+```
+
+```{req} Realism is measured, not claimed
+:id: REQ-VIEW-005
+:status: proposed
+:tags: C10, C14
+
+Compare a render with a photograph of the same place, and show where they differ.
+
+**Check:** a rebuilt room passes the limits set before the comparison.
 ```
 
 ### Step through the world

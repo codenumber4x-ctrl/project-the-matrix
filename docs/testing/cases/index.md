@@ -1,6 +1,6 @@
 # Planned tests in detail
 
-201 tests, each with its method, what it is compared with, and its limit. All are proposals
+210 tests, each with its method, what it is compared with, and its limit. All are proposals
 until the project owner approves them. None is written as code yet.
 
 ```{toctree}
@@ -50,8 +50,8 @@ These come first. Product code starts only after the owner approves this set, fo
 | D2 Elbow lifts a weight | 25 |
 | D3 Skin, touch, and nerves | 28 |
 | D4 Warm, tired arm | 21 |
-| D5 Arm in a room | 43 |
-| D6 Whole body, cluster | 16 |
+| D5 Arm in a room | 50 |
+| D6 Whole body, cluster | 18 |
 
 ## Data still to choose
 

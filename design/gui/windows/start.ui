@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_2925">
+<layout class="QVBoxLayout" name="layout_2926">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2906">
+<widget class="QLabel" name="label_2907">
 <property name="text"><string>The Matrix</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_2917">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_2918">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,12 +79,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>20</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_2913">
+<widget class="QGroupBox" name="groupbox_2914">
 <property name="title"><string>Start</string>
 </property>
 <property name="minimumSize"><size><width>220</width><height>0</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_2912">
+<layout class="QVBoxLayout" name="layout_2913">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -96,7 +96,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_2907">
+<widget class="QPushButton" name="pushbutton_2908">
 <property name="text"><string>New project</string>
 </property>
 <property name="toolTip"><string>Asks for a name and folder, then opens the Build page.</string>
@@ -112,7 +112,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2908">
+<widget class="QPushButton" name="pushbutton_2909">
 <property name="text"><string>Open project...</string>
 </property>
 <property name="opens" stdset="0"><string>openfile</string>
@@ -120,7 +120,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2909">
+<widget class="QPushButton" name="pushbutton_2910">
 <property name="text"><string>Open an example</string>
 </property>
 <property name="toolTip"><string>Finished studies to learn from.</string>
@@ -132,14 +132,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2910">
+<widget class="QPushButton" name="pushbutton_2911">
 <property name="text"><string>Import a robot</string>
 </property>
 <property name="opens" stdset="0"><string>import</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_2911">
+<item><spacer name="space_2912">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -149,10 +149,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2916">
+<widget class="QGroupBox" name="groupbox_2917">
 <property name="title"><string>Recent projects</string>
 </property>
-<layout class="QVBoxLayout" name="layout_2915">
+<layout class="QVBoxLayout" name="layout_2916">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -164,7 +164,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_2914">
+<widget class="QTableWidget" name="tablewidget_2915">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -227,10 +227,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_2922">
+<widget class="QGroupBox" name="groupbox_2923">
 <property name="title"><string>Tools on this computer</string>
 </property>
-<layout class="QHBoxLayout" name="layout_2921">
+<layout class="QHBoxLayout" name="layout_2922">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -242,19 +242,19 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_2918">
+<widget class="QLabel" name="label_2919">
 <property name="text"><string>✓ Core ready     ✓ FEBio 4.13     ✓ Project Chrono 10.0     ○ OpenFOAM not installed     ○ No NVIDIA graphics card</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_2919">
+<item><spacer name="space_2920">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
 </property></spacer>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_2920">
+<widget class="QPushButton" name="pushbutton_2921">
 <property name="text"><string>Tool manager</string>
 </property>
 <property name="toolTip"><string>Installs, updates, and tests outside tools.</string>
@@ -269,7 +269,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_2924">
+<layout class="QHBoxLayout" name="layout_2925">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -280,7 +280,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_2923">
+<item><spacer name="space_2924">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

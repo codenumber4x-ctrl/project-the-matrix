@@ -45,6 +45,7 @@ components/nerves
 components/equations-and-fitting
 components/visualisation
 components/world-view
+components/starter-library
 components/adapters-and-plugins
 ```
 

@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3583">
+<layout class="QVBoxLayout" name="layout_3611">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3539">
+<widget class="QLabel" name="label_3567">
 <property name="text"><string>Nerve output: biceps</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_3576">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_3604">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,10 +79,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_3570">
+<widget class="QWidget" name="widget_3598">
 <property name="minimumSize"><size><width>400</width><height>0</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_3569">
+<layout class="QVBoxLayout" name="layout_3597">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -94,7 +94,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_3553">
+<widget class="QGroupBox" name="groupbox_3581">
 <property name="title"><string>Motor neurons</string>
 </property>
 <property name="toolTip"><string>Published motor pool model by Potvin and Fuglevand, 2017.</string>
@@ -103,7 +103,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="req" stdset="0"><string>REQ-DEV-001</string>
 </property>
-<layout class="QFormLayout" name="form_3546">
+<layout class="QFormLayout" name="form_3574">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -115,13 +115,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_3547">
+<widget class="QLabel" name="label_3575">
 <property name="text"><string>Number</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QSpinBox" name="spinbox_3540">
+<widget class="QSpinBox" name="spinbox_3568">
 <property name="maximum"><number>1000</number>
 </property>
 <property name="value"><number>120</number>
@@ -129,13 +129,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_3548">
+<widget class="QLabel" name="label_3576">
 <property name="text"><string>Order</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_3541">
+<widget class="QComboBox" name="combobox_3569">
 <item>
 <property name="text"><string>Small units first</string>
 </property>
@@ -143,49 +143,49 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_3549">
+<widget class="QLabel" name="label_3577">
 <property name="text"><string>Last joins at</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_3542">
+<widget class="QLineEdit" name="lineedit_3570">
 <property name="text"><string>50 times the first</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_3550">
+<widget class="QLabel" name="label_3578">
 <property name="text"><string>Slowest rate</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QLineEdit" name="lineedit_3543">
+<widget class="QLineEdit" name="lineedit_3571">
 <property name="text"><string>8 per second</string>
 </property>
 </widget>
 </item>
 <item row="4" column="0">
-<widget class="QLabel" name="label_3551">
+<widget class="QLabel" name="label_3579">
 <property name="text"><string>Fastest rate</string>
 </property>
 </widget>
 </item>
 <item row="4" column="1">
-<widget class="QLineEdit" name="lineedit_3544">
+<widget class="QLineEdit" name="lineedit_3572">
 <property name="text"><string>35 first, 25 last, per second</string>
 </property>
 </widget>
 </item>
 <item row="5" column="0">
-<widget class="QLabel" name="label_3552">
+<widget class="QLabel" name="label_3580">
 <property name="text"><string>Rate follows drive</string>
 </property>
 </widget>
 </item>
 <item row="5" column="1">
-<widget class="QLineEdit" name="lineedit_3545">
+<widget class="QLineEdit" name="lineedit_3573">
 <property name="text"><string>1 per second per step</string>
 </property>
 </widget>
@@ -194,10 +194,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_3561">
+<widget class="QGroupBox" name="groupbox_3589">
 <property name="title"><string>Nerve to muscle</string>
 </property>
-<layout class="QFormLayout" name="form_3557">
+<layout class="QFormLayout" name="form_3585">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -209,37 +209,37 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_3558">
+<widget class="QLabel" name="label_3586">
 <property name="text"><string>Delay</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QLineEdit" name="lineedit_3554">
+<widget class="QLineEdit" name="lineedit_3582">
 <property name="text"><string>From nerve length and speed</string>
 </property>
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_3559">
+<widget class="QLabel" name="label_3587">
 <property name="text"><string>Force of units</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_3555">
+<widget class="QLineEdit" name="lineedit_3583">
 <property name="text"><string>1 to 100, relative</string>
 </property>
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_3560">
+<widget class="QLabel" name="label_3588">
 <property name="text"><string>Rise time of units</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_3556">
+<widget class="QLineEdit" name="lineedit_3584">
 <property name="text"><string>90 to 30 ms</string>
 </property>
 </widget>
@@ -248,10 +248,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_3567">
+<widget class="QGroupBox" name="groupbox_3595">
 <property name="title"><string>To the muscle model</string>
 </property>
-<layout class="QFormLayout" name="form_3564">
+<layout class="QFormLayout" name="form_3592">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -263,13 +263,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_3565">
+<widget class="QLabel" name="label_3593">
 <property name="text"><string>Sum as</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_3562">
+<widget class="QComboBox" name="combobox_3590">
 <item>
 <property name="text"><string>One activation for the muscle</string>
 </property>
@@ -281,13 +281,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_3566">
+<widget class="QLabel" name="label_3594">
 <property name="text"><string>Fatigue</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_3563">
+<widget class="QComboBox" name="combobox_3591">
 <item>
 <property name="text"><string>On, per unit</string>
 </property>
@@ -301,7 +301,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_3568">
+<item><spacer name="space_3596">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -311,8 +311,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_3575">
-<layout class="QVBoxLayout" name="layout_3574">
+<widget class="QWidget" name="widget_3603">
+<layout class="QVBoxLayout" name="layout_3602">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -324,7 +324,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3571">
+<widget class="QLabel" name="label_3599">
 <property name="text"><string>Each row is one motor neuron. Small ones start first and stop last</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -332,7 +332,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3572">
+<widget class="QLabel" name="label_3600">
 <property name="pixmap"><pixmap>images/plot_units.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -348,7 +348,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3573">
+<widget class="QLabel" name="label_3601">
 <property name="pixmap"><pixmap>images/nerve_loop.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -365,7 +365,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3580">
+<layout class="QHBoxLayout" name="layout_3608">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -377,7 +377,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_3577">
+<widget class="QPushButton" name="pushbutton_3605">
 <property name="text"><string>Test with a ramp</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
@@ -385,12 +385,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3578">
+<widget class="QPushButton" name="pushbutton_3606">
 <property name="text"><string>Save activation</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_3579">
+<item><spacer name="space_3607">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -399,7 +399,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3582">
+<layout class="QHBoxLayout" name="layout_3610">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -410,7 +410,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3581">
+<item><spacer name="space_3609">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

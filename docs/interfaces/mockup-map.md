@@ -31,6 +31,7 @@ will look. It does not prove that it works, which is the job of the [tests](../t
 | REQ-ENV-001 Any environment can be used | Build page. Windows: Environment |
 | REQ-ENV-002 Scenes are physical, not only visual | Build page: Room and imported objects. Windows: Environment, Material library, materials/muscle.yaml, PFFDTD: room.json |
 | REQ-ENV-003 Sound sources can be loaded | Windows: Environment, Sound at the ears |
+| REQ-ENV-004 Realistic places are ready to use | Windows: Starter library, Environment |
 | REQ-RUN-001 Physics run alone or together | Study page. Windows: Joined physics, preCICE: config.xml |
 | REQ-RUN-002 Resources are checked first | Study page. Windows: Check before Running, This study is too large for this computer, The disk is almost full, No suitable graphics card, Computing |
 | REQ-RUN-003 Laptop and cluster give the same answer | Study page. Windows: Sweep, Jobs and clusters, Cluster settings, lab-cluster.yaml, The cluster refused the job |
@@ -40,6 +41,7 @@ will look. It does not prove that it works, which is the job of the [tests](../t
 | REQ-VIEW-002 What the robot hears can be played | Results page: Sound in the room. Render page: Working view. Windows: Sound at the ears |
 | REQ-VIEW-003 What the robot sees can be rendered | Render page. Windows: Camera and lens |
 | REQ-VIEW-004 Realistic images can be rendered | Render page. Windows: Mitsuba: scene.xml, Light |
+| REQ-VIEW-005 Realism is measured, not claimed | Render page: Finished picture. Windows: Compare with a photograph |
 | REQ-WLD-001 The robot can be stepped through a realistic place | World page |
 | REQ-WLD-002 The robot reacts to what it senses | World page. Windows: Computation and commands |
 | REQ-WLD-003 Rooms and streets can be large | World page: Robot in a room, Robot in a street |
@@ -69,14 +71,14 @@ will look. It does not prove that it works, which is the job of the [tests](../t
 | Group | Windows |
 |---|---|
 | Start and files | Start screen, While starting, First start, New project, Open project, Do you trust this project?, Project files, Import report, Import, Export, Package project, Unsaved work found, History, Examples |
-| Shapes and mesh | Add part, Joint, Environment, Clean up shapes, Meshers, Fibre directions, Mesh quality, Refinement study |
+| Shapes and mesh | Add part, Joint, Environment, Starter library, Clean up shapes, Meshers, Fibre directions, Mesh quality, Refinement study |
 | Physics and materials | Add physics, Load or hold, Contact, Material editor, Material library, Equation editor |
 | Nerves and devices | Nerve input, Computation and commands, Nerve output, Sensor, Circuit editor |
 | Solver settings | FEBio, Kratos, MOOSE, Project Chrono, FEniCSx, PETSc, MFEM, SUNDIALS, OpenFOAM, PFFDTD, Pyroomacoustics, Mitsuba 3, TouchSim, PyMC |
 | Studies, runs, and clusters | Check before running, Joined physics, Sweep, Run monitor, Jobs and clusters, Cluster settings, Job details |
 | Settings files | project.yaml, studies/lift.yaml, materials/muscle.yaml, lab-cluster.yaml, Job script, Slurm, FEBio: lift.feb, OpenFOAM: controlDict, preCICE: config.xml, Kratos: parameters, MOOSE: input.i, PETSc options, PFFDTD: room.json, Mitsuba: scene.xml |
 | Error messages | The file could not be read completely, The mesh cannot be used, The solver stopped at 0.22 s, Two solvers do not agree, FEBio ended without a message, This study is too large for this computer, The disk is almost full, No suitable graphics card, The cluster does not answer, The cluster refused the job, Two tools do not fit together, A settings file has a mistake, A plugin stopped working, The equation cannot be solved yet, The data cannot decide this value, The result file is not complete, A material could not be converted, Mitsuba cannot start its fast mode, The tool was not installed |
-| Results, sound, and pictures | Add filter, Plot, Compare runs, Can this result be trusted?, Fit to measurement, Report, Sound at the ears, Camera and lens, Light, Film |
+| Results, sound, and pictures | Add filter, Plot, Compare runs, Can this result be trusted?, Fit to measurement, Report, Sound at the ears, Camera and lens, Light, Film, Compare with a photograph |
 | Tools and plugins | Tool manager, Installing, Plugins |
 | Settings | Appearance, Files and saving, Units, Computing, 3D view and mouse, Keyboard, Accessibility, Privacy and safety, Updates |
 | Help | Guides, Reference, Quick keys, System check, Command line, Report a problem, Licences, About |

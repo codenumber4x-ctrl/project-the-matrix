@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4840">
+<layout class="QVBoxLayout" name="layout_4868">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4834">
+<widget class="QLabel" name="label_4862">
 <property name="text"><string>✕ Two tools do not fit together</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4835">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4863">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4829">
-<layout class="QVBoxLayout" name="layout_4828">
+<widget class="QWidget" name="widget_4857">
+<layout class="QVBoxLayout" name="layout_4856">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4823">
+<widget class="QLabel" name="label_4851">
 <property name="text"><string>preCICE 3.5 and FEniCSx 0.11 need different versions of PETSc, so they cannot share one installation.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4824">
+<widget class="QLabel" name="label_4852">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4825">
+<widget class="QPushButton" name="pushbutton_4853">
 <property name="text"><string>Go back to preCICE 3.4.0</string>
 </property>
 <property name="opens" stdset="0"><string>tools</string>
@@ -162,14 +162,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4826">
+<widget class="QPushButton" name="pushbutton_4854">
 <property name="text"><string>Keep both, in separate environments</string>
 </property>
 <property name="opens" stdset="0"><string>tools</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4827">
+<item><spacer name="space_4855">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -179,8 +179,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4833">
-<layout class="QVBoxLayout" name="layout_4832">
+<widget class="QWidget" name="widget_4861">
+<layout class="QVBoxLayout" name="layout_4860">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -192,7 +192,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4830">
+<widget class="QLabel" name="label_4858">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4831">
+<widget class="QPlainTextEdit" name="plaintextedit_4859">
 <property name="plainText"><string>precice 3.5.0 requires petsc 3.26
 fenics-dolfinx 0.11.0 requires petsc 3.25
 no environment satisfies both</string>
@@ -221,7 +221,7 @@ no environment satisfies both</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4839">
+<layout class="QHBoxLayout" name="layout_4867">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -233,20 +233,20 @@ no environment satisfies both</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4836">
+<widget class="QPushButton" name="pushbutton_4864">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4837">
+<widget class="QPushButton" name="pushbutton_4865">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4838">
+<item><spacer name="space_4866">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

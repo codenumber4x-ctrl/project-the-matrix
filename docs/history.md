@@ -33,6 +33,7 @@ reason for each choice is in `decisions/`.
 | 26 | Command line | About 15 commands | Owner: cover it as ANSYS does. ANSYS records and runs scripts without a window | Recorded scripts first, with a command for each common task as well |
 | 27 | Mockup result pictures | Drawn, mostly as flat slices | Owner: they looked 2D | Small real 3D runs. Every other picture is marked as a sample |
 | 28 | World view | Scenes, eyes, ears, and nerves planned apart | Owner: step the robot through a near real place | One loop and one page that join them, for rooms and streets |
+| 29 | Realistic scenes | Users bring their own, and realism is judged by eye | Owner: near real scenes are needed | A starter library with physical values, and a measured comparison with photographs |
 
 ## Lessons for later work
 

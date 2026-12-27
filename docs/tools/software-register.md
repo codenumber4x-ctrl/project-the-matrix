@@ -93,6 +93,7 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | Software | Used for | Version | Licence | State | To the user? |
 |---|---|---|---|---|---|
 | Catch2, CTest | C++ tests | 3.16.1, with CMake | BSL-1.0, BSD-3 | In use for checks | No |
+| FLIP | Comparing renders with photographs | 1.7 | BSD-3 | Planned | Optional |
 | Sanitizers | Memory errors | With GCC | GPL-3 with exception | In use for checks | No |
 | Others: pytest, Hypothesis, Qt Test, ReFrame, Ruff, and more | See the [test plan](../testing/test-plan.md) | Listed there | Listed there | Planned | No |
 | OpenSim | Reference arm and muscle values | 4.6 | Apache-2.0 | Planned | No |
@@ -102,6 +103,8 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | Item | Used for | Licence | Rule |
 |---|---|---|---|
 | Z-Anatomy | Reference body | CC BY-SA 4.0 | Credit it, and keep it and its copies outside our code. No inner-ear or kidney models |
+| Poly Haven, ambientCG | Starter library: shapes, textures, light | CC0 | Check each item. Record its source |
+| RGL materials, refractiveindex.info | Optical values | CC0, unless noted | Record the source with each value |
 | Published muscle data | Judging the first deliverable | Per paper | Record the source with each value |
 
 ## Small libraries found while testing

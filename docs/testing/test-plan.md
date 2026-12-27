@@ -1,6 +1,6 @@
 # Test plan
 
-This page gives the levels, tools, and groups. [201 single tests](cases/index.md) give the
+This page gives the levels, tools, and groups. [210 single tests](cases/index.md) give the
 method, the answer to compare with, and the limit.
 
 ## Levels
@@ -213,7 +213,7 @@ Closed-box, reflection, and diffraction cases pass on both sides of the joining 
 ```{test} Light and camera problems
 :id: TST-LGT-001
 :status: planned
-:links: DES-LGT-001, DES-LGT-002, DES-LGT-003, DES-LGT-004, DES-ENV-001
+:links: DES-LGT-001, DES-LGT-002, DES-LGT-003, DES-LGT-004, DES-LGT-005, DES-ENV-001
 
 Light is conserved, a lens focuses where optics predicts, and noise matches its model.
 ```
@@ -285,6 +285,14 @@ Local and remote views match. Exported files open in other programs and carry th
 On a small Slurm cluster in containers: every job shape runs, a job continues after its time
 limit and after a node is stopped, and a wrong GPU request is refused with a reason. Repeat
 on a real cluster with GPUs.
+```
+
+```{test} Starter library
+:id: TST-LIB-001
+:status: planned
+:links: DES-LIB-001, DES-LIB-002
+
+Every room, street, object, and material is complete, true to size, and legally shareable.
 ```
 
 ```{test} OpenUSD scenes

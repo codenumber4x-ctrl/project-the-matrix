@@ -204,6 +204,58 @@ What the robot hears and sees, and how it is shown.
 **Pass:** Within one pixel. The scene is not built again.
 ```
 
+```{test} White box against its photograph
+:id: TST-LGT-107
+:status: planned
+:tags: verification, D5
+:links: TST-LGT-001, REQ-VIEW-005
+
+**Do:** Photograph and render a white box with one lamp and two blocks.
+
+**Compare with:** The photograph, taken with a measured camera and colour chart.
+
+**Pass:** Half of the plain patches within 10 % in brightness, and 9 of 10 within 20 %. Median colour difference 3 or less.
+```
+
+```{test} Room against its photograph
+:id: TST-LGT-108
+:status: planned
+:tags: verification, D5
+:links: TST-LGT-001, REQ-VIEW-005
+
+**Do:** Do the same with a room corner, then a whole furnished room.
+
+**Compare with:** The photographs, and a second photograph of the same place.
+
+**Pass:** Limits of the white box. FLIP error at most twice that between two photographs.
+```
+
+```{test} Which one is real?
+:id: TST-LGT-109
+:status: planned
+:tags: verification, D5
+:links: TST-LGT-001, REQ-VIEW-005
+
+**Do:** Show 20 people 10 pairs each, one photograph and one render.
+
+**Compare with:** Guessing, 50 %.
+
+**Pass:** At most 60 % correct.
+```
+
+```{test} Street against its photograph
+:id: TST-LGT-110
+:status: planned
+:tags: verification, D6
+:links: TST-LGT-001, REQ-VIEW-005
+
+**Do:** Photograph and render part of a street by day, with the sky photographed at the same time.
+
+**Compare with:** The photograph.
+
+**Pass:** Same limits as the room.
+```
+
 ```{test} Two rooms, one robot
 :id: TST-USD-101
 :status: planned
@@ -254,4 +306,69 @@ What the robot hears and sees, and how it is shown.
 **Compare with:** The table's name.
 
 **Pass:** The contact study is refused, and the table is named.
+```
+
+```{test} Every library item is complete
+:id: TST-LIB-101
+:status: planned
+:tags: contract, D5
+:links: TST-LIB-001, REQ-ENV-004
+
+**Do:** Read every item: closed shape, size, materials, card, and simpler versions.
+
+**Compare with:** The list of required parts.
+
+**Pass:** Nothing is missing, or the item states which physics it lacks.
+```
+
+```{test} Licences and credits
+:id: TST-LIB-102
+:status: planned
+:tags: contract, D5
+:links: TST-LIB-001, REQ-ENV-004, REQ-OUT-003
+
+**Do:** Check each licence against the allowed list. Export a scene that needs credit.
+
+**Compare with:** The original source's licence.
+
+**Pass:** No item is outside the list. The credit is in the export.
+```
+
+```{test} A library room works for every study
+:id: TST-LIB-103
+:status: planned
+:tags: integration, D5
+:links: TST-LIB-001, REQ-ENV-004, REQ-ENV-002
+
+**Do:** Run small contact, air and heat, sound, and picture studies in the office.
+
+**Compare with:** The list of values that each study needs.
+
+**Pass:** All run without the user adding a value.
+```
+
+```{test} True to size
+:id: TST-LIB-104
+:status: planned
+:tags: unit, D5
+:links: TST-LIB-001, REQ-ENV-004, REQ-IMP-001
+
+**Do:** Measure each item, and its simple shape against its fine one.
+
+**Compare with:** The size on its card.
+
+**Pass:** Size within 1 %. Simple shape within its stated distance.
+```
+
+```{test} A library street
+:id: TST-LIB-105
+:status: planned
+:tags: performance, D6
+:links: TST-LIB-001, REQ-ENV-004, REQ-WLD-003
+
+**Do:** Load the street by day and night, and step the sample robot through 10 moments.
+
+**Compare with:** The estimate shown before loading.
+
+**Pass:** Memory within 20 % of the estimate. No missing texture or value.
 ```
