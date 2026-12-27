@@ -1,0 +1,95 @@
+# Build and release
+
+These are the planned versions and steps. Exact commands are written when the first code
+exists, because they cannot be tested before then.
+
+## Base versions
+
+We follow the [VFX Reference Platform](https://vfxplatform.com/), a yearly list of versions
+that work together, used by graphics software. Our base is its 2027 list.
+
+| Item | Version |
+|---|---|
+| C++ | C++20, GCC 14.2 |
+| Python | 3.13 |
+| Lowest glibc | 2.34 |
+| Qt | The one ParaView needs. The list gives 6.8 |
+| CMake, Ninja | 4.5.2, 1.13.2 |
+| Pixi | 0.87.0 |
+| nanobind, gRPC | 3.1.0, 1.86.1 |
+| Pydantic, Typer | 2.14.4, 0.30.1 |
+| PETSc, OpenMPI | 3.26.2, 5.0.11 |
+
+Versions are updated as one set twice a year, never one at a time.
+
+## Systems
+
+| System | Plan |
+|---|---|
+| Linux | Full platform. Tested on current Ubuntu LTS and a Red Hat-type system |
+| [WSL2](https://learn.microsoft.com/en-us/windows/wsl/) | Same Linux package. The NVIDIA driver is installed in Windows only |
+| Cluster | Engine and solvers in an [Apptainer](https://apptainer.org/docs/) image |
+| macOS, native Windows | Later |
+
+## Packs
+
+| Pack | Contains | Installed |
+|---|---|---|
+| Core | Desktop, command line, Python, ParaView, CAD, meshing, ODE solver | By the installer |
+| Standard | FEBio, Chrono, FEniCSx, preCICE, sound, light, fitting | Offered at first start |
+| Large | Kratos, MFEM, MOOSE if chosen | On request |
+| GPL | OpenFOAM, Gmsh, Blender | On request, separate download |
+| Private | A company's own plugins | From a local file |
+
+FEBio, Kratos, and OpenFOAM v2612 are not on conda-forge in the form we need, so we build
+and host packages for them.
+
+## Developer steps
+
+1. Install Git and Pixi.
+2. Get the source.
+3. `pixi install` creates the exact environment.
+4. `pixi run build`, then `pixi run test`.
+5. `pixi run matrix` opens the application.
+
+The same steps work on Linux and WSL2.
+
+## Containers
+
+| Image | Tool | For |
+|---|---|---|
+| Build | Podman or Docker | Automatic builds |
+| Engine | Apptainer | Clusters |
+| Test cluster | Podman or Docker | A small Slurm for tests |
+
+The MPI inside a cluster image must match the cluster's own. `matrix doctor` checks this.
+The desktop application is not run from a container.
+
+## Automatic checks
+
+| Trigger | Runs |
+|---|---|
+| Push | Format, style, build, unit tests, documents |
+| Pull request | Contract, small reference problems, GUI, licence and secret scan |
+| Night | All reference problems, coupling, containers, GPU |
+| Week | Cluster, speed, failure, validation |
+| Release | Everything, clean installs, signed packages, list of contents |
+
+## Branches and commits
+
+- `main` always builds. Changes arrive through reviewed pull requests.
+- Branches: `feature/`, `fix/`, `adapter/`, `docs/`, and `release/x.y`.
+- One change per commit, such as `feat(mesh): add wall layers`.
+- A requirement, its design, code, and tests carry the same linked IDs.
+
+## Licences
+
+| Type | How we use it |
+|---|---|
+| MIT, BSD, Apache | May be linked and shipped |
+| LGPL (Qt, Open CASCADE, preCICE) | Linked as replaceable libraries |
+| GPL, AGPL (OpenFOAM, Gmsh, Blender) | Separate programs, in their own download |
+| BSD-4 (Kratos) | Separate program. Its notice must be shown, and it conflicts with GPL |
+| Z-Anatomy, CC BY-SA 4.0 | Its own download, with credit, outside our code |
+
+A lawyer should review this before the first public release.

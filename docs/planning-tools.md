@@ -63,8 +63,7 @@ Install [Node.js](https://nodejs.org/) version 22 or later. Then:
 npx likec4@1.62.0 start docs/architecture
 ```
 
-This opens the map and redraws it as files change. There is nothing to show until the
-first `.c4` file is written in the architecture stage.
+This opens the map and redraws it as files change. The map is `architecture/matrix.c4`.
 
 ## 3. Flow charts: Mermaid
 

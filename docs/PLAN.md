@@ -1,4 +1,4 @@
-# The Matrix: initial plan
+# The Matrix: master plan
 
 Status: **planning**. Everything here is a draft until approved. No product code yet.
 
@@ -42,7 +42,69 @@ Nothing leaves this list without the project owner's decision.
 | Plugins | Extensions, including private ones |
 
 We build these parts. Solvers, meshers, and renderers are existing tools, installed as
-separate packages. Which tools we use is recorded in `docs/tools/` once decided.
+separate packages and listed in [external tools](tools/index.md).
+
+## From opening the platform to the final result
+
+| Step | What the user does | What the platform does | Main tools | Design |
+|---|---|---|---|---|
+| 1 Open | Starts `matrix`, opens a project | Checks files and tools | Qt, ParaView | [GUI](interfaces/gui.md), [files](architecture/data-and-files.md) |
+| 2 Import | Loads CAD, a scan, or a robot | Keeps the original, records units | Open CASCADE, OpenUSD | [Geometry](components/geometry-and-meshing.md) |
+| 3 Repair | Reviews problems | Fixes and measures each change | Manifold, fTetWild | [Geometry](components/geometry-and-meshing.md) |
+| 4 Mesh | Chooses detail | Makes a mesh for each physics, checks quality | fTetWild, Netgen | [Geometry](components/geometry-and-meshing.md) |
+| 5 Physics | Assigns materials and conditions | Shows every feature of each solver | FEBio, Chrono, Kratos, OpenFOAM | [Mechanics](components/mechanics.md), [flow and heat](components/flow-heat-particles.md) |
+| 6 Own equations | Writes a PDE or ODE | Checks and solves it | FEniCSx, SUNDIALS | [Equations](components/equations-and-fitting.md) |
+| 7 Devices | Places sensors and actuators | Models field to signal, and command to force | SUNDIALS, FMI | [Devices](components/devices.md) |
+| 8 Environment | Builds a room, loads sounds and lights | Gives surfaces physical properties | OpenUSD | [Sound](components/acoustics.md), [light](components/light-and-rendering.md) |
+| 9 Run | Chooses laptop or cluster | Checks resources, runs, saves progress | preCICE, Slurm | [Jobs](architecture/jobs-and-clusters.md) |
+| 10 Explore | Views, plots, listens | Shows results and balance checks | ParaView | [Results](components/visualisation.md) |
+| 11 Render | Sets cameras and light | Makes realistic images from the results | Mitsuba 3 | [Light](components/light-and-rendering.md) |
+| 12 Fit | Loads measurements | Finds parameters and their uncertainty | PyMC | [Equations](components/equations-and-fitting.md) |
+| 13 Export | Shares results or the project | Records how each result was made | HDF5 | [Results](components/visualisation.md) |
+
+## Where each subject is planned
+
+| Subject | Page |
+|---|---|
+| What the platform must do | [User journey](requirements/user-journey.md) |
+| How the parts fit and communicate | [Architecture](architecture/overview.md), [step-by-step flows](architecture/flows.md) |
+| Windows, pages, menus, appearance | [Desktop GUI](interfaces/gui.md) |
+| External tools, versions, licences, links | [Tools](tools/index.md) |
+| Command line, Python, configuration | [Interfaces](interfaces/cli-python-config.md) |
+| Solver connections, feature lists, plugins | [Adapters](components/adapters-and-plugins.md) |
+| Order of work, trials, risks, status | [Roadmap](roadmap.md) |
+| Tests and testing tools | [Test plan](testing/test-plan.md) |
+| Systems, versions, containers, releases, licences | [Build and release](build/build-and-release.md) |
+| Decisions and their reasons | [Decisions](decisions/index.md) |
+| How the design changed | [History](history.md) |
+| Other software we studied | [Case studies](case-studies/index.md) |
+| Papers, data, standards | [References](references/index.md) |
+
+## Coverage check
+
+| Item | Planned in |
+|---|---|
+| 1 | Devices, mechanics, adapters; end-to-end study E8 has no muscles |
+| 2 | Geometry and meshing |
+| 3 | Mechanics |
+| 4 | Flow, heat, and particles |
+| 5 | Sound; light and rendering |
+| 6 | Devices |
+| 7 | Equations and fitting |
+| 8 | Jobs and clusters |
+| 9 | Mechanics, flow, and sound, each from simple to advanced |
+| 10 | Results; light and rendering; sound |
+| 11 | GUI; command line, Python, and configuration |
+| 12 | Jobs and clusters |
+| 13 | Adapters and plugins; build and release |
+| 14 | Test plan; build and release |
+| 15 | Case studies; references |
+
+## Decisions that need the owner
+
+1. Approve or change the decisions marked `proposed` in [decisions](decisions/index.md).
+2. Answer the five questions in the [user journey](requirements/user-journey.md).
+3. Provide a Linux GPU computer and access to a Slurm cluster for trials T5 and T10.
 
 ## Folder architecture
 
@@ -52,6 +114,8 @@ Empty folders hold a `.gitkeep` file until they have content.
 CLAUDE.md             context for Claude
 docs/
   PLAN.md             this file
+  roadmap.md          order of work, trials, risks, status
+  history.md          how the design developed
   planning-tools.md   how to install and use the planning tools
   index.md, conf.py   contents page and settings for the built manual
   requirements/       what the platform must do
@@ -80,10 +144,6 @@ examples/             sample projects
 
 ## Stages
 
-1. **Plan:** requirements, case studies, architecture, tool pages, test plan
-2. **GUI mockup:** every screen, menu, and state, approved before GUI code
-3. **Trials:** small throwaway tests of the riskiest choices
-4. **Build:** one part at a time, each with its tests
-5. **Release:** Linux and WSL2 first
-
-A stage starts only when the project owner approves the one before it.
+Plan, GUI mockup, trials, then the build one part at a time with its tests. The
+[roadmap](roadmap.md) gives the full order. A stage starts only when the project owner
+approves the one before it.

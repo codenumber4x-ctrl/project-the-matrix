@@ -1,0 +1,77 @@
+# Roadmap
+
+What is built, in what order, and the test that ends each stage. A stage starts only after
+the one before it is approved. There are no dates, because the team size is not known.
+
+```mermaid
+flowchart TD
+  S0[0 Requirements] --> S1[1 Design and GUI mockup]
+  S1 --> S2[2 Trials]
+  S2 --> S3[3 Foundation]
+  S3 --> S4[4 Geometry and mesh]
+  S4 --> S5[5 First physics: tissue]
+  S5 --> S6[6 Body and devices]
+  S5 --> S7[7 Environment: air, heat, sound, light]
+  S6 --> S8[8 Coupling and cluster]
+  S7 --> S8
+  S8 --> S9[9 Fitting, plugins, release]
+```
+
+| Stage | Order of work inside it | Ends when |
+|---|---|---|
+| 0 Requirements | Journey, owner's answers, accuracy and size targets | Owner approves |
+| 1 Design | These documents, then the full GUI mockup | Owner approves both, and users complete five tasks in the mockup |
+| 2 Trials | T1 to T10 below | Each trial has a written answer and any changed decision |
+| 3 Foundation | Build system, project files, commands, tool installer, command line, Python, empty window | A project is created in one interface and opened in the others; TST-CORE pass |
+| 4 Geometry and mesh | Import, repair, regions, meshes, quality, Z-Anatomy arm | TST-GEO and TST-MESH pass |
+| 5 First physics | Adapter contract, catalogue, FEBio, results view, muscle H2 | TST-ADP, TST-VIS, and the tissue part of TST-MECH pass |
+| 6 Body and devices | Chrono, muscle H1, circuits, sensors, controllers, custom PDEs | E2 and E8 run; TST-DEV and TST-EQN (custom equations) pass |
+| 7 Environment | Air, heat, dust, sound, light, camera, realistic images | E3, E4, and E5 run; TST-FLOW, TST-SND, and TST-LGT pass |
+| 8 Coupling and cluster | preCICE, internal flow, Slurm, containers, restart, large results | E1 and E6 run on a laptop and a cluster; TST-RUN pass |
+| 9 Release | Fitting, plugins, large pack, installers, user guides | E7 runs; a new user installs and completes E1 on a clean computer |
+
+Stages 6 and 7 can run at the same time if there are enough people.
+
+## Trials
+
+Small throwaway tests. They answer questions that reading could not.
+
+| Trial | Question | Passes if | If it fails |
+|---|---|---|---|
+| T1 | Can our own C++ window be built on ParaView 6.2? | Our menu, outline, and a ParaView view work together | Use VTK directly and build more ourselves |
+| T2 | Can all FEBio features be listed, with units and defaults? | A complete list is produced | Add missing details from its manual |
+| T3 | Can FEBio solve the Z-Anatomy upper arm? | It converges on a laptop, and we know time and memory | Smaller region, simpler contact |
+| T4 | Do H1 and H2 muscle agree, in Chrono and FEBio? | Force and length match within a stated limit | Fix the fitting between levels |
+| T5 | Can MOOSE solve sliding contact across several computers? | Correct Hertz and sliding results, and it gets faster | Test other tools, or plan our own solver |
+| T6 | Can FEBio exchange data through preCICE? | A simple coupled case matches a single-solver answer | Use Kratos or FEBio's own fluid coupling |
+| T7 | Do OpenFOAM and FEniCSx agree on heat at a surface? | Heat leaving one enters the other | Use one solver for both |
+| T8 | Can wave and ray sound be joined? | The joined result matches a small full-wave case | Limit the frequency range and say so |
+| T9 | Is 3D fast enough on WSL2? | A 10 million triangle model turns smoothly | Advise Linux, or bring native Windows forward |
+| T10 | Can the tools be installed side by side, and does MPI match a real cluster? | All start on a clean computer and one cluster | Separate containers per tool |
+
+T1, T3, and T5 come first, because a failure there changes the plan most.
+
+## Main risks
+
+| Risk | Effect | Response |
+|---|---|---|
+| Very wide scope | Nothing finishes | Stages with a test at each end |
+| Detailed contact at whole-body size | No existing tool does it | T5, then decide with evidence |
+| Coupled solvers become unstable | Wrong or failed runs | Combined solve where the link is strong |
+| Z-Anatomy surfaces overlap or have gaps | Long manual repair | Start with one arm |
+| Missing material data | Precise-looking but wrong results | Source and uncertainty stored with every value |
+| A tool changes licence or stops | Part of the platform is lost | Adapters, and fixed versions |
+| Two versions of one library | Crashes | Each tool in its own environment |
+
+## Status
+
+| Item | State |
+|---|---|
+| User journey requirements | Written, not approved |
+| Design documents | Written, not approved |
+| GUI mockup | Not started |
+| Trials | Not started |
+| Code | None, by decision |
+
+From stage 3, this is checked against the linked requirement, design, and test IDs. If code
+and design disagree, work on that part stops until one of them is corrected.

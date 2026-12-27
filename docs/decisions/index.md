@@ -1,0 +1,28 @@
+# Decisions
+
+`accepted` means the project owner decided it. `proposed` means it still needs approval.
+
+| No. | Decision | Status |
+|---|---|---|
+| 0001 | [Open source under Apache-2.0](0001-open-source-licence.md) | accepted |
+| 0002 | [Flexible multibody FEA, no MuJoCo-style models](0002-flexible-multibody.md) | accepted |
+| 0003 | [Human muscle models and Z-Anatomy as the reference](0003-human-muscle-reference.md) | accepted |
+| 0004 | [Native desktop application](0004-native-desktop.md) | accepted |
+| 0005 | [Reuse mature tools through adapters](0005-reuse-through-adapters.md) | accepted |
+| 0006 | [Build the desktop application on ParaView](0006-paraview-foundation.md) | proposed |
+| 0007 | [Expose every feature of an included tool](0007-expose-all-features.md) | accepted |
+| 0008 | [Which solver does which mechanics](0008-mechanics-solvers.md) | proposed |
+| 0009 | [Hybrid coupling](0009-hybrid-coupling.md) | proposed |
+| 0010 | [C++20 and Python 3.13](0010-languages.md) | proposed |
+| 0011 | [A core plus installable tools](0011-packaging.md) | proposed |
+| 0012 | [A project is an ordinary folder](0012-project-files.md) | proposed |
+| 0013 | [Linux and WSL2 first](0013-linux-first.md) | accepted |
+| 0014 | [Plain-text planning tools](0014-documentation-tools.md) | accepted |
+| 0015 | [GPU optional, CPU always supported](0015-gpu-optional.md) | proposed |
+
+```{toctree}
+:hidden:
+:glob:
+
+0*
+```

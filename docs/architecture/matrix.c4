@@ -1,0 +1,105 @@
+specification {
+  element actor
+  element system
+  element part
+  element tool
+}
+
+model {
+  user = actor 'Engineer or researcher'
+
+  matrix = system 'The Matrix' {
+    desktop = part 'Desktop application' {
+      description 'C++, Qt, and ParaView. Seven pages.'
+    }
+    cli = part 'Command line'
+    python = part 'Python interface'
+    core = part 'Core' {
+      description 'Project, commands, undo, units, validation'
+      project = part 'Project model'
+      commands = part 'Command layer'
+      units = part 'Units and validation'
+      commands -> project 'changes'
+      commands -> units 'checks'
+    }
+    engine = part 'Engine' {
+      description 'Studies, checks, jobs, coupling'
+      study = part 'Study manager'
+      preflight = part 'Preflight checks'
+      jobs = part 'Job manager'
+      coupling = part 'Coupling'
+      study -> preflight 'checks'
+      preflight -> jobs 'passes'
+      jobs -> coupling 'starts when needed'
+    }
+    geometry = part 'Geometry and meshing'
+    devices = part 'Sensors and actuators'
+    fitting = part 'Parameter fitting'
+    adapters = part 'Adapters' {
+      catalogue = part 'Capability catalogue'
+      tissue = part 'Tissue adapter'
+      motion = part 'Whole-body adapter'
+      flow = part 'Flow and heat adapter'
+      pde = part 'Custom PDE adapter'
+      sound = part 'Sound adapter'
+      light = part 'Light adapter'
+    }
+    results = part 'Results store' {
+      description 'HDF5 files and run records'
+    }
+  }
+
+  febio = tool 'FEBio'
+  chrono = tool 'Chrono'
+  openfoam = tool 'OpenFOAM'
+  fenicsx = tool 'FEniCSx'
+  acoustic = tool 'PFFDTD and Pyroomacoustics'
+  mitsuba = tool 'Mitsuba 3 and Optiland'
+  slurm = tool 'Slurm cluster'
+
+  user -> desktop 'uses'
+  user -> cli 'uses'
+  user -> python 'scripts'
+  desktop -> commands 'commands'
+  cli -> commands 'commands'
+  python -> commands 'commands'
+  commands -> study 'run'
+  commands -> geometry 'import, repair, mesh'
+  geometry -> project 'meshes and regions'
+  jobs -> adapters 'runs'
+  jobs -> slurm 'submits'
+  devices -> results 'reads fields'
+  fitting -> study 'repeats runs'
+  tissue -> febio 'files'
+  motion -> chrono 'library calls'
+  flow -> openfoam 'files'
+  pde -> fenicsx 'library calls'
+  sound -> acoustic 'files'
+  light -> mitsuba 'library calls'
+  adapters -> results 'writes'
+  catalogue -> desktop 'builds forms'
+  results -> desktop 'shows'
+}
+
+views {
+  view index {
+    title 'The Matrix and its surroundings'
+    include *
+  }
+  view inside of matrix {
+    title 'Parts of The Matrix'
+    include *
+  }
+  view core of matrix.core {
+    title 'Core'
+    include *
+  }
+  view engine of matrix.engine {
+    title 'Engine'
+    include *
+  }
+  view adapters of matrix.adapters {
+    title 'Adapters and external tools'
+    include *
+  }
+}

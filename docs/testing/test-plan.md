@@ -1,0 +1,250 @@
+# Test plan
+
+## Levels
+
+| Level | Question | When it runs |
+|---|---|---|
+| Unit | Does each function work? | Every push |
+| Contract | Does each adapter follow the same rules? | Every pull request |
+| Verification | Are the equations solved correctly? | Small ones per pull request, all nightly |
+| Cross-check | Do two solvers agree? | Nightly |
+| Integration | Do two parts work together? | Pull request and nightly |
+| Coupling | Are force, heat, and mass conserved? | Nightly |
+| GUI | Can a user complete the task? | Pull request |
+| Performance | Has it become slower or larger? | Weekly |
+| Failure | What happens when something breaks? | Weekly |
+| Validation | Does it match real measurements? | Weekly and before release |
+| End to end | Does a full study work? | Nightly and before release |
+
+**Verification** checks the mathematics. **Validation** checks reality. Both are needed.
+
+## Tools for testing
+
+| Tool | Version | Licence | Used for |
+|---|---|---|---|
+| [pytest](https://docs.pytest.org/) | 9.2.0 | MIT | Python and most integration tests |
+| [Catch2](https://github.com/catchorg/Catch2) | 3.16.1 | BSL-1.0 | C++ tests |
+| [CTest](https://cmake.org/cmake/help/latest/manual/ctest.1.html) | With CMake 4.5 | BSD-3 | Running all C++ tests |
+| [Hypothesis](https://hypothesis.readthedocs.io/) | 6.179.0 | MPL-2.0 | Random valid and invalid inputs |
+| [pytest-regressions](https://pytest-regressions.readthedocs.io/) | 3.1.1 | MIT | Comparing numbers with stored results |
+| [Qt Test](https://doc.qt.io/qt-6/qttest-index.html) | With Qt | LGPL-3 | Clicks and keys in the C++ window |
+| [pytest-qt](https://pytest-qt.readthedocs.io/) | 4.5.0 | MIT | Python panels |
+| Xvfb | System package | MIT | GUI tests without a screen |
+| [ReFrame](https://reframe-hpc.readthedocs.io/) | 4.11.1 | BSD-3 | Tests and speed on Slurm clusters |
+| [pytest-benchmark](https://pytest-benchmark.readthedocs.io/) | 5.3.1 | BSD-2 | Speed of our own functions |
+| [Sanitizers](https://clang.llvm.org/docs/AddressSanitizer.html) | With the compiler | Apache-2.0 | Memory and thread errors in C++ |
+| [gcovr](https://gcovr.com/), [coverage.py](https://coverage.readthedocs.io/) | 8.9, 7.18.1 | BSD-3, Apache-2.0 | Which lines tests reach |
+| [Ruff](https://docs.astral.sh/ruff/), [mypy](https://mypy.readthedocs.io/), clang-tidy | 0.17.8, 2.5.0, 23.1 | MIT, MIT, Apache-2.0 | Style and simple errors |
+| [Import Linter](https://import-linter.readthedocs.io/) | 2.18 | BSD-2 | Stops forbidden links between our parts |
+| [Syft](https://github.com/anchore/syft), [REUSE](https://reuse.software/) | 1.58.0, 6.3.0 | Apache-2.0, mixed | Contents and licences of a release |
+
+[Squish](https://www.qt.io/quality-assurance/squish) is a paid alternative for GUI tests.
+We start without it.
+
+## Reference problems
+
+| Physics | Test | Compared with |
+|---|---|---|
+| Solids | Patch test, bending beam, Cook's membrane | Exact or published values |
+| Contact | Hertz sphere, contact patch test, sliding block with friction | Exact values |
+| Motion | Pendulum, spinning body, flexible slider-crank | Exact or published values |
+| Muscle | Fixed length, fixed load, passive stretch | Published muscle data |
+| Heat | Heated bar, two bars touching, radiating plates | Exact values |
+| Flow | Pipe flow, lid-driven cavity, flow around a cylinder | Exact or published values |
+| Air and heat | Heated square cavity | de Vahl Davis, 1983 |
+| Fluid-structure | Flexible bar behind a cylinder | Turek and Hron benchmark |
+| Particles | Falling sphere, particle in a bend | Exact values |
+| Sound | Sound in a closed box, one reflection, edge diffraction | Exact values, BRAS data |
+| Light | White furnace test, known lamp and surface, lens focus | Exact values |
+| Devices | RC circuit, activation ODE | Exact values |
+| Custom PDE | Made-up exact solution on finer and finer meshes | Expected error reduction |
+| Fitting | Recover known parameters from artificial noisy data | The known values |
+
+BRAS's authors warn that measurement uncertainty prevents using its scenes as a direct
+reference, so we compare within that uncertainty.
+
+## Tests for each external tool
+
+Every adapter must pass the same list:
+
+1. Installs on a clean Linux and a clean WSL2 system
+2. Runs one of the tool's own examples and gets its published result
+3. Lists its features, and the count matches the tool's own list
+4. Writes an input, runs, and reads results with correct units
+5. Stops cleanly, and continues from a saved point
+6. Gives a clear message for a wrong input and for a crash
+7. Gives the same answer with one core and several, within tolerance
+8. Passes its reference problems from the table above
+
+## End-to-end studies
+
+| Study | Shows |
+|---|---|
+| E1: Warm pipe | Hand presses a warm pipe. Pressure, heat, touch signal |
+| E2: Muscle lifts a load | Command, muscle, bone, tendon, motion |
+| E3: Robot hears a speaker | Room, body, two ears, playable sound |
+| E4: Camera sees a scene | Light, lens, noise, image |
+| E5: Dust and wind | Air, particles, deposits on skin |
+| E6: Oil through a joint | Internal flow with moving walls |
+| E7: Fit a material | Data, fit, uncertainty, check on unused data |
+| E8: Motor-driven arm | The platform also works without muscles |
+
+Each runs from the GUI, command line, and Python, on a laptop, and from stage 8 on a
+cluster.
+
+## Failure tests
+
+Full disk, too little memory, lost cluster connection, stopped job, missing tool, damaged
+project, wrong GPU driver, inverted element, and a coupling that does not converge.
+
+## When a part is finished
+
+- Its requirements are met and linked to passing tests
+- Its error is within the stated limit
+- It works from the GUI, command line, and Python
+- Its results can be saved, reopened, and repeated
+- Its limits and licence are documented
+- A second person has reviewed it
+
+A failing test is never removed to make a build pass.
+
+## Where tests run
+
+GitHub's own machines run small CPU tests. GPU and Slurm tests need machines we provide.
+Those must never run code from unknown contributors.
+
+## Planned tests
+
+```{test} Same project from three interfaces
+:id: TST-CORE-001
+:status: planned
+:links: DES-CORE-001, DES-CLI-001, DES-GUI-001
+
+Build one project in each interface and compare the saved files.
+```
+
+```{test} Interrupted save and old projects
+:id: TST-CORE-002
+:status: planned
+:links: DES-CORE-002, DES-CORE-003, DES-CORE-004
+
+Stop the program while saving, open an old project, and open one with a missing tool. No
+data is lost, and units are unchanged.
+```
+
+```{test} Import and repair a set of damaged models
+:id: TST-GEO-001
+:status: planned
+:links: DES-GEO-001, DES-GEO-002, DES-GEO-003
+
+Models with known holes, overlaps, and wrong units. Every fault is found, and every change
+is measured.
+```
+
+```{test} Prepare the Z-Anatomy arm
+:id: TST-GEO-002
+:status: planned
+:links: DES-GEO-004
+
+Bones, muscles, and skin become meshes that pass the quality gate, within the allowed
+volume change.
+```
+
+```{test} Mesh quality gate
+:id: TST-MESH-001
+:status: planned
+:links: DES-MESH-001, DES-MESH-002, DES-MESH-003, DES-GUI-003
+
+An inverted element blocks the run. A refinement study shows the expected error reduction.
+```
+
+```{test} Mechanics reference problems
+:id: TST-MECH-001
+:status: planned
+:links: DES-MECH-001, DES-MECH-003, DES-MECH-004
+
+All solid, contact, and motion problems pass, and two solvers agree on the same case.
+```
+
+```{test} Muscle against published data
+:id: TST-MECH-002
+:status: planned
+:links: DES-MECH-002
+
+Fixed length, fixed load, and passive stretch at several activation levels. H1 and H2 agree
+within a stated limit.
+```
+
+```{test} Flow, heat, and particle problems
+:id: TST-FLOW-001
+:status: planned
+:links: DES-FLOW-001, DES-FLOW-002, DES-FLOW-003
+
+Reference problems pass, and heat and mass balance.
+```
+
+```{test} Sound reference problems
+:id: TST-SND-001
+:status: planned
+:links: DES-SND-001, DES-SND-002, DES-SND-003
+
+Closed-box, reflection, and diffraction cases pass on both sides of the joining frequency.
+```
+
+```{test} Light and camera problems
+:id: TST-LGT-001
+:status: planned
+:links: DES-LGT-001, DES-LGT-002, DES-ENV-001
+
+Light is conserved, a lens focuses where optics predicts, and noise matches its model.
+```
+
+```{test} Devices and controller timing
+:id: TST-DEV-001
+:status: planned
+:links: DES-DEV-001, DES-DEV-002, DES-DEV-003, DES-DEV-004
+
+Circuits match exact answers, and a controller sees correct timing however slow the solver.
+```
+
+```{test} Custom equation and fitting
+:id: TST-EQN-001
+:status: planned
+:links: DES-EQN-001, DES-FIT-001
+
+A made-up solution converges as expected. Known parameters are recovered from noisy data.
+```
+
+```{test} Studies and jobs
+:id: TST-RUN-001
+:status: planned
+:links: DES-RUN-001, DES-RUN-002, DES-RUN-003, DES-RUN-004, DES-RUN-005
+
+Run on a laptop and on a Slurm test cluster, stop, continue, and compare. Each failure test
+gives a clear message.
+```
+
+```{test} Coupling conserves
+:id: TST-RUN-002
+:status: planned
+:links: DES-RUN-006
+
+The Turek and Hron problem passes. Force, heat, and mass balance at each exchange.
+```
+
+```{test} Adapter contract
+:id: TST-ADP-001
+:status: planned
+:links: DES-ADP-001, DES-ADP-002, DES-ADP-003, DES-GUI-002
+
+Every adapter passes the eight steps above. A private plugin never appears in an export
+unless chosen.
+```
+
+```{test} Results, comparison, and export
+:id: TST-VIS-001
+:status: planned
+:links: DES-VIS-001, DES-VIS-002, DES-VIS-003, DES-OUT-001
+
+Local and remote views match. Exported files open in other programs and carry the run ID.
+```

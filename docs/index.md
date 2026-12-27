@@ -1,9 +1,66 @@
 # The Matrix documentation
 
+Start with the [master plan](PLAN.md).
+
 ```{toctree}
-:maxdepth: 2
+:caption: Plan
+:maxdepth: 1
 
 PLAN
-planning-tools
+roadmap
 requirements/user-journey
+decisions/index
+history
+```
+
+```{toctree}
+:caption: Architecture
+:maxdepth: 1
+
+architecture/overview
+architecture/flows
+architecture/data-and-files
+architecture/jobs-and-clusters
+```
+
+```{toctree}
+:caption: Parts we build
+:maxdepth: 1
+
+components/geometry-and-meshing
+components/mechanics
+components/flow-heat-particles
+components/acoustics
+components/light-and-rendering
+components/devices
+components/equations-and-fitting
+components/visualisation
+components/adapters-and-plugins
+```
+
+```{toctree}
+:caption: Interfaces
+:maxdepth: 1
+
+interfaces/gui
+interfaces/cli-python-config
+```
+
+```{toctree}
+:caption: Tools, tests, and builds
+:maxdepth: 1
+
+tools/index
+testing/test-plan
+build/build-and-release
+traceability
+planning-tools
+```
+
+```{toctree}
+:caption: Background
+:maxdepth: 1
+
+case-studies/index
+references/index
 ```

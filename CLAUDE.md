@@ -20,13 +20,17 @@ Clone's robot is the first use case, not the limit. Keep every design general.
 
 Read only what the task needs.
 
-- Scope, folder layout, or stages: `docs/PLAN.md`
+- Scope, folder layout, or where a subject is planned: `docs/PLAN.md`
+- Order of work, trials, risks, status: `docs/roadmap.md`
+- How parts fit, flows, files, jobs: `docs/architecture/`
+- Tests and test tools: `docs/testing/test-plan.md`
+- Versions, packaging, containers, licences: `docs/build/build-and-release.md`
 - What the platform must do: `docs/requirements/`, starting with `user-journey.md`
 - Writing or building documents: `docs/planning-tools.md`
 - An external tool: its page in `docs/tools/`
 - A part we build: its page in `docs/components/`
 - GUI, CLI, Python, or configuration: `docs/interfaces/`, with mockups in `design/gui/`
-- Why something was chosen: `docs/decisions/`
+- Why something was chosen: `docs/decisions/`, and how it changed: `docs/history.md`
 
 ## Who this is for
 
