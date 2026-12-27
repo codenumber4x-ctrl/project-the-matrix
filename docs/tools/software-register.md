@@ -61,7 +61,9 @@ Code has begun, so some tools are now in use. Most entries are still plans.
 | Typer | Command line | 0.30.1 | MIT | In use | Yes |
 | Pydantic | Settings | 2.14.4 | MIT | Planned | Yes |
 | Podman or Docker, Apptainer | Containers | System, 1.6.1 | Apache-2.0, BSD-3 | Planned | Apptainer image |
-| GitHub Actions | Automatic checks | Service | Service | Planned | No |
+| GitHub Actions | Automatic checks | Service | Service | In use | No |
+| Hugging Face Hub, with huggingface_hub | Keeps results of runs, private | Service, 2.8.0 | Apache-2.0 | In use | No |
+| pandas, PyVista | Only in the script that loads those results | 3.1.2, 0.49.3 | BSD-3, MIT | In use | No |
 
 ## Inside the program
 

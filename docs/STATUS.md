@@ -7,6 +7,9 @@ The owner approved the plan as a starting point on 27 December 2026 and asked to
 [whole Z-Anatomy body](decisions/0020-whole-body-first.md). The first code exists. No part is
 finished.
 
+The automatic checks on GitHub pass. Results of runs, with a script that loads them, are in a private
+[dataset](https://huggingface.co/datasets/Numberfour/matrix-simulation-results).
+
 ## Progress
 
 Green is done, yellow is in progress, and grey is not started.
@@ -114,7 +117,7 @@ Every requirement has a design, and every design has a planned test. The
 
 ## Next
 
-**The work:**
+**The work,** as [issues in four steps](https://github.com/codenumber4x-ctrl/project-the-matrix/milestones):
 
 1. Any part of the body from file to mesh to FEBio, with its tests.
 2. The whole body loaded and meshed, with a list of the parts that fail.

@@ -72,7 +72,14 @@ run = mx.run("examples/femur-stance.yaml", "runs/first")
 print(run.von_mises_Pa.max(), run.summary["balance"])
 ```
 
-Start it with `PYTHONPATH=build/release/python pixi run python SCRIPT.py`.
+Start it with `pixi run matrix-python SCRIPT.py`.
+
+`mesh_body.py` meshes every bone and muscle of Z-Anatomy, and can be stopped and continued:
+
+```bash
+bash packaging/anatomy/fetch_z_anatomy.sh
+pixi run matrix-python examples/mesh_body.py runs/body 3    # 3 cores, about an hour
+```
 
 ## What these results are not
 

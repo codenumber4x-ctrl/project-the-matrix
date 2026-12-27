@@ -34,6 +34,11 @@ check = "clang-format --dry-run --Werror $(git ls-files '*.cpp' '*.hpp')"
 cmd = "python -m matrix"
 env = { PYTHONPATH = "$PIXI_PROJECT_ROOT/build/release/python", PYTHONSAFEPATH = "1", PYTHONNOUSERSITE = "1" }
 
+# Python with `import matrix`, for scripts
+[tasks.matrix-python]
+cmd = "python"
+env = { PYTHONPATH = "$PIXI_PROJECT_ROOT/build/release/python", PYTHONSAFEPATH = "1", PYTHONNOUSERSITE = "1" }
+
 # fTetWild and FEBio expect an older CMake, so they are built apart from our own code.
 [feature.tools.dependencies]
 gxx_linux-64 = "14.*"
