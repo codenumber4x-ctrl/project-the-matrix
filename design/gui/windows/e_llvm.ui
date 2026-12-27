@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_5001">
+<layout class="QVBoxLayout" name="layout_5037">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4995">
+<widget class="QLabel" name="label_5031">
 <property name="text"><string>✕ Mitsuba cannot start its fast mode</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4996">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_5032">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4990">
-<layout class="QVBoxLayout" name="layout_4989">
+<widget class="QWidget" name="widget_5026">
+<layout class="QVBoxLayout" name="layout_5025">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4984">
+<widget class="QLabel" name="label_5020">
 <property name="text"><string>The LLVM library was not found. Pictures can still be made in the slow mode.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4985">
+<widget class="QLabel" name="label_5021">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4986">
+<widget class="QPushButton" name="pushbutton_5022">
 <property name="text"><string>Install LLVM 21, 60 MB</string>
 </property>
 <property name="opens" stdset="0"><string>tools</string>
@@ -162,14 +162,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4987">
+<widget class="QPushButton" name="pushbutton_5023">
 <property name="text"><string>Use the slow mode</string>
 </property>
 <property name="opens" stdset="0"><string>sv_mitsuba</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4988">
+<item><spacer name="space_5024">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -179,8 +179,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4994">
-<layout class="QVBoxLayout" name="layout_4993">
+<widget class="QWidget" name="widget_5030">
+<layout class="QVBoxLayout" name="layout_5029">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -192,7 +192,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4991">
+<widget class="QLabel" name="label_5027">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4992">
+<widget class="QPlainTextEdit" name="plaintextedit_5028">
 <property name="plainText"><string>LLVM shared library ("libLLVM.so")
  could not be found!</string>
 </property>
@@ -220,7 +220,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5000">
+<layout class="QHBoxLayout" name="layout_5036">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -232,20 +232,20 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4997">
+<widget class="QPushButton" name="pushbutton_5033">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4998">
+<widget class="QPushButton" name="pushbutton_5034">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4999">
+<item><spacer name="space_5035">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

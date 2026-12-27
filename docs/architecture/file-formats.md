@@ -1,5 +1,7 @@
 # File formats
 
+How shapes, robots, and environments are loaded: [importing](../components/importing.md).
+
 Every format we plan to use, with its documentation. The reasons for the main choices are in
 [projects, files, and formats](data-and-files.md). The last column is the
 [roadmap](../roadmap.md) stage that first needs it.
@@ -13,8 +15,14 @@ Every format we plan to use, with its documentation. The reasons for the main ch
 | OBJ | `.obj`, `.mtl` | Surfaces with textures | In, out | Our importer | [format](https://www.loc.gov/preservation/digital/formats/fdd/fdd000507.shtml) | 4 |
 | PLY | `.ply` | Scans with colour | In | Our importer | [format](https://www.loc.gov/preservation/digital/formats/fdd/fdd000501.shtml) | 4 |
 | URDF | `.urdf` | Robot links and joints | In | Our importer | [format](https://wiki.ros.org/urdf/XML) | 4 |
-| glTF | `.gltf`, `.glb` | Sharing 3D models | Out | Our exporter | [format](https://www.khronos.org/gltf/) | 9 |
-| Blender | `.blend` | Z-Anatomy | In | Blender, separate program | [manual](https://docs.blender.org/manual/en/latest/) | 4 |
+| IGES, BREP | `.igs`, `.brep` | Older CAD | In | Open CASCADE | [guide](https://dev.opencascade.org/doc/overview/html/occt_user_guides__iges.html) | 4 |
+| 3MF | `.3mf` | 3D printing | In | Assimp, proposed | [format](https://3mf.io/spec/) | 4 |
+| glTF | `.gltf`, `.glb` | Objects and whole scenes | In, out | Assimp, proposed; our exporter | [format](https://www.khronos.org/gltf/) | 4 |
+| FBX | `.fbx` | Scenes from Unreal, Unity, and film tools | In | Assimp, proposed; or Blender | [Assimp list](https://github.com/assimp/assimp/blob/master/doc/Fileformats.md) | 7 |
+| COLLADA | `.dae` | Scenes, and shapes in many URDF robots | In | Assimp, proposed | [format](https://www.khronos.org/collada/) | 4 |
+| Alembic | `.abc` | Moving shapes from film tools | In | Blender | [site](https://www.alembic.io/) | 7 |
+| BVH | `.bvh` | Recorded human movement | In | Assimp, proposed; or Blender | [Assimp list](https://github.com/assimp/assimp/blob/master/doc/Fileformats.md) | 6 |
+| Blender | `.blend` | Z-Anatomy, and scenes | In | Blender, separate program | [manual](https://docs.blender.org/manual/en/latest/) | 4 |
 
 ## Project files
 

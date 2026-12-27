@@ -6,13 +6,8 @@
 
 ## Import
 
-| Source | Read with | Notes |
-|---|---|---|
-| STEP CAD | Open CASCADE | Exact surfaces and assembly structure |
-| STL, OBJ, PLY scans | Our importer | No units, so the user chooses |
-| URDF robot description | Our importer | Links and joints, usually no real shape inside |
-| OpenUSD scenes | OpenUSD | Robots and environments |
-| Blender files | Blender, run separately | Used for Z-Anatomy |
+CAD, scans, robots, and whole environments, in many formats. All are listed in
+[importing](importing.md).
 
 ## Repair
 
@@ -35,6 +30,10 @@ One geometry gives several meshes, linked through named regions.
 
 Ordinary linear tetrahedra become falsely stiff in nearly incompressible tissue. The
 platform warns when a tissue material is used with them.
+
+Every function and setting of these meshers can be used, as described in
+[controlling every tool](tool-control.md). They are listed in [mesher
+features](../inventories/meshers.md).
 
 **Quality measures shown:** inverted elements, element shape, smallest angle, size change
 between neighbours, distance from the original surface, and layer thickness at walls.

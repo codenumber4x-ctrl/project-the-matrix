@@ -125,7 +125,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item>
 <widget class="QPushButton" name="pushbutton_1678">
-<property name="text"><string>Joined physics</string>
+<property name="text"><string>Coupling</string>
 </property>
 <property name="toolTip"><string>Sets how solvers exchange values.</string>
 </property>
@@ -139,7 +139,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item>
 <widget class="QPushButton" name="pushbutton_1679">
-<property name="text"><string>Sweep</string>
+<property name="text"><string>Parameter sweep</string>
 </property>
 <property name="toolTip"><string>Runs many versions with different values.</string>
 </property>

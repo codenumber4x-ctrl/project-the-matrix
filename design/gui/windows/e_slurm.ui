@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_4850">
+<layout class="QVBoxLayout" name="layout_4886">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4844">
+<widget class="QLabel" name="label_4880">
 <property name="text"><string>✕ The cluster refused the job</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_4845">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_4881">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_4839">
-<layout class="QVBoxLayout" name="layout_4838">
+<widget class="QWidget" name="widget_4875">
+<layout class="QVBoxLayout" name="layout_4874">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4832">
+<widget class="QLabel" name="label_4868">
 <property name="text"><string>Nothing was sent. The time asked for is longer than this queue allows.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -144,7 +144,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_4833">
+<widget class="QLabel" name="label_4869">
 <property name="text"><string>What to do</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -152,7 +152,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4834">
+<widget class="QPushButton" name="pushbutton_4870">
 <property name="text"><string>Split at saved points, 2 jobs</string>
 </property>
 <property name="opens" stdset="0"><string>jobs</string>
@@ -162,7 +162,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4835">
+<widget class="QPushButton" name="pushbutton_4871">
 <property name="text"><string>Use 64 cores: about 40 h</string>
 </property>
 <property name="opens" stdset="0"><string>jobs</string>
@@ -170,14 +170,14 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4836">
+<widget class="QPushButton" name="pushbutton_4872">
 <property name="text"><string>Choose another queue</string>
 </property>
 <property name="opens" stdset="0"><string>cluster</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4837">
+<item><spacer name="space_4873">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -187,8 +187,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QWidget" name="widget_4843">
-<layout class="QVBoxLayout" name="layout_4842">
+<widget class="QWidget" name="widget_4879">
+<layout class="QVBoxLayout" name="layout_4878">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -200,7 +200,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QLabel" name="label_4840">
+<widget class="QLabel" name="label_4876">
 <property name="text"><string>Original message</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
@@ -208,7 +208,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPlainTextEdit" name="plaintextedit_4841">
+<widget class="QPlainTextEdit" name="plaintextedit_4877">
 <property name="plainText"><string>sbatch --test-only job.sh
 sbatch: error: Batch job submission failed:
  Requested time limit is invalid
@@ -230,7 +230,7 @@ sbatch: error: Batch job submission failed:
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_4849">
+<layout class="QHBoxLayout" name="layout_4885">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -242,20 +242,20 @@ sbatch: error: Batch job submission failed:
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_4846">
+<widget class="QPushButton" name="pushbutton_4882">
 <property name="text"><string>Copy all</string>
 </property>
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_4847">
+<widget class="QPushButton" name="pushbutton_4883">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_4848">
+<item><spacer name="space_4884">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

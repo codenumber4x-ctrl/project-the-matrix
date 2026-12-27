@@ -84,7 +84,7 @@
     },
     {
      "key": "clean",
-     "name": "Clean-up: problems found",
+     "name": "Repair: problems found",
      "file": "pages/mesh-clean.ui",
      "lower": "normal",
      "tab": 0,
@@ -93,7 +93,7 @@
     },
     {
      "key": "cleaned",
-     "name": "Clean-up: what changed",
+     "name": "Repair: what changed",
      "file": "pages/mesh-cleaned.ui",
      "lower": "normal",
      "tab": 0,
@@ -715,6 +715,11 @@
      "name": "Joint"
     },
     {
+     "key": "import_env",
+     "file": "windows/import_env.ui",
+     "name": "Import environment"
+    },
+    {
      "key": "environment",
      "file": "windows/environment.ui",
      "name": "Environment"
@@ -727,7 +732,7 @@
     {
      "key": "repair",
      "file": "windows/repair.ui",
-     "name": "Clean up shapes"
+     "name": "Repair geometry"
     },
     {
      "key": "meshers",
@@ -762,7 +767,7 @@
     {
      "key": "condition",
      "file": "windows/condition.ui",
-     "name": "Load or hold"
+     "name": "Load or boundary condition"
     },
     {
      "key": "contact",
@@ -897,12 +902,12 @@
     {
      "key": "coupling",
      "file": "windows/coupling.ui",
-     "name": "Joined physics"
+     "name": "Coupling"
     },
     {
      "key": "sweep",
      "file": "windows/sweep.ui",
-     "name": "Sweep"
+     "name": "Parameter sweep"
     },
     {
      "key": "monitor",
@@ -1117,7 +1122,7 @@
     {
      "key": "balance",
      "file": "windows/balance.ui",
-     "name": "Can this result be trusted?"
+     "name": "Result checks"
     },
     {
      "key": "fitting",
@@ -1147,7 +1152,7 @@
     {
      "key": "film",
      "file": "windows/film.ui",
-     "name": "Film"
+     "name": "Render animation"
     },
     {
      "key": "realism",
@@ -1159,6 +1164,16 @@
   {
    "group": "Tools and plugins",
    "items": [
+    {
+     "key": "tf_gmsh",
+     "file": "windows/tf_gmsh.ui",
+     "name": "Tool functions: Gmsh"
+    },
+    {
+     "key": "tf_mitsuba",
+     "file": "windows/tf_mitsuba.ui",
+     "name": "Tool functions: Mitsuba 3"
+    },
     {
      "key": "tools",
      "file": "windows/tools.ui",

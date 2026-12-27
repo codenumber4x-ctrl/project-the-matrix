@@ -1,8 +1,8 @@
 # Program flow: what happens, where, when, and why
 
 This page follows one study through the whole program. The charts are drawn by GitHub and by
-the built manual. A clickable map of the same parts is in `matrix.c4`; see
-[planning tools](../planning-tools.md).
+the built manual. A clickable map of the same parts is the
+[system map](system-map.md).
 
 ## The whole program on one chart
 
@@ -67,10 +67,10 @@ flowchart TB
 |---|---|---|---|---|---|---|
 | 1 | Window opens and tools are listed | Desktop, tool registry | At start | A missing tool is found before work begins | Installed tools | Start screen |
 | 2 | Project is opened and checked | Core | After choosing it | Old or damaged files must not half-open | `project.yaml` | Project in memory |
-| 3 | File is imported | Geometry worker | On Import | A crash in a file reader must not close the window | STEP, STL, URDF, USD | Parts, units, original kept |
+| 3 | File is imported | Geometry worker | On Import | A crash in a file reader must not close the window | CAD, scan, robot, or whole environment | Parts, units, original kept |
 | 4 | Faults are found and repaired | Geometry worker | After import | Solvers need closed shapes | Surfaces | Repaired surfaces, change report |
 | 5 | Materials, joints, and devices are set | Core | While editing | Every value needs a unit and a source | Choices | Settings, undo steps |
-| 6 | Mesh is made per physics | Mesh worker | On Create mesh, or when out of date | Heat, tissue, and sound need different meshes | Shape, wanted detail | Meshes, quality, fibre directions |
+| 6 | Mesh is made per physics | Mesh worker | On Generate mesh, or when out of date | Heat, tissue, and sound need different meshes | Shape, wanted detail | Meshes, quality, fibre directions |
 | 7 | Study is checked | Engine | On Check, and always before Run | It is cheaper to stop now than after an hour | Whole project | List of problems |
 | 8 | Resources are estimated | Engine | Before Run | The user can choose a laptop, a cluster, or less detail | Mesh size, solver, steps | Time and memory estimate |
 | 9 | Input files are written | Adapter | At Run | Each solver has its own language | Project | For example `.feb`, OpenFOAM case |

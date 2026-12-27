@@ -10,3 +10,4 @@
 *.xplt
 *.blend
 .venv-gui/
+map-site/

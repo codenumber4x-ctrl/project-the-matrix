@@ -135,27 +135,31 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="req" stdset="0"><string>REQ-IMP-001</string>
 </property>
 <item>
-<property name="text"><string>STEP (CAD)</string>
+<property name="text"><string>CAD: STEP, IGES, BREP</string>
 </property>
 </item>
 <item>
-<property name="text"><string>STL, OBJ, PLY (scan)</string>
+<property name="text"><string>Scan: STL, OBJ, PLY, 3MF</string>
 </property>
 </item>
 <item>
-<property name="text"><string>URDF (robot)</string>
+<property name="text"><string>Robot: URDF, OpenUSD</string>
 </property>
 </item>
 <item>
-<property name="text"><string>OpenUSD (scene)</string>
+<property name="text"><string>Environment: OpenUSD, glTF, FBX, COLLADA</string>
 </property>
 </item>
 <item>
-<property name="text"><string>Blender</string>
+<property name="text"><string>Blender file</string>
 </property>
 </item>
 <item>
-<property name="text"><string>VTK, HDF5 (results)</string>
+<property name="text"><string>Movement: BVH, CSV</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Results: VTK, HDF5</string>
 </property>
 </item>
 </widget>

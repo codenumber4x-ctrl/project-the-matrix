@@ -1,7 +1,7 @@
 # Architecture
 
-To explore this as a clickable map, run `npx likec4@1.62.0 start docs/architecture`. The
-map is defined in `matrix.c4`.
+The [system map](system-map.md) shows the same parts as clickable pictures, down to single
+functions.
 
 ## Main idea
 

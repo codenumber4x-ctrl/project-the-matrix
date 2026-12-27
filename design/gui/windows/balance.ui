@@ -5,7 +5,7 @@
 <widget class="QDialog" name="balance">
 <property name="geometry"><rect><x>0</x><y>0</y><width>1080</width><height>480</height></rect>
 </property>
-<property name="windowTitle"><string>Can this result be trusted?</string>
+<property name="windowTitle"><string>Result checks</string>
 </property>
 <property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
 QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_5115">
+<layout class="QVBoxLayout" name="layout_5151">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,8 +57,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_5106">
-<property name="text"><string>Can this result be trusted?</string>
+<widget class="QLabel" name="label_5142">
+<property name="text"><string>Result checks</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
 </property>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="3,2" class="QHBoxLayout" name="layout_5109">
+<layout stretch="3,2" class="QHBoxLayout" name="layout_5145">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,7 +79,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_5107">
+<widget class="QTableWidget" name="tablewidget_5143">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -197,7 +197,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </item>
 <item row="6" column="0">
-<property name="text"><string>Mesh test</string>
+<property name="text"><string>Mesh convergence</string>
 </property>
 </item>
 <item row="6" column="1">
@@ -231,7 +231,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_5108">
+<widget class="QLabel" name="label_5144">
 <property name="pixmap"><pixmap>images/plot_balance.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -245,7 +245,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5112">
+<layout class="QHBoxLayout" name="layout_5148">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -257,8 +257,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_5110">
-<property name="text"><string>Do the mesh test</string>
+<widget class="QPushButton" name="pushbutton_5146">
+<property name="text"><string>Test mesh convergence</string>
 </property>
 <property name="opens" stdset="0"><string>refine</string>
 </property>
@@ -266,7 +266,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </widget>
 </item>
-<item><spacer name="space_5111">
+<item><spacer name="space_5147">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -275,7 +275,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_5114">
+<layout class="QHBoxLayout" name="layout_5150">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -286,7 +286,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_5113">
+<item><spacer name="space_5149">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

@@ -95,7 +95,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <item>
 <widget class="QPushButton" name="pushbutton_859">
-<property name="text"><string>Clean up</string>
+<property name="text"><string>Repair</string>
 </property>
 <property name="toolTip"><string>Finds and closes holes, crossings, and overlaps before meshing.</string>
 </property>
@@ -109,7 +109,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item>
 <widget class="QPushButton" name="pushbutton_860">
-<property name="text"><string>Create mesh</string>
+<property name="text"><string>Generate mesh</string>
 </property>
 <property name="toolTip"><string>Fills each part with small elements that the solvers need. Runs in the background.</string>
 </property>
@@ -344,7 +344,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="1" column="0" colspan="2">
 <widget class="QPushButton" name="pushbutton_845">
-<property name="text"><string>Create mesh</string>
+<property name="text"><string>Generate mesh</string>
 </property>
 <property name="opens" stdset="0"><string>meshers</string>
 </property>
@@ -354,7 +354,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="2" column="0" colspan="2">
 <widget class="QPushButton" name="pushbutton_846">
-<property name="text"><string>Clean up shapes first</string>
+<property name="text"><string>Repair geometry first</string>
 </property>
 <property name="opens" stdset="0"><string>repair</string>
 </property>

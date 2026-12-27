@@ -1,0 +1,131 @@
+// What happens, step by step. Open a flow and press Start.
+views '7. Flows' {
+  dynamic view flow01 {
+    title 'Flow 1. Loading a whole environment'
+    user -> matrix.desktop 'File > Import > Environment'
+    matrix.desktop -> matrix.core.commands 'import office.usda'
+    matrix.core.commands -> matrix.geometry.importers 'open in a separate worker' {
+      notes 'Why: a crash in a file reader must not close the window.'
+    }
+    matrix.geometry.importers -> t_shape.openusd 'objects, lights, cameras, looks'
+    matrix.geometry.importers -> t_shape.assimp 'if it is glTF, FBX, or COLLADA'
+    matrix.geometry.importers -> matrix.adapters.blender 'only for .blend and Alembic'
+    matrix.adapters.blender -> t_shape.blenderapp 'convert to OpenUSD'
+    matrix.geometry.importers -> matrix.geometry.prepare_env 'what cannot be simulated yet?' {
+      notes 'A scene made for pictures has colours but no stiffness, no sound absorption, and sometimes walls without thickness.'
+    }
+    matrix.geometry.prepare_env -> matrix.core.scene 'own layer, original kept'
+    matrix.desktop -> user 'report: read, changed, lost, still missing'
+  }
+  dynamic view flow02 {
+    title 'Flow 2. From a file to a mesh'
+    user -> matrix.desktop 'import a muscle'
+    matrix.core.commands -> matrix.geometry.importers 'read, ask for units'
+    matrix.geometry.importers -> t_shape.occt 'if it is CAD'
+    matrix.core.commands -> matrix.geometry.repair 'find and fix faults'
+    matrix.geometry.repair -> matrix.geometry.meshing 'closed shapes'
+    matrix.geometry.meshing -> matrix.adapters.mesher 'with every setting chosen'
+    matrix.adapters.mesher -> t_shape.ftetwild 'make elements'
+    matrix.geometry.meshing -> matrix.project_files 'mesh, regions, fibres, quality'
+  }
+  dynamic view flow03 {
+    title 'Flow 3. Pressing Run'
+    user -> matrix.desktop 'Run'
+    matrix.desktop -> matrix.engine.study 'run study' {
+      notes 'The command line and Python use this same call.'
+    }
+    matrix.engine.study -> matrix.core.units 'units and missing values'
+    matrix.engine.study -> matrix.engine.preflight 'time, memory, tools' {
+      notes 'Why: stopping here costs seconds. Failing later costs hours.'
+    }
+    matrix.engine.preflight -> matrix.engine.jobs 'allowed to run'
+    matrix.engine.jobs -> matrix.adapters.contract 'write input, start'
+    matrix.adapters.contract -> matrix.adapters.tissue 'for a tissue step'
+    matrix.adapters.tissue -> t_solve.febio 'solve'
+    matrix.adapters.contract -> matrix.results.writer 'values and saved points'
+    matrix.results.reader -> matrix.desktop 'newest result'
+  }
+  dynamic view flow04 {
+    title 'Flow 4. One coupling step'
+    matrix.engine.jobs -> matrix.engine.coupling 'time t'
+    matrix.engine.coupling -> matrix.devices 'read sensors, get the command'
+    matrix.devices -> matrix.adapters.ode 'command to activation, then fatigue'
+    matrix.adapters.ode -> t_solve.sundials 'solve'
+    matrix.engine.coupling -> matrix.adapters.contract 'force balance and contact'
+    matrix.adapters.tissue -> t_solve.febio 'solve movement'
+    matrix.adapters.pde -> t_solve.fenicsx 'solve temperature'
+    matrix.engine.coupling -> t_solve.precice 'do both sides agree?' {
+      notes 'If not, solve again. If still not, go back to t and halve the step.'
+    }
+    matrix.adapters.contract -> matrix.results.writer 'save if due'
+  }
+  dynamic view flow05 {
+    title 'Flow 5. The robot steps through a room'
+    user -> matrix.desktop 'World > Step'
+    matrix.desktop -> matrix.engine.study 'step 0.04 s'
+    matrix.engine.study -> matrix.engine.world 'one step'
+    matrix.engine.world -> matrix.core.scene 'load what is near'
+    matrix.engine.world -> matrix.engine.coupling 'move body and room'
+    matrix.engine.world -> matrix.adapters.light 'one eye picture'
+    matrix.engine.world -> matrix.adapters.sound 'sound at each ear'
+    matrix.engine.world -> matrix.devices.rule 'signals that have arrived by now' {
+      notes 'The rule never gets a signal before its true delay has passed.'
+    }
+    matrix.devices.rule -> matrix.devices.actuators 'muscle commands'
+    matrix.engine.world -> matrix.results.writer 'saved moment, so you can go back'
+    matrix.results.writer -> matrix.results.reader 'newest moment'
+    matrix.results.reader -> matrix.desktop 'show'
+  }
+  dynamic view flow06 {
+    title 'Flow 6. What the robot hears and sees'
+    matrix.results.reader -> matrix.adapters.sound 'surface movement'
+    matrix.adapters.sound -> t_sense.pffdtd 'low sounds, as waves'
+    matrix.adapters.sound -> t_sense.pyroom 'high sounds, as rays'
+    matrix.results.reader -> matrix.adapters.light 'shapes at this moment'
+    matrix.adapters.light -> t_sense.optiland 'lens data'
+    matrix.adapters.light -> t_sense.mitsuba 'trace light to the sensor'
+    matrix.adapters.contract -> matrix.results.writer 'WAV and EXR'
+    matrix.results.reader -> matrix.desktop.view3d 'show and play'
+  }
+  dynamic view flow07 {
+    title 'Flow 7. Using any function of a tool'
+    user -> matrix.cli 'matrix tool call gmsh model.mesh.refine'
+    matrix.cli -> matrix.python.tools_api 'same call as in a script'
+    matrix.desktop.tool_window -> matrix.adapters.contract 'same call from a button'
+    matrix.python.tools_api -> matrix.adapters.contract 'call'
+    matrix.adapters.contract -> matrix.adapters.mesher 'right tool, right version'
+    matrix.adapters.mesher -> t_shape.gmsh 'runs the function'
+    matrix.adapters.contract -> matrix.results.writer 'result, and the call itself' {
+      notes 'The call is kept, so the work can be repeated.'
+    }
+  }
+  dynamic view flow08 {
+    title 'Flow 8. Installing a tool'
+    user -> matrix.desktop 'Tools > Install'
+    matrix.core.commands -> matrix.manager.registry 'install'
+    matrix.manager.registry -> t_run.pixi 'fixed version, own environment'
+    matrix.manager.registry -> matrix.adapters.catalogue 'test it, then rebuild'
+    matrix.adapters.catalogue -> matrix.adapters.contract 'describe()'
+    matrix.desktop -> matrix.adapters.catalogue 'new forms and commands appear'
+  }
+  dynamic view flow09 {
+    title 'Flow 9. Running on a cluster'
+    user -> matrix.cli 'matrix run lift --on lab'
+    matrix.python -> matrix.engine.study 'run'
+    matrix.engine.preflight -> matrix.engine.jobs 'cores, memory, time'
+    matrix.engine.jobs -> t_run.slurm 'job script over SSH'
+    matrix.engine.jobs -> t_run.apptainer 'same software as on the laptop'
+    matrix.engine.jobs -> matrix.adapters.contract 'solve on the compute computers'
+    matrix.results -> matrix.run_files 'copied back when finished'
+  }
+  dynamic view flow10 {
+    title 'Flow 10. Comparing with measurements'
+    user -> matrix.desktop 'adds measured data'
+    matrix.results.reader -> matrix.analysis.compare 'simulated values'
+    matrix.analysis.compare -> t_view.pymc 'which values explain the data?'
+    matrix.analysis.compare -> matrix.engine.study 'run again with new values' {
+      notes 'Part of the data is kept back, and judges the final answer.'
+    }
+    matrix.analysis.compare -> matrix.analysis.report 'error, ranges, report'
+  }
+}

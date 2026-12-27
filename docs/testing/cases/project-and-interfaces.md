@@ -320,3 +320,16 @@ The base that every other part stands on.
 
 **Pass:** Refused and deleted. The old version stays.
 ```
+
+```{test} One word for one thing
+:id: TST-GUI-107
+:status: planned
+:tags: unit, D2
+:links: TST-GUI-002, REQ-START-005
+
+**Do:** Collect every label from the window, command line, Python, and help.
+
+**Compare with:** The agreed list of names.
+
+**Pass:** No label is missing, and no thing has two names.
+```

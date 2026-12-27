@@ -35,6 +35,7 @@ reason for each choice is in `decisions/`.
 | 28 | World view | Scenes, eyes, ears, and nerves planned apart | Owner: step the robot through a near real place | One loop and one page that join them, for rooms and streets |
 | 29 | Realistic scenes | Users bring their own, and realism is judged by eye | Owner: near real scenes are needed | A starter library with physical values, and a measured comparison with photographs |
 | 30 | First tests and muscle | 68 tests proposed, muscle not chosen | Owner approved the tests. One muscle has direct human measurements | Tests fixed. Gracilis proposed, with its data and weak spots |
+| 31 | Whole map, imports, tool control | A map of 40 boxes. Import looked like STEP only. All features promised for solvers | Owner: see the whole system, load whole environments, control every tool, use familiar names | A map down to functions, scene formats and their gaps, one list of functions for every tool, established names, arc42 pages |
 
 ## Lessons for later work
 

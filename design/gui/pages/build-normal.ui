@@ -446,7 +446,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="1" column="0" colspan="2">
 <widget class="QPushButton" name="pushbutton_405">
-<property name="text"><string>Clean up</string>
+<property name="text"><string>Repair</string>
 </property>
 <property name="toolTip"><string>Closes holes and removes crossings, and lists every change.</string>
 </property>

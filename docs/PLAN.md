@@ -9,6 +9,11 @@ build a model, mesh it, set up the physics, solve, and explore the results. It h
 a command line, and a Python interface, and runs on a laptop or a cluster. It is offline
 simulation, not real time.
 
+It joins four kinds of program in one: a physics engine that solves how bodies bend, touch,
+and move; a renderer that makes near-real pictures; a graphics view to build and explore
+scenes; and a simulation platform that sets up, runs, and compares studies. Whole environments
+are loaded, seen, and solved, not only single parts.
+
 ## Coverage list
 
 Nothing leaves this list without the project owner's decision.
@@ -55,13 +60,13 @@ separate packages and listed in [external tools](tools/index.md).
 | Step | What the user does | What the platform does | Main tools | Design |
 |---|---|---|---|---|
 | 1 Open | Starts `matrix`, opens a project | Checks files and tools | Qt, ParaView | [GUI](interfaces/gui.md), [files](architecture/data-and-files.md) |
-| 2 Import | Loads CAD, a scan, or a robot | Keeps the original, records units | Open CASCADE, OpenUSD | [Geometry](components/geometry-and-meshing.md) |
+| 2 Import | Loads CAD, a scan, a robot, or a whole environment | Keeps the original, records units | Open CASCADE, OpenUSD | [Importing](components/importing.md) |
 | 3 Repair | Reviews problems | Fixes and measures each change | Manifold, fTetWild | [Geometry](components/geometry-and-meshing.md) |
 | 4 Mesh | Chooses detail | Makes a mesh for each physics, checks quality | fTetWild, Netgen | [Geometry](components/geometry-and-meshing.md) |
 | 5 Physics | Assigns materials and conditions | Shows every feature of each solver | FEBio, Chrono, Kratos, OpenFOAM | [Mechanics](components/mechanics.md), [flow and heat](components/flow-heat-particles.md) |
 | 6 Own equations | Writes a PDE or ODE | Checks and solves it | FEniCSx, SUNDIALS | [Equations](components/equations-and-fitting.md) |
 | 7 Devices | Places sensors and actuators | Models field to signal, and command to force | SUNDIALS, FMI, TouchSim | [Devices](components/devices.md), [nerves](components/nerves.md) |
-| 8 Environment | Builds a room, loads sounds and lights | Gives surfaces physical properties | OpenUSD | [Sound](components/acoustics.md), [light](components/light-and-rendering.md) |
+| 8 Environment | Loads or builds a room or street, adds sounds and lights | Gives surfaces physical properties | OpenUSD | [Sound](components/acoustics.md), [light](components/light-and-rendering.md) |
 | 9 Run | Chooses laptop or cluster | Checks resources, runs, saves progress | preCICE, Slurm | [Jobs](architecture/jobs-and-clusters.md) |
 | 10 Explore | Views, plots, listens | Shows results and balance checks | ParaView | [Results](components/visualisation.md) |
 | 11 World | Steps the robot through a room or street | Moves body, senses, and commands together | Our engine, ParaView, Mitsuba 3 | [World view](components/world-view.md) |
@@ -86,6 +91,12 @@ separate packages and listed in [external tools](tools/index.md).
 | External tools, versions, licences, links | [Tools](tools/index.md) |
 | What is done and what is next | [Status](STATUS.md) |
 | Every tool's source, documentation, and releases | [Links and releases](tools/links-and-releases.md) |
+| The whole system as a clickable map | [System map](architecture/system-map.md) |
+| Architecture by the twelve arc42 topics | [arc42](architecture/arc42.md) |
+| Quality goals, where parts run, glossary | [Quality](architecture/quality-goals.md), [where it runs](architecture/where-it-runs.md), [glossary](glossary.md) |
+| Loading shapes, robots, and environments | [Importing](components/importing.md) |
+| Every function of every tool | [Controlling every tool](components/tool-control.md), [meshers](inventories/meshers.md), [renderers](inventories/renderers.md) |
+| Names used in the program | [Names](interfaces/naming.md) |
 | Every file format | [File formats](architecture/file-formats.md) |
 | Slurm and GPUs | [Slurm and GPU support](architecture/slurm-and-gpu.md) |
 | Scenes and OpenUSD | [Scenes](components/scene-openusd.md) |
@@ -149,12 +160,13 @@ docs/
   planning-tools.md   how to install and use the planning tools
   index.md, conf.py   contents page and settings for the built manual
   requirements/       what the platform must do
-  architecture/       how it fits together, flow charts
+  glossary.md         short meanings of words
+  architecture/       how it fits together, flow charts; map/ holds the clickable map
   decisions/          one file per decision, with the reason
   components/         design of each part we build
   tools/              one page per external tool, with links
   tool-checks/        results and inputs of small runs of each tool
-  inventories/        every feature of FEBio and ParaView, made from the tools
+  inventories/        every feature of FEBio, ParaView, the meshers, and Mitsuba
   interfaces/         GUI, CLI, Python, configuration
   case-studies/       ANSYS, Blender, DaVinci Resolve, Unreal, and others
   testing/            test plans

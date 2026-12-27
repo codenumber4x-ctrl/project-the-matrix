@@ -89,7 +89,7 @@ Names starting with `matrix:` are ours. Other programs ignore them and still sho
 
 ## Units and directions
 
-New scenes use metres, kilograms, and Z up. An imported scene keeps its own units, which are
+How other scene formats are loaded is in [importing](importing.md). New scenes use metres, kilograms, and Z up. An imported scene keeps its own units, which are
 converted when joined. A file without stated units makes the user choose. A test imports the
 same box in millimetres, metres, and Y-up and must give the same result.
 

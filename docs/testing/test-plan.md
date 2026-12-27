@@ -1,6 +1,6 @@
 # Test plan
 
-This page gives the levels, tools, and groups. [210 single tests](cases/index.md) give the
+This page gives the levels, tools, and groups. [219 single tests](cases/index.md) give the
 method, the answer to compare with, and the limit.
 
 ## Levels
@@ -328,6 +328,38 @@ connection is made without a user action.
 :links: DES-GUI-004
 
 Complete study E1 by keyboard at 200% size. Automatic checks cover contrast and names.
+```
+
+```{test} Established names
+:id: TST-GUI-002
+:status: planned
+:links: DES-GUI-005
+
+Compare every label with the agreed list.
+```
+
+```{test} Every function of every tool
+:id: TST-TOOL-001
+:status: planned
+:links: DES-TOOL-001
+
+Compare each list with the tool's own, and call one function in all three ways.
+```
+
+```{test} The tool's own window
+:id: TST-TOOL-002
+:status: planned
+:links: DES-TOOL-002
+
+Change a file in the tool's own window, and check that every change is noticed.
+```
+
+```{test} Whole environments
+:id: TST-IMP-001
+:status: planned
+:links: DES-IMP-001
+
+Load one room from several formats, and check sizes, looks, and the list of gaps.
 ```
 
 ```{test} One muscle, from file to comparison

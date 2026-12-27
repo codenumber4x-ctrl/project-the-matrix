@@ -5,7 +5,7 @@
 <widget class="QWidget" name="mesh_cleaned">
 <property name="geometry"><rect><x>0</x><y>0</y><width>1185</width><height>640</height></rect>
 </property>
-<property name="windowTitle"><string>Mesh: Clean-up: what changed</string>
+<property name="windowTitle"><string>Mesh: Repair: what changed</string>
 </property>
 <property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
 QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
@@ -95,7 +95,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <item>
 <widget class="QPushButton" name="pushbutton_784">
-<property name="text"><string>Clean up</string>
+<property name="text"><string>Repair</string>
 </property>
 <property name="toolTip"><string>Finds and closes holes, crossings, and overlaps before meshing.</string>
 </property>
@@ -109,7 +109,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item>
 <widget class="QPushButton" name="pushbutton_785">
-<property name="text"><string>Create mesh</string>
+<property name="text"><string>Generate mesh</string>
 </property>
 <property name="toolTip"><string>Fills each part with small elements that the solvers need. Runs in the background.</string>
 </property>
@@ -259,7 +259,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <item>
 <widget class="QLabel" name="label_776">
-<property name="text"><string>Clean up biceps</string>
+<property name="text"><string>Repair biceps</string>
 </property>
 <property name="role" stdset="0"><string>name</string>
 </property>

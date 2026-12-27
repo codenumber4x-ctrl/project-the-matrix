@@ -80,6 +80,17 @@ colour alone.
 colour blindness.
 ```
 
+```{req} Familiar names
+:id: REQ-START-005
+:status: proposed
+:tags: C11
+
+Windows, commands, and Python use the names known from common simulation and 3D programs. A
+tool's feature keeps the tool's own name.
+
+**Check:** compare every label with the agreed list of names.
+```
+
 ## 2. Import the robot
 
 **The user:** Loads a robot with many parts: CAD, scans, meshes, or an existing robot description.
@@ -114,6 +125,17 @@ Keep part names, hierarchy, positions, and joints where the format holds them, a
 Keep the imported file as it was. Repairs are made on a copy.
 
 **Check:** the original is identical after a full workflow.
+```
+
+```{req} Whole environments can be loaded
+:id: REQ-IMP-004
+:status: proposed
+:tags: C1
+
+Load a complete room or street from common scene formats, with its objects, lights, and
+cameras, and list what is still missing for each kind of physics.
+
+**Check:** load the same room from three formats.
 ```
 
 ## 3. Repair
@@ -232,6 +254,18 @@ Set each part from simple to advanced without rebuilding the robot.
 Accept custom PDEs, ODEs, and systems of ODEs, and check units and missing conditions.
 
 **Check:** solve a user-written heat equation with a known answer.
+```
+
+```{req} Every function of every tool
+:id: REQ-TOOL-001
+:status: proposed
+:tags: C11
+
+Every function and setting of every included mesher, solver, renderer, viewer, and analysis
+tool can be used from the GUI, command line, and Python.
+
+**Check:** compare the platform's list with each tool's own, and call the same function in
+all three ways.
 ```
 
 ## 6. Add sensors and actuators

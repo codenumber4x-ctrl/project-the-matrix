@@ -582,7 +582,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <widget class="QLabel" name="label_1856">
 <property name="text"><string>✓ Forces balance, 0.2 %
 ✓ Energy balances, 0.4 %
-▲ Mesh test not done</string>
+▲ Mesh convergence not done</string>
 </property>
 </widget>
 </item>

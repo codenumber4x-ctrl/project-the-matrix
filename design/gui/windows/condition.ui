@@ -5,7 +5,7 @@
 <widget class="QDialog" name="condition">
 <property name="geometry"><rect><x>0</x><y>0</y><width>1060</width><height>540</height></rect>
 </property>
-<property name="windowTitle"><string>Load or hold</string>
+<property name="windowTitle"><string>Load or boundary condition</string>
 </property>
 <property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
 QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3413">
+<layout class="QVBoxLayout" name="layout_3449">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,7 +57,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3387">
+<widget class="QLabel" name="label_3423">
 <property name="text"><string>Load on hand</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="0,1" class="QHBoxLayout" name="layout_3407">
+<layout stretch="0,1" class="QHBoxLayout" name="layout_3443">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,10 +79,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_3405">
+<widget class="QWidget" name="widget_3441">
 <property name="minimumSize"><size><width>380</width><height>0</height></size>
 </property>
-<layout class="QVBoxLayout" name="layout_3404">
+<layout class="QVBoxLayout" name="layout_3440">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -94,10 +94,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QGroupBox" name="groupbox_3399">
+<widget class="QGroupBox" name="groupbox_3435">
 <property name="title"><string>What</string>
 </property>
-<layout class="QFormLayout" name="form_3393">
+<layout class="QFormLayout" name="form_3429">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -109,13 +109,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_3394">
+<widget class="QLabel" name="label_3430">
 <property name="text"><string>Kind</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_3388">
+<widget class="QComboBox" name="combobox_3424">
 <item>
 <property name="text"><string>Force</string>
 </property>
@@ -151,13 +151,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_3395">
+<widget class="QLabel" name="label_3431">
 <property name="text"><string>Where</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QComboBox" name="combobox_3389">
+<widget class="QComboBox" name="combobox_3425">
 <property name="toolTip"><string>Attached to a named region, so it survives a new mesh.</string>
 </property>
 <property name="uses" stdset="0"><string>Regions</string>
@@ -169,25 +169,25 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="2" column="0">
-<widget class="QLabel" name="label_3396">
+<widget class="QLabel" name="label_3432">
 <property name="text"><string>Size</string>
 </property>
 </widget>
 </item>
 <item row="2" column="1">
-<widget class="QLineEdit" name="lineedit_3390">
+<widget class="QLineEdit" name="lineedit_3426">
 <property name="text"><string>20 N</string>
 </property>
 </widget>
 </item>
 <item row="3" column="0">
-<widget class="QLabel" name="label_3397">
+<widget class="QLabel" name="label_3433">
 <property name="text"><string>Direction</string>
 </property>
 </widget>
 </item>
 <item row="3" column="1">
-<widget class="QComboBox" name="combobox_3391">
+<widget class="QComboBox" name="combobox_3427">
 <item>
 <property name="text"><string>Down</string>
 </property>
@@ -203,13 +203,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="4" column="0">
-<widget class="QLabel" name="label_3398">
+<widget class="QLabel" name="label_3434">
 <property name="text"><string>Over time</string>
 </property>
 </widget>
 </item>
 <item row="4" column="1">
-<widget class="QComboBox" name="combobox_3392">
+<widget class="QComboBox" name="combobox_3428">
 <item>
 <property name="text"><string>Constant</string>
 </property>
@@ -228,10 +228,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_3402">
+<widget class="QGroupBox" name="groupbox_3438">
 <property name="title"><string>In FEBio</string>
 </property>
-<layout class="QFormLayout" name="form_3401">
+<layout class="QFormLayout" name="form_3437">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -243,7 +243,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0" colspan="2">
-<widget class="QLabel" name="label_3400">
+<widget class="QLabel" name="label_3436">
 <property name="text"><string>nodal_load: nodal_load
 dof z, scale -20 N, load curve 3</string>
 </property>
@@ -252,7 +252,7 @@ dof z, scale -20 N, load curve 3</string>
 </layout>
 </widget>
 </item>
-<item><spacer name="space_3403">
+<item><spacer name="space_3439">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -262,7 +262,7 @@ dof z, scale -20 N, load curve 3</string>
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3406">
+<widget class="QLabel" name="label_3442">
 <property name="pixmap"><pixmap>images/physics.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -276,7 +276,7 @@ dof z, scale -20 N, load curve 3</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3410">
+<layout class="QHBoxLayout" name="layout_3446">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -288,14 +288,14 @@ dof z, scale -20 N, load curve 3</string>
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_3408">
+<widget class="QPushButton" name="pushbutton_3444">
 <property name="text"><string>Apply</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
 </property>
 </widget>
 </item>
-<item><spacer name="space_3409">
+<item><spacer name="space_3445">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -304,7 +304,7 @@ dof z, scale -20 N, load curve 3</string>
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3412">
+<layout class="QHBoxLayout" name="layout_3448">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -315,7 +315,7 @@ dof z, scale -20 N, load curve 3</string>
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3411">
+<item><spacer name="space_3447">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

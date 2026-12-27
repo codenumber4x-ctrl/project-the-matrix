@@ -216,3 +216,55 @@ Shapes must stay true, and bad meshes must be stopped.
 
 **Pass:** Identical, or the stored mesh is used and this is recorded.
 ```
+
+```{test} One room from three formats
+:id: TST-IMP-101
+:status: planned
+:tags: integration, D5
+:links: TST-IMP-001, REQ-IMP-004
+
+**Do:** Load the same furnished room as OpenUSD, glTF, and FBX.
+
+**Compare with:** Sizes, positions, and object count of the first scene.
+
+**Pass:** Positions within 1 mm. Every difference is in the report.
+```
+
+```{test} What a picture scene lacks
+:id: TST-IMP-102
+:status: planned
+:tags: unit, D5
+:links: TST-IMP-001, REQ-IMP-004
+
+**Do:** Load a scene with ten planted gaps: open walls, no materials, wrong size.
+
+**Compare with:** The planted list.
+
+**Pass:** All ten are named, and nothing else is.
+```
+
+```{test} Looks are kept
+:id: TST-IMP-103
+:status: planned
+:tags: verification, D5
+:links: TST-IMP-001, REQ-VIEW-004
+
+**Do:** Load a room with textures, five lights, and two cameras, then render it.
+
+**Compare with:** The same room rendered directly.
+
+**Pass:** Same objects, lights, and cameras. Difference below the limit set in T13.
+```
+
+```{test} Robot with COLLADA shapes
+:id: TST-IMP-104
+:status: planned
+:tags: integration, D2
+:links: TST-IMP-001, REQ-IMP-001
+
+**Do:** Import a URDF robot whose shapes are `.dae` files.
+
+**Compare with:** Its known links, joints, and size.
+
+**Pass:** All links have shapes. Error below 1e-6 m.
+```

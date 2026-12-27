@@ -6,11 +6,14 @@
 
 ## The adapter contract
 
-Every solver is connected through the same functions:
+Every tool is connected through the same functions, whether it is a mesher, solver, renderer,
+viewer, or analysis tool:
 
 | Function | Job |
 |---|---|
 | `describe()` | List all features, parameters, units, and limits |
+| `call(function, arguments)` | Run any one function of the tool |
+| `get_option()`, `set_option()` | Read or change any setting |
 | `check(study)` | Find problems before running |
 | `write_input(study)` | Create the solver's own files |
 | `start()`, `stop()` | Control the program |
@@ -45,7 +48,8 @@ documentation or source files.
 | Validated | It matches a stated experiment or exact solution |
 
 **Three ways to use a feature:** guided, with common choices; full, with every option; and
-raw, editing the solver's own file.
+raw, editing the solver's own file. How this works for every tool, in the window, command line,
+and Python, is in [controlling every tool](tool-control.md).
 
 ## Plugins
 
@@ -55,7 +59,7 @@ process. A private plugin is installed from a local file and is never sent anywh
 
 ## Designs
 
-```{spec} One contract for every solver
+```{spec} One contract for every tool
 :id: DES-ADP-001
 :status: proposed
 :links: REQ-PHY-001, REQ-RUN-001

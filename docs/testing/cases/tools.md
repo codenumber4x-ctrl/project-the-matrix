@@ -231,3 +231,55 @@ checks](../../tool-checks/index.md).
 
 **Pass:** The window stays open. The plugin is named.
 ```
+
+```{test} Every tool's list is complete
+:id: TST-TOOL-101
+:status: planned
+:tags: contract, D2
+:links: TST-TOOL-001, REQ-TOOL-001
+
+**Do:** List the functions and settings of each installed tool.
+
+**Compare with:** The tool's own list. Gmsh 4.15.2 has 370 grouped functions and 719 settings.
+
+**Pass:** Equal for every tool.
+```
+
+```{test} One function, three ways
+:id: TST-TOOL-102
+:status: planned
+:tags: contract, D2
+:links: TST-TOOL-001, REQ-TOOL-001
+
+**Do:** Refine the same mesh with Gmsh from the window, command line, and Python.
+
+**Compare with:** A script that uses Gmsh alone.
+
+**Pass:** The same mesh from all four.
+```
+
+```{test} Changes from outside are noticed
+:id: TST-TOOL-103
+:status: planned
+:tags: integration, D5
+:links: TST-TOOL-002, REQ-TOOL-001
+
+**Do:** Open a scene in Blender's own window, move a chair and delete a cup.
+
+**Compare with:** The scene before.
+
+**Pass:** Both changes are listed. Nothing is accepted without asking.
+```
+
+```{test} A dangerous function asks first
+:id: TST-TOOL-104
+:status: planned
+:tags: security, D2
+:links: TST-TOOL-001, REQ-OUT-004
+
+**Do:** Call a tool function that deletes a file.
+
+**Compare with:** A folder that must stay as it is.
+
+**Pass:** Asked first. In a script without `--yes`, refused.
+```

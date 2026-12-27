@@ -1,0 +1,32 @@
+// The kinds of box and arrow used in the map. Names of functions are proposals.
+specification {
+  color mxblue #2563EB
+  color mxgreen #15803D
+  color mxamber #B45309
+
+  element actor { notation 'Person' style { shape person color mxgreen } }
+  element system { notation 'Whole system' }
+  element outside { notation 'Outside system or file' style { color muted } }
+  element program { notation 'Program, its own process' style { color mxblue } }
+  element library { notation 'Library, runs inside a program' style { color indigo } }
+  element store { notation 'Files on disk' style { shape cylinder color secondary } }
+  element component { notation 'Part inside a program' style { color sky } }
+  element func { notation 'Function or command' style { color slate size small } }
+  element tool { notation 'Tool made by others' style { color mxamber } }
+  element group { notation 'Group of tools' style { color muted } }
+
+  deploymentNode machine { notation 'Computer' }
+  deploymentNode place { notation 'Environment or container' style { color muted } }
+
+  relationship rpc { technology 'gRPC' }
+  relationship calls { technology 'direct call' }
+  relationship files { technology 'files and process control' line solid }
+  relationship ssh { technology 'SSH' }
+  relationship needs { line dotted head open }
+
+  tag core
+  tag standard
+  tag large
+  tag gpl
+  tag candidate
+}

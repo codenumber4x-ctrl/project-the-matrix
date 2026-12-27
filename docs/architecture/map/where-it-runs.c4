@@ -1,0 +1,72 @@
+// Where each program runs.
+deployment {
+  machine laptop 'Laptop or workstation, Linux' {
+    place app 'Application environment' {
+      desktop = instanceOf matrix.desktop
+      core = instanceOf matrix.core
+      python = instanceOf matrix.python
+      geometry = instanceOf matrix.geometry
+      engine = instanceOf matrix.engine
+      adapters = instanceOf matrix.adapters
+      devices = instanceOf matrix.devices
+      results = instanceOf matrix.results
+      paraview = instanceOf t_view.paraview
+    }
+    place tools 'One environment for each tool' {
+      description 'Their libraries clash, so each tool has its own'
+      febio = instanceOf t_solve.febio
+      chrono = instanceOf t_solve.chrono
+      fenicsx = instanceOf t_solve.fenicsx
+      mitsuba = instanceOf t_sense.mitsuba
+      pffdtd = instanceOf t_sense.pffdtd
+      gmsh = instanceOf t_shape.gmsh
+      openfoam = instanceOf t_solve.openfoam
+      blender = instanceOf t_shape.blenderapp
+    }
+    project = instanceOf matrix.project_files
+    runs = instanceOf matrix.run_files
+    app -> tools 'starts, watches, stops'
+  }
+  machine windows 'Windows computer' {
+    place wsl 'WSL2, a Linux inside Windows' {
+      description 'Keep projects on the Linux disk. /mnt/c is slower'
+      desktop = instanceOf matrix.desktop
+      engine = instanceOf matrix.engine
+      project = instanceOf matrix.project_files
+    }
+  }
+  machine cluster 'Cluster' {
+    place login 'Login computer' {
+      slurm = instanceOf t_run.slurm
+    }
+    place node 'Compute computers' {
+      place image 'Apptainer image' {
+        engine = instanceOf matrix.engine
+        adapters = instanceOf matrix.adapters
+        febio = instanceOf t_solve.febio
+        openfoam = instanceOf t_solve.openfoam
+        mitsuba = instanceOf t_sense.mitsuba
+        precice = instanceOf t_solve.precice
+      }
+      scratch = instanceOf matrix.run_files 'Fast shared disk'
+    }
+    login -> node 'starts jobs'
+  }
+  laptop.app.engine -> cluster.login 'SSH: input files and job script'
+  cluster.node.scratch -> laptop.runs 'results copied back'
+}
+
+views '6. Where it runs' {
+  deployment view run_laptop {
+    title 'On one computer'
+    include laptop, laptop.**
+  }
+  deployment view run_windows {
+    title 'On Windows'
+    include windows, windows.**
+  }
+  deployment view run_cluster {
+    title 'With a cluster'
+    include laptop.app.engine, laptop.runs, cluster, cluster.**
+  }
+}

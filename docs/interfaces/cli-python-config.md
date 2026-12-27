@@ -45,16 +45,19 @@ because they do not change the project.
 | Results | `results`, `plot`, `compare`, `fit`, `render`, `realism`, `export`, `report` |
 | Clusters | `cluster add`, `cluster test`, `fetch` |
 | Library | `install library`, `library list`, `library add` |
-| Tools | `tools`, `tools link`, `install`, `update`, `remove`, `plugin` |
+| Tools | `tool list`, `tool describe`, `tool search`, `tool get`, `tool set`, `tool call`, `tool open`, `tool link`, `install`, `update`, `remove`, `plugin` |
 | Help | `doctor`, `exec` |
 
-`matrix exec febio -- -i model.feb` runs a tool directly on its own file.
+`matrix exec febio -- -i model.feb` runs a tool directly on its own file. The `tool` commands
+reach every function and setting of every tool, and Python has the same under `mx.tools`. See
+[controlling every tool](../components/tool-control.md).
 
 ### One study from start to finish
 
 ```bash
 matrix new arm && cd arm.matrix
 matrix import ~/models/arm.step
+matrix import ~/rooms/office.usda --as environment
 matrix repair --max-change 1mm
 matrix mesh
 nano studies/lift.yaml                   # or matrix set, or a script

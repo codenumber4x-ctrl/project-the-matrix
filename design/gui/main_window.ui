@@ -46,7 +46,7 @@ QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
 <widget class="QWidget" name="centralwidget">
-<layout class="QVBoxLayout" name="layout_5877">
+<layout class="QVBoxLayout" name="layout_6001">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -552,7 +552,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item row="1" column="0" colspan="2">
 <widget class="QPushButton" name="pushbutton_405">
-<property name="text"><string>Clean up</string>
+<property name="text"><string>Repair</string>
 </property>
 <property name="toolTip"><string>Closes holes and removes crossings, and lists every change.</string>
 </property>
@@ -671,7 +671,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <item>
 <widget class="QPushButton" name="pushbutton_709">
-<property name="text"><string>Clean up</string>
+<property name="text"><string>Repair</string>
 </property>
 <property name="toolTip"><string>Finds and closes holes, crossings, and overlaps before meshing.</string>
 </property>
@@ -685,7 +685,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item>
 <widget class="QPushButton" name="pushbutton_710">
-<property name="text"><string>Create mesh</string>
+<property name="text"><string>Generate mesh</string>
 </property>
 <property name="toolTip"><string>Fills each part with small elements that the solvers need. Runs in the background.</string>
 </property>
@@ -2159,7 +2159,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item>
 <widget class="QPushButton" name="pushbutton_1537">
-<property name="text"><string>Joined physics</string>
+<property name="text"><string>Coupling</string>
 </property>
 <property name="toolTip"><string>Sets how solvers exchange values.</string>
 </property>
@@ -2173,7 +2173,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item>
 <widget class="QPushButton" name="pushbutton_1538">
-<property name="text"><string>Sweep</string>
+<property name="text"><string>Parameter sweep</string>
 </property>
 <property name="toolTip"><string>Runs many versions with different values.</string>
 </property>
@@ -2425,7 +2425,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </item>
 <item>
 <widget class="QGroupBox" name="groupbox_1498">
-<property name="title"><string>Joined physics</string>
+<property name="title"><string>Coupling</string>
 </property>
 <layout class="QFormLayout" name="form_1495">
 <property name="horizontalSpacing"><number>10</number>
@@ -3140,7 +3140,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <widget class="QLabel" name="label_1739">
 <property name="text"><string>✓ Forces balance, 0.2 %
 ✓ Energy balances, 0.4 %
-▲ Mesh test not done</string>
+▲ Mesh convergence not done</string>
 </property>
 </widget>
 </item>
@@ -4250,23 +4250,23 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <widget class="QMenuBar" name="menubar">
 <widget class="QMenu" name="menuFile">
 <property name="title"><string>File</string>
-</property><addaction name="action_5832"/><addaction name="action_5833"/><addaction name="action_5834"/><addaction name="separator"/><addaction name="action_5835"/><addaction name="action_5836"/><addaction name="separator"/><addaction name="action_5837"/><addaction name="action_5838"/><addaction name="action_5839"/><addaction name="separator"/><addaction name="action_5840"/><addaction name="action_5841"/>
+</property><addaction name="action_5954"/><addaction name="action_5955"/><addaction name="action_5956"/><addaction name="separator"/><addaction name="action_5957"/><addaction name="action_5958"/><addaction name="separator"/><addaction name="action_5959"/><addaction name="action_5960"/><addaction name="action_5961"/><addaction name="action_5962"/><addaction name="separator"/><addaction name="action_5963"/><addaction name="action_5964"/>
 </widget>
 <widget class="QMenu" name="menuEdit">
 <property name="title"><string>Edit</string>
-</property><addaction name="action_5842"/><addaction name="action_5843"/><addaction name="action_5844"/><addaction name="separator"/><addaction name="action_5845"/><addaction name="action_5846"/><addaction name="action_5847"/><addaction name="action_5848"/><addaction name="separator"/><addaction name="action_5849"/><addaction name="action_5850"/>
+</property><addaction name="action_5965"/><addaction name="action_5966"/><addaction name="action_5967"/><addaction name="separator"/><addaction name="action_5968"/><addaction name="action_5969"/><addaction name="action_5970"/><addaction name="action_5971"/><addaction name="separator"/><addaction name="action_5972"/><addaction name="action_5973"/>
 </widget>
 <widget class="QMenu" name="menuView">
 <property name="title"><string>View</string>
-</property><addaction name="action_5851"/><addaction name="action_5852"/><addaction name="action_5853"/><addaction name="action_5854"/><addaction name="action_5855"/><addaction name="separator"/><addaction name="action_5856"/><addaction name="action_5857"/>
+</property><addaction name="action_5974"/><addaction name="action_5975"/><addaction name="action_5976"/><addaction name="action_5977"/><addaction name="action_5978"/><addaction name="separator"/><addaction name="action_5979"/><addaction name="action_5980"/>
 </widget>
 <widget class="QMenu" name="menuTools">
 <property name="title"><string>Tools</string>
-</property><addaction name="action_5858"/><addaction name="action_5859"/><addaction name="action_5860"/><addaction name="separator"/><addaction name="action_5861"/><addaction name="action_5862"/><addaction name="action_5863"/><addaction name="action_5864"/><addaction name="action_5865"/><addaction name="action_5866"/><addaction name="action_5867"/><addaction name="separator"/><addaction name="action_5868"/>
+</property><addaction name="action_5981"/><addaction name="action_5982"/><addaction name="action_5983"/><addaction name="action_5984"/><addaction name="separator"/><addaction name="action_5985"/><addaction name="action_5986"/><addaction name="action_5987"/><addaction name="action_5988"/><addaction name="action_5989"/><addaction name="action_5990"/><addaction name="action_5991"/><addaction name="separator"/><addaction name="action_5992"/>
 </widget>
 <widget class="QMenu" name="menuHelp">
 <property name="title"><string>Help</string>
-</property><addaction name="action_5869"/><addaction name="action_5870"/><addaction name="action_5871"/><addaction name="action_5872"/><addaction name="separator"/><addaction name="action_5873"/><addaction name="action_5874"/><addaction name="action_5875"/><addaction name="action_5876"/>
+</property><addaction name="action_5993"/><addaction name="action_5994"/><addaction name="action_5995"/><addaction name="action_5996"/><addaction name="separator"/><addaction name="action_5997"/><addaction name="action_5998"/><addaction name="action_5999"/><addaction name="action_6000"/>
 </widget><addaction name="menuFile"/><addaction name="menuEdit"/><addaction name="menuView"/><addaction name="menuTools"/><addaction name="menuHelp"/>
 </widget>
 <widget class="QStatusBar" name="statusbar"/>
@@ -4278,7 +4278,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="minimumSize"><size><width>255</width><height>120</height></size>
 </property><attribute name="dockWidgetArea"><number>1</number></attribute>
 <widget class="QWidget" name="outlineBox">
-<layout class="QVBoxLayout" name="layout_5879">
+<layout class="QVBoxLayout" name="layout_6003">
 <property name="leftMargin"><number>6</number>
 </property>
 <property name="topMargin"><number>6</number>
@@ -4290,7 +4290,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>6</number>
 </property>
 <item>
-<widget class="QLineEdit" name="lineedit_5878">
+<widget class="QLineEdit" name="lineedit_6002">
 <property name="placeholderText"><string>Filter</string>
 </property>
 </widget>
@@ -4452,7 +4452,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="minimumSize"><size><width>400</width><height>215</height></size>
 </property><attribute name="dockWidgetArea"><number>8</number></attribute>
 <widget class="QWidget" name="lowerBox">
-<layout class="QVBoxLayout" name="layout_5880">
+<layout class="QVBoxLayout" name="layout_6004">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -4975,7 +4975,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </widget>
-<action name="action_5832">
+<action name="action_5954">
 <property name="text"><string>New project</string>
 </property>
 <property name="shortcut"><string>Ctrl+N</string>
@@ -4983,7 +4983,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>newproject</string>
 </property>
 </action>
-<action name="action_5833">
+<action name="action_5955">
 <property name="text"><string>Open...</string>
 </property>
 <property name="shortcut"><string>Ctrl+O</string>
@@ -4991,43 +4991,49 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>openfile</string>
 </property>
 </action>
-<action name="action_5834">
+<action name="action_5956">
 <property name="text"><string>Open recent</string>
 </property>
 <property name="opens" stdset="0"><string>start</string>
 </property>
 </action>
-<action name="action_5835">
+<action name="action_5957">
 <property name="text"><string>Save a copy...</string>
 </property>
 <property name="shortcut"><string>Ctrl+Shift+S</string>
 </property>
 </action>
-<action name="action_5836">
+<action name="action_5958">
 <property name="text"><string>Project files</string>
 </property>
 <property name="opens" stdset="0"><string>projectfiles</string>
 </property>
 </action>
-<action name="action_5837">
+<action name="action_5959">
 <property name="text"><string>Import...</string>
 </property>
 <property name="opens" stdset="0"><string>import</string>
 </property>
 </action>
-<action name="action_5838">
+<action name="action_5960">
+<property name="text"><string>Import environment...</string>
+</property>
+<property name="opens" stdset="0"><string>import_env</string>
+</property>
+</action>
+<action name="action_5961">
 <property name="text"><string>Export...</string>
 </property>
 <property name="opens" stdset="0"><string>export</string>
 </property>
 </action>
-<action name="action_5839">
+<action name="action_5962">
 <property name="text"><string>Package project...</string>
 </property>
 <property name="opens" stdset="0"><string>package</string>
 </property>
 </action>
-<action name="action_5840">
+<action name="action_5963">
 <property name="text"><string>Settings</string>
 </property>
 <property name="shortcut"><string>Ctrl+,</string>
@@ -5035,7 +5041,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>settings</string>
 </property>
 </action>
-<action name="action_5841">
+<action name="action_5964">
 <property name="text"><string>Quit</string>
 </property>
 <property name="shortcut"><string>Ctrl+Q</string>
@@ -5043,153 +5049,159 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>start</string>
 </property>
 </action>
-<action name="action_5842">
+<action name="action_5965">
 <property name="text"><string>Undo</string>
 </property>
 <property name="shortcut"><string>Ctrl+Z</string>
 </property>
 </action>
-<action name="action_5843">
+<action name="action_5966">
 <property name="text"><string>Redo</string>
 </property>
 <property name="shortcut"><string>Ctrl+Shift+Z</string>
 </property>
 </action>
-<action name="action_5844">
+<action name="action_5967">
 <property name="text"><string>History</string>
 </property>
 <property name="opens" stdset="0"><string>history</string>
 </property>
 </action>
-<action name="action_5845">
+<action name="action_5968">
 <property name="text"><string>Cut</string>
 </property>
 <property name="shortcut"><string>Ctrl+X</string>
 </property>
 </action>
-<action name="action_5846">
+<action name="action_5969">
 <property name="text"><string>Copy</string>
 </property>
 <property name="shortcut"><string>Ctrl+C</string>
 </property>
 </action>
-<action name="action_5847">
+<action name="action_5970">
 <property name="text"><string>Paste</string>
 </property>
 <property name="shortcut"><string>Ctrl+V</string>
 </property>
 </action>
-<action name="action_5848">
+<action name="action_5971">
 <property name="text"><string>Rename</string>
 </property>
 <property name="shortcut"><string>F2</string>
 </property>
 </action>
-<action name="action_5849">
+<action name="action_5972">
 <property name="text"><string>Find...</string>
 </property>
 <property name="shortcut"><string>Ctrl+F</string>
 </property>
 </action>
-<action name="action_5850">
+<action name="action_5973">
 <property name="text"><string>Select by rule...</string>
 </property>
 </action>
-<action name="action_5851">
+<action name="action_5974">
 <property name="text"><string>Panels</string>
 </property>
 </action>
-<action name="action_5852">
+<action name="action_5975">
 <property name="text"><string>Layouts</string>
 </property>
 </action>
-<action name="action_5853">
+<action name="action_5976">
 <property name="text"><string>Camera views</string>
 </property>
 </action>
-<action name="action_5854">
+<action name="action_5977">
 <property name="text"><string>Sections</string>
 </property>
 </action>
-<action name="action_5855">
+<action name="action_5978">
 <property name="text"><string>Units shown</string>
 </property>
 </action>
-<action name="action_5856">
+<action name="action_5979">
 <property name="text"><string>Theme</string>
 </property>
 </action>
-<action name="action_5857">
+<action name="action_5980">
 <property name="text"><string>Full screen</string>
 </property>
 <property name="shortcut"><string>F11</string>
 </property>
 </action>
-<action name="action_5858">
+<action name="action_5981">
 <property name="text"><string>Tool manager</string>
 </property>
 <property name="opens" stdset="0"><string>tools</string>
 </property>
 </action>
-<action name="action_5859">
+<action name="action_5982">
+<property name="text"><string>Tool functions</string>
+</property>
+<property name="opens" stdset="0"><string>tf_gmsh</string>
+</property>
+</action>
+<action name="action_5983">
 <property name="text"><string>Plugins</string>
 </property>
 <property name="opens" stdset="0"><string>plugins</string>
 </property>
 </action>
-<action name="action_5860">
+<action name="action_5984">
 <property name="text"><string>Jobs and clusters</string>
 </property>
 <property name="opens" stdset="0"><string>jobs</string>
 </property>
 </action>
-<action name="action_5861">
+<action name="action_5985">
 <property name="text"><string>Solver settings</string>
 </property>
 <property name="opens" stdset="0"><string>sv_febio</string>
 </property>
 </action>
-<action name="action_5862">
+<action name="action_5986">
 <property name="text"><string>Settings files</string>
 </property>
 <property name="opens" stdset="0"><string>cfg_project</string>
 </property>
 </action>
-<action name="action_5863">
+<action name="action_5987">
 <property name="text"><string>Material library</string>
 </property>
 <property name="opens" stdset="0"><string>library</string>
 </property>
 </action>
-<action name="action_5864">
+<action name="action_5988">
 <property name="text"><string>Equation editor</string>
 </property>
 <property name="opens" stdset="0"><string>equation</string>
 </property>
 </action>
-<action name="action_5865">
+<action name="action_5989">
 <property name="text"><string>Circuit editor</string>
 </property>
 <property name="opens" stdset="0"><string>circuit</string>
 </property>
 </action>
-<action name="action_5866">
+<action name="action_5990">
 <property name="text"><string>Nerves</string>
 </property>
 <property name="opens" stdset="0"><string>nerve_in</string>
 </property>
 </action>
-<action name="action_5867">
+<action name="action_5991">
 <property name="text"><string>Fitting</string>
 </property>
 <property name="opens" stdset="0"><string>fitting</string>
 </property>
 </action>
-<action name="action_5868">
+<action name="action_5992">
 <property name="text"><string>Python console</string>
 </property>
 </action>
-<action name="action_5869">
+<action name="action_5993">
 <property name="text"><string>Guides</string>
 </property>
 <property name="shortcut"><string>F1</string>
@@ -5197,43 +5209,43 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="opens" stdset="0"><string>h_guide</string>
 </property>
 </action>
-<action name="action_5870">
+<action name="action_5994">
 <property name="text"><string>Examples</string>
 </property>
 <property name="opens" stdset="0"><string>examples</string>
 </property>
 </action>
-<action name="action_5871">
+<action name="action_5995">
 <property name="text"><string>Reference</string>
 </property>
 <property name="opens" stdset="0"><string>h_reference</string>
 </property>
 </action>
-<action name="action_5872">
+<action name="action_5996">
 <property name="text"><string>Command line</string>
 </property>
 <property name="opens" stdset="0"><string>h_cli</string>
 </property>
 </action>
-<action name="action_5873">
+<action name="action_5997">
 <property name="text"><string>Licences</string>
 </property>
 <property name="opens" stdset="0"><string>h_licences</string>
 </property>
 </action>
-<action name="action_5874">
+<action name="action_5998">
 <property name="text"><string>System check</string>
 </property>
 <property name="opens" stdset="0"><string>h_check</string>
 </property>
 </action>
-<action name="action_5875">
+<action name="action_5999">
 <property name="text"><string>Report a problem</string>
 </property>
 <property name="opens" stdset="0"><string>h_report</string>
 </property>
 </action>
-<action name="action_5876">
+<action name="action_6000">
 <property name="text"><string>About</string>
 </property>
 <property name="opens" stdset="0"><string>h_about</string>

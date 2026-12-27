@@ -27,7 +27,7 @@ missing, it says which and offers to install them. It works without internet.
 ```text
 +----------------------------------------------------------------------------+
 | File  Edit  View  Tools  Help            [Search commands]   Laptop v  Jobs |
-| BUILD   MESH   PHYSICS   DEVICES   STUDY   RESULTS   RENDER                |
+| BUILD   MESH   PHYSICS   DEVICES   STUDY   RESULTS   WORLD   RENDER        |
 +----------------+-------------------------------------------+---------------+
 | OUTLINE        |                                           | DETAILS       |
 | arm         ok |                                           | Biceps        |
@@ -41,6 +41,9 @@ missing, it says which and offers to install them. It works without internet.
 +----------------------------------------------------------------------------+
 ```
 
+The operating system draws the title bar with minimise, maximise, and close, as for any
+desktop program. The mockup's pictures start below it, so they do not show it.
+
 Status icons: complete, warning, missing information, out of date, running, failed. Each
 has its own shape, not only a colour.
 
@@ -49,7 +52,7 @@ has its own shape, not only a colour.
 | Page | Main actions | Uses |
 |---|---|---|
 | Build | Import, arrange parts, joints, materials, environment | Open CASCADE, Manifold, OpenUSD |
-| Mesh | Clean up shapes, create meshes, layers, quality view, fibre directions | fTetWild, Netgen, optional Gmsh |
+| Mesh | Repair geometry, generate meshes, layers, quality view, fibre directions | fTetWild, Netgen, optional Gmsh |
 | Physics | Physics per region, conditions, detail level, custom equations | Capability catalogue |
 | Devices | Place sensors and actuators, circuit editor, nerve input and output, computation | Our device library, SUNDIALS, TouchSim |
 | Study | Steps, coupling, solver settings, resources, run | Engine, all solvers |
@@ -63,11 +66,13 @@ Users may move between pages freely. Pages are not forced steps.
 
 | Menu | Contents |
 |---|---|
-| File | New, open, recent, save a copy, import, export, package project, settings, quit |
+| File | New, open, recent, save a copy, import, import environment, export, package project, settings, quit |
 | Edit | Undo, redo, history, cut, copy, paste, rename, find, select by rule |
 | View | Panels, layouts, camera views, sections, units shown, theme, full screen |
-| Tools | Tool manager, plugins, clusters, equation editor, circuit editor, material library, Python console |
+| Tools | Tool manager, tool functions, plugins, clusters, equation editor, circuit editor, material library, Python console |
 | Help | Guides, examples, reference, licences, system check, report a problem |
+
+Labels follow [established names](naming.md).
 
 ## Editors
 

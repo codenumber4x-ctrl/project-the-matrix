@@ -70,6 +70,8 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | fTetWild, Netgen | Meshes | Fixed commit, 6.2 | MPL-2.0, LGPL-2.1 | Planned | Core |
 | Gmsh | More mesh methods | 4.15.2 | GPL-2 | Planned | GPL pack |
 | OpenUSD | Scenes | 26.08 | TOST-1.0 | Planned | Core |
+| OpenVDB | Smoke and dust | 14.0.0 | Apache-2.0 | Planned | Core |
+| Assimp | Reads glTF, FBX, COLLADA, and more | 6.0.6 | BSD-3 | Candidate, not tested | Core |
 | HDF5 | Results | 2.3.1 | BSD-3 | Planned | Core |
 | FEBio | Muscle, tissue, contact | 4.13 | MIT | Planned | Standard pack |
 | Project Chrono | Whole body | 10.0.0 | BSD-3 | Planned | Standard pack |

@@ -22,6 +22,10 @@ history
 :maxdepth: 1
 
 architecture/overview
+architecture/system-map
+architecture/arc42
+architecture/quality-goals
+architecture/where-it-runs
 architecture/program-flow
 architecture/flows
 architecture/data-and-files
@@ -35,6 +39,8 @@ architecture/security
 :caption: Parts we build
 :maxdepth: 1
 
+components/importing
+components/tool-control
 components/geometry-and-meshing
 components/scene-openusd
 components/materials
@@ -56,6 +62,7 @@ components/adapters-and-plugins
 :maxdepth: 1
 
 interfaces/gui
+interfaces/naming
 interfaces/mockup-map
 interfaces/cli-python-config
 ```
@@ -83,12 +90,15 @@ inventories/febio-materials
 inventories/febio-conditions
 inventories/febio-solving
 inventories/paraview-features
+inventories/meshers
+inventories/renderers
 ```
 
 ```{toctree}
 :caption: Background
 :maxdepth: 1
 
+glossary
 case-studies/index
 references/index
 ```

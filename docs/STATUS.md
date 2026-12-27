@@ -53,7 +53,7 @@ flowchart TD
 | 4 | Architecture, designs for every part, 30 tool pages, 15 decisions, tests, build, roadmap | `dd8e9b8` |
 | 5 | Full designs for Slurm and GPU, OpenUSD, sound, and rendering. New pages for materials, security, file formats, links, and status | `11aa313` |
 | 6 | Human-like body and muscles only for now. First deliverable defined. Whole program flow in charts and a stepped map. C++20 and compiler tried on a real window. Every FEBio and ParaView feature listed. First GUI mockup | This update |
-| 7 | [210 planned tests](testing/cases/index.md) with limits, and the first 68 to agree on. Small runs of every tool, in [tool checks](tool-checks/index.md). Touch and motor nerves added. [Complete mockup](interfaces/mockup-map.md): every page in every state, solver settings, settings files, clusters, errors, settings, and help. [Command line](interfaces/cli-python-config.md) extended with recorded scripts and a command for each task. Mockup results replaced with [small real 3D runs](tool-checks/small-3d-runs.md). [World view](components/world-view.md) added: the robot steps through a room or street and reacts to what it senses. [Starter library](components/starter-library.md) and a [realism test](components/light-and-rendering.md) against photographs added | `1f5a7e0`, this update |
+| 7 | [219 planned tests](testing/cases/index.md) with limits, and the first 68 to agree on. Small runs of every tool, in [tool checks](tool-checks/index.md). Touch and motor nerves added. [Complete mockup](interfaces/mockup-map.md): every page in every state, solver settings, settings files, clusters, errors, settings, and help. [Command line](interfaces/cli-python-config.md) extended with recorded scripts and a command for each task. Mockup results replaced with [small real 3D runs](tool-checks/small-3d-runs.md). [World view](components/world-view.md) added: the robot steps through a room or street and reacts to what it senses. [Starter library](components/starter-library.md) and a [realism test](components/light-and-rendering.md) against photographs added. [System map](architecture/system-map.md) redrawn down to single functions, [arc42](architecture/arc42.md) overview, [whole environments](components/importing.md) from common formats, and [every function of every tool](components/tool-control.md) in window, command line, and Python | `1f5a7e0`, this update |
 
 ## What each part has
 
@@ -63,6 +63,8 @@ flowchart TD
 | Desktop GUI | Written | Written | Yes | T1, T9 | No | Planned |
 | Command line and Python | Written | Written | Not needed | None planned | No | Planned |
 | Geometry and meshing | Written | Written | Yes | T3 | No | Planned |
+| Importing | Written | Written | Yes | T11 | No | Planned |
+| Tool functions | Written | Written | Yes | T2 | No | Planned |
 | Scenes | Written | Detailed | Yes | T11 | No | Planned |
 | Mechanics, muscle, contact | Written | Written | Yes | T3, T4, T5 | No | Planned |
 | Flow, heat, particles | Written | Written | Yes | T7 | No | Planned |
@@ -88,15 +90,18 @@ still needs to reach that depth.
 
 | Item | Count |
 |---|---|
-| Requirements | 45 proposed, 0 approved |
-| Designs | 83 proposed, 0 approved |
-| Planned tests | 210 in 31 groups. 68 belong to deliverable 1 and are approved. 0 written as code |
+| Requirements | 48 proposed, 0 approved |
+| Designs | 87 proposed, 0 approved |
+| Planned tests | 219 in 35 groups. 68 belong to deliverable 1 and are approved. 0 written as code |
 | Decisions | 9 accepted, 9 proposed, 1 tentative |
 | Tools documented | 31 |
-| File formats documented | 32 |
+| File formats documented | 38 |
 | FEBio features listed | 1,429, with 3,011 settings |
 | ParaView features listed | 242 sources, 277 filters |
-| Mockup | 61 page views and 117 windows, in two themes |
+| Gmsh features listed | 370 functions, 719 settings |
+| Mitsuba features listed | 104 parts |
+| System map | 78 views: programs, parts, 116 functions, 35 tools, 10 flows |
+| Mockup | 61 page views and 120 windows, in two themes |
 
 Every requirement has a design, and every design has a planned test. The
 [traceability page](traceability.md) lists any gap.

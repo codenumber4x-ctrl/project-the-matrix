@@ -1,0 +1,352 @@
+// Everything made by others. Versions and links: docs/tools/links-and-releases.md
+model {
+  t_solve = group 'Physics solvers' {
+    description 'FEBio, Project Chrono, FEniCSx, OpenFOAM, Kratos, MOOSE, MFEM, SUNDIALS, preCICE, PETSc'
+    febio = tool 'FEBio 4.13' {
+      #standard
+      technology 'MIT'
+      description 'Muscle, tissue, contact'
+      link https://febio.org
+    }
+    chrono = tool 'Project Chrono 10.0' {
+      #standard
+      technology 'BSD-3'
+      description 'Whole body, joints, cables'
+      link https://projectchrono.org
+    }
+    fenicsx = tool 'FEniCSx 0.11' {
+      #standard
+      technology 'LGPL-3'
+      description 'Heat and the user\'s own PDEs'
+      link https://fenicsproject.org
+    }
+    openfoam = tool 'OpenFOAM v2606' {
+      #gpl
+      technology 'GPL-3'
+      description 'Air, heat, dust'
+      link https://www.openfoam.com
+    }
+    kratos = tool 'Kratos 10.4.4' {
+      #large
+      technology 'BSD-4'
+      description 'Structures, flow with structures'
+      link https://github.com/KratosMultiphysics/Kratos
+    }
+    moose = tool 'MOOSE' {
+      #candidate
+      technology 'LGPL-2.1'
+      description 'Contact on clusters'
+      link https://mooseframework.inl.gov
+    }
+    mfem = tool 'MFEM 4.8' {
+      #large
+      technology 'BSD-3'
+      description 'Large PDEs'
+      link https://mfem.org
+    }
+    sundials = tool 'SUNDIALS 7.9' {
+      #core
+      technology 'BSD-3'
+      description 'Circuits, activation, fatigue'
+      link https://computing.llnl.gov/projects/sundials
+    }
+    precice = tool 'preCICE 3.4' {
+      #standard
+      technology 'LGPL-3'
+      description 'Joins solvers'
+      link https://precice.org
+    }
+    petsc = tool 'PETSc 3.25' {
+      #standard
+      technology 'BSD-2'
+      description 'Large equation systems'
+      link https://petsc.org
+    }
+  }
+  t_sense = group 'Light, sound, and nerves' {
+    description 'Mitsuba, Optiland, PFFDTD, Pyroomacoustics, TouchSim, NEURON'
+    mitsuba = tool 'Mitsuba 3.10' {
+      #standard
+      technology 'BSD-3'
+      description 'Physically based light'
+      link https://www.mitsuba-renderer.org
+    }
+    optiland = tool 'Optiland 0.7' {
+      #standard
+      technology 'MIT'
+      description 'Lenses'
+      link https://github.com/HarrisonKramer/optiland
+    }
+    pffdtd = tool 'PFFDTD' {
+      #standard
+      technology 'MIT'
+      description 'Low sounds, as waves'
+      link https://github.com/bsxfun/pffdtd
+    }
+    pyroom = tool 'Pyroomacoustics 0.11' {
+      #standard
+      technology 'MIT'
+      description 'High sounds, as rays'
+      link https://github.com/LCAV/pyroomacoustics
+    }
+    touchsim = tool 'TouchSim 0.1.2' {
+      #standard
+      technology 'MIT'
+      description 'Touch nerves of the hand'
+      link https://github.com/BensmaiaLab/touchsim
+    }
+    neuron = tool 'NEURON 9' {
+      #candidate
+      technology 'BSD-3'
+      description 'Networks of model neurons'
+      link https://nrn.readthedocs.io
+    }
+  }
+  t_shape = group 'Shapes, scenes, and meshes' {
+    description 'Open CASCADE, Manifold, fTetWild, Netgen, Gmsh, OpenUSD, Assimp, OpenVDB, Blender'
+    occt = tool 'Open CASCADE 8.0' {
+      #core
+      technology 'LGPL-2.1'
+      description 'CAD'
+      link https://dev.opencascade.org
+    }
+    manifold = tool 'Manifold 4.0' {
+      #core
+      technology 'Apache-2.0'
+      description 'Joining and cutting shapes'
+      link https://github.com/elalish/manifold
+    }
+    ftetwild = tool 'fTetWild' {
+      #core
+      technology 'MPL-2.0'
+      description 'Meshes from imperfect shapes'
+      link https://github.com/wildmeshing/fTetWild
+    }
+    netgen = tool 'Netgen 6.2' {
+      #core
+      technology 'LGPL-2.1'
+      description 'Meshes from CAD'
+      link https://ngsolve.org
+    }
+    gmsh = tool 'Gmsh 4.15' {
+      #gpl
+      technology 'GPL-2'
+      description 'More ways to mesh'
+      link https://gmsh.info
+    }
+    openusd = tool 'OpenUSD 26.08' {
+      #core
+      technology 'TOST-1.0'
+      description 'Scenes and environments'
+      link https://openusd.org
+    }
+    assimp = tool 'Assimp' {
+      #candidate
+      technology 'BSD-3'
+      description 'Reads glTF, FBX, COLLADA, 3MF, BVH'
+      link https://github.com/assimp/assimp
+    }
+    openvdb = tool 'OpenVDB' {
+      #core
+      technology 'Apache-2.0'
+      description 'Smoke and dust'
+      link https://www.openvdb.org
+    }
+    blenderapp = tool 'Blender 5.3' {
+      #gpl
+      technology 'GPL-3'
+      description 'Reads .blend and Alembic. Arranges scenes'
+      link https://www.blender.org
+    }
+  }
+  t_view = group 'Window, view, and analysis' {
+    description 'Qt, ParaView, VTK, HDF5, PyMC'
+    qt = tool 'Qt 6.12' {
+      #core
+      technology 'LGPL-3'
+      description 'Windows, menus, forms'
+      link https://www.qt.io
+    }
+    paraview = tool 'ParaView 6.2' {
+      #core
+      technology 'BSD-3'
+      description '3D view, 277 filters, plots'
+      link https://www.paraview.org
+    }
+    vtk = tool 'VTK 9.7' {
+      #core
+      technology 'BSD-3'
+      description 'Drawing and data formats, inside ParaView'
+      link https://vtk.org
+    }
+    hdf5 = tool 'HDF5 2.3' {
+      #core
+      technology 'BSD-3'
+      description 'Result files'
+      link https://www.hdfgroup.org
+    }
+    pymc = tool 'PyMC 6.5' {
+      #standard
+      technology 'Apache-2.0'
+      description 'Fitting with ranges'
+      link https://www.pymc.io
+    }
+  }
+  t_run = group 'Running and installing' {
+    description 'Slurm, Apptainer, Pixi, gRPC, nanobind'
+    slurm = tool 'Slurm' {
+      #standard
+      technology 'GPL-2, on the cluster'
+      description 'Shares a cluster between users'
+      link https://slurm.schedmd.com
+    }
+    apptainer = tool 'Apptainer 1.6' {
+      #standard
+      technology 'BSD-3'
+      description 'Same software on every cluster'
+      link https://apptainer.org
+    }
+    pixi = tool 'Pixi' {
+      #core
+      technology 'BSD-3'
+      description 'Installs exact versions'
+      link https://pixi.sh
+    }
+    grpc = tool 'gRPC 1.86' {
+      #core
+      technology 'Apache-2.0'
+      description 'Window and engine talk'
+      link https://grpc.io
+    }
+    nanobind = tool 'nanobind 3.1' {
+      #core
+      technology 'BSD-3'
+      description 'Joins C++ and Python'
+      link https://nanobind.readthedocs.io
+    }
+  }
+  files_in = outside 'Files from other programs' {
+    description 'CAD, scans, robots, rooms, streets, scenes from Blender, Unreal, or Unity, and measured data'
+  }
+  private_plugin = outside 'Private plugin' {
+    description 'A company\'s own actuator, sensor, or model. Installed from a local file and never sent anywhere'
+  }
+  // who uses which tool
+  matrix.desktop -[calls]-> t_view.qt 'windows'
+  matrix.desktop.view3d -[calls]-> t_view.paraview 'draws with'
+  matrix.desktop -[calls]-> t_run.grpc 'talks through'
+  matrix.python -[calls]-> t_run.nanobind 'joins C++ through'
+  matrix.core.scene -[calls]-> t_shape.openusd 'reads and writes scenes'
+  matrix.geometry.importers -[calls]-> t_shape.occt 'reads CAD'
+  matrix.geometry.importers -[calls]-> t_shape.openusd 'reads scenes'
+  matrix.geometry.importers -[calls]-> t_view.vtk 'reads VTK results'
+  matrix.geometry.importers -[calls]-> t_shape.assimp 'reads glTF, FBX, COLLADA'
+  matrix.geometry.importers -[files]-> matrix.adapters.blender 'sends .blend, Alembic'
+  matrix.geometry.repair -[calls]-> t_shape.manifold 'joins and cuts'
+  matrix.geometry.repair -[calls]-> t_shape.occt 'repairs CAD'
+  matrix.geometry.meshing -[calls]-> matrix.adapters.mesher 'meshes with'
+  matrix.adapters.mesher -[calls]-> t_shape.ftetwild 'imperfect shapes'
+  matrix.adapters.mesher -[calls]-> t_shape.netgen 'CAD'
+  matrix.adapters.mesher -[files]-> t_shape.gmsh 'separate program'
+  matrix.adapters.blender -[files]-> t_shape.blenderapp 'separate program'
+  matrix.adapters.tissue -[files]-> t_solve.febio 'writes .feb, reads .xplt'
+  matrix.adapters.motion -[calls]-> t_solve.chrono 'steps'
+  matrix.adapters.structure -[files]-> t_solve.kratos 'runs'
+  matrix.adapters.structure -[files]-> t_solve.moose 'runs'
+  matrix.adapters.flow -[files]-> t_solve.openfoam 'case folder'
+  matrix.adapters.pde -[calls]-> t_solve.fenicsx 'steps'
+  matrix.adapters.pde -[calls]-> t_solve.mfem 'large problems'
+  matrix.adapters.ode -[calls]-> t_solve.sundials 'steps'
+  matrix.adapters.nerve -[calls]-> t_sense.touchsim 'pressure to spikes'
+  matrix.adapters.nerve -[calls]-> t_sense.neuron 'networks'
+  matrix.adapters.sound -[files]-> t_sense.pffdtd 'low sounds'
+  matrix.adapters.sound -[calls]-> t_sense.pyroom 'high sounds'
+  matrix.adapters.light -[calls]-> t_sense.mitsuba 'traces light'
+  matrix.adapters.light -[calls]-> t_sense.optiland 'lens data'
+  matrix.adapters.viewer -[calls]-> t_view.paraview 'filters and plots'
+  matrix.engine.coupling -[calls]-> t_solve.precice 'exchanges values'
+  matrix.engine.jobs -[ssh]-> t_run.slurm 'submits jobs'
+  matrix.results -[calls]-> t_view.hdf5 'stores in'
+  matrix.results -[calls]-> t_shape.openvdb 'smoke and dust'
+  matrix.analysis.compare -[calls]-> t_view.pymc 'fits with'
+  matrix.manager.registry -[files]-> t_run.pixi 'installs with'
+  matrix.manager.plugins -[files]-> private_plugin 'starts'
+  files_in -> matrix.geometry.importers 'opened by'
+  matrix.engine.jobs -[files]-> t_run.apptainer 'runs inside'
+  // what tools need from each other
+  t_view.paraview -[needs]-> t_view.vtk 'is built on'
+  t_view.paraview -[needs]-> t_view.qt 'windows'
+  t_solve.fenicsx -[needs]-> t_solve.petsc 'solves equations with'
+  t_solve.moose -[needs]-> t_solve.petsc 'solves equations with'
+  // how our parts work together
+  user -> matrix.desktop 'clicks'
+  user -> matrix.cli 'types'
+  user -> matrix.python 'scripts'
+  matrix.desktop -[calls]-> matrix.core.commands 'commands'
+  matrix.desktop -[rpc]-> matrix.engine.study 'run, stop, progress'
+  matrix.desktop.forms -[calls]-> matrix.adapters.catalogue 'reads settings from'
+  matrix.desktop.tool_window -[calls]-> matrix.adapters.contract 'any function'
+  matrix.desktop.pages -[calls]-> matrix.desktop.view3d 'shows'
+  matrix.desktop.pages -[calls]-> matrix.desktop.forms 'shows'
+  matrix.cli -[calls]-> matrix.python 'is written with'
+  matrix.cli.tool_cmd -[calls]-> matrix.python.tools_api 'any function'
+  matrix.python -[calls]-> matrix.core.commands 'commands'
+  matrix.python -[rpc]-> matrix.engine.study 'run, stop, progress'
+  matrix.python.tools_api -[calls]-> matrix.adapters.contract 'any function'
+  matrix.core.commands -[calls]-> matrix.core.project 'changes'
+  matrix.core.commands -[calls]-> matrix.core.units 'checks'
+  matrix.core.commands -[calls]-> matrix.core.scene 'arranges'
+  matrix.core.commands -[rpc]-> matrix.geometry.importers 'import'
+  matrix.core.commands -[rpc]-> matrix.geometry.repair 'repair'
+  matrix.core.commands -[rpc]-> matrix.geometry.meshing 'mesh'
+  matrix.core.commands -[calls]-> matrix.manager 'install, place'
+  matrix.core.project -[files]-> matrix.project_files 'saves'
+  matrix.core.scene -[files]-> matrix.project_files 'saves'
+  matrix.geometry.importers -[calls]-> matrix.geometry.prepare_env 'scenes go to'
+  matrix.geometry.prepare_env -[calls]-> matrix.core.scene 'adds a layer to'
+  matrix.geometry.repair -[calls]-> matrix.geometry.meshing 'closed shapes'
+  matrix.geometry.meshing -[files]-> matrix.project_files 'mesh cache'
+  matrix.engine.study -[calls]-> matrix.core.units 'validates with'
+  matrix.engine.study -[calls]-> matrix.engine.preflight 'checks'
+  matrix.engine.preflight -[calls]-> matrix.engine.jobs 'passes to'
+  matrix.engine.preflight -[calls]-> matrix.manager.registry 'asks what is installed'
+  matrix.engine.jobs -[calls]-> matrix.engine.coupling 'starts when needed'
+  matrix.engine.jobs -[calls]-> matrix.adapters.contract 'runs one tool'
+  matrix.engine.coupling -[calls]-> matrix.adapters.contract 'steps'
+  matrix.engine.coupling -[rpc]-> matrix.devices 'steps'
+  matrix.engine.world -[calls]-> matrix.engine.coupling 'moves body and room'
+  matrix.engine.world -[rpc]-> matrix.devices.rule 'signals in, commands out'
+  matrix.engine.world -[calls]-> matrix.adapters.sound 'what the ears hear'
+  matrix.engine.world -[calls]-> matrix.adapters.light 'what the eyes see'
+  matrix.engine.world -[calls]-> matrix.core.scene 'loads what is near'
+  matrix.engine.study -[calls]-> matrix.engine.world 'world studies'
+  matrix.devices.sensors -[calls]-> matrix.devices.rule 'signals'
+  matrix.devices.rule -[calls]-> matrix.devices.actuators 'commands'
+  matrix.devices.sensors -[calls]-> matrix.adapters.nerve 'touch nerves'
+  matrix.devices.actuators -[calls]-> matrix.adapters.ode 'activation, fatigue'
+  matrix.devices.sensors -[calls]-> matrix.results.reader 'reads fields'
+  matrix.adapters.contract -[calls]-> matrix.results.writer 'writes'
+  matrix.results -[files]-> matrix.run_files 'reads and writes'
+  matrix.results.reader -[calls]-> matrix.desktop.view3d 'fields to show'
+  matrix.results.reader -[calls]-> matrix.analysis.compare 'values'
+  matrix.results.reader -[calls]-> matrix.adapters.sound 'movement'
+  matrix.results.reader -[calls]-> matrix.adapters.light 'movement'
+  matrix.analysis.compare -[rpc]-> matrix.engine.study 'repeats runs'
+  matrix.analysis.compare -[calls]-> matrix.analysis.report 'findings'
+  matrix.adapters.catalogue -[calls]-> matrix.adapters.contract 'asks'
+  matrix.manager.registry -[calls]-> matrix.adapters.catalogue 'rebuilds after install'
+  matrix.manager -[files]-> matrix.user_files 'keeps'
+  matrix.manager.starter -[calls]-> matrix.core.scene 'places in'
+  matrix.adapters.contract -[calls]-> matrix.adapters.tissue 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.motion 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.structure 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.flow 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.pde 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.ode 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.nerve 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.sound 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.light 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.mesher 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.viewer 'is carried out by'
+  matrix.adapters.contract -[calls]-> matrix.adapters.blender 'is carried out by'
+}

@@ -5,7 +5,7 @@
 <widget class="QDialog" name="refine">
 <property name="geometry"><rect><x>0</x><y>0</y><width>1060</width><height>520</height></rect>
 </property>
-<property name="windowTitle"><string>Does the mesh change the answer?</string>
+<property name="windowTitle"><string>Mesh convergence</string>
 </property>
 <property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
 QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
@@ -45,7 +45,7 @@ QLabel[role="bad"] { color: #ff9a8f; }
 QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
 QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
 </property>
-<layout class="QVBoxLayout" name="layout_3367">
+<layout class="QVBoxLayout" name="layout_3403">
 <property name="leftMargin"><number>16</number>
 </property>
 <property name="topMargin"><number>16</number>
@@ -57,8 +57,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>12</number>
 </property>
 <item>
-<widget class="QLabel" name="label_3347">
-<property name="text"><string>Does the mesh change the answer?</string>
+<widget class="QLabel" name="label_3383">
+<property name="text"><string>Mesh convergence</string>
 </property>
 <property name="role" stdset="0"><string>title</string>
 </property>
@@ -67,7 +67,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<layout stretch="1,1" class="QHBoxLayout" name="layout_3360">
+<layout stretch="1,1" class="QHBoxLayout" name="layout_3396">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -79,8 +79,8 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>18</number>
 </property>
 <item>
-<widget class="QWidget" name="widget_3358">
-<layout class="QVBoxLayout" name="layout_3357">
+<widget class="QWidget" name="widget_3394">
+<layout class="QVBoxLayout" name="layout_3393">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -92,7 +92,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QTableWidget" name="tablewidget_3348">
+<widget class="QTableWidget" name="tablewidget_3384">
 <property name="alternatingRowColors"><bool>true</bool>
 </property>
 <property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
@@ -180,7 +180,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3349">
+<widget class="QLabel" name="label_3385">
 <property name="text"><string>The answer still changes by 2.1 % at the last step. The estimate for a perfect mesh is 241 N.</string>
 </property>
 <property name="role" stdset="0"><string>hint</string>
@@ -190,10 +190,10 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QGroupBox" name="groupbox_3355">
+<widget class="QGroupBox" name="groupbox_3391">
 <property name="title"><string>Settings</string>
 </property>
-<layout class="QFormLayout" name="form_3352">
+<layout class="QFormLayout" name="form_3388">
 <property name="horizontalSpacing"><number>10</number>
 </property>
 <property name="verticalSpacing"><number>7</number>
@@ -205,13 +205,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="bottomMargin"><number>0</number>
 </property>
 <item row="0" column="0">
-<widget class="QLabel" name="label_3353">
+<widget class="QLabel" name="label_3389">
 <property name="text"><string>Watch</string>
 </property>
 </widget>
 </item>
 <item row="0" column="1">
-<widget class="QComboBox" name="combobox_3350">
+<widget class="QComboBox" name="combobox_3386">
 <item>
 <property name="text"><string>Peak force</string>
 </property>
@@ -223,13 +223,13 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item row="1" column="0">
-<widget class="QLabel" name="label_3354">
+<widget class="QLabel" name="label_3390">
 <property name="text"><string>Good enough at</string>
 </property>
 </widget>
 </item>
 <item row="1" column="1">
-<widget class="QLineEdit" name="lineedit_3351">
+<widget class="QLineEdit" name="lineedit_3387">
 <property name="text"><string>2 %</string>
 </property>
 </widget>
@@ -237,7 +237,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </widget>
 </item>
-<item><spacer name="space_3356">
+<item><spacer name="space_3392">
 <property name="orientation"><enum>Qt::Vertical</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -247,7 +247,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QLabel" name="label_3359">
+<widget class="QLabel" name="label_3395">
 <property name="pixmap"><pixmap>images/plot_refine.png</pixmap>
 </property>
 <property name="alignment"><set>Qt::AlignCenter</set>
@@ -261,7 +261,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3364">
+<layout class="QHBoxLayout" name="layout_3400">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -273,7 +273,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 <property name="spacing"><number>8</number>
 </property>
 <item>
-<widget class="QPushButton" name="pushbutton_3361">
+<widget class="QPushButton" name="pushbutton_3397">
 <property name="text"><string>Run a finer mesh</string>
 </property>
 <property name="main" stdset="0"><bool>true</bool>
@@ -281,12 +281,12 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </widget>
 </item>
 <item>
-<widget class="QPushButton" name="pushbutton_3362">
+<widget class="QPushButton" name="pushbutton_3398">
 <property name="text"><string>Use 3 mm, error 3.5 %</string>
 </property>
 </widget>
 </item>
-<item><spacer name="space_3363">
+<item><spacer name="space_3399">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>
@@ -295,7 +295,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </layout>
 </item>
 <item>
-<layout class="QHBoxLayout" name="layout_3366">
+<layout class="QHBoxLayout" name="layout_3402">
 <property name="leftMargin"><number>0</number>
 </property>
 <property name="topMargin"><number>0</number>
@@ -306,7 +306,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 <property name="spacing"><number>8</number>
 </property>
-<item><spacer name="space_3365">
+<item><spacer name="space_3401">
 <property name="orientation"><enum>Qt::Horizontal</enum>
 </property>
 <property name="sizeHint"><size><width>10</width><height>10</height></size>

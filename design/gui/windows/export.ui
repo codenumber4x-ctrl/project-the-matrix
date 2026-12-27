@@ -119,7 +119,7 @@ QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }<
 </property>
 </item>
 <item>
-<property name="text"><string>Film</string>
+<property name="text"><string>Render animation</string>
 </property>
 </item>
 <item>

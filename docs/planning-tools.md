@@ -92,19 +92,21 @@ What the platform must do. **Check:** how we know it works.
 
 ## 2. The system map: LikeC4
 
-Install [Node.js](https://nodejs.org/) version 22 or later. Then:
+Install [Node.js](https://nodejs.org/) version 22.24 or later. Ubuntu's own package is too old, so
+follow the steps in the README of the repository. Then:
 
 ```bash
-npx likec4@1.62.0 start docs/architecture
+npx likec4@1.62.0 start docs/architecture/map
 ```
 
-This opens the map and redraws it as files change. The map is `architecture/matrix.c4`.
+This opens the map and redraws it as files change. The map is in
+`architecture/map/`, and [system map](architecture/system-map.md) explains how to read and change it.
 The views named "Flow" play one step at a time: press **Start**.
 
 To make one file that opens without installing anything:
 
 ```bash
-npx likec4@1.62.0 build --output-single-file -o map docs/architecture
+npx likec4@1.62.0 build --output-single-file --use-hash-history -o map-site docs/architecture/map
 ```
 
 ## 3. Flow charts: Mermaid

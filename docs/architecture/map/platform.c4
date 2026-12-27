@@ -1,0 +1,570 @@
+// Everything we build. Program > part > function.
+model {
+  user = actor 'Engineer or researcher' { description 'Works in the window, the command line, or Python. All three reach the same functions.' }
+  matrix = system 'The Matrix' {
+    description 'Physics engine, renderer, graphics view, and simulation platform in one. Any robot, any environment, offline.'
+    desktop = program 'Desktop application' {
+      technology 'C++20, Qt 6, ParaView'
+      description 'The native window. It sends commands and shows results. It holds no physics.'
+      metadata { folder 'apps/desktop' process 'matrix' }
+      pages = component 'Pages' {
+        description 'Eight pages, one for each kind of work: Build, Mesh, Physics, Devices, Study, Results, World, Render'
+        open_page = func 'open_page(name)' {
+          description 'Shows one page and restores its layout'
+        }
+        show_empty = func 'show_state(page)' {
+          description 'Shows the page as empty, busy, failed, or normal'
+        }
+        select_item = func 'select(item)' {
+          description 'One selection, shared by the 3D view, the outline, and the details'
+        }
+      }
+      forms = component 'Settings forms' {
+        description 'Built from the catalogue, so a new tool gets its forms without new window code'
+        build_form = func 'build_form(feature)' {
+          description 'Draws one field for each setting a tool reports'
+        }
+        explain = func 'explain(setting)' {
+          description 'Shows the meaning, unit, limits, and default'
+        }
+        switch_way = func 'switch_way(guided, full, raw)' {
+          description 'Moves between common settings, all settings, and the tool\'s own file'
+        }
+      }
+      view3d = component '3D view' {
+        technology 'ParaView, VTK'
+        description 'Quick view of shapes, meshes, and results. Not used as an eye picture'
+        draw_scene = func 'draw_scene(scene, time)' {
+          description 'Draws the scene at one moment'
+        }
+        apply_filter = func 'apply_filter(name, settings)' {
+          description 'Any ParaView filter by its own name'
+        }
+        pick = func 'pick(point)' {
+          description 'Finds the part, region, or element under the pointer'
+        }
+      }
+      console = component 'Python console and recorder' {
+        description 'Shows each action as a Python line and runs scripts'
+        record = func 'record(command)' {
+          description 'Writes the Python line for an action'
+        }
+        run_script = func 'run_script(file)' {
+          description 'Runs a script against the open project'
+        }
+      }
+      tool_window = component 'Tool windows' {
+        description 'One window per tool with every function it has, and its own window when it has one'
+        list_functions = func 'list_functions(tool)' {
+          description 'All functions, searchable, grouped as the tool groups them'
+        }
+        call_from_form = func 'call_from_form(tool, function)' {
+          description 'Fills in the arguments and runs it'
+        }
+        open_native = func 'open_native(tool)' {
+          description 'Opens the tool\'s own window, such as Gmsh or Blender, on this project\'s file'
+        }
+      }
+    }
+    cli = program 'Command line' {
+      technology 'Python, Typer'
+      description 'A thin layer. It holds no rules or calculations.'
+      metadata { folder 'apps/cli' process 'matrix COMMAND' }
+      verbs = component 'Single commands' {
+        description 'One short command for each common task'
+        cli_import = func 'matrix import FILE' {
+          description 'Shapes, robots, scenes, whole environments, or results'
+        }
+        cli_mesh = func 'matrix mesh' {
+          description 'Makes the meshes'
+        }
+        cli_run = func 'matrix run STUDY' {
+          description 'Checks, then runs'
+        }
+        cli_world = func 'matrix world walk' {
+          description 'Steps the robot through its environment'
+        }
+        cli_render = func 'matrix render STUDY' {
+          description 'Makes pictures or a film'
+        }
+      }
+      tool_cmd = component 'Tool commands' {
+        description 'Every function of every tool'
+        cli_describe = func 'matrix tool describe TOOL' {
+          description 'Lists all functions and settings'
+        }
+        cli_set = func 'matrix tool set TOOL NAME=VALUE' {
+          description 'Changes any setting for this project'
+        }
+        cli_call = func 'matrix tool call TOOL FUNCTION' {
+          description 'Runs any one function'
+        }
+        cli_exec = func 'matrix exec TOOL -- ARGS' {
+          description 'Runs the tool directly with its own arguments'
+        }
+        cli_open = func 'matrix tool open TOOL' {
+          description 'Opens the tool\'s own window'
+        }
+      }
+      script_cmd = component 'Script command' {
+        description 'Main way for repeated and large work'
+        cli_python = func 'matrix python FILE' {
+          description 'Runs a script without the window'
+        }
+        exit_code = func 'exit codes 0 to 5' {
+          description 'Tells other scripts what went wrong'
+        }
+      }
+    }
+    python = library 'Python interface' {
+      technology 'Python 3.13, nanobind'
+      description 'Used in scripts, Jupyter, the console, and on clusters'
+      metadata { folder 'python' }
+      project_api = component 'Project objects' {
+        description 'The project as Python objects with units'
+        py_open = func 'mx.open(path)' {
+          description 'Opens a project'
+        }
+        py_import = func 'project.import_file(path, kind)' {
+          description 'Same importers as the window'
+        }
+        py_run = func 'study.run(cores)' {
+          description 'Runs a study and returns its results'
+        }
+      }
+      tools_api = component 'Tool objects' {
+        description 'Every function of every tool, under the tool\'s own names'
+        py_describe = func 'mx.tools.gmsh.describe()' {
+          description 'All functions and settings'
+        }
+        py_option = func 'mx.tools.gmsh.options[name]' {
+          description 'Reads or changes one setting'
+        }
+        py_call = func 'mx.tools.gmsh.call(function, ...)' {
+          description 'Runs any one function'
+        }
+        py_native = func 'mx.tools.gmsh.native()' {
+          description 'The tool\'s own Python module, where it has one'
+        }
+      }
+    }
+    core = library 'Core' {
+      technology 'C++20'
+      description 'The project and its rules. Knows nothing about windows or particular solvers.'
+      metadata { folder 'core' }
+      commands = component 'Command layer' {
+        description 'Every change is a command with a name, inputs, and an undo'
+        execute = func 'execute(command)' {
+          description 'Checks, applies, and records one change'
+        }
+        undo = func 'undo(), redo()' {
+          description 'Goes back or forward one step'
+        }
+        as_python = func 'as_python(history)' {
+          description 'Writes past actions as a script'
+        }
+      }
+      project = component 'Project model' {
+        description 'Parts, regions, materials, devices, studies'
+        open_project = func 'open_project(path)' {
+          description 'Checks the version, then loads settings'
+        }
+        save_project = func 'save_project()' {
+          description 'Writes to a temporary file, checks it, then replaces the old one'
+        }
+        find_item = func 'find(id)' {
+          description 'Finds a part or region by its fixed ID'
+        }
+      }
+      scene = component 'Scene' {
+        technology 'OpenUSD'
+        description 'The robot and its surroundings in one OpenUSD scene made of layers'
+        add_reference = func 'add_reference(file, place)' {
+          description 'Adds a robot or object without copying it'
+        }
+        add_environment = func 'add_environment(file)' {
+          description 'Loads a whole room or street as its own layer'
+        }
+        load_near = func 'load_payloads(zone)' {
+          description 'Loads detail only where it is needed'
+        }
+        save_edits = func 'save_edits()' {
+          description 'Keeps the user\'s changes apart from imported files'
+        }
+      }
+      units = component 'Units and validation' {
+        description 'SI inside. Any unit outside'
+        convert = func 'convert(value, unit)' {
+          description 'Changes units'
+        }
+        validate = func 'validate(study)' {
+          description 'Finds missing values, wrong units, and items without a material'
+        }
+      }
+    }
+    geometry = program 'Geometry and mesh worker' {
+      technology 'C++20'
+      description 'Separate, so a crash in a file reader does not close the window'
+      metadata { folder 'core/geometry' process 'matrix-geometry' }
+      importers = component 'Importers' {
+        description 'One reader for each kind of file. The original is kept unchanged'
+        import_file = func 'import_file(path, kind)' {
+          description 'Chooses the reader, asks for units if the file has none'
+        }
+        read_cad = func 'read_cad()' {
+          description 'STEP, IGES, BREP: exact shapes and assembly'
+        }
+        read_surface = func 'read_surface()' {
+          description 'STL, OBJ, PLY, 3MF: triangles, with textures where present'
+        }
+        read_robot = func 'read_robot()' {
+          description 'URDF: links, joints, limits, masses'
+        }
+        read_scene = func 'read_scene()' {
+          description 'OpenUSD, glTF, FBX, COLLADA: objects, lights, cameras, materials'
+        }
+        read_through_blender = func 'read_through_blender()' {
+          description 'Blender and Alembic files: Blender converts them to OpenUSD'
+        }
+        read_results_file = func 'read_results_file()' {
+          description 'VTK, HDF5: results made elsewhere'
+        }
+        report_import = func 'report_import()' {
+          description 'Lists what was read, changed, and lost'
+        }
+      }
+      prepare_env = component 'Environment preparation' {
+        description 'Turns a scene made for pictures into one that can be simulated'
+        find_unphysical = func 'find_unphysical(scene)' {
+          description 'Objects without thickness, material, or a closed shape'
+        }
+        suggest_material = func 'suggest_material(object)' {
+          description 'Offers a library material. The user confirms it'
+        }
+        set_detail = func 'set_detail(object, level)' {
+          description 'Fixed, rigid, or flexible, and its share of air and sound'
+        }
+      }
+      repair = component 'Shape repair' {
+        description 'Each repair can be undone and is measured'
+        find_problems = func 'find_problems()' {
+          description 'Holes, crossings, overlaps, thin gaps'
+        }
+        repair_shape = func 'repair(options)' {
+          description 'Fixes them on a copy'
+        }
+        measure_change = func 'measure_change()' {
+          description 'Largest movement and change of volume'
+        }
+      }
+      meshing = component 'Meshing' {
+        description 'Several linked meshes from one shape'
+        name_regions = func 'name_region(faces, name)' {
+          description 'Loads attach to names, so they survive a new mesh'
+        }
+        make_mesh = func 'make_mesh(region, physics, mesher)' {
+          description 'Runs the chosen mesher with all its settings'
+        }
+        make_fibres = func 'make_fibres(origin, insertion)' {
+          description 'Muscle fibre directions'
+        }
+        check_quality = func 'check_quality(mesh)' {
+          description 'Refuses inverted elements'
+        }
+      }
+    }
+    engine = program 'Engine' {
+      technology 'Python, C++ where slow'
+      description 'Runs studies. Keeps going when the window closes.'
+      metadata { folder 'engine' process 'matrix-engine' }
+      study = component 'Study manager' {
+        description 'Which physics, in which order'
+        run_study = func 'run_study(name)' {
+          description 'Runs all steps of a study'
+        }
+        sweep = func 'sweep(ranges)' {
+          description 'Repeats a study over many values'
+        }
+        explain_failure = func 'explain_failure(log)' {
+          description 'Place, time, likely cause, next step'
+        }
+      }
+      preflight = component 'Preflight' {
+        description 'Stops a bad run in seconds, not hours'
+        estimate = func 'estimate(study)' {
+          description 'Time, memory, disk, GPU'
+        }
+        check_tools = func 'check_tools(study)' {
+          description 'Installed, right version, licence'
+        }
+      }
+      jobs = component 'Job manager' {
+        description 'Runs work here or on a cluster'
+        start_local = func 'start_local(step)' {
+          description 'Starts a program on this computer'
+        }
+        submit = func 'submit(study, cluster)' {
+          description 'Writes a job script and sends it to Slurm'
+        }
+        watch = func 'watch(job)' {
+          description 'Progress, memory, messages'
+        }
+        resume = func 'resume(run)' {
+          description 'Continues from the last saved point'
+        }
+      }
+      coupling = component 'Coupling' {
+        technology 'preCICE'
+        description 'Joins physics that affect each other'
+        advance = func 'advance(dt)' {
+          description 'Moves every part to the next moment'
+        }
+        exchange = func 'exchange(field, from, to)' {
+          description 'Passes force, movement, temperature, or heat'
+        }
+        agree = func 'check_agreement()' {
+          description 'Repeats, or halves the step'
+        }
+      }
+      world = component 'World clock' {
+        description 'The robot in its environment, one step at a time, with real delays'
+        step_world = func 'step(dt)' {
+          description 'Moves the body, room, senses, and rule forward'
+        }
+        run_until = func 'run_until(condition)' {
+          description 'Stops at a time, contact, or sound'
+        }
+        branch = func 'branch_from(time)' {
+          description 'Goes back to a saved moment and continues differently'
+        }
+        deliver = func 'deliver_signal(sense, time)' {
+          description 'Gives a signal only after its true delay'
+        }
+        choose_zone = func 'choose_zone(object)' {
+          description 'Full detail near, simple shapes far away'
+        }
+      }
+    }
+    adapters = library 'Adapters' {
+      technology 'Python or C++'
+      description 'One for each tool. No adapter knows another.'
+      metadata { folder 'adapters' }
+      contract = component 'Adapter contract' {
+        description 'The same functions for every tool: solver, mesher, renderer, viewer, or plotter'
+        describe = func 'describe()' {
+          description 'Every function, setting, unit, and limit of the tool'
+        }
+        call = func 'call(function, arguments)' {
+          description 'Runs any one function of the tool'
+        }
+        get_option = func 'get_option(), set_option()' {
+          description 'Reads or changes any setting'
+        }
+        check = func 'check(study)' {
+          description 'Finds problems before running'
+        }
+        write_input = func 'write_input(study)' {
+          description 'Writes the tool\'s own files'
+        }
+        start_stop = func 'start(), stop()' {
+          description 'Controls the program'
+        }
+        progress = func 'progress()' {
+          description 'Time, convergence, memory, errors'
+        }
+        read_results = func 'read_results()' {
+          description 'Converts to our format and units'
+        }
+        step_exchange = func 'advance(), get(), set()' {
+          description 'Steps and exchanges values, for coupling'
+        }
+        save_restore = func 'save(), restore()' {
+          description 'Continues later, or repeats a step'
+        }
+      }
+      catalogue = component 'Capability catalogue' {
+        description 'What every installed tool can do. Forms, commands, checks, and reference pages come from it'
+        build_catalogue = func 'build(tool)' {
+          description 'Asks the tool, when it is installed or changes'
+        }
+        search_catalogue = func 'search(words)' {
+          description 'Finds a feature in any tool'
+        }
+        compare_catalogue = func 'compare_with_tool()' {
+          description 'Fails if a feature is missing'
+        }
+      }
+      tissue = component 'Tissue adapter' {
+        description 'Muscle, tendon, skin, contact'
+      }
+      motion = component 'Whole-body adapter' {
+        description 'Bones, joints, whole-body movement'
+      }
+      structure = component 'Large structure adapters' {
+        description 'Contact and structures on many computers'
+      }
+      flow = component 'Air adapter' {
+        description 'Wind, room air, dust'
+      }
+      pde = component 'Equation adapter' {
+        description 'Heat, and the user\'s own PDEs'
+      }
+      ode = component 'Circuit and ODE adapter' {
+        description 'Circuits, activation, fatigue'
+      }
+      nerve = component 'Nerve adapter' {
+        description 'Touch nerves, and networks of model neurons'
+      }
+      sound = component 'Sound adapter' {
+        description 'Low sounds as waves, high sounds as rays'
+      }
+      light = component 'Light adapter' {
+        description 'Pictures, robot eyes, lenses'
+      }
+      mesher = component 'Mesher adapters' {
+        description 'Every option of each mesher'
+      }
+      viewer = component 'Viewer adapter' {
+        description 'Every filter, plot, and reader'
+      }
+      blender = component 'Blender adapter' {
+        description 'Reads files, and opens Blender to arrange a scene'
+      }
+    }
+    devices = program 'Device runtime' {
+      technology 'Python'
+      description 'Sensors, nerves, controllers, and muscle commands, at the rate of real electronics'
+      metadata { folder 'devices' process 'matrix-devices' }
+      sensors = component 'Sensors' {
+        description 'Physics to signal'
+        sample = func 'sample(field, place, time)' {
+          description 'Reads the physics where the sensor sits'
+        }
+        to_signal = func 'to_signal(value)' {
+          description 'Noise, limits, and electronics'
+        }
+        spikes = func 'spikes(skin pressure)' {
+          description 'Touch nerve signals'
+        }
+      }
+      rule = component 'Controller' {
+        description 'The user\'s own rule'
+        call_rule = func 'on_step(inputs, time)' {
+          description 'Gets signals, gives commands'
+        }
+        apply_delay = func 'apply_delay(signal)' {
+          description 'Holds each signal back by its true delay'
+        }
+      }
+      actuators = component 'Actuators' {
+        description 'Command to force. Muscle comes first'
+        activate = func 'activate(command)' {
+          description 'Command to muscle activation'
+        }
+        tire = func 'fatigue(activation, time)' {
+          description 'Lowers the force available'
+        }
+      }
+    }
+    results = library 'Results' {
+      technology 'C++, HDF5'
+      description 'One form for every solver'
+      metadata { folder 'core/results' }
+      writer = component 'Result writer' {
+        technology 'HDF5'
+        description 'Saves safely while running'
+        write_step = func 'write_step(fields, time)' {
+          description 'Adds one moment to the file'
+        }
+        record_origin = func 'record_origin()' {
+          description 'Settings, versions, computer, seeds'
+        }
+      }
+      reader = component 'Result reader' {
+        description 'Gives values to every other part'
+        value_at = func 'value_at(point, time)' {
+          description 'One value, with its unit'
+        }
+        follow_surface = func 'follow_surface(time)' {
+          description 'Moves the display surface with the body'
+        }
+      }
+    }
+    analysis = program 'Compare, fit, and report' {
+      technology 'Python'
+      description 'Runs on request'
+      metadata { folder 'engine/analysis' process 'matrix-analysis' }
+      compare = component 'Compare and fit' {
+        description 'Is the model right, and which values make it right?'
+        compare_runs = func 'compare(run, measurement)' {
+          description 'Error over time and place'
+        }
+        fit = func 'fit(parameters, data)' {
+          description 'Values with their ranges'
+        }
+        judge = func 'judge(kept data)' {
+          description 'Tests the answer on data not used for the fit'
+        }
+      }
+      report = component 'Reports and export' {
+        description 'Others can repeat the work'
+        make_report = func 'make_report(run)' {
+          description 'HTML or PDF'
+        }
+        package = func 'package(project)' {
+          description 'One file with everything needed. Private items are left out'
+        }
+      }
+    }
+    manager = library 'Tools, plugins, and starter library' {
+      technology 'Python'
+      description 'What is installed and available'
+      metadata { folder 'core/manager' }
+      registry = component 'Tool manager' {
+        technology 'Pixi'
+        description 'Finds, installs, tests, and removes tools'
+        list_tools = func 'list_tools()' {
+          description 'Installed, missing, or broken'
+        }
+        install = func 'install(tool)' {
+          description 'Fixed version, own environment, small test'
+        }
+        link_own = func 'link(tool, path)' {
+          description 'Uses the user\'s own copy'
+        }
+      }
+      plugins = component 'Plugins' {
+        description 'Solvers, materials, devices, importers, panels, reports made by others'
+        load_plugin = func 'load(plugin)' {
+          description 'Starts it in its own process'
+        }
+        list_private = func 'list_private()' {
+          description 'Marks items that must not be shared'
+        }
+      }
+      starter = component 'Starter library' {
+        description 'Rooms, streets, objects, and materials with physical values'
+        place_item = func 'place(item)' {
+          description 'Puts an environment or object in the scene'
+        }
+        check_licence = func 'check_licence(item)' {
+          description 'Shows source and licence'
+        }
+      }
+    }
+    project_files = store 'Project folder' {
+      technology 'YAML, OpenUSD'
+      description 'Settings as text, scene, original files'
+      metadata { path 'arm.matrix/' }
+    }
+    run_files = store 'Run folders' {
+      technology 'HDF5, VTK, EXR, WAV'
+      description 'Results, logs, saved points, settings used'
+      metadata { path 'arm.matrix/runs/' }
+    }
+    user_files = store 'Tools and library' {
+      description 'Installed tools, starter library, cluster settings'
+      metadata { path '~/.local/share/matrix/' }
+    }
+  }
+}

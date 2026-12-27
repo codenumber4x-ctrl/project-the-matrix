@@ -1,0 +1,292 @@
+// The pictures of the map. Click a box with a magnifier to go one level deeper.
+views 'Start here' {
+  view index {
+    title '1. The Matrix and its surroundings'
+    description 'Who uses the platform, what goes in, and which outside tools it needs.'
+    include *
+    autoLayout TopBottom
+  }
+  view programs of matrix {
+    title '2. Programs and files'
+    description 'What we build. Blue boxes run as separate processes. Purple boxes are libraries inside them.'
+    include *
+    exclude t_solve, t_sense, t_shape, t_view, t_run, files_in, private_plugin
+    autoLayout TopBottom
+  }
+  view whole {
+    title 'Everything on one page'
+    description 'All programs, their parts, and all outside tools. Zoom in, or use search.'
+    include user, files_in, private_plugin, matrix, t_solve.*, t_sense.*, t_shape.*, t_view.*, t_run.*
+    include matrix.** where kind is not func
+    autoLayout TopBottom
+  }
+}
+
+views '3. Inside each program' {
+  view in_desktop of matrix.desktop {
+    title 'Desktop application'
+    include *
+    include matrix.desktop.* -> t_solve.*, matrix.desktop.* -> t_sense.*, matrix.desktop.* -> t_shape.*, matrix.desktop.* -> t_view.*, matrix.desktop.* -> t_run.*
+  }
+  view in_cli of matrix.cli {
+    title 'Command line'
+    include *
+    include matrix.cli.* -> t_solve.*, matrix.cli.* -> t_sense.*, matrix.cli.* -> t_shape.*, matrix.cli.* -> t_view.*, matrix.cli.* -> t_run.*
+  }
+  view in_python of matrix.python {
+    title 'Python interface'
+    include *
+    include matrix.python.* -> t_solve.*, matrix.python.* -> t_sense.*, matrix.python.* -> t_shape.*, matrix.python.* -> t_view.*, matrix.python.* -> t_run.*
+  }
+  view in_core of matrix.core {
+    title 'Core'
+    include *
+    include matrix.core.* -> t_solve.*, matrix.core.* -> t_sense.*, matrix.core.* -> t_shape.*, matrix.core.* -> t_view.*, matrix.core.* -> t_run.*
+  }
+  view in_geometry of matrix.geometry {
+    title 'Geometry and mesh worker'
+    include *
+    include matrix.geometry.* -> t_solve.*, matrix.geometry.* -> t_sense.*, matrix.geometry.* -> t_shape.*, matrix.geometry.* -> t_view.*, matrix.geometry.* -> t_run.*
+  }
+  view in_engine of matrix.engine {
+    title 'Engine'
+    include *
+    include matrix.engine.* -> t_solve.*, matrix.engine.* -> t_sense.*, matrix.engine.* -> t_shape.*, matrix.engine.* -> t_view.*, matrix.engine.* -> t_run.*
+  }
+  view in_adapters of matrix.adapters {
+    title 'Adapters'
+    include *
+    include matrix.adapters.* -> t_solve.*, matrix.adapters.* -> t_sense.*, matrix.adapters.* -> t_shape.*, matrix.adapters.* -> t_view.*, matrix.adapters.* -> t_run.*
+  }
+  view in_devices of matrix.devices {
+    title 'Device runtime'
+    include *
+    include matrix.devices.* -> t_solve.*, matrix.devices.* -> t_sense.*, matrix.devices.* -> t_shape.*, matrix.devices.* -> t_view.*, matrix.devices.* -> t_run.*
+  }
+  view in_results of matrix.results {
+    title 'Results'
+    include *
+    include matrix.results.* -> t_solve.*, matrix.results.* -> t_sense.*, matrix.results.* -> t_shape.*, matrix.results.* -> t_view.*, matrix.results.* -> t_run.*
+  }
+  view in_analysis of matrix.analysis {
+    title 'Compare, fit, and report'
+    include *
+    include matrix.analysis.* -> t_solve.*, matrix.analysis.* -> t_sense.*, matrix.analysis.* -> t_shape.*, matrix.analysis.* -> t_view.*, matrix.analysis.* -> t_run.*
+  }
+  view in_manager of matrix.manager {
+    title 'Tools, plugins, and starter library'
+    include *
+    include matrix.manager.* -> t_solve.*, matrix.manager.* -> t_sense.*, matrix.manager.* -> t_shape.*, matrix.manager.* -> t_view.*, matrix.manager.* -> t_run.*
+  }
+}
+
+// Functions are drawn without arrows. The flows show who calls them, and when.
+views '4. Functions' {
+  view fn_desktop of matrix.desktop {
+    title 'Functions: Desktop application'
+    include matrix.desktop, matrix.desktop.pages, matrix.desktop.pages.*, matrix.desktop.forms, matrix.desktop.forms.*, matrix.desktop.view3d, matrix.desktop.view3d.*, matrix.desktop.console, matrix.desktop.console.*, matrix.desktop.tool_window, matrix.desktop.tool_window.*
+  }
+  view fn_desktop_pages of matrix.desktop.pages {
+    title 'Desktop application: pages'
+    include *
+  }
+  view fn_desktop_forms of matrix.desktop.forms {
+    title 'Desktop application: forms'
+    include *
+  }
+  view fn_desktop_view3d of matrix.desktop.view3d {
+    title 'Desktop application: view3d'
+    include *
+  }
+  view fn_desktop_console of matrix.desktop.console {
+    title 'Desktop application: console'
+    include *
+  }
+  view fn_desktop_tool_window of matrix.desktop.tool_window {
+    title 'Desktop application: tool window'
+    include *
+  }
+  view fn_cli of matrix.cli {
+    title 'Functions: Command line'
+    include matrix.cli, matrix.cli.verbs, matrix.cli.verbs.*, matrix.cli.tool_cmd, matrix.cli.tool_cmd.*, matrix.cli.script_cmd, matrix.cli.script_cmd.*
+  }
+  view fn_cli_verbs of matrix.cli.verbs {
+    title 'Command line: verbs'
+    include *
+  }
+  view fn_cli_tool_cmd of matrix.cli.tool_cmd {
+    title 'Command line: tool cmd'
+    include *
+  }
+  view fn_cli_script_cmd of matrix.cli.script_cmd {
+    title 'Command line: script cmd'
+    include *
+  }
+  view fn_python of matrix.python {
+    title 'Functions: Python interface'
+    include matrix.python, matrix.python.project_api, matrix.python.project_api.*, matrix.python.tools_api, matrix.python.tools_api.*
+  }
+  view fn_python_project_api of matrix.python.project_api {
+    title 'Python interface: project api'
+    include *
+  }
+  view fn_python_tools_api of matrix.python.tools_api {
+    title 'Python interface: tools api'
+    include *
+  }
+  view fn_core of matrix.core {
+    title 'Functions: Core'
+    include matrix.core, matrix.core.commands, matrix.core.commands.*, matrix.core.project, matrix.core.project.*, matrix.core.scene, matrix.core.scene.*, matrix.core.units, matrix.core.units.*
+  }
+  view fn_core_commands of matrix.core.commands {
+    title 'Core: commands'
+    include *
+  }
+  view fn_core_project of matrix.core.project {
+    title 'Core: project'
+    include *
+  }
+  view fn_core_scene of matrix.core.scene {
+    title 'Core: scene'
+    include *
+  }
+  view fn_core_units of matrix.core.units {
+    title 'Core: units'
+    include *
+  }
+  view fn_geometry of matrix.geometry {
+    title 'Functions: Geometry and mesh worker'
+    include matrix.geometry, matrix.geometry.importers, matrix.geometry.importers.*, matrix.geometry.prepare_env, matrix.geometry.prepare_env.*, matrix.geometry.repair, matrix.geometry.repair.*, matrix.geometry.meshing, matrix.geometry.meshing.*
+  }
+  view fn_geometry_importers of matrix.geometry.importers {
+    title 'Geometry and mesh worker: importers'
+    include *
+  }
+  view fn_geometry_prepare_env of matrix.geometry.prepare_env {
+    title 'Geometry and mesh worker: prepare env'
+    include *
+  }
+  view fn_geometry_repair of matrix.geometry.repair {
+    title 'Geometry and mesh worker: repair'
+    include *
+  }
+  view fn_geometry_meshing of matrix.geometry.meshing {
+    title 'Geometry and mesh worker: meshing'
+    include *
+  }
+  view fn_engine of matrix.engine {
+    title 'Functions: Engine'
+    include matrix.engine, matrix.engine.study, matrix.engine.study.*, matrix.engine.preflight, matrix.engine.preflight.*, matrix.engine.jobs, matrix.engine.jobs.*, matrix.engine.coupling, matrix.engine.coupling.*, matrix.engine.world, matrix.engine.world.*
+  }
+  view fn_engine_study of matrix.engine.study {
+    title 'Engine: study'
+    include *
+  }
+  view fn_engine_preflight of matrix.engine.preflight {
+    title 'Engine: preflight'
+    include *
+  }
+  view fn_engine_jobs of matrix.engine.jobs {
+    title 'Engine: jobs'
+    include *
+  }
+  view fn_engine_coupling of matrix.engine.coupling {
+    title 'Engine: coupling'
+    include *
+  }
+  view fn_engine_world of matrix.engine.world {
+    title 'Engine: world'
+    include *
+  }
+  view fn_adapters of matrix.adapters {
+    title 'Functions: Adapters'
+    include matrix.adapters, matrix.adapters.contract, matrix.adapters.contract.*, matrix.adapters.catalogue, matrix.adapters.catalogue.*
+  }
+  view fn_adapters_contract of matrix.adapters.contract {
+    title 'Adapters: contract'
+    include *
+  }
+  view fn_adapters_catalogue of matrix.adapters.catalogue {
+    title 'Adapters: catalogue'
+    include *
+  }
+  view fn_devices of matrix.devices {
+    title 'Functions: Device runtime'
+    include matrix.devices, matrix.devices.sensors, matrix.devices.sensors.*, matrix.devices.rule, matrix.devices.rule.*, matrix.devices.actuators, matrix.devices.actuators.*
+  }
+  view fn_devices_sensors of matrix.devices.sensors {
+    title 'Device runtime: sensors'
+    include *
+  }
+  view fn_devices_rule of matrix.devices.rule {
+    title 'Device runtime: rule'
+    include *
+  }
+  view fn_devices_actuators of matrix.devices.actuators {
+    title 'Device runtime: actuators'
+    include *
+  }
+  view fn_results of matrix.results {
+    title 'Functions: Results'
+    include matrix.results, matrix.results.writer, matrix.results.writer.*, matrix.results.reader, matrix.results.reader.*
+  }
+  view fn_results_writer of matrix.results.writer {
+    title 'Results: writer'
+    include *
+  }
+  view fn_results_reader of matrix.results.reader {
+    title 'Results: reader'
+    include *
+  }
+  view fn_analysis of matrix.analysis {
+    title 'Functions: Compare, fit, and report'
+    include matrix.analysis, matrix.analysis.compare, matrix.analysis.compare.*, matrix.analysis.report, matrix.analysis.report.*
+  }
+  view fn_analysis_compare of matrix.analysis.compare {
+    title 'Compare, fit, and report: compare'
+    include *
+  }
+  view fn_analysis_report of matrix.analysis.report {
+    title 'Compare, fit, and report: report'
+    include *
+  }
+  view fn_manager of matrix.manager {
+    title 'Functions: Tools, plugins, and starter library'
+    include matrix.manager, matrix.manager.registry, matrix.manager.registry.*, matrix.manager.plugins, matrix.manager.plugins.*, matrix.manager.starter, matrix.manager.starter.*
+  }
+  view fn_manager_registry of matrix.manager.registry {
+    title 'Tools, plugins, and starter library: registry'
+    include *
+  }
+  view fn_manager_plugins of matrix.manager.plugins {
+    title 'Tools, plugins, and starter library: plugins'
+    include *
+  }
+  view fn_manager_starter of matrix.manager.starter {
+    title 'Tools, plugins, and starter library: starter'
+    include *
+  }
+}
+
+views '5. Outside tools' {
+  view t_solve of t_solve {
+    title 'Physics solvers'
+    include t_solve, t_solve.*, -> t_solve.*
+  }
+  view t_sense of t_sense {
+    title 'Light, sound, and nerves'
+    include t_sense, t_sense.*, -> t_sense.*
+  }
+  view t_shape of t_shape {
+    title 'Shapes, scenes, and meshes'
+    include t_shape, t_shape.*, -> t_shape.*
+  }
+  view t_view of t_view {
+    title 'Window, view, and analysis'
+    include t_view, t_view.*, -> t_view.*
+  }
+  view t_run of t_run {
+    title 'Running and installing'
+    include t_run, t_run.*, -> t_run.*
+  }
+}
