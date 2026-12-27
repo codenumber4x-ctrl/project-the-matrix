@@ -91,7 +91,7 @@ still needs to reach that depth.
 | Requirements | 45 proposed, 0 approved |
 | Designs | 83 proposed, 0 approved |
 | Planned tests | 210 in 31 groups. 68 belong to deliverable 1 and are approved. 0 written as code |
-| Decisions | 10 accepted, 9 proposed |
+| Decisions | 9 accepted, 9 proposed, 1 tentative |
 | Tools documented | 31 |
 | File formats documented | 32 |
 | FEBio features listed | 1,429, with 3,011 settings |

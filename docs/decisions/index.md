@@ -1,10 +1,11 @@
 # Decisions
 
 `accepted` means the project owner decided it. `proposed` means it still needs approval.
+`tentative` means the owner prefers it for now and will settle it later.
 
 | No. | Decision | Status |
 |---|---|---|
-| 0001 | [Open source under Apache-2.0](0001-open-source-licence.md) | accepted |
+| 0001 | [Open source under Apache-2.0](0001-open-source-licence.md) | tentative |
 | 0002 | [Flexible multibody FEA, no MuJoCo-style models](0002-flexible-multibody.md) | accepted |
 | 0003 | [Human muscle models and Z-Anatomy as the reference](0003-human-muscle-reference.md) | accepted |
 | 0004 | [Native desktop application](0004-native-desktop.md) | accepted |

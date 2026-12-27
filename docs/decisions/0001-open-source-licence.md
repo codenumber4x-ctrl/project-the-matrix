@@ -1,6 +1,7 @@
 # 0001. Open source under Apache-2.0
 
-**Status:** accepted
+**Status:** tentative. The owner may choose another licence if software that we make or use
+needs it. It is settled before anything is released.
 
 **Problem:** Which licence our own code uses.
 
