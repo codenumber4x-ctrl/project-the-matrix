@@ -52,6 +52,8 @@ Empty folders hold a `.gitkeep` file until they have content.
 CLAUDE.md             context for Claude
 docs/
   PLAN.md             this file
+  planning-tools.md   how to install and use the planning tools
+  index.md, conf.py   contents page and settings for the built manual
   requirements/       what the platform must do
   architecture/       how it fits together, flow charts
   decisions/          one file per decision, with the reason

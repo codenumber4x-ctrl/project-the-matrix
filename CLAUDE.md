@@ -21,6 +21,8 @@ Clone's robot is the first use case, not the limit. Keep every design general.
 Read only what the task needs.
 
 - Scope, folder layout, or stages: `docs/PLAN.md`
+- What the platform must do: `docs/requirements/`, starting with `user-journey.md`
+- Writing or building documents: `docs/planning-tools.md`
 - An external tool: its page in `docs/tools/`
 - A part we build: its page in `docs/components/`
 - GUI, CLI, Python, or configuration: `docs/interfaces/`, with mockups in `design/gui/`

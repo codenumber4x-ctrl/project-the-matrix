@@ -1,0 +1,3 @@
+# Built documentation and its Python environment
+/site/
+/.venv-docs/

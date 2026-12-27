@@ -1,0 +1,4 @@
+sphinx==9.2.0
+myst-parser==5.2.1
+sphinx-needs==9.4.0
+sphinxcontrib-mermaid==2.1.1
