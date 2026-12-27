@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 2.3.1 |
 | Licence | BSD-3 |
-| Official links | [source](https://github.com/HDFGroup/hdf5), [documentation](https://docs.vtk.org/en/latest/) |
+| Official links | [source](https://github.com/HDFGroup/hdf5), [documentation](https://docs.vtk.org/en/latest/), [releases](https://github.com/HDFGroup/hdf5/releases) |
 | Delivered in | Core |
 | First needed in | Stage 3 of the [roadmap](../roadmap.md) |
 

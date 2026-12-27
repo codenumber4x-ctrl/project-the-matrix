@@ -68,6 +68,18 @@ Saving is safe against a crash, and every change can be undone.
 **Check:** stop the program during a save, then reopen the project.
 ```
 
+```{req} Everyone can operate it
+:id: REQ-START-004
+:status: proposed
+:tags: C11
+
+Every action works from the keyboard. Text can be enlarged, and no meaning depends on
+colour alone.
+
+**Check:** complete a full study without a mouse, at 200% size, and in a simulation of
+colour blindness.
+```
+
 ## 2. Import the robot
 
 **The user:** Loads a robot with many parts: CAD, scans, meshes, or an existing robot description.
@@ -476,6 +488,17 @@ Keep private plugins and data out of exports unless the user includes them. Work
 Export data, images, and sound in formats that other software reads.
 
 **Check:** open each export in a separate program.
+```
+
+```{req} Opening a project is safe
+:id: REQ-OUT-004
+:status: proposed
+:tags: C13
+
+Opening a project or file from someone else never runs its code without permission, and
+nothing is sent to others without a clear choice.
+
+**Check:** open a project that contains a script and a plugin. Neither runs until trusted.
 ```
 
 ## Questions for the project owner

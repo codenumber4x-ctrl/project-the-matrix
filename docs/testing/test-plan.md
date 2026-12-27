@@ -161,7 +161,7 @@ An inverted element blocks the run. A refinement study shows the expected error 
 ```{test} Mechanics reference problems
 :id: TST-MECH-001
 :status: planned
-:links: DES-MECH-001, DES-MECH-003, DES-MECH-004
+:links: DES-MECH-001, DES-MECH-003, DES-MECH-004, DES-MECH-005
 
 All solid, contact, and motion problems pass, and two solvers agree on the same case.
 ```
@@ -186,7 +186,7 @@ Reference problems pass, and heat and mass balance.
 ```{test} Sound reference problems
 :id: TST-SND-001
 :status: planned
-:links: DES-SND-001, DES-SND-002, DES-SND-003
+:links: DES-SND-001, DES-SND-002, DES-SND-003, DES-SND-004, DES-SND-005
 
 Closed-box, reflection, and diffraction cases pass on both sides of the joining frequency.
 ```
@@ -194,7 +194,7 @@ Closed-box, reflection, and diffraction cases pass on both sides of the joining 
 ```{test} Light and camera problems
 :id: TST-LGT-001
 :status: planned
-:links: DES-LGT-001, DES-LGT-002, DES-ENV-001
+:links: DES-LGT-001, DES-LGT-002, DES-LGT-003, DES-LGT-004, DES-ENV-001
 
 Light is conserved, a lens focuses where optics predicts, and noise matches its model.
 ```
@@ -202,7 +202,7 @@ Light is conserved, a lens focuses where optics predicts, and noise matches its 
 ```{test} Devices and controller timing
 :id: TST-DEV-001
 :status: planned
-:links: DES-DEV-001, DES-DEV-002, DES-DEV-003, DES-DEV-004
+:links: DES-DEV-001, DES-DEV-002, DES-DEV-003, DES-DEV-004, DES-DEV-005
 
 Circuits match exact answers, and a controller sees correct timing however slow the solver.
 ```
@@ -247,4 +247,49 @@ unless chosen.
 :links: DES-VIS-001, DES-VIS-002, DES-VIS-003, DES-OUT-001
 
 Local and remote views match. Exported files open in other programs and carry the run ID.
+```
+
+```{test} Slurm and GPU jobs
+:id: TST-SLM-001
+:status: planned
+:links: DES-SLM-001, DES-SLM-002, DES-SLM-003, DES-SLM-004
+
+On a small Slurm cluster in containers: every job shape runs, a job continues after its time
+limit and after a node is stopped, and a wrong GPU request is refused with a reason. Repeat
+on a real cluster with GPUs.
+```
+
+```{test} OpenUSD scenes
+:id: TST-USD-001
+:status: planned
+:links: DES-USD-001, DES-USD-002, DES-USD-003
+
+Scenes in different units and directions join correctly, survive a trip through Blender, and
+the display surface follows a known deformation.
+```
+
+```{test} Materials, fatigue, and wear
+:id: TST-MAT-001
+:status: planned
+:links: DES-MAT-001, DES-MAT-002, DES-MAT-003
+
+Units and ranges are checked, fatigue follows published curves, and wear matches the exact
+answer for a sliding block.
+```
+
+```{test} Security
+:id: TST-SEC-001
+:status: planned
+:links: DES-SEC-001, DES-SEC-002
+
+An untrusted project runs nothing, broken files do not crash the desktop, and no network
+connection is made without a user action.
+```
+
+```{test} Accessible interface
+:id: TST-GUI-001
+:status: planned
+:links: DES-GUI-004
+
+Complete study E1 by keyboard at 200% size. Automatic checks cover contrast and names.
 ```

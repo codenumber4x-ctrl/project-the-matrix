@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 1.6.1 |
 | Licence | BSD-3 |
-| Official links | [source](https://github.com/apptainer/apptainer), [documentation](https://apptainer.org/docs/) |
+| Official links | [source](https://github.com/apptainer/apptainer), [documentation](https://apptainer.org/docs/), [releases](https://github.com/apptainer/apptainer/releases) |
 | Delivered in | On clusters |
 | First needed in | Stage 8 of the [roadmap](../roadmap.md) |
 

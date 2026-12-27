@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 4.13 |
 | Licence | MIT source. Website downloads cannot be redistributed, so we build from source |
-| Official links | [source](https://github.com/febiosoftware/FEBio), [documentation](https://help.febio.org/) |
+| Official links | [source](https://github.com/febiosoftware/FEBio), [documentation](https://help.febio.org/), [releases](https://github.com/febiosoftware/FEBio/releases) |
 | Delivered in | Standard pack |
 | First needed in | Stage 5 of the [roadmap](../roadmap.md) |
 

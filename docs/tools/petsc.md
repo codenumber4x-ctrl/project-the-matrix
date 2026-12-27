@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 3.26.2 |
 | Licence | BSD-2 |
-| Official links | [source](https://gitlab.com/petsc/petsc), [documentation](https://petsc.org/release/) |
+| Official links | [source](https://gitlab.com/petsc/petsc), [documentation](https://petsc.org/release/), [releases](https://petsc.org/release/changes/) |
 | Delivered in | Standard pack |
 | First needed in | Stage 6 of the [roadmap](../roadmap.md) |
 

@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | The cluster's version |
 | Licence | GPL-2, already on the cluster |
-| Official links | [source](https://slurm.schedmd.com/), [documentation](https://slurm.schedmd.com/documentation.html) |
+| Official links | [source](https://slurm.schedmd.com/), [documentation](https://slurm.schedmd.com/documentation.html), [releases](https://www.schedmd.com/download-slurm/) |
 | Delivered in | Not delivered |
 | First needed in | Stage 8 of the [roadmap](../roadmap.md) |
 

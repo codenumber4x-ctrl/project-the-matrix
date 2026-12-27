@@ -36,7 +36,7 @@ Heavy dust does, and then both must be solved together.
 
 OpenFOAM for air, heat in air, and dust. FEniCSx for heat in solids. SUNDIALS for pipe
 networks. FEBio for fluid in tissue. Kratos for strong fluid-structure coupling. FEBio's
-source also contains a thermal-fluid module that we have not examined yet.
+source also has a thermal-fluid module, with heat in liquids, gases, and vapour.
 
 ## Designs
 

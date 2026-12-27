@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 6.5.1 |
 | Licence | Apache-2.0 |
-| Official links | [source](https://github.com/pymc-devs/pymc), [documentation](https://www.pymc.io/) |
+| Official links | [source](https://github.com/pymc-devs/pymc), [documentation](https://www.pymc.io/), [releases](https://github.com/pymc-devs/pymc/releases) |
 | Delivered in | Standard pack |
 | First needed in | Stage 9 of the [roadmap](../roadmap.md) |
 

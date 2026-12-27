@@ -91,7 +91,16 @@ Users may move between pages freely. Pages are not forced steps.
 | Simple sans-serif text, fixed-width numbers | Values line up |
 | Compact and comfortable spacing | Large screens and laptops |
 
-All actions work from the keyboard. Text and controls scale up to 200%.
+## Use by everyone
+
+- Every action works from the keyboard, and the current position is always visible.
+- Text and controls scale up to 200%.
+- Text has a contrast of at least 4.5 to 1, the level set by the WCAG guidelines.
+- Status has a shape and a word as well as a colour. Colour maps suit colour-blind users.
+- Controls have names that screen readers can read, through Qt's accessibility support. The
+  3D view offers its key values as a table.
+- Movement in the interface can be turned off.
+- All text is kept in translation files, with English first.
 
 ## What the mockup must contain
 
@@ -131,4 +140,13 @@ hand-made guided forms on top.
 
 One list of everything that blocks or weakens a study. Each entry selects its item and
 offers a fix where one exists.
+```
+
+```{spec} Usable without mouse or colour
+:id: DES-GUI-004
+:status: proposed
+:links: REQ-START-004
+
+Keyboard use, scaling, contrast, and names for screen readers are checked on every page of
+the mockup and by automatic tests.
 ```

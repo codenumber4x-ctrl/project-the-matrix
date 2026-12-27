@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 5.3 |
 | Licence | GPL-3 |
-| Official links | [source](https://projects.blender.org/blender/blender), [documentation](https://docs.blender.org/manual/en/latest/) |
+| Official links | [source](https://projects.blender.org/blender/blender), [documentation](https://docs.blender.org/manual/en/latest/), [releases](https://www.blender.org/download/releases/) |
 | Delivered in | GPL pack |
 | First needed in | Stage 4 of the [roadmap](../roadmap.md) |
 

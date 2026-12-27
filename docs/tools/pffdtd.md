@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | Fixed commit, chosen in T8 |
 | Licence | MIT. Its sample room models have other licences |
-| Official links | [source](https://github.com/bsxfun/pffdtd), documentation is in the source page |
+| Official links | [source](https://github.com/bsxfun/pffdtd), documentation is in the source page, [releases](https://github.com/bsxfun/pffdtd/commits/main) |
 | Delivered in | Standard pack |
 | First needed in | Stage 7 of the [roadmap](../roadmap.md) |
 

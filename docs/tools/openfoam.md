@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | v2612 |
 | Licence | GPL-3 |
-| Official links | [source](https://www.openfoam.com/), [documentation](https://doc.openfoam.com/) |
+| Official links | [source](https://www.openfoam.com/), [documentation](https://doc.openfoam.com/), [releases](https://www.openfoam.com/news/main-news/openfoam-v2612) |
 | Delivered in | GPL pack |
 | First needed in | Stage 7 of the [roadmap](../roadmap.md) |
 

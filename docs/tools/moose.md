@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Planned version | Set in T5 |
+| Planned version | Dated versions, newest 2026-09-25. Fixed in T5 |
 | Licence | LGPL-2.1 |
-| Official links | [source](https://github.com/idaholab/moose), [documentation](https://mooseframework.inl.gov/) |
+| Official links | [source](https://github.com/idaholab/moose), [documentation](https://mooseframework.inl.gov/), [releases](https://github.com/idaholab/moose/tags) |
 | Delivered in | Large pack |
 | First needed in | Stage 2 of the [roadmap](../roadmap.md) |
 

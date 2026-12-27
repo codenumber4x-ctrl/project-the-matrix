@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 26.08 |
 | Licence | TOST-1.0, with other open licences for parts |
-| Official links | [source](https://github.com/PixarAnimationStudios/OpenUSD), [documentation](https://openusd.org/release/) |
+| Official links | [source](https://github.com/PixarAnimationStudios/OpenUSD), [documentation](https://openusd.org/release/), [releases](https://github.com/PixarAnimationStudios/OpenUSD/releases) |
 | Delivered in | Core |
 | First needed in | Stage 3 of the [roadmap](../roadmap.md) |
 

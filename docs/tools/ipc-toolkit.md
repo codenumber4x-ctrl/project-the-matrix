@@ -4,9 +4,9 @@
 
 | | |
 |---|---|
-| Planned version | Fixed in T5 |
+| Planned version | 1.6.2 |
 | Licence | MIT |
-| Official links | [source](https://github.com/ipc-sim/ipc-toolkit), [documentation](https://ipctk.xyz/) |
+| Official links | [source](https://github.com/ipc-sim/ipc-toolkit), [documentation](https://ipctk.xyz/), [releases](https://github.com/ipc-sim/ipc-toolkit/releases) |
 | Delivered in | Trial only |
 | First needed in | Stage 2 of the [roadmap](../roadmap.md) |
 

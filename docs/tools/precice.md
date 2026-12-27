@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 3.5.0 |
 | Licence | LGPL-3 |
-| Official links | [source](https://github.com/precice/precice), [documentation](https://precice.org/docs.html) |
+| Official links | [source](https://github.com/precice/precice), [documentation](https://precice.org/docs.html), [releases](https://github.com/precice/precice/releases) |
 | Delivered in | Standard pack |
 | First needed in | Stage 8 of the [roadmap](../roadmap.md) |
 

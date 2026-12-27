@@ -21,7 +21,7 @@ flowchart TD
 |---|---|---|
 | 0 Requirements | Journey, owner's answers, accuracy and size targets | Owner approves |
 | 1 Design | These documents, then the full GUI mockup | Owner approves both, and users complete five tasks in the mockup |
-| 2 Trials | T1 to T10 below | Each trial has a written answer and any changed decision |
+| 2 Trials | T1 to T11 below | Each trial has a written answer and any changed decision |
 | 3 Foundation | Build system, project files, commands, tool installer, command line, Python, empty window | A project is created in one interface and opened in the others; TST-CORE pass |
 | 4 Geometry and mesh | Import, repair, regions, meshes, quality, Z-Anatomy arm | TST-GEO and TST-MESH pass |
 | 5 First physics | Adapter contract, catalogue, FEBio, results view, muscle H2 | TST-ADP, TST-VIS, and the tissue part of TST-MECH pass |
@@ -45,9 +45,10 @@ Small throwaway tests. They answer questions that reading could not.
 | T5 | Can MOOSE solve sliding contact across several computers? | Correct Hertz and sliding results, and it gets faster | Test other tools, or plan our own solver |
 | T6 | Can FEBio exchange data through preCICE? | A simple coupled case matches a single-solver answer | Use Kratos or FEBio's own fluid coupling |
 | T7 | Do OpenFOAM and FEniCSx agree on heat at a surface? | Heat leaving one enters the other | Use one solver for both |
-| T8 | Can wave and ray sound be joined? | The joined result matches a small full-wave case | Limit the frequency range and say so |
+| T8 | Can wave and ray sound be joined, and is a ray tool accurate enough? | The joined result matches a small full-wave case | Write our own ray method, or limit the frequency range and say so |
 | T9 | Is 3D fast enough on WSL2? | A 10 million triangle model turns smoothly | Advise Linux, or bring native Windows forward |
 | T10 | Can the tools be installed side by side, and does MPI match a real cluster? | All start on a clean computer and one cluster | Separate containers per tool |
+| T11 | Can an OpenUSD scene with skin, glass, and smoke be converted for Mitsuba 3? | Images match a hand-made scene | Test Cycles, which can be driven from OpenUSD |
 
 T1, T3, and T5 come first, because a failure there changes the plan most.
 
@@ -65,13 +66,4 @@ T1, T3, and T5 come first, because a failure there changes the plan most.
 
 ## Status
 
-| Item | State |
-|---|---|
-| User journey requirements | Written, not approved |
-| Design documents | Written, not approved |
-| GUI mockup | Not started |
-| Trials | Not started |
-| Code | None, by decision |
-
-From stage 3, this is checked against the linked requirement, design, and test IDs. If code
-and design disagree, work on that part stops until one of them is corrected.
+See [status](STATUS.md).

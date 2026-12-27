@@ -48,6 +48,20 @@ H3:  dn/dt + v dn/dx = f(x)(1 - n) - g(x) n
 A private actuator replaces any of these through a plugin. Motors, hydraulics, and other
 actuators are described in [devices](devices.md).
 
+## Kinds of mechanical study
+
+| Study | Answers | Output |
+|---|---|---|
+| Static | How far does it bend, and how strong is the stress? | Stress, deformation |
+| Natural vibration | At which frequencies does it shake? | Frequencies and shapes |
+| Steady vibration | How strongly does it shake when driven? | Movement by frequency |
+| Dynamic, slow | Motion with changing forces | Everything through time |
+| Impact | What happens in the first milliseconds? | Peak stress and contact force |
+| Buckling | At what load does it suddenly fold? | Load and shape |
+
+Natural vibration also gives the reduced flexible parts and the sound a part makes. It uses
+SLEPc, which works with FEniCSx, or Chrono's own tools.
+
 ## Contact
 
 The result must be pressure and sliding force over the surface through time, not one force
@@ -105,4 +119,13 @@ time, with the total force as a check.
 
 Motion from the whole-body model drives detailed models of chosen regions. The same
 material is tested in each solver that offers it.
+```
+
+```{spec} Vibration studies
+:id: DES-MECH-005
+:status: proposed
+:links: REQ-PHY-001
+
+Frequencies and shapes can be computed for a part or the whole robot, around a loaded
+position, and reused for reduced models and sound.
 ```

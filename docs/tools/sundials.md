@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 7.9.0 |
 | Licence | BSD-3 |
-| Official links | [source](https://github.com/LLNL/sundials), [documentation](https://sundials.readthedocs.io/) |
+| Official links | [source](https://github.com/LLNL/sundials), [documentation](https://sundials.readthedocs.io/), [releases](https://github.com/LLNL/sundials/releases) |
 | Delivered in | Core |
 | First needed in | Stage 6 of the [roadmap](../roadmap.md) |
 

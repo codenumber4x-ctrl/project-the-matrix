@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 0.87.0 |
 | Licence | BSD-3 |
-| Official links | [source](https://github.com/prefix-dev/pixi), [documentation](https://pixi.prefix.dev/) |
+| Official links | [source](https://github.com/prefix-dev/pixi), [documentation](https://pixi.prefix.dev/), [releases](https://github.com/prefix-dev/pixi/releases) |
 | Delivered in | Used by the installer |
 | First needed in | Stage 3 of the [roadmap](../roadmap.md) |
 

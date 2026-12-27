@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 0.7.1 |
 | Licence | MIT |
-| Official links | [source](https://github.com/optiland/optiland), [documentation](https://optiland.readthedocs.io/) |
+| Official links | [source](https://github.com/optiland/optiland), [documentation](https://optiland.readthedocs.io/), [releases](https://github.com/optiland/optiland/releases) |
 | Delivered in | Standard pack |
 | First needed in | Stage 7 of the [roadmap](../roadmap.md) |
 

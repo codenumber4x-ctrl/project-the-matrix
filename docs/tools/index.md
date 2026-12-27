@@ -1,16 +1,17 @@
 # External tools
 
 One page per tool. Versions were checked in December 2026 and are fixed when a tool is first built.
+All links and releases are on [one page](links-and-releases.md).
 The packs are explained in [build and release](../build/build-and-release.md).
 
 | Tool | Job | Version | Delivered in |
 |---|---|---|---|
 | [FEBio](febio.md) | Tissue mechanics | 4.13 | Standard pack |
 | [Kratos Multiphysics](kratos.md) | Structures and fluid-structure interaction | 10.4.4 | Large pack |
-| [MOOSE](moose.md) | Candidate for contact on clusters | Set in T5 | Large pack |
+| [MOOSE](moose.md) | Candidate for contact on clusters | Dated, fixed in T5 | Large pack |
 | [Project Chrono](chrono.md) | Whole-body motion | 10.0.0 | Standard pack |
 | [FEniCSx (DOLFINx)](fenicsx.md) | User-written PDEs and heat | 0.11 | Standard pack |
-| [MFEM](mfem.md) | Large custom PDEs | 4.8 on conda-forge | Large pack |
+| [MFEM](mfem.md) | Large custom PDEs | 4.10 | Large pack |
 | [OpenFOAM (ESI)](openfoam.md) | Air, heat, and particles | v2612 | GPL pack |
 | [preCICE](precice.md) | Coupling separate solvers | 3.5.0 | Standard pack |
 | [SUNDIALS](sundials.md) | ODEs and circuits | 7.9.0 | Core |
@@ -30,7 +31,7 @@ The packs are explained in [build and release](../build/build-and-release.md).
 | [HDF5](hdf5.md) | Results | 2.3.1 | Core |
 | [PyMC](pymc.md) | Fitting with uncertainty | 6.5.1 | Standard pack |
 | [OpenSim](opensim.md) | Reference human skeleton and muscles | 4.6 | Test tool |
-| [IPC Toolkit](ipc-toolkit.md) | Contact that prevents overlap | Fixed in T5 | Trial only |
+| [IPC Toolkit](ipc-toolkit.md) | Contact that prevents overlap | 1.6.2 | Trial only |
 | [Blender](blender.md) | Reading Z-Anatomy | 5.3 | GPL pack |
 | [Slurm](slurm.md) | Cluster jobs | The cluster's version | Not delivered |
 | [Apptainer](apptainer.md) | Containers on clusters | 1.6.1 | On clusters |
@@ -39,6 +40,7 @@ The packs are explained in [build and release](../build/build-and-release.md).
 ```{toctree}
 :hidden:
 
+links-and-releases
 febio
 kratos
 moose

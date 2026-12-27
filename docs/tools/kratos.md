@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 10.4.4 |
 | Licence | BSD-4 core. Each application has its own licence file |
-| Official links | [source](https://github.com/KratosMultiphysics/Kratos), [documentation](https://kratosmultiphysics.github.io/Kratos/) |
+| Official links | [source](https://github.com/KratosMultiphysics/Kratos), [documentation](https://kratosmultiphysics.github.io/Kratos/), [releases](https://github.com/KratosMultiphysics/Kratos/releases) |
 | Delivered in | Large pack |
 | First needed in | Stage 8 of the [roadmap](../roadmap.md) |
 

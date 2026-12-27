@@ -7,6 +7,7 @@ Start with the [master plan](PLAN.md).
 :maxdepth: 1
 
 PLAN
+STATUS
 roadmap
 requirements/user-journey
 decisions/index
@@ -20,7 +21,10 @@ history
 architecture/overview
 architecture/flows
 architecture/data-and-files
+architecture/file-formats
 architecture/jobs-and-clusters
+architecture/slurm-and-gpu
+architecture/security
 ```
 
 ```{toctree}
@@ -28,6 +32,8 @@ architecture/jobs-and-clusters
 :maxdepth: 1
 
 components/geometry-and-meshing
+components/scene-openusd
+components/materials
 components/mechanics
 components/flow-heat-particles
 components/acoustics

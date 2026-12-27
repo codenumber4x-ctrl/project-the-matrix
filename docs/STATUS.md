@@ -1,0 +1,105 @@
+# Status
+
+**Now:** stage 1, design. **Last updated:** 27 December 2026.
+
+No product code exists, by decision. The designs are written and wait for approval.
+
+## Progress
+
+Green is done, yellow is in progress or waiting for approval, and grey is not started.
+
+```mermaid
+flowchart TD
+  S0["0 Requirements<br/>written, waiting for approval"]:::now
+  S1["1 Design<br/>documents written, mockup not started"]:::now
+  S2["2 Trials: 0 of 11"]:::todo
+  S3["3 Foundation"]:::todo
+  S4["4 Geometry and mesh"]:::todo
+  S5["5 First physics: tissue"]:::todo
+  S6["6 Body and devices"]:::todo
+  S7["7 Environment"]:::todo
+  S8["8 Coupling and cluster"]:::todo
+  S9["9 Release"]:::todo
+  S0 --> S1 --> S2 --> S3 --> S4 --> S5
+  S5 --> S6 --> S8
+  S5 --> S7 --> S8 --> S9
+  classDef done fill:#b7e4c7,stroke:#2d6a4f,color:#000
+  classDef now fill:#ffe8a3,stroke:#946c00,color:#000
+  classDef todo fill:#e5e7eb,stroke:#6b7280,color:#000
+```
+
+## Iterations so far
+
+```mermaid
+flowchart TD
+  A["1 Project notes"]:::done --> B["2 Plan and folders"]:::done
+  B --> C["3 Requirements and planning tools"]:::done
+  C --> D["4 Full first draft"]:::done
+  D --> E["5 Deeper designs, formats, links, status"]:::done
+  E --> F["6 GUI mockup"]:::todo
+  F --> G["7 Trials"]:::todo
+  classDef done fill:#b7e4c7,stroke:#2d6a4f,color:#000
+  classDef todo fill:#e5e7eb,stroke:#6b7280,color:#000
+```
+
+| No. | What was achieved | Commits |
+|---|---|---|
+| 1 | Purpose, customer, muscle and Z-Anatomy reasons, confidentiality | `987bfaf`, `321a795`, `85ae07b` |
+| 2 | Coverage list, folder structure, first plan | `cac0ab4` |
+| 3 | User journey with 38 requirements; planning tools chosen and tested | `46cc86f` |
+| 4 | Architecture, designs for every part, 30 tool pages, 15 decisions, tests, build, roadmap | `dd8e9b8` |
+| 5 | Full designs for Slurm and GPU, OpenUSD, sound, and rendering. New pages for materials, security, file formats, links, and status | This update |
+
+## What each part has
+
+| Part | Requirements | Design | Mockup | Trial | Code | Tests |
+|---|---|---|---|---|---|---|
+| Project files and commands | Written | Written | Not needed | None planned | No | Planned |
+| Desktop GUI | Written | Written | No | T1, T9 | No | Planned |
+| Command line and Python | Written | Written | Not needed | None planned | No | Planned |
+| Geometry and meshing | Written | Written | No | T3 | No | Planned |
+| Scenes | Written | Detailed | No | T11 | No | Planned |
+| Mechanics, muscle, contact | Written | Written | No | T3, T4, T5 | No | Planned |
+| Flow, heat, particles | Written | Written | No | T7 | No | Planned |
+| Sound | Written | Detailed | No | T8 | No | Planned |
+| Light and rendering | Written | Detailed | No | T11 | No | Planned |
+| Sensors, actuators, controllers | Written | Written | No | None planned | No | Planned |
+| Custom equations and fitting | Written | Written | No | None planned | No | Planned |
+| Materials, fatigue, wear | Written | Written | No | None planned | No | Planned |
+| Results | Written | Written | No | T1 | No | Planned |
+| Adapters and plugins | Written | Written | No | T2 | No | Planned |
+| Slurm and GPU | Written | Detailed | No | T10 | No | Planned |
+| Coupling | Written | Written | No | T6, T7 | No | Planned |
+| Security | Written | Written | No | None planned | No | Planned |
+| Build and release | None yet | Written | Not needed | T10 | No | Planned |
+
+"Detailed" has equations or file examples, settings, limits, failures, and tests. "Written"
+still needs to reach that depth.
+
+## Numbers
+
+| Item | Count |
+|---|---|
+| Requirements | 40 proposed, 0 approved |
+| Designs | 66 proposed, 0 approved |
+| Planned tests | 21, 0 written |
+| Decisions | 8 accepted, 7 proposed |
+| Tools documented | 30 |
+| File formats documented | 32 |
+
+Every requirement has a design, and every design has a planned test. The
+[traceability page](traceability.md) lists any gap.
+
+## Next
+
+1. Bring the remaining "Written" designs to "Detailed", starting with meshing, mechanics,
+   and flow.
+2. Owner approves or changes the proposed decisions and answers the five questions in the
+   [user journey](requirements/user-journey.md).
+3. Build the GUI mockup.
+4. Run trials T1, T3, and T5.
+
+## Keeping this page honest
+
+Update it in the same commit as the work. A part is marked done only when its test has
+passed. From stage 3, the counts are produced automatically from the linked IDs.

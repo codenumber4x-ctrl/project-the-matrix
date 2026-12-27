@@ -70,6 +70,15 @@ separate packages and listed in [external tools](tools/index.md).
 | How the parts fit and communicate | [Architecture](architecture/overview.md), [step-by-step flows](architecture/flows.md) |
 | Windows, pages, menus, appearance | [Desktop GUI](interfaces/gui.md) |
 | External tools, versions, licences, links | [Tools](tools/index.md) |
+| What is done and what is next | [Status](STATUS.md) |
+| Every tool's source, documentation, and releases | [Links and releases](tools/links-and-releases.md) |
+| Every file format | [File formats](architecture/file-formats.md) |
+| Slurm and GPUs | [Slurm and GPU support](architecture/slurm-and-gpu.md) |
+| Scenes and OpenUSD | [Scenes](components/scene-openusd.md) |
+| Room acoustics and robot hearing | [Sound](components/acoustics.md) |
+| Realistic images and robot cameras | [Light and rendering](components/light-and-rendering.md) |
+| Materials, muscle fatigue, wear | [Materials](components/materials.md) |
+| Security and privacy | [Security](architecture/security.md) |
 | Command line, Python, configuration | [Interfaces](interfaces/cli-python-config.md) |
 | Solver connections, feature lists, plugins | [Adapters](components/adapters-and-plugins.md) |
 | Order of work, trials, risks, status | [Roadmap](roadmap.md) |
@@ -88,15 +97,15 @@ separate packages and listed in [external tools](tools/index.md).
 | 2 | Geometry and meshing |
 | 3 | Mechanics |
 | 4 | Flow, heat, and particles |
-| 5 | Sound; light and rendering |
+| 5 | Sound; light and rendering; scenes |
 | 6 | Devices |
 | 7 | Equations and fitting |
 | 8 | Jobs and clusters |
 | 9 | Mechanics, flow, and sound, each from simple to advanced |
 | 10 | Results; light and rendering; sound |
 | 11 | GUI; command line, Python, and configuration |
-| 12 | Jobs and clusters |
-| 13 | Adapters and plugins; build and release |
+| 12 | Jobs and clusters; Slurm and GPU support |
+| 13 | Adapters and plugins; security; build and release |
 | 14 | Test plan; build and release |
 | 15 | Case studies; references |
 
@@ -114,7 +123,8 @@ Empty folders hold a `.gitkeep` file until they have content.
 CLAUDE.md             context for Claude
 docs/
   PLAN.md             this file
-  roadmap.md          order of work, trials, risks, status
+  STATUS.md           what is done, and what is next
+  roadmap.md          order of work, trials, risks
   history.md          how the design developed
   planning-tools.md   how to install and use the planning tools
   index.md, conf.py   contents page and settings for the built manual

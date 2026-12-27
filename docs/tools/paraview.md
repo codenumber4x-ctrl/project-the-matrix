@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 6.2.1 (VTK 9.7) |
 | Licence | BSD-3 |
-| Official links | [source](https://github.com/Kitware/ParaView), [documentation](https://docs.paraview.org/) |
+| Official links | [source](https://github.com/Kitware/ParaView), [documentation](https://docs.paraview.org/), [releases](https://github.com/Kitware/ParaView/tags) |
 | Delivered in | Core |
 | First needed in | Stage 3 of the [roadmap](../roadmap.md) |
 

@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 4.6 |
 | Licence | Apache-2.0 |
-| Official links | [source](https://github.com/opensim-org/opensim-core), documentation is in the source page |
+| Official links | [source](https://github.com/opensim-org/opensim-core), documentation is in the source page, [releases](https://github.com/opensim-org/opensim-core/releases) |
 | Delivered in | Test tool |
 | First needed in | Stage 6 of the [roadmap](../roadmap.md) |
 

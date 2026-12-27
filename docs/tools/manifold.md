@@ -6,7 +6,7 @@
 |---|---|
 | Planned version | 4.0.0 |
 | Licence | Apache-2.0 |
-| Official links | [source](https://github.com/elalish/manifold), documentation is in the source page |
+| Official links | [source](https://github.com/elalish/manifold), documentation is in the source page, [releases](https://github.com/elalish/manifold/releases) |
 | Delivered in | Core |
 | First needed in | Stage 4 of the [roadmap](../roadmap.md) |
 
