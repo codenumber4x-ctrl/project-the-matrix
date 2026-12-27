@@ -21,6 +21,19 @@ The first actuator system in the platform is modelled on human skeletal muscle.
 
 The platform itself stays robot- and actuator-agnostic. Other actuators come later.
 
+## Stand-in body: Z-Anatomy
+
+We use [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy), an open 3D
+atlas of human anatomy, in place of a Clone robot. Its bones, muscles, and skin are our
+reference body.
+
+- **Why:** proprietary Clone details must not be shared with an LLM, so all planning and
+  development here uses this public model instead.
+- **Licence:** CC BY-SA 4.0, so attribution is required and adapted models must be shared
+  under the same terms. Keep the models and anything derived from them separate from the
+  platform's code.
+- **Exceptions:** the inner-ear and kidney models are non-commercial. Do not use them.
+
 ## Confidentiality
 
 Naming Clone Robotics and saying "human-like muscles" is fine. Never record details of
