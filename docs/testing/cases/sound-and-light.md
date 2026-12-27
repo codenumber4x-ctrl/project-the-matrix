@@ -4,7 +4,7 @@ What the robot hears and sees, and how it is shown.
 
 ```{needtable}
 :filter: docname == "testing/cases/sound-and-light"
-:columns: id as "Test";title as "Name";tags as "Kind, deliverable"
+:columns: id as "Test";title as "Name";tags as "Kind"
 :style: table
 :sort: id
 ```

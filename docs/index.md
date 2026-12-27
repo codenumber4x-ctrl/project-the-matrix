@@ -52,6 +52,7 @@ components/adapters-and-plugins
 :maxdepth: 1
 
 interfaces/gui
+interfaces/mockup-map
 interfaces/cli-python-config
 ```
 

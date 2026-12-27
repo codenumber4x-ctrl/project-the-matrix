@@ -1,0 +1,617 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>results_air</class>
+
+<widget class="QWidget" name="results_air">
+<property name="geometry"><rect><x>0</x><y>0</y><width>1185</width><height>640</height></rect>
+</property>
+<property name="windowTitle"><string>Results: Air and dust</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 5px 26px 5px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_1939">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>0</number>
+</property>
+<item>
+<widget class="QWidget" name="page_results">
+<layout class="QHBoxLayout" name="layout_1938" stretch="1,0">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>0</number>
+</property>
+<item>
+<layout stretch="0,1,0" class="QVBoxLayout" name="layout_1937">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>0</number>
+</property>
+<item>
+<layout class="QHBoxLayout" name="layout_1935">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_1926">
+<property name="text"><string>Add filter</string>
+</property>
+<property name="toolTip"><string>Slice, clip, streamlines, and every other ParaView filter.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView, 277 filters</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-001</string>
+</property>
+<property name="opens" stdset="0"><string>filters</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1927">
+<property name="text"><string>Plot</string>
+</property>
+<property name="toolTip"><string>Plots any value over time or along a line.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="opens" stdset="0"><string>plot</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1928">
+<property name="text"><string>Compare</string>
+</property>
+<property name="toolTip"><string>Puts runs and measured data side by side.</string>
+</property>
+<property name="uses" stdset="0"><string>Comparison tools</string>
+</property>
+<property name="req" stdset="0"><string>REQ-FIT-001</string>
+</property>
+<property name="opens" stdset="0"><string>compare</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1929">
+<property name="text"><string>Fit</string>
+</property>
+<property name="toolTip"><string>Finds parameter values that match measured data.</string>
+</property>
+<property name="uses" stdset="0"><string>PyMC</string>
+</property>
+<property name="req" stdset="0"><string>REQ-FIT-002</string>
+</property>
+<property name="opens" stdset="0"><string>fitting</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1930">
+<property name="text"><string>Report</string>
+</property>
+<property name="toolTip"><string>Writes a report with pictures, settings, versions, and sources.</string>
+</property>
+<property name="uses" stdset="0"><string>Report writer</string>
+</property>
+<property name="req" stdset="0"><string>REQ-OUT-001</string>
+</property>
+<property name="opens" stdset="0"><string>report</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_1931">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_1932">
+<property name="toolTip"><string>Changes the camera direction.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<item>
+<property name="text"><string>Side view</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Front view</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Top view</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Free view</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1933">
+<property name="text"><string>Section</string>
+</property>
+<property name="toolTip"><string>Cuts the model open with a plane you can drag.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1934">
+<property name="text"><string>Measure</string>
+</property>
+<property name="toolTip"><string>Measures a distance or angle on the model.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_1936">
+<property name="pixmap"><pixmap>images/v_air.png</pixmap>
+</property>
+<property name="alignment"><set>Qt::AlignCenter</set>
+</property>
+<property name="sizePolicy"><sizepolicy hsizetype="Ignored" vsizetype="Ignored"><horstretch>1</horstretch><verstretch>1</verstretch></sizepolicy>
+</property>
+<property name="minimumSize"><size><width>200</width><height>120</height></size>
+</property>
+<property name="toolTip"><string>3D view. Click a part to select it. The bar below always shows units and time. Colour shows the chosen value.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView, VTK</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-001</string>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_1925">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_1922">
+<property name="text"><string>▶</string>
+</property>
+<property name="toolTip"><string>Plays the result over time.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QSlider" name="slider_1923">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="maximum"><number>100</number>
+</property>
+<property name="value"><number>60</number>
+</property>
+<property name="toolTip"><string>Drag to any moment.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="label_1924">
+<property name="text"><string>0.600 s of 1.000 s</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QScrollArea" name="details_1913">
+<property name="widgetResizable"><bool>true</bool>
+</property>
+<property name="minimumSize"><size><width>330</width><height>0</height></size>
+</property>
+<property name="maximumSize"><size><width>330</width><height>16777215</height></size>
+</property>
+<property name="horizontalScrollBarPolicy"><enum>Qt::ScrollBarAlwaysOff</enum>
+</property>
+<widget class="QWidget" name="widget_1921">
+<layout class="QVBoxLayout" name="layout_1920">
+<property name="leftMargin"><number>12</number>
+</property>
+<property name="topMargin"><number>12</number>
+</property>
+<property name="rightMargin"><number>12</number>
+</property>
+<property name="bottomMargin"><number>12</number>
+</property>
+<property name="spacing"><number>10</number>
+</property>
+<item>
+<widget class="QLabel" name="label_1914">
+<property name="text"><string>Wind and dust</string>
+</property>
+<property name="role" stdset="0"><string>name</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="label_1915">
+<property name="text"><string>Run 4, finished</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_1918">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QComboBox" name="combobox_1916">
+<property name="toolTip"><string>Guided shows the common settings. Full shows every setting the solver has, built from its own feature list.</string>
+</property>
+<property name="uses" stdset="0"><string>Feature list</string>
+</property>
+<property name="req" stdset="0"><string>REQ-PHY-002</string>
+</property>
+<item>
+<property name="text"><string>Guided settings</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Full settings</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_1917">
+<property name="text"><string>Raw file</string>
+</property>
+<property name="toolTip"><string>Shows the exact input file sent to the solver. Edits here are marked in the forms.</string>
+</property>
+<property name="uses" stdset="0"><string>The solver's own format</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_feb</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QGroupBox" name="groupbox_1889">
+<property name="title"><string>Filters</string>
+</property>
+<layout class="QFormLayout" name="form_1888">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0" colspan="2">
+<widget class="QTreeWidget" name="filterTree_1887">
+<property name="minimumSize"><size><width>0</width><height>120</height></size>
+</property>
+<property name="toolTip"><string>Filters are a chain. Change any one and the rest update.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property><attribute name="headerDefaultSectionSize"><number>150</number></attribute><column>
+<property name="text"><string>Filter</string>
+</property></column><column>
+<property name="text"><string>Shown</string>
+</property></column>
+<item>
+<property name="text"><string>Run 4</string>
+</property>
+<property name="text"><string>●</string>
+</property>
+<item>
+<property name="text"><string>Streamlines</string>
+</property>
+<property name="text"><string>●</string>
+</property>
+<item>
+<property name="text"><string>Dust</string>
+</property>
+<property name="text"><string>●</string>
+</property>
+</item>
+</item>
+</item>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QGroupBox" name="groupbox_1899">
+<property name="title"><string>Colour</string>
+</property>
+<layout class="QFormLayout" name="form_1894">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0">
+<widget class="QLabel" name="label_1895">
+<property name="text"><string>Value</string>
+</property>
+</widget>
+</item>
+<item row="0" column="1">
+<widget class="QComboBox" name="combobox_1890">
+<item>
+<property name="text"><string>Air speed</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="1" column="0">
+<widget class="QLabel" name="label_1896">
+<property name="text"><string>Part</string>
+</property>
+</widget>
+</item>
+<item row="1" column="1">
+<widget class="QComboBox" name="combobox_1891">
+<item>
+<property name="text"><string>Size</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="2" column="0">
+<widget class="QLabel" name="label_1897">
+<property name="text"><string>Range</string>
+</property>
+</widget>
+</item>
+<item row="2" column="1">
+<widget class="QLineEdit" name="lineedit_1892">
+<property name="text"><string>0 to 1.4 m/s</string>
+</property>
+</widget>
+</item>
+<item row="3" column="0">
+<widget class="QLabel" name="label_1898">
+<property name="text"><string>Colours</string>
+</property>
+</widget>
+</item>
+<item row="3" column="1">
+<widget class="QComboBox" name="combobox_1893">
+<item>
+<property name="text"><string>Viridis</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Viridis</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Grey</string>
+</property>
+</item>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QGroupBox" name="groupbox_1908">
+<property name="title"><string>Dust</string>
+</property>
+<layout class="QFormLayout" name="form_1904">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0">
+<widget class="QLabel" name="label_1905">
+<property name="text"><string>Grains followed</string>
+</property>
+</widget>
+</item>
+<item row="0" column="1">
+<widget class="QLineEdit" name="lineedit_1900">
+<property name="text"><string>1 240</string>
+</property>
+<property name="readOnly"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item row="1" column="0">
+<widget class="QLabel" name="label_1906">
+<property name="text"><string>Hit the arm</string>
+</property>
+</widget>
+</item>
+<item row="1" column="1">
+<widget class="QLineEdit" name="lineedit_1901">
+<property name="text"><string>86</string>
+</property>
+<property name="readOnly"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item row="2" column="0">
+<widget class="QLabel" name="label_1907">
+<property name="text"><string>Stayed on skin</string>
+</property>
+</widget>
+</item>
+<item row="2" column="1">
+<widget class="QLineEdit" name="lineedit_1902">
+<property name="text"><string>31</string>
+</property>
+<property name="readOnly"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item row="3" column="0" colspan="2">
+<widget class="QPushButton" name="pushbutton_1903">
+<property name="text"><string>Map of deposits</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QGroupBox" name="groupbox_1912">
+<property name="title"><string>Trust</string>
+</property>
+<layout class="QFormLayout" name="form_1911">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0" colspan="2">
+<widget class="QLabel" name="label_1909">
+<property name="text"><string>✓ Forces balance, 0.2 %
+✓ Energy balances, 0.4 %
+▲ Mesh test not done</string>
+</property>
+</widget>
+</item>
+<item row="1" column="0" colspan="2">
+<widget class="QPushButton" name="pushbutton_1910">
+<property name="text"><string>All checks</string>
+</property>
+<property name="toolTip"><string>A picture without these can look more certain than it is.</string>
+</property>
+<property name="uses" stdset="0"><string>Engine</string>
+</property>
+<property name="req" stdset="0"><string>REQ-OUT-001</string>
+</property>
+<property name="opens" stdset="0"><string>balance</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item><spacer name="space_1919">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>

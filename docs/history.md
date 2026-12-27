@@ -29,6 +29,7 @@ reason for each choice is in `decisions/`.
 | 22 | OpenFOAM version | v2612 | Its files were not available when checked | v2606 |
 | 23 | Touch and nerves | Touch skin as a circuit only | Owner: use TouchSim, with nerve input, output, and computation | A nerve loop from public models, with a replaceable rule |
 | 24 | Tests | Groups, with details left for later | Owner: agree on tests before anything else | 183 single tests, with the first 63 agreed before code |
+| 25 | Mockup content | One normal state of ten windows | Owner: show everything, including errors, solvers, files, and help | 54 page views and 115 windows |
 
 ## Lessons for later work
 

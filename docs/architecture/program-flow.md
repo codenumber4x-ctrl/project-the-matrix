@@ -66,7 +66,7 @@ flowchart TB
 | No. | What happens | Where | When | Why | Goes in | Comes out |
 |---|---|---|---|---|---|---|
 | 1 | Window opens and tools are listed | Desktop, tool registry | At start | A missing tool is found before work begins | Installed tools | Start screen |
-| 2 | Project is opened and checked | Core | After choosing it | Old or damaged files must not half-open | `project.toml` | Project in memory |
+| 2 | Project is opened and checked | Core | After choosing it | Old or damaged files must not half-open | `project.yaml` | Project in memory |
 | 3 | File is imported | Geometry worker | On Import | A crash in a file reader must not close the window | STEP, STL, URDF, USD | Parts, units, original kept |
 | 4 | Faults are found and repaired | Geometry worker | After import | Solvers need closed shapes | Surfaces | Repaired surfaces, change report |
 | 5 | Materials, joints, and devices are set | Core | While editing | Every value needs a unit and a source | Choices | Settings, undo steps |

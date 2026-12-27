@@ -5,7 +5,7 @@ deliverable 6.
 
 ```{needtable}
 :filter: docname == "testing/cases/full-studies"
-:columns: id as "Test";title as "Name";tags as "Kind, deliverable"
+:columns: id as "Test";title as "Name";tags as "Kind"
 :style: table
 :sort: id
 ```

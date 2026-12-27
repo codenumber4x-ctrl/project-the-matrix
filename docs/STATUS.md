@@ -37,8 +37,8 @@ flowchart TD
   C --> D["4 Full first draft"]:::done
   D --> E["5 Deeper designs, formats, links, status"]:::done
   E --> F["6 Human first, program flow,<br/>compiler, feature lists, GUI mockup"]:::done
-  F --> G["7 Tool checks"]:::now
-  G --> H["8 Complete mockup, deeper designs"]:::todo
+  F --> G["7 Tests agreed first, tool checks,<br/>nerves, complete mockup"]:::now
+  G --> H["8 Deeper designs"]:::todo
   H --> I["9 Trials"]:::todo
   classDef done fill:#b7e4c7,stroke:#2d6a4f,color:#000
   classDef now fill:#ffe8a3,stroke:#946c00,color:#000
@@ -53,30 +53,30 @@ flowchart TD
 | 4 | Architecture, designs for every part, 30 tool pages, 15 decisions, tests, build, roadmap | `dd8e9b8` |
 | 5 | Full designs for Slurm and GPU, OpenUSD, sound, and rendering. New pages for materials, security, file formats, links, and status | `11aa313` |
 | 6 | Human-like body and muscles only for now. First deliverable defined. Whole program flow in charts and a stepped map. C++20 and compiler tried on a real window. Every FEBio and ParaView feature listed. First GUI mockup | This update |
-| 7 | Small runs of every tool, in [tool checks](tool-checks/index.md) | In progress |
+| 7 | [183 planned tests](testing/cases/index.md) with limits, and the first 63 to agree on. Small runs of every tool, in [tool checks](tool-checks/index.md). Touch and motor nerves added. [Complete mockup](interfaces/mockup-map.md): every page in every state, solver settings, settings files, clusters, errors, settings, and help | `1f5a7e0`, this update |
 
 ## What each part has
 
 | Part | Requirements | Design | Mockup | Trial | Code | Tests |
 |---|---|---|---|---|---|---|
 | Project files and commands | Written | Written | Not needed | None planned | No | Planned |
-| Desktop GUI | Written | Written | First version | T1, T9 | No | Planned |
+| Desktop GUI | Written | Written | Yes | T1, T9 | No | Planned |
 | Command line and Python | Written | Written | Not needed | None planned | No | Planned |
-| Geometry and meshing | Written | Written | No | T3 | No | Planned |
-| Scenes | Written | Detailed | No | T11 | No | Planned |
-| Mechanics, muscle, contact | Written | Written | No | T3, T4, T5 | No | Planned |
-| Flow, heat, particles | Written | Written | No | T7 | No | Planned |
-| Sound | Written | Detailed | No | T8 | No | Planned |
-| Light and rendering | Written | Detailed | No | T11 | No | Planned |
-| Sensors, actuators, controllers | Written | Written | No | None planned | No | Planned |
-| Nerves and computation | Written | Written | No | None planned | No | Planned |
-| Custom equations and fitting | Written | Written | No | None planned | No | Planned |
-| Materials, fatigue, wear | Written | Written | No | None planned | No | Planned |
-| Results | Written | Written | No | T1 | No | Planned |
-| Adapters and plugins | Written | Written | No | T2 | No | Planned |
-| Slurm and GPU | Written | Detailed | No | T10 | No | Planned |
-| Coupling | Written | Written | No | T6, T7 | No | Planned |
-| Security | Written | Written | No | None planned | No | Planned |
+| Geometry and meshing | Written | Written | Yes | T3 | No | Planned |
+| Scenes | Written | Detailed | Yes | T11 | No | Planned |
+| Mechanics, muscle, contact | Written | Written | Yes | T3, T4, T5 | No | Planned |
+| Flow, heat, particles | Written | Written | Yes | T7 | No | Planned |
+| Sound | Written | Detailed | Yes | T8 | No | Planned |
+| Light and rendering | Written | Detailed | Yes | T11 | No | Planned |
+| Sensors, actuators, controllers | Written | Written | Yes | None planned | No | Planned |
+| Nerves and computation | Written | Written | Yes | None planned | No | Planned |
+| Custom equations and fitting | Written | Written | Yes | None planned | No | Planned |
+| Materials, fatigue, wear | Written | Written | Yes | None planned | No | Planned |
+| Results | Written | Written | Yes | T1 | No | Planned |
+| Adapters and plugins | Written | Written | Yes | T2 | No | Planned |
+| Slurm and GPU | Written | Detailed | Yes | T10 | No | Planned |
+| Coupling | Written | Written | Yes | T6, T7 | No | Planned |
+| Security | Written | Written | Yes | None planned | No | Planned |
 | Build and release | None yet | Written | Not needed | T10 | No | Planned |
 
 "Detailed" has equations or file examples, settings, limits, failures, and tests. "Written"
@@ -94,19 +94,21 @@ still needs to reach that depth.
 | File formats documented | 32 |
 | FEBio features listed | 1,429, with 3,011 settings |
 | ParaView features listed | 242 sources, 277 filters |
-| Mockup windows | 10, in two themes |
+| Mockup | 54 page views and 115 windows, in two themes |
 
 Every requirement has a design, and every design has a planned test. The
 [traceability page](traceability.md) lists any gap.
 
 ## Next
 
-1. Bring the remaining "Written" designs to "Detailed", starting with meshing, mechanics,
+1. Owner approves or changes the [first set of tests](testing/cases/index.md), under
+   [decision 0017](decisions/0017-tests-first.md).
+2. Owner reviews the [mockup](interfaces/gui.md) and the other proposed decisions, and answers
+   the five questions in the [user journey](requirements/user-journey.md).
+3. Choose published muscle data for the first tests, with licences.
+4. Bring the remaining "Written" designs to "Detailed", starting with meshing, mechanics,
    and flow.
-2. Owner approves or changes the proposed decisions and answers the five questions in the
-   [user journey](requirements/user-journey.md).
-3. Owner reviews the [mockup](interfaces/gui.md). Then its missing states are drawn.
-4. Run trials T1, T3, and T5.
+5. Run trials T1, T3, and T5.
 
 ## Keeping this page honest
 

@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>addpart</class>
+
+<widget class="QDialog" name="addpart">
+<property name="geometry"><rect><x>0</x><y>0</y><width>860</width><height>500</height></rect>
+</property>
+<property name="windowTitle"><string>Add part</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 5px 26px 5px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_2902">
+<property name="leftMargin"><number>16</number>
+</property>
+<property name="topMargin"><number>16</number>
+</property>
+<property name="rightMargin"><number>16</number>
+</property>
+<property name="bottomMargin"><number>16</number>
+</property>
+<property name="spacing"><number>12</number>
+</property>
+<item>
+<widget class="QLabel" name="label_2873">
+<property name="text"><string>Add part</string>
+</property>
+<property name="role" stdset="0"><string>title</string>
+</property>
+<property name="maximumSize"><size><width>16777215</width><height>40</height></size>
+</property>
+</widget>
+</item>
+<item>
+<layout stretch="0,1" class="QHBoxLayout" name="layout_2896">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>18</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_2876">
+<property name="minimumSize"><size><width>260</width><height>0</height></size>
+</property>
+<layout class="QVBoxLayout" name="layout_2875">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QListWidget" name="listwidget_2874">
+<item>
+<property name="text"><string>Block</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Cylinder</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Ball</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Pipe</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Skin layer over parts</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Bone from outline</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Muscle between two points</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Tendon along a path</string>
+</property>
+</item>
+<item>
+<property name="text"><string>From the anatomy atlas</string>
+</property>
+</item>
+<item>
+<property name="text"><string>From a file</string>
+</property>
+</item>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QWidget" name="widget_2895">
+<layout class="QVBoxLayout" name="layout_2894">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QGroupBox" name="groupbox_2892">
+<property name="title"><string>Muscle between two points</string>
+</property>
+<layout class="QFormLayout" name="form_2884">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0">
+<widget class="QLabel" name="label_2885">
+<property name="text"><string>Name</string>
+</property>
+</widget>
+</item>
+<item row="0" column="1">
+<widget class="QLineEdit" name="lineedit_2877">
+<property name="text"><string>biceps_short</string>
+</property>
+</widget>
+</item>
+<item row="1" column="0">
+<widget class="QLabel" name="label_2886">
+<property name="text"><string>Starts at</string>
+</property>
+</widget>
+</item>
+<item row="1" column="1">
+<widget class="QComboBox" name="combobox_2878">
+<item>
+<property name="text"><string>Shoulder blade, point 2</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="2" column="0">
+<widget class="QLabel" name="label_2887">
+<property name="text"><string>Ends at</string>
+</property>
+</widget>
+</item>
+<item row="2" column="1">
+<widget class="QComboBox" name="combobox_2879">
+<item>
+<property name="text"><string>Radius, point 1</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="3" column="0">
+<widget class="QLabel" name="label_2888">
+<property name="text"><string>Shape</string>
+</property>
+</widget>
+</item>
+<item row="3" column="1">
+<widget class="QComboBox" name="combobox_2880">
+<item>
+<property name="text"><string>Spindle</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Flat</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Fan</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="4" column="0">
+<widget class="QLabel" name="label_2889">
+<property name="text"><string>Widest</string>
+</property>
+</widget>
+</item>
+<item row="4" column="1">
+<widget class="QLineEdit" name="lineedit_2881">
+<property name="text"><string>38 mm</string>
+</property>
+</widget>
+</item>
+<item row="5" column="0">
+<widget class="QLabel" name="label_2890">
+<property name="text"><string>Volume</string>
+</property>
+</widget>
+</item>
+<item row="5" column="1">
+<widget class="QLineEdit" name="lineedit_2882">
+<property name="text"><string>61 cm³</string>
+</property>
+</widget>
+</item>
+<item row="6" column="0">
+<widget class="QLabel" name="label_2891">
+<property name="text"><string>Material</string>
+</property>
+</widget>
+</item>
+<item row="6" column="1">
+<widget class="QComboBox" name="combobox_2883">
+<item>
+<property name="text"><string>Human muscle, active</string>
+</property>
+</item>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item><spacer name="space_2893">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_2899">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_2897">
+<property name="text"><string>Add</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2898">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_2901">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item><spacer name="space_2900">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QPushButton" name="close_addpart">
+<property name="text"><string>Cancel</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>

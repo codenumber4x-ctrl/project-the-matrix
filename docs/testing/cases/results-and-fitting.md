@@ -4,7 +4,7 @@ Numbers shown must be the numbers calculated.
 
 ```{needtable}
 :filter: docname == "testing/cases/results-and-fitting"
-:columns: id as "Test";title as "Name";tags as "Kind, deliverable"
+:columns: id as "Test";title as "Name";tags as "Kind"
 :style: table
 :sort: id
 ```

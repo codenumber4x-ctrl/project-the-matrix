@@ -4,7 +4,7 @@ Studies must finish, continue, or explain why not.
 
 ```{needtable}
 :filter: docname == "testing/cases/runs-and-clusters"
-:columns: id as "Test";title as "Name";tags as "Kind, deliverable"
+:columns: id as "Test";title as "Name";tags as "Kind"
 :style: table
 :sort: id
 ```

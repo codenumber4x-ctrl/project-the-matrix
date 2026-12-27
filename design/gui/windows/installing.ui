@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>installing</class>
+
+<widget class="QDialog" name="installing">
+<property name="geometry"><rect><x>0</x><y>0</y><width>820</width><height>520</height></rect>
+</property>
+<property name="windowTitle"><string>Installing</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 5px 26px 5px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_4999">
+<property name="leftMargin"><number>16</number>
+</property>
+<property name="topMargin"><number>16</number>
+</property>
+<property name="rightMargin"><number>16</number>
+</property>
+<property name="bottomMargin"><number>16</number>
+</property>
+<property name="spacing"><number>12</number>
+</property>
+<item>
+<widget class="QLabel" name="label_4990">
+<property name="text"><string>Installing PFFDTD</string>
+</property>
+<property name="role" stdset="0"><string>title</string>
+</property>
+<property name="maximumSize"><size><width>16777215</width><height>40</height></size>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QTableWidget" name="tablewidget_4991">
+<property name="alternatingRowColors"><bool>true</bool>
+</property>
+<property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
+</property>
+<property name="showGrid"><bool>false</bool>
+</property>
+<property name="toolTip"><string>If the test fails, the old version stays.</string>
+</property>
+<property name="uses" stdset="0"><string>Pixi, tool checks</string>
+</property>
+<property name="req" stdset="0"><string>REQ-OUT-004</string>
+</property><attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute><attribute name="horizontalHeaderDefaultSectionSize"><number>330</number></attribute><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><row/><row/><row/><row/><row/><row/><column>
+<property name="text"><string>Step</string>
+</property></column><column>
+<property name="text"><string>Result</string>
+</property></column>
+<item row="0" column="0">
+<property name="text"><string>System and disk</string>
+</property>
+</item>
+<item row="0" column="1">
+<property name="text"><string>✓ Linux, 212 GB free</string>
+</property>
+</item>
+<item row="1" column="0">
+<property name="text"><string>Licence</string>
+</property>
+</item>
+<item row="1" column="1">
+<property name="text"><string>✓ MIT</string>
+</property>
+</item>
+<item row="2" column="0">
+<property name="text"><string>Download, exact version</string>
+</property>
+</item>
+<item row="2" column="1">
+<property name="text"><string>✓ 30 MB, fingerprint agrees</string>
+</property>
+</item>
+<item row="3" column="0">
+<property name="text"><string>Own environment</string>
+</property>
+</item>
+<item row="3" column="1">
+<property name="text"><string>✓ Made</string>
+</property>
+</item>
+<item row="4" column="0">
+<property name="text"><string>Small test: box with known tones</string>
+</property>
+</item>
+<item row="4" column="1">
+<property name="text"><string>▶ Running</string>
+</property>
+</item>
+<item row="5" column="0">
+<property name="text"><string>Read its feature list</string>
+</property>
+</item>
+<item row="5" column="1">
+<property name="text"><string>… Waiting</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QProgressBar" name="progressbar_4992">
+<property name="value"><number>70</number>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPlainTextEdit" name="plaintextedit_4993">
+<property name="plainText"><string>$ matrix install pffdtd
+[5/6] testing: box 2.4 x 1.7 x 1.3 m
+      tone 1  expected 71.5 Hz  found 71.4 Hz</string>
+</property>
+<property name="readOnly"><bool>true</bool>
+</property>
+<property name="maximumSize"><size><width>16777215</width><height>110</height></size>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_4996">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_4994">
+<property name="text"><string>Continue in background</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_4995">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_4998">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item><spacer name="space_4997">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QPushButton" name="close_installing">
+<property name="text"><string>Cancel</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>

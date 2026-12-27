@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>contact</class>
+
+<widget class="QDialog" name="contact">
+<property name="geometry"><rect><x>0</x><y>0</y><width>1120</width><height>560</height></rect>
+</property>
+<property name="windowTitle"><string>Contact</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 5px 26px 5px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_3153">
+<property name="leftMargin"><number>16</number>
+</property>
+<property name="topMargin"><number>16</number>
+</property>
+<property name="rightMargin"><number>16</number>
+</property>
+<property name="bottomMargin"><number>16</number>
+</property>
+<property name="spacing"><number>12</number>
+</property>
+<item>
+<widget class="QLabel" name="label_3135">
+<property name="text"><string>Contact: hand and table</string>
+</property>
+<property name="role" stdset="0"><string>title</string>
+</property>
+<property name="maximumSize"><size><width>16777215</width><height>40</height></size>
+</property>
+</widget>
+</item>
+<item>
+<layout stretch="1,2" class="QHBoxLayout" name="layout_3146">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>18</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_3144">
+<layout class="QVBoxLayout" name="layout_3143">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QGroupBox" name="groupbox_3141">
+<property name="title"><string>Pair</string>
+</property>
+<layout class="QFormLayout" name="form_3138">
+<property name="horizontalSpacing"><number>10</number>
+</property>
+<property name="verticalSpacing"><number>7</number>
+</property>
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<item row="0" column="0">
+<widget class="QLabel" name="label_3139">
+<property name="text"><string>Material pair</string>
+</property>
+</widget>
+</item>
+<item row="0" column="1">
+<widget class="QComboBox" name="combobox_3136">
+<item>
+<property name="text"><string>Choose...</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Skin on oak</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Skin on glass</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Skin on steel</string>
+</property>
+</item>
+</widget>
+</item>
+<item row="1" column="0">
+<widget class="QLabel" name="label_3140">
+<property name="text"><string>Friction, fric_coeff</string>
+</property>
+</widget>
+</item>
+<item row="1" column="1">
+<widget class="QLineEdit" name="lineedit_3137">
+<property name="text"><string>Missing</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="label_3142">
+<property name="text"><string>○ Friction has no value. The study cannot start.</string>
+</property>
+<property name="role" stdset="0"><string>warn</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QTableWidget" name="tablewidget_3145">
+<property name="alternatingRowColors"><bool>true</bool>
+</property>
+<property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
+</property>
+<property name="showGrid"><bool>false</bool>
+</property>
+<property name="toolTip"><string>Names are the solver's own. Select a row to change it. The list comes from the installed program.</string>
+</property>
+<property name="uses" stdset="0"><string>Feature list</string>
+</property>
+<property name="req" stdset="0"><string>REQ-PHY-002</string>
+</property><attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute><attribute name="horizontalHeaderDefaultSectionSize"><number>170</number></attribute><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><row/><row/><row/><row/><row/><row/><row/><row/><row/><column>
+<property name="text"><string>Setting</string>
+</property></column><column>
+<property name="text"><string>Value</string>
+</property></column><column>
+<property name="text"><string>Default</string>
+</property></column><column>
+<property name="text"><string>What it does</string>
+</property></column>
+<item row="0" column="0">
+<property name="text"><string>penalty_sf</string>
+</property>
+</item>
+<item row="0" column="1">
+<property name="text"><string>1</string>
+</property>
+</item>
+<item row="0" column="2">
+<property name="text"><string>1</string>
+</property>
+</item>
+<item row="0" column="3">
+<property name="text"><string>Stiffness that keeps surfaces apart</string>
+</property>
+</item>
+<item row="1" column="0">
+<property name="text"><string>auto_penalty</string>
+</property>
+</item>
+<item row="1" column="1">
+<property name="text"><string>on</string>
+</property>
+</item>
+<item row="1" column="2">
+<property name="text"><string>off</string>
+</property>
+</item>
+<item row="1" column="3">
+<property name="text"><string>Chooses the stiffness from the material</string>
+</property>
+</item>
+<item row="2" column="0">
+<property name="text"><string>laugon</string>
+</property>
+</item>
+<item row="2" column="1">
+<property name="text"><string>on</string>
+</property>
+</item>
+<item row="2" column="2">
+<property name="text"><string>off</string>
+</property>
+</item>
+<item row="2" column="3">
+<property name="text"><string>Repeats until overlap is small</string>
+</property>
+</item>
+<item row="3" column="0">
+<property name="text"><string>tolerance</string>
+</property>
+</item>
+<item row="3" column="1">
+<property name="text"><string>0.1</string>
+</property>
+</item>
+<item row="3" column="2">
+<property name="text"><string>0.1</string>
+</property>
+</item>
+<item row="3" column="3">
+<property name="text"><string>When to stop repeating</string>
+</property>
+</item>
+<item row="4" column="0">
+<property name="text"><string>gaptol</string>
+</property>
+</item>
+<item row="4" column="1">
+<property name="text"><string>0.05 mm</string>
+</property>
+</item>
+<item row="4" column="2">
+<property name="text"><string>0</string>
+</property>
+</item>
+<item row="4" column="3">
+<property name="text"><string>Largest overlap</string>
+</property>
+</item>
+<item row="5" column="0">
+<property name="text"><string>two_pass</string>
+</property>
+</item>
+<item row="5" column="1">
+<property name="text"><string>off</string>
+</property>
+</item>
+<item row="5" column="2">
+<property name="text"><string>off</string>
+</property>
+</item>
+<item row="5" column="3">
+<property name="text"><string>Checks both surfaces</string>
+</property>
+</item>
+<item row="6" column="0">
+<property name="text"><string>search_radius</string>
+</property>
+</item>
+<item row="6" column="1">
+<property name="text"><string>1 mm</string>
+</property>
+</item>
+<item row="6" column="2">
+<property name="text"><string>1</string>
+</property>
+</item>
+<item row="6" column="3">
+<property name="text"><string>How far to look for the other surface</string>
+</property>
+</item>
+<item row="7" column="0">
+<property name="text"><string>symmetric_stiffness</string>
+</property>
+</item>
+<item row="7" column="1">
+<property name="text"><string>off</string>
+</property>
+</item>
+<item row="7" column="2">
+<property name="text"><string>on</string>
+</property>
+</item>
+<item row="7" column="3">
+<property name="text"><string>Must be off with friction</string>
+</property>
+</item>
+<item row="8" column="0">
+<property name="text"><string>maxaug</string>
+</property>
+</item>
+<item row="8" column="1">
+<property name="text"><string>10</string>
+</property>
+</item>
+<item row="8" column="2">
+<property name="text"><string>10</string>
+</property>
+</item>
+<item row="8" column="3">
+<property name="text"><string>Most repeats</string>
+</property>
+</item>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_3147">
+<property name="text"><string>Method: sliding-elastic, one of FEBio's contact types. The built-in solver handles symmetric problems only, so Pardiso is chosen.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_3150">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_3148">
+<property name="text"><string>Apply</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_3149">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_3152">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item><spacer name="space_3151">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QPushButton" name="close_contact">
+<property name="text"><string>Cancel</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>

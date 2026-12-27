@@ -1,0 +1,1196 @@
+{
+ "pages": [
+  {
+   "key": "build",
+   "name": "Build",
+   "views": [
+    {
+     "key": "normal",
+     "name": "Arm",
+     "file": "pages/build-normal.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Ready"
+    },
+    {
+     "key": "room",
+     "name": "Room and imported objects",
+     "file": "pages/build-room.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "room",
+     "status": "Room: 9 objects, 212 400 triangles"
+    },
+    {
+     "key": "robot",
+     "name": "Another robot from URDF",
+     "file": "pages/build-robot.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "robot",
+     "status": "rover.urdf: 11 links, 10 joints"
+    },
+    {
+     "key": "empty",
+     "name": "Empty project",
+     "file": "pages/build-empty.ui",
+     "lower": "empty",
+     "tab": 0,
+     "outline": "empty",
+     "status": "New project. Nothing is saved yet"
+    },
+    {
+     "key": "busy",
+     "name": "Importing",
+     "file": "pages/build-busy.ui",
+     "lower": "busy",
+     "tab": 1,
+     "outline": "arm",
+     "status": "Importing arm.step, 64 %"
+    },
+    {
+     "key": "error",
+     "name": "Import failed",
+     "file": "pages/build-error.ui",
+     "lower": "error",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Import failed. The project was not changed"
+    },
+    {
+     "key": "missing",
+     "name": "Blender not installed",
+     "file": "pages/build-missing.ui",
+     "lower": "missing",
+     "tab": 0,
+     "outline": "arm",
+     "status": "1 tool missing"
+    }
+   ]
+  },
+  {
+   "key": "mesh",
+   "name": "Mesh",
+   "views": [
+    {
+     "key": "normal",
+     "name": "Finished mesh",
+     "file": "pages/mesh-normal.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Ready"
+    },
+    {
+     "key": "clean",
+     "name": "Clean-up: problems found",
+     "file": "pages/mesh-clean.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "4 shape problems found in biceps"
+    },
+    {
+     "key": "cleaned",
+     "name": "Clean-up: what changed",
+     "file": "pages/mesh-cleaned.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Biceps repaired. Largest change 0.8 mm"
+    },
+    {
+     "key": "air",
+     "name": "Air around the arm",
+     "file": "pages/mesh-air.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Air mesh: 1 240 000 cells"
+    },
+    {
+     "key": "empty",
+     "name": "No mesh yet",
+     "file": "pages/mesh-empty.ui",
+     "lower": "empty",
+     "tab": 0,
+     "outline": "new",
+     "status": "No mesh yet"
+    },
+    {
+     "key": "busy",
+     "name": "Meshing",
+     "file": "pages/mesh-busy.ui",
+     "lower": "busy",
+     "tab": 1,
+     "outline": "arm",
+     "status": "Meshing 7 of 14 parts"
+    },
+    {
+     "key": "error",
+     "name": "Mesh refused",
+     "file": "pages/mesh-error.ui",
+     "lower": "error",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Biceps mesh refused"
+    },
+    {
+     "key": "missing",
+     "name": "Gmsh not installed",
+     "file": "pages/mesh-missing.ui",
+     "lower": "missing",
+     "tab": 0,
+     "outline": "arm",
+     "status": "1 tool missing"
+    }
+   ]
+  },
+  {
+   "key": "physics",
+   "name": "Physics",
+   "views": [
+    {
+     "key": "normal",
+     "name": "Lift: holds and load",
+     "file": "pages/physics-normal.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Ready"
+    },
+    {
+     "key": "contact",
+     "name": "Contact: hand on table",
+     "file": "pages/physics-contact.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Contact 2 needs a friction value"
+    },
+    {
+     "key": "empty",
+     "name": "No physics yet",
+     "file": "pages/physics-empty.ui",
+     "lower": "empty",
+     "tab": 0,
+     "outline": "new",
+     "status": "No physics yet"
+    },
+    {
+     "key": "busy",
+     "name": "Reading a feature list",
+     "file": "pages/physics-busy.ui",
+     "lower": "busy",
+     "tab": 1,
+     "outline": "arm",
+     "status": "Reading FEBio's feature list"
+    },
+    {
+     "key": "error",
+     "name": "Units do not agree",
+     "file": "pages/physics-error.ui",
+     "lower": "error",
+     "tab": 0,
+     "outline": "arm",
+     "status": "1 value has the wrong kind of unit"
+    },
+    {
+     "key": "missing",
+     "name": "FEBio not installed",
+     "file": "pages/physics-missing.ui",
+     "lower": "missing",
+     "tab": 0,
+     "outline": "arm",
+     "status": "1 tool missing"
+    }
+   ]
+  },
+  {
+   "key": "devices",
+   "name": "Devices",
+   "views": [
+    {
+     "key": "normal",
+     "name": "Touch skin",
+     "file": "pages/devices-normal.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Ready"
+    },
+    {
+     "key": "nerves",
+     "name": "Touch nerves in the hand",
+     "file": "pages/devices-nerves.ui",
+     "lower": "nerve",
+     "tab": 2,
+     "outline": "arm",
+     "status": "412 nerve fibres placed on the hand"
+    },
+    {
+     "key": "loop",
+     "name": "From touch to muscle",
+     "file": "pages/devices-loop.ui",
+     "lower": "nerve",
+     "tab": 2,
+     "outline": "arm",
+     "status": "Nerve loop complete. Total delay about 60 ms (sample)"
+    },
+    {
+     "key": "senses",
+     "name": "Eyes and ears",
+     "file": "pages/devices-senses.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "room",
+     "status": "2 ears, 2 eyes, 12 temperature sensors"
+    },
+    {
+     "key": "empty",
+     "name": "No devices yet",
+     "file": "pages/devices-empty.ui",
+     "lower": "empty",
+     "tab": 0,
+     "outline": "new",
+     "status": "No devices yet"
+    },
+    {
+     "key": "busy",
+     "name": "Calculating spikes",
+     "file": "pages/devices-busy.ui",
+     "lower": "busy",
+     "tab": 1,
+     "outline": "arm",
+     "status": "Calculating nerve signals, 31 %"
+    },
+    {
+     "key": "error",
+     "name": "Sensor with nothing to measure",
+     "file": "pages/devices-error.ui",
+     "lower": "error",
+     "tab": 0,
+     "outline": "arm",
+     "status": "1 sensor has nothing to measure"
+    },
+    {
+     "key": "missing",
+     "name": "TouchSim not installed",
+     "file": "pages/devices-missing.ui",
+     "lower": "missing",
+     "tab": 0,
+     "outline": "arm",
+     "status": "1 tool missing"
+    }
+   ]
+  },
+  {
+   "key": "study",
+   "name": "Study",
+   "views": [
+    {
+     "key": "normal",
+     "name": "Steps as a list",
+     "file": "pages/study-normal.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Ready"
+    },
+    {
+     "key": "diagram",
+     "name": "Steps as a diagram",
+     "file": "pages/study-diagram.ui",
+     "lower": "busy",
+     "tab": 1,
+     "outline": "arm",
+     "status": "7 steps: 2 finished, 3 running, 2 waiting"
+    },
+    {
+     "key": "empty",
+     "name": "No study yet",
+     "file": "pages/study-empty.ui",
+     "lower": "empty",
+     "tab": 0,
+     "outline": "new",
+     "status": "No study yet"
+    },
+    {
+     "key": "busy",
+     "name": "Running",
+     "file": "pages/study-busy.ui",
+     "lower": "busy",
+     "tab": 1,
+     "outline": "arm",
+     "status": "Running step 2 of 3, 62 %"
+    },
+    {
+     "key": "error",
+     "name": "Solver stopped",
+     "file": "pages/study-error.ui",
+     "lower": "error",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Run 9 stopped at 0.22 s"
+    },
+    {
+     "key": "missing",
+     "name": "PFFDTD not installed",
+     "file": "pages/study-missing.ui",
+     "lower": "missing",
+     "tab": 0,
+     "outline": "arm",
+     "status": "1 tool missing"
+    }
+   ]
+  },
+  {
+   "key": "results",
+   "name": "Results",
+   "views": [
+    {
+     "key": "normal",
+     "name": "Muscle stress",
+     "file": "pages/results-normal.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Ready"
+    },
+    {
+     "key": "contact",
+     "name": "Pressure on the table",
+     "file": "pages/results-contact.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Press table, run 3"
+    },
+    {
+     "key": "heat",
+     "name": "Heat in body and air",
+     "file": "pages/results-heat.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Work for 10 min, run 2"
+    },
+    {
+     "key": "air",
+     "name": "Air and dust",
+     "file": "pages/results-air.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Wind and dust, run 4"
+    },
+    {
+     "key": "sound",
+     "name": "Sound in the room",
+     "file": "pages/results-sound.ui",
+     "lower": "normal",
+     "tab": 4,
+     "outline": "room",
+     "status": "Alarm in office, run 1"
+    },
+    {
+     "key": "vibration",
+     "name": "Natural vibration",
+     "file": "pages/results-vibration.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Natural vibration, shape 2"
+    },
+    {
+     "key": "nerves",
+     "name": "Nerve activity",
+     "file": "pages/results-nerves.ui",
+     "lower": "nerve",
+     "tab": 2,
+     "outline": "arm",
+     "status": "Press a point, run 5"
+    },
+    {
+     "key": "four",
+     "name": "Four views at once",
+     "file": "pages/results-four.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "arm",
+     "status": "4 linked views"
+    },
+    {
+     "key": "empty",
+     "name": "No results yet",
+     "file": "pages/results-empty.ui",
+     "lower": "empty",
+     "tab": 0,
+     "outline": "new",
+     "status": "No results yet"
+    },
+    {
+     "key": "busy",
+     "name": "Loading a large result",
+     "file": "pages/results-busy.ui",
+     "lower": "busy",
+     "tab": 1,
+     "outline": "arm",
+     "status": "Loading step 214 of 1000"
+    },
+    {
+     "key": "error",
+     "name": "Result file damaged",
+     "file": "pages/results-error.ui",
+     "lower": "error",
+     "tab": 0,
+     "outline": "arm",
+     "status": "Run 6 is not complete"
+    },
+    {
+     "key": "missing",
+     "name": "Result from a missing tool",
+     "file": "pages/results-missing.ui",
+     "lower": "missing",
+     "tab": 0,
+     "outline": "arm",
+     "status": "1 tool missing"
+    }
+   ]
+  },
+  {
+   "key": "render",
+   "name": "Render",
+   "views": [
+    {
+     "key": "normal",
+     "name": "Working view",
+     "file": "pages/render-normal.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "room",
+     "status": "Ready"
+    },
+    {
+     "key": "final",
+     "name": "Finished picture",
+     "file": "pages/render-final.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "room",
+     "status": "Picture finished in 33 s"
+    },
+    {
+     "key": "eye",
+     "name": "What the robot sees",
+     "file": "pages/render-eye.ui",
+     "lower": "normal",
+     "tab": 0,
+     "outline": "room",
+     "status": "Robot's left eye"
+    },
+    {
+     "key": "empty",
+     "name": "No camera yet",
+     "file": "pages/render-empty.ui",
+     "lower": "empty",
+     "tab": 0,
+     "outline": "new",
+     "status": "No camera yet"
+    },
+    {
+     "key": "busy",
+     "name": "Rendering",
+     "file": "pages/render-busy.ui",
+     "lower": "busy",
+     "tab": 1,
+     "outline": "room",
+     "status": "Rendering, 3 of 256 rays per point"
+    },
+    {
+     "key": "error",
+     "name": "Material not converted",
+     "file": "pages/render-error.ui",
+     "lower": "error",
+     "tab": 0,
+     "outline": "room",
+     "status": "1 material could not be converted"
+    },
+    {
+     "key": "missing",
+     "name": "Mitsuba cannot start",
+     "file": "pages/render-missing.ui",
+     "lower": "missing",
+     "tab": 0,
+     "outline": "room",
+     "status": "1 library missing"
+    }
+   ]
+  }
+ ],
+ "sizes": [
+  {
+   "key": "laptop",
+   "name": "Small laptop, 1280 × 720",
+   "size": [
+    1280,
+    720
+   ]
+  },
+  {
+   "key": "large",
+   "name": "Large screen, 2560 × 1440",
+   "size": [
+    2560,
+    1440
+   ]
+  },
+  {
+   "key": "text200",
+   "name": "Text at 200 %, 1920 × 1080",
+   "size": [
+    1920,
+    1080
+   ],
+   "text": 2
+  }
+ ],
+ "windows": [
+  {
+   "group": "Start and files",
+   "items": [
+    {
+     "key": "start",
+     "file": "windows/start.ui",
+     "name": "Start screen"
+    },
+    {
+     "key": "starting",
+     "file": "windows/starting.ui",
+     "name": "While starting"
+    },
+    {
+     "key": "firstrun",
+     "file": "windows/firstrun.ui",
+     "name": "First start"
+    },
+    {
+     "key": "newproject",
+     "file": "windows/newproject.ui",
+     "name": "New project"
+    },
+    {
+     "key": "openfile",
+     "file": "windows/openfile.ui",
+     "name": "Open project"
+    },
+    {
+     "key": "trust",
+     "file": "windows/trust.ui",
+     "name": "Do you trust this project?"
+    },
+    {
+     "key": "projectfiles",
+     "file": "windows/projectfiles.ui",
+     "name": "Project files"
+    },
+    {
+     "key": "importreport",
+     "file": "windows/importreport.ui",
+     "name": "Import report"
+    },
+    {
+     "key": "import",
+     "file": "windows/import.ui",
+     "name": "Import"
+    },
+    {
+     "key": "export",
+     "file": "windows/export.ui",
+     "name": "Export"
+    },
+    {
+     "key": "package",
+     "file": "windows/package.ui",
+     "name": "Package project"
+    },
+    {
+     "key": "recover",
+     "file": "windows/recover.ui",
+     "name": "Unsaved work found"
+    },
+    {
+     "key": "history",
+     "file": "windows/history.ui",
+     "name": "History"
+    },
+    {
+     "key": "examples",
+     "file": "windows/examples.ui",
+     "name": "Examples"
+    }
+   ]
+  },
+  {
+   "group": "Shapes and mesh",
+   "items": [
+    {
+     "key": "addpart",
+     "file": "windows/addpart.ui",
+     "name": "Add part"
+    },
+    {
+     "key": "joint",
+     "file": "windows/joint.ui",
+     "name": "Joint"
+    },
+    {
+     "key": "environment",
+     "file": "windows/environment.ui",
+     "name": "Environment"
+    },
+    {
+     "key": "repair",
+     "file": "windows/repair.ui",
+     "name": "Clean up shapes"
+    },
+    {
+     "key": "meshers",
+     "file": "windows/meshers.ui",
+     "name": "Meshers"
+    },
+    {
+     "key": "fibres",
+     "file": "windows/fibres.ui",
+     "name": "Fibre directions"
+    },
+    {
+     "key": "quality",
+     "file": "windows/quality.ui",
+     "name": "Mesh quality"
+    },
+    {
+     "key": "refine",
+     "file": "windows/refine.ui",
+     "name": "Refinement study"
+    }
+   ]
+  },
+  {
+   "group": "Physics and materials",
+   "items": [
+    {
+     "key": "catalogue",
+     "file": "windows/catalogue.ui",
+     "name": "Add physics"
+    },
+    {
+     "key": "condition",
+     "file": "windows/condition.ui",
+     "name": "Load or hold"
+    },
+    {
+     "key": "contact",
+     "file": "windows/contact.ui",
+     "name": "Contact"
+    },
+    {
+     "key": "material",
+     "file": "windows/material.ui",
+     "name": "Material editor"
+    },
+    {
+     "key": "library",
+     "file": "windows/library.ui",
+     "name": "Material library"
+    },
+    {
+     "key": "equation",
+     "file": "windows/equation.ui",
+     "name": "Equation editor"
+    }
+   ]
+  },
+  {
+   "group": "Nerves and devices",
+   "items": [
+    {
+     "key": "nerve_in",
+     "file": "windows/nerve_in.ui",
+     "name": "Nerve input"
+    },
+    {
+     "key": "controller",
+     "file": "windows/controller.ui",
+     "name": "Computation and commands"
+    },
+    {
+     "key": "nerve_out",
+     "file": "windows/nerve_out.ui",
+     "name": "Nerve output"
+    },
+    {
+     "key": "sensor",
+     "file": "windows/sensor.ui",
+     "name": "Sensor"
+    },
+    {
+     "key": "circuit",
+     "file": "windows/circuit.ui",
+     "name": "Circuit editor"
+    }
+   ]
+  },
+  {
+   "group": "Solver settings",
+   "items": [
+    {
+     "key": "sv_febio",
+     "file": "windows/sv_febio.ui",
+     "name": "FEBio"
+    },
+    {
+     "key": "sv_kratos",
+     "file": "windows/sv_kratos.ui",
+     "name": "Kratos"
+    },
+    {
+     "key": "sv_moose",
+     "file": "windows/sv_moose.ui",
+     "name": "MOOSE"
+    },
+    {
+     "key": "sv_chrono",
+     "file": "windows/sv_chrono.ui",
+     "name": "Project Chrono"
+    },
+    {
+     "key": "sv_fenics",
+     "file": "windows/sv_fenics.ui",
+     "name": "FEniCSx, PETSc"
+    },
+    {
+     "key": "sv_mfem",
+     "file": "windows/sv_mfem.ui",
+     "name": "MFEM"
+    },
+    {
+     "key": "sv_sundials",
+     "file": "windows/sv_sundials.ui",
+     "name": "SUNDIALS"
+    },
+    {
+     "key": "sv_foam",
+     "file": "windows/sv_foam.ui",
+     "name": "OpenFOAM"
+    },
+    {
+     "key": "sv_pffdtd",
+     "file": "windows/sv_pffdtd.ui",
+     "name": "PFFDTD"
+    },
+    {
+     "key": "sv_pra",
+     "file": "windows/sv_pra.ui",
+     "name": "Pyroomacoustics"
+    },
+    {
+     "key": "sv_mitsuba",
+     "file": "windows/sv_mitsuba.ui",
+     "name": "Mitsuba 3"
+    },
+    {
+     "key": "sv_touch",
+     "file": "windows/sv_touch.ui",
+     "name": "TouchSim"
+    },
+    {
+     "key": "sv_pymc",
+     "file": "windows/sv_pymc.ui",
+     "name": "PyMC"
+    }
+   ]
+  },
+  {
+   "group": "Studies, runs, and clusters",
+   "items": [
+    {
+     "key": "preflight",
+     "file": "windows/preflight.ui",
+     "name": "Check before running"
+    },
+    {
+     "key": "coupling",
+     "file": "windows/coupling.ui",
+     "name": "Joined physics"
+    },
+    {
+     "key": "sweep",
+     "file": "windows/sweep.ui",
+     "name": "Sweep"
+    },
+    {
+     "key": "monitor",
+     "file": "windows/monitor.ui",
+     "name": "Run monitor"
+    },
+    {
+     "key": "jobs",
+     "file": "windows/jobs.ui",
+     "name": "Jobs and clusters"
+    },
+    {
+     "key": "cluster",
+     "file": "windows/cluster.ui",
+     "name": "Cluster settings"
+    },
+    {
+     "key": "jobdetail",
+     "file": "windows/jobdetail.ui",
+     "name": "Job details"
+    }
+   ]
+  },
+  {
+   "group": "Settings files",
+   "items": [
+    {
+     "key": "cfg_project",
+     "file": "windows/cfg_project.ui",
+     "name": "project.yaml"
+    },
+    {
+     "key": "cfg_study",
+     "file": "windows/cfg_study.ui",
+     "name": "studies/lift.yaml"
+    },
+    {
+     "key": "cfg_material",
+     "file": "windows/cfg_material.ui",
+     "name": "materials/muscle.yaml"
+    },
+    {
+     "key": "cfg_cluster",
+     "file": "windows/cfg_cluster.ui",
+     "name": "lab-cluster.yaml"
+    },
+    {
+     "key": "cfg_slurm",
+     "file": "windows/cfg_slurm.ui",
+     "name": "Job script, Slurm"
+    },
+    {
+     "key": "cfg_feb",
+     "file": "windows/cfg_feb.ui",
+     "name": "FEBio: lift.feb"
+    },
+    {
+     "key": "cfg_foam",
+     "file": "windows/cfg_foam.ui",
+     "name": "OpenFOAM: controlDict"
+    },
+    {
+     "key": "cfg_precice",
+     "file": "windows/cfg_precice.ui",
+     "name": "preCICE: config.xml"
+    },
+    {
+     "key": "cfg_kratos",
+     "file": "windows/cfg_kratos.ui",
+     "name": "Kratos: parameters"
+    },
+    {
+     "key": "cfg_moose",
+     "file": "windows/cfg_moose.ui",
+     "name": "MOOSE: input.i"
+    },
+    {
+     "key": "cfg_petsc",
+     "file": "windows/cfg_petsc.ui",
+     "name": "PETSc options"
+    },
+    {
+     "key": "cfg_pffdtd",
+     "file": "windows/cfg_pffdtd.ui",
+     "name": "PFFDTD: room.json"
+    },
+    {
+     "key": "cfg_mitsuba",
+     "file": "windows/cfg_mitsuba.ui",
+     "name": "Mitsuba: scene.xml"
+    }
+   ]
+  },
+  {
+   "group": "Error messages",
+   "items": [
+    {
+     "key": "e_import",
+     "file": "windows/e_import.ui",
+     "name": "The file could not be read completely"
+    },
+    {
+     "key": "e_mesh",
+     "file": "windows/e_mesh.ui",
+     "name": "The mesh cannot be used"
+    },
+    {
+     "key": "e_converge",
+     "file": "windows/e_converge.ui",
+     "name": "The solver stopped at 0.22 s"
+    },
+    {
+     "key": "e_couple",
+     "file": "windows/e_couple.ui",
+     "name": "Two solvers do not agree"
+    },
+    {
+     "key": "e_crash",
+     "file": "windows/e_crash.ui",
+     "name": "FEBio ended without a message"
+    },
+    {
+     "key": "e_memory",
+     "file": "windows/e_memory.ui",
+     "name": "This study is too large for this computer"
+    },
+    {
+     "key": "e_disk",
+     "file": "windows/e_disk.ui",
+     "name": "The disk is almost full"
+    },
+    {
+     "key": "e_gpu",
+     "file": "windows/e_gpu.ui",
+     "name": "No suitable graphics card"
+    },
+    {
+     "key": "e_ssh",
+     "file": "windows/e_ssh.ui",
+     "name": "The cluster does not answer"
+    },
+    {
+     "key": "e_slurm",
+     "file": "windows/e_slurm.ui",
+     "name": "The cluster refused the job"
+    },
+    {
+     "key": "e_version",
+     "file": "windows/e_version.ui",
+     "name": "Two tools do not fit together"
+    },
+    {
+     "key": "e_config",
+     "file": "windows/e_config.ui",
+     "name": "A settings file has a mistake"
+    },
+    {
+     "key": "e_plugin",
+     "file": "windows/e_plugin.ui",
+     "name": "A plugin stopped working"
+    },
+    {
+     "key": "e_equation",
+     "file": "windows/e_equation.ui",
+     "name": "The equation cannot be solved yet"
+    },
+    {
+     "key": "e_fit",
+     "file": "windows/e_fit.ui",
+     "name": "The data cannot decide this value"
+    },
+    {
+     "key": "e_file",
+     "file": "windows/e_file.ui",
+     "name": "The result file is not complete"
+    },
+    {
+     "key": "e_render",
+     "file": "windows/e_render.ui",
+     "name": "A material could not be converted"
+    },
+    {
+     "key": "e_llvm",
+     "file": "windows/e_llvm.ui",
+     "name": "Mitsuba cannot start its fast mode"
+    },
+    {
+     "key": "e_install",
+     "file": "windows/e_install.ui",
+     "name": "The tool was not installed"
+    }
+   ]
+  },
+  {
+   "group": "Results, sound, and pictures",
+   "items": [
+    {
+     "key": "filters",
+     "file": "windows/filters.ui",
+     "name": "Add filter"
+    },
+    {
+     "key": "plot",
+     "file": "windows/plot.ui",
+     "name": "Plot"
+    },
+    {
+     "key": "compare",
+     "file": "windows/compare.ui",
+     "name": "Compare runs"
+    },
+    {
+     "key": "balance",
+     "file": "windows/balance.ui",
+     "name": "Can this result be trusted?"
+    },
+    {
+     "key": "fitting",
+     "file": "windows/fitting.ui",
+     "name": "Fit to measurement"
+    },
+    {
+     "key": "report",
+     "file": "windows/report.ui",
+     "name": "Report"
+    },
+    {
+     "key": "sound",
+     "file": "windows/sound.ui",
+     "name": "Sound at the ears"
+    },
+    {
+     "key": "lens",
+     "file": "windows/lens.ui",
+     "name": "Camera and lens"
+    },
+    {
+     "key": "light",
+     "file": "windows/light.ui",
+     "name": "Light"
+    },
+    {
+     "key": "film",
+     "file": "windows/film.ui",
+     "name": "Film"
+    }
+   ]
+  },
+  {
+   "group": "Tools and plugins",
+   "items": [
+    {
+     "key": "tools",
+     "file": "windows/tools.ui",
+     "name": "Tool manager"
+    },
+    {
+     "key": "installing",
+     "file": "windows/installing.ui",
+     "name": "Installing"
+    },
+    {
+     "key": "plugins",
+     "file": "windows/plugins.ui",
+     "name": "Plugins"
+    }
+   ]
+  },
+  {
+   "group": "Settings",
+   "items": [
+    {
+     "key": "settings",
+     "file": "windows/settings.ui",
+     "name": "Appearance"
+    },
+    {
+     "key": "set_files",
+     "file": "windows/set_files.ui",
+     "name": "Files and saving"
+    },
+    {
+     "key": "set_units",
+     "file": "windows/set_units.ui",
+     "name": "Units"
+    },
+    {
+     "key": "set_compute",
+     "file": "windows/set_compute.ui",
+     "name": "Computing"
+    },
+    {
+     "key": "set_view",
+     "file": "windows/set_view.ui",
+     "name": "3D view and mouse"
+    },
+    {
+     "key": "set_keys",
+     "file": "windows/set_keys.ui",
+     "name": "Keyboard"
+    },
+    {
+     "key": "set_access",
+     "file": "windows/set_access.ui",
+     "name": "Accessibility"
+    },
+    {
+     "key": "set_privacy",
+     "file": "windows/set_privacy.ui",
+     "name": "Privacy and safety"
+    },
+    {
+     "key": "set_update",
+     "file": "windows/set_update.ui",
+     "name": "Updates"
+    }
+   ]
+  },
+  {
+   "group": "Help",
+   "items": [
+    {
+     "key": "h_guide",
+     "file": "windows/h_guide.ui",
+     "name": "Guides"
+    },
+    {
+     "key": "h_reference",
+     "file": "windows/h_reference.ui",
+     "name": "Reference"
+    },
+    {
+     "key": "h_keys",
+     "file": "windows/h_keys.ui",
+     "name": "Quick keys"
+    },
+    {
+     "key": "h_check",
+     "file": "windows/h_check.ui",
+     "name": "System check"
+    },
+    {
+     "key": "h_cli",
+     "file": "windows/h_cli.ui",
+     "name": "Command line"
+    },
+    {
+     "key": "h_report",
+     "file": "windows/h_report.ui",
+     "name": "Report a problem"
+    },
+    {
+     "key": "h_licences",
+     "file": "windows/h_licences.ui",
+     "name": "Licences"
+    },
+    {
+     "key": "h_about",
+     "file": "windows/h_about.ui",
+     "name": "About"
+    }
+   ]
+  }
+ ]
+}

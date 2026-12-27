@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>sv_pra</class>
+
+<widget class="QDialog" name="sv_pra">
+<property name="geometry"><rect><x>0</x><y>0</y><width>1140</width><height>690</height></rect>
+</property>
+<property name="windowTitle"><string>Solver settings: Pyroomacoustics</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 5px 26px 5px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_3707">
+<property name="leftMargin"><number>16</number>
+</property>
+<property name="topMargin"><number>16</number>
+</property>
+<property name="rightMargin"><number>16</number>
+</property>
+<property name="bottomMargin"><number>16</number>
+</property>
+<property name="spacing"><number>12</number>
+</property>
+<item>
+<layout stretch="0,1" class="QHBoxLayout" name="layout_3703">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>18</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_3691">
+<property name="minimumSize"><size><width>190</width><height>0</height></size>
+</property>
+<property name="maximumSize"><size><width>190</width><height>16777215</height></size>
+</property>
+<layout class="QVBoxLayout" name="layout_3690">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_3675">
+<property name="text"><string>FEBio</string>
+</property>
+<property name="opens" stdset="0"><string>sv_febio</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3676">
+<property name="text"><string>Kratos</string>
+</property>
+<property name="opens" stdset="0"><string>sv_kratos</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3677">
+<property name="text"><string>MOOSE</string>
+</property>
+<property name="opens" stdset="0"><string>sv_moose</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3678">
+<property name="text"><string>Project Chrono</string>
+</property>
+<property name="opens" stdset="0"><string>sv_chrono</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3679">
+<property name="text"><string>FEniCSx, PETSc</string>
+</property>
+<property name="opens" stdset="0"><string>sv_fenics</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3680">
+<property name="text"><string>MFEM</string>
+</property>
+<property name="opens" stdset="0"><string>sv_mfem</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3681">
+<property name="text"><string>SUNDIALS</string>
+</property>
+<property name="opens" stdset="0"><string>sv_sundials</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3682">
+<property name="text"><string>OpenFOAM</string>
+</property>
+<property name="opens" stdset="0"><string>sv_foam</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3683">
+<property name="text"><string>PFFDTD</string>
+</property>
+<property name="opens" stdset="0"><string>sv_pffdtd</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3684">
+<property name="text"><string>Pyroomacoustics</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3685">
+<property name="text"><string>Mitsuba 3</string>
+</property>
+<property name="opens" stdset="0"><string>sv_mitsuba</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3686">
+<property name="text"><string>TouchSim</string>
+</property>
+<property name="opens" stdset="0"><string>sv_touch</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3687">
+<property name="text"><string>PyMC</string>
+</property>
+<property name="opens" stdset="0"><string>sv_pymc</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3688">
+<property name="text"><string>Meshers</string>
+</property>
+<property name="opens" stdset="0"><string>meshers</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_3689">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QWidget" name="widget_3702">
+<layout class="QVBoxLayout" name="layout_3701">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_3692">
+<property name="text"><string>Pyroomacoustics</string>
+</property>
+<property name="role" stdset="0"><string>title</string>
+</property>
+<property name="maximumSize"><size><width>16777215</width><height>40</height></size>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="label_3693">
+<property name="text"><string>High sounds as rays and mirror images.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_3697">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLineEdit" name="lineedit_3694">
+<property name="placeholderText"><string>Find a setting</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_3695">
+<item>
+<property name="text"><string>Common settings</string>
+</property>
+</item>
+<item>
+<property name="text"><string>All settings</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_3696">
+<property name="text"><string>Back to defaults</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QTableWidget" name="tablewidget_3698">
+<property name="alternatingRowColors"><bool>true</bool>
+</property>
+<property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
+</property>
+<property name="showGrid"><bool>false</bool>
+</property>
+<property name="toolTip"><string>Names are the solver's own. Select a row to change it. The list comes from the installed program.</string>
+</property>
+<property name="uses" stdset="0"><string>Feature list</string>
+</property>
+<property name="req" stdset="0"><string>REQ-PHY-002</string>
+</property><attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute><attribute name="horizontalHeaderDefaultSectionSize"><number>170</number></attribute><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><row/><row/><row/><row/><row/><row/><row/><column>
+<property name="text"><string>Setting</string>
+</property></column><column>
+<property name="text"><string>Value</string>
+</property></column><column>
+<property name="text"><string>Default</string>
+</property></column><column>
+<property name="text"><string>What it does</string>
+</property></column>
+<item row="0" column="0">
+<property name="text"><string>max_order</string>
+</property>
+</item>
+<item row="0" column="1">
+<property name="text"><string>20</string>
+</property>
+</item>
+<item row="0" column="2">
+<property name="text"><string>1</string>
+</property>
+</item>
+<item row="0" column="3">
+<property name="text"><string>Most reflections as mirror images</string>
+</property>
+</item>
+<item row="1" column="0">
+<property name="text"><string>ray_tracing</string>
+</property>
+</item>
+<item row="1" column="1">
+<property name="text"><string>on</string>
+</property>
+</item>
+<item row="1" column="2">
+<property name="text"><string>off</string>
+</property>
+</item>
+<item row="1" column="3">
+<property name="text"><string>Rays for late echoes</string>
+</property>
+</item>
+<item row="2" column="0">
+<property name="text"><string>n_rays</string>
+</property>
+</item>
+<item row="2" column="1">
+<property name="text"><string>20 000</string>
+</property>
+</item>
+<item row="2" column="2">
+<property name="text"><string>automatic</string>
+</property>
+</item>
+<item row="2" column="3">
+<property name="text"><string>More rays, less noise</string>
+</property>
+</item>
+<item row="3" column="0">
+<property name="text"><string>receiver_radius</string>
+</property>
+</item>
+<item row="3" column="1">
+<property name="text"><string>0.1 m</string>
+</property>
+</item>
+<item row="3" column="2">
+<property name="text"><string>0.5 m</string>
+</property>
+</item>
+<item row="3" column="3">
+<property name="text"><string>Size of the ear for rays</string>
+</property>
+</item>
+<item row="4" column="0">
+<property name="text"><string>air_absorption</string>
+</property>
+</item>
+<item row="4" column="1">
+<property name="text"><string>on</string>
+</property>
+</item>
+<item row="4" column="2">
+<property name="text"><string>off</string>
+</property>
+</item>
+<item row="4" column="3">
+<property name="text"><string>Air swallows high sounds</string>
+</property>
+</item>
+<item row="5" column="0">
+<property name="text"><string>fs</string>
+</property>
+</item>
+<item row="5" column="1">
+<property name="text"><string>48 000</string>
+</property>
+</item>
+<item row="5" column="2">
+<property name="text"><string>8 000</string>
+</property>
+</item>
+<item row="5" column="3">
+<property name="text"><string>Samples each second</string>
+</property>
+</item>
+<item row="6" column="0">
+<property name="text"><string>Joins waves at</string>
+</property>
+</item>
+<item row="6" column="1">
+<property name="text"><string>1 200 Hz</string>
+</property>
+</item>
+<item row="6" column="2">
+<property name="text"><string>ours</string>
+</property>
+</item>
+<item row="6" column="3">
+<property name="text"><string>Where rays take over</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="label_3699">
+<property name="text"><string>Its writers call the ray method experimental, so results are checked against waves.</string>
+</property>
+<property name="role" stdset="0"><string>warn</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="label_3700">
+<property name="text"><string>Pyroomacoustics 0.11.1, MIT</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_3706">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_3704">
+<property name="text"><string>Apply</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_3705">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QPushButton" name="close_sv_pra">
+<property name="text"><string>Close</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>

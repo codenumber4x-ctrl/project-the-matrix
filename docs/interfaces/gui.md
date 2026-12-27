@@ -44,10 +44,10 @@ has its own shape, not only a colour.
 
 | Page | Main actions | Uses |
 |---|---|---|
-| Build | Import, repair, arrange parts, joints, materials, environment | Open CASCADE, Manifold, OpenUSD |
-| Mesh | Create meshes, layers, quality view, fibre directions | fTetWild, Netgen, optional Gmsh |
+| Build | Import, arrange parts, joints, materials, environment | Open CASCADE, Manifold, OpenUSD |
+| Mesh | Clean up shapes, create meshes, layers, quality view, fibre directions | fTetWild, Netgen, optional Gmsh |
 | Physics | Physics per region, conditions, detail level, custom equations | Capability catalogue |
-| Devices | Place sensors and actuators, circuit editor, controllers | Our device library, SUNDIALS |
+| Devices | Place sensors and actuators, circuit editor, nerve input and output, computation | Our device library, SUNDIALS, TouchSim |
 | Study | Steps, coupling, solver settings, resources, run | Engine, all solvers |
 | Results | Filters, plots, signals, comparison, fitting, reports | ParaView, PyMC |
 | Render | Cameras, lights, materials, image and film settings, sound playback | Mitsuba 3, Optiland |
@@ -107,29 +107,25 @@ Users may move between pages freely. Pages are not forced steps.
 The windows are drawn in **Qt Widgets Designer**, with no code. Its `.ui` files can be loaded by
 the finished program, so the work is kept.
 
-| File in `design/gui/` | Shows |
-|---|---|
-| `main_window.ui` | All menus, the outline, seven pages, their settings, and seven lower tabs |
-| `start.ui`, `settings.ui`, `tool_manager.ui`, `jobs_and_clusters.ui` | Start, settings, tools, jobs |
-| `material_editor.ui`, `equation_editor.ui`, `circuit_editor.ui`, `raw_file.ui`, `fitting.ui` | Editors |
-| `index.html` | Clickable page made from the files above. Open it in a browser |
-| `screens/` | Pictures of every window, in the dark and light themes |
-| `build_mockup.py` | Makes the page and pictures again after a change |
-
-**To change it:** open a `.ui` file with `designer`, edit, save, and run `build_mockup.py`.
-Press Ctrl+R in Designer to try the window.
+Its folder has a guide, `design/gui/README.md`, to look at it, run it, and build it, with every
+program to install. Open `design/gui/index.html` to look at it without installing.
+The [mockup map](mockup-map.md) lists every screen, and where each requirement is shown.
 
 **One to one:** the page is made from pictures of the real Qt windows and the true positions of
 their parts. Each part also stores what it does, which tool does the work, and its
 requirement.
 
-| Still to draw | Now |
+| Checked | How |
 |---|---|
-| Empty, busy, error, and missing-tool versions of each page | One normal state, with sample warnings |
-| Large-screen and laptop layouts | 1440 by 900 only |
-| Windows behind the remaining menu entries, such as Plugins and Import | Named only |
-| Study steps as a connected diagram | List only |
-| Keyboard and screen-reader check | Not done |
+| Every button leads to a window that exists | All links clicked in a browser, with no error |
+| No text is cut off at normal size | Measured in each window and page |
+| The guide works | Followed in a clean environment, with Python 3.12 and 3.13 |
+
+| Still to do | Now |
+|---|---|
+| Trying it with people | Not done |
+| Keyboard and screen-reader check | Not done. Pictures cannot show it, but `--show` can |
+| Solver settings beyond the common ones | About ten per tool. The program will read the full list from each tool |
 
 ## What the mockup must contain
 

@@ -108,20 +108,8 @@ issue and include the requirement ID. Use a **Milestone** for each stage in `PLA
 
 ## 6. The GUI mockup: Qt Widgets Designer
 
-To only look at it, open `design/gui/index.html` in a browser. To change it, install once:
-
-```bash
-python3 -m venv .venv-gui
-.venv-gui/bin/pip install PySide6==6.12.1 pillow
-sudo apt install libegl1
-```
-
-Then open a window, and rebuild the page after saving:
-
-```bash
-.venv-gui/bin/pyside6-designer design/gui/main_window.ui
-QT_QPA_PLATFORM=offscreen .venv-gui/bin/python design/gui/build_mockup.py
-```
+To only look at it, open `design/gui/index.html` in a browser. To run or change it, follow the
+guide in `design/gui/README.md`, which lists every program to install.
 
 ## Official documentation
 

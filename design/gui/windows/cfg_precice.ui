@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>cfg_precice</class>
+
+<widget class="QDialog" name="cfg_precice">
+<property name="geometry"><rect><x>0</x><y>0</y><width>1100</width><height>690</height></rect>
+</property>
+<property name="windowTitle"><string>preCICE: config.xml</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 5px 26px 5px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_4218">
+<property name="leftMargin"><number>16</number>
+</property>
+<property name="topMargin"><number>16</number>
+</property>
+<property name="rightMargin"><number>16</number>
+</property>
+<property name="bottomMargin"><number>16</number>
+</property>
+<property name="spacing"><number>12</number>
+</property>
+<item>
+<layout stretch="0,1" class="QHBoxLayout" name="layout_4214">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>18</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_4202">
+<property name="minimumSize"><size><width>190</width><height>0</height></size>
+</property>
+<property name="maximumSize"><size><width>190</width><height>16777215</height></size>
+</property>
+<layout class="QVBoxLayout" name="layout_4201">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_4187">
+<property name="text"><string>project.yaml</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_project</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4188">
+<property name="text"><string>studies/lift.yaml</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_study</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4189">
+<property name="text"><string>materials/muscle.yaml</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_material</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4190">
+<property name="text"><string>lab-cluster.yaml</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_cluster</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4191">
+<property name="text"><string>Job script, Slurm</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_slurm</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4192">
+<property name="text"><string>FEBio: lift.feb</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_feb</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4193">
+<property name="text"><string>OpenFOAM: controlDict</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_foam</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4194">
+<property name="text"><string>preCICE: config.xml</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4195">
+<property name="text"><string>Kratos: parameters</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_kratos</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4196">
+<property name="text"><string>MOOSE: input.i</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_moose</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4197">
+<property name="text"><string>PETSc options</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_petsc</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4198">
+<property name="text"><string>PFFDTD: room.json</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_pffdtd</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4199">
+<property name="text"><string>Mitsuba: scene.xml</string>
+</property>
+<property name="opens" stdset="0"><string>cfg_mitsuba</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_4200">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+<item>
+<widget class="QWidget" name="widget_4213">
+<layout class="QVBoxLayout" name="layout_4212">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_4203">
+<property name="text"><string>preCICE: config.xml</string>
+</property>
+<property name="role" stdset="0"><string>title</string>
+</property>
+<property name="maximumSize"><size><width>16777215</width><height>40</height></size>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="label_4204">
+<property name="text"><string>How the solvers exchange values. Shortened here with three dots.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPlainTextEdit" name="plaintextedit_4205">
+<property name="plainText"><string>&lt;precice-configuration&gt;
+  &lt;data:scalar name="Temperature" /&gt;
+  &lt;data:scalar name="Heat-Made" /&gt;
+  &lt;mesh name="Muscle-Mesh" dimensions="3"&gt; ... &lt;/mesh&gt;
+  &lt;participant name="FEBio"&gt; ... &lt;/participant&gt;
+  &lt;participant name="FEniCSx"&gt; ... &lt;/participant&gt;
+  &lt;coupling-scheme:serial-implicit&gt;
+    &lt;participants first="FEBio" second="FEniCSx" /&gt;
+    &lt;max-time value="1.0" /&gt;
+    &lt;time-window-size value="0.01" /&gt;
+    &lt;max-iterations value="50" /&gt;
+    &lt;relative-convergence-measure limit="1e-3" data="Temperature" mesh="Muscle-Mesh" /&gt;
+    &lt;acceleration:IQN-ILS&gt; ... &lt;/acceleration:IQN-ILS&gt;
+  &lt;/coupling-scheme:serial-implicit&gt;
+&lt;/precice-configuration&gt;</string>
+</property>
+<property name="readOnly"><bool>false</bool>
+</property>
+<property name="toolTip"><string>The exact file. Changes made here appear in the forms, and the other way round.</string>
+</property>
+<property name="uses" stdset="0"><string>The tool's own format</string>
+</property>
+<property name="req" stdset="0"><string>REQ-RUN-001</string>
+</property>
+</widget>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_4211">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_4206">
+<property name="text"><string>Check</string>
+</property>
+<property name="toolTip"><string>Reads the file without running anything.</string>
+</property>
+<property name="uses" stdset="0"><string>Engine</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4207">
+<property name="text"><string>Undo my changes</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4208">
+<property name="text"><string>Open in editor</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QPushButton" name="pushbutton_4209">
+<property name="text"><string>Compare</string>
+</property>
+<property name="opens" stdset="0"><string>history</string>
+</property>
+</widget>
+</item>
+<item><spacer name="space_4210">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<layout class="QHBoxLayout" name="layout_4217">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_4215">
+<property name="text"><string>Save</string>
+</property>
+<property name="main" stdset="0"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_4216">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+<item>
+<widget class="QPushButton" name="close_cfg_precice">
+<property name="text"><string>Close</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>

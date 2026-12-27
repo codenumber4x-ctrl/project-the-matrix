@@ -4,7 +4,7 @@ Touch, computation, and motor neurons are tested alone, then as a loop.
 
 ```{needtable}
 :filter: docname == "testing/cases/nerves-and-devices"
-:columns: id as "Test";title as "Name";tags as "Kind, deliverable"
+:columns: id as "Test";title as "Name";tags as "Kind"
 :style: table
 :sort: id
 ```

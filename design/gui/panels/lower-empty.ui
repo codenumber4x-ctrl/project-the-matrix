@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>lower_empty</class>
+
+<widget class="QWidget" name="lower_empty">
+<property name="geometry"><rect><x>0</x><y>0</y><width>1185</width><height>215</height></rect>
+</property>
+<property name="windowTitle"><string>Lower panel: empty</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 5px 26px 5px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_2583">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QTabWidget" name="lower">
+<property name="documentMode"><bool>true</bool>
+</property>
+<widget class="QWidget" name="low_problems"><attribute name="title"><string>Problems (0)</string></attribute>
+<layout class="QVBoxLayout" name="layout_2558">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_2557">
+<layout class="QVBoxLayout" name="layout_2556">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_2554">
+<property name="text"><string>✓ No problems.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2555">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_jobs"><attribute name="title"><string>Jobs (0)</string></attribute>
+<layout class="QVBoxLayout" name="layout_2563">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_2562">
+<layout class="QVBoxLayout" name="layout_2561">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_2559">
+<property name="text"><string>No jobs yet. Running and finished work appears here.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2560">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_plots"><attribute name="title"><string>Plots</string></attribute>
+<layout class="QVBoxLayout" name="layout_2568">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_2567">
+<layout class="QVBoxLayout" name="layout_2566">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_2564">
+<property name="text"><string>No plots yet. Choose a value in Results and press Plot.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2565">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_time"><attribute name="title"><string>Timeline</string></attribute>
+<layout class="QVBoxLayout" name="layout_2573">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_2572">
+<layout class="QVBoxLayout" name="layout_2571">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_2569">
+<property name="text"><string>No commands or loads yet.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2570">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_sound"><attribute name="title"><string>Sound</string></attribute>
+<layout class="QVBoxLayout" name="layout_2578">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_2577">
+<layout class="QVBoxLayout" name="layout_2576">
+<property name="leftMargin"><number>8</number>
+</property>
+<property name="topMargin"><number>8</number>
+</property>
+<property name="rightMargin"><number>8</number>
+</property>
+<property name="bottomMargin"><number>8</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_2574">
+<property name="text"><string>No sound yet. Add a source and an ear.</string>
+</property>
+<property name="role" stdset="0"><string>hint</string>
+</property>
+<property name="wordWrap"><bool>true</bool>
+</property>
+</widget>
+</item>
+<item><spacer name="space_2575">
+<property name="orientation"><enum>Qt::Vertical</enum>
+</property>
+<property name="sizeHint"><size><width>10</width><height>10</height></size>
+</property></spacer>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_python"><attribute name="title"><string>Python</string></attribute>
+<layout class="QVBoxLayout" name="layout_2580">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPlainTextEdit" name="plaintextedit_2579">
+<property name="plainText"><string>&gt;&gt;&gt; </string>
+</property>
+<property name="toolTip"><string>Everything the window does can be done here with the same commands.</string>
+</property>
+<property name="uses" stdset="0"><string>Python 3.13</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-001</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_log"><attribute name="title"><string>Log</string></attribute>
+<layout class="QVBoxLayout" name="layout_2582">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPlainTextEdit" name="plaintextedit_2581">
+<property name="readOnly"><bool>true</bool>
+</property>
+<property name="plainText"><string>11:58:02  The Matrix started
+11:58:03  Engine ready on this computer
+11:58:03  New project created</string>
+</property>
+<property name="toolTip"><string>Messages from the engine and solvers.</string>
+</property>
+<property name="uses" stdset="0"><string>Engine, FEBio</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</widget>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>

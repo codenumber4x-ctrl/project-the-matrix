@@ -4,7 +4,7 @@ The base that every other part stands on.
 
 ```{needtable}
 :filter: docname == "testing/cases/project-and-interfaces"
-:columns: id as "Test";title as "Name";tags as "Kind, deliverable"
+:columns: id as "Test";title as "Name";tags as "Kind"
 :style: table
 :sort: id
 ```

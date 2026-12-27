@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+<class>lower_missing</class>
+
+<widget class="QWidget" name="lower_missing">
+<property name="geometry"><rect><x>0</x><y>0</y><width>1185</width><height>215</height></rect>
+</property>
+<property name="windowTitle"><string>Lower panel: missing</string>
+</property>
+<property name="styleSheet"><string>QWidget { background: #2a2d31; color: #dfe2e6; font-family: "Inter", "Noto Sans", "DejaVu Sans"; font-size: 13px; }
+QMenuBar, QToolBar, QStatusBar { background: #212428; border: 0; }
+QToolBar { spacing: 8px; padding: 5px 8px; }
+QMenuBar::item { background: transparent; padding: 5px 10px; }
+QMenuBar::item:selected, QMenu::item:selected { background: #3a4048; }
+QMenu { background: #30343a; border: 1px solid #454b53; padding: 4px; }
+QMenu::item { padding: 5px 26px 5px 14px; }
+QMenu::separator { height: 1px; background: #454b53; margin: 4px 8px; }
+QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; padding: 4px 7px; selection-background-color: #2f74b5; }
+QLineEdit:focus, QComboBox:focus, QPlainTextEdit:focus, QPushButton:focus { border: 2px solid #5aa9f0; }
+QPushButton, QToolButton { background: #3a4048; border: 1px solid #4d545d; border-radius: 4px; padding: 5px 12px; }
+QPushButton:hover, QToolButton:hover { background: #464d57; }
+QPushButton[main="true"] { background: #1f6fb8; border-color: #1f6fb8; color: #ffffff; font-weight: 600; }
+QPushButton:disabled { color: #8b9199; }
+QTreeWidget, QTableWidget, QListWidget { background: #1f2226; alternate-background-color: #24272c; border: 1px solid #3a3f46; gridline-color: #31353b; }
+QTreeWidget::item, QListWidget::item { padding: 3px 2px; }
+QTreeWidget::item:selected, QTableWidget::item:selected, QListWidget::item:selected { background: #24507a; color: #ffffff; }
+QHeaderView::section { background: #30343a; color: #c3c8ce; border: 0; border-right: 1px solid #454b53; padding: 5px 7px; }
+QTabWidget::pane { border: 0; border-top: 1px solid #3a3f46; }
+QTabBar { qproperty-drawBase: 0; }
+QTabBar::tab { background: #212428; color: #b8bdc4; padding: 7px 16px; border: 0; }
+QTabBar::tab:selected { background: #2a2d31; color: #ffffff; border-bottom: 2px solid #4c9be8; }
+QTabWidget#pages &gt; QTabBar::tab { padding: 9px 24px; font-size: 14px; font-weight: 600; }
+QGroupBox { border: 0; border-top: 1px solid #3a3f46; margin-top: 9px; padding-top: 17px; font-weight: 600; }
+QGroupBox::title { subcontrol-origin: margin; left: 0; padding: 0 8px 0 0; color: #ffffff; }
+QDockWidget::title { background: #212428; padding: 6px 9px; }
+QScrollArea { border: 0; }
+QCheckBox::indicator:unchecked { width: 12px; height: 12px; border: 1px solid #8b9199; border-radius: 2px; background: #1f2226; }
+QProgressBar { background: #1f2226; border: 1px solid #454b53; border-radius: 4px; text-align: center; }
+QProgressBar::chunk { background: #1f6fb8; }
+QLabel[role="hint"] { color: #a9afb7; }
+QLabel[role="title"] { font-size: 21px; font-weight: 600; }
+QLabel[role="name"] { font-size: 16px; font-weight: 600; }
+QLabel[role="warn"] { color: #f0b64d; }
+QLabel[role="bad"] { color: #ff9a8f; }
+QTextBrowser { background: #1f2226; border: 1px solid #3a3f46; padding: 10px; }
+QPlainTextEdit { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }</string>
+</property>
+<layout class="QVBoxLayout" name="layout_2649">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QTabWidget" name="lower">
+<property name="documentMode"><bool>true</bool>
+</property>
+<widget class="QWidget" name="low_problems"><attribute name="title"><string>Problems (2)</string></attribute>
+<layout class="QVBoxLayout" name="layout_2629">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QTableWidget" name="tablewidget_2628">
+<property name="alternatingRowColors"><bool>true</bool>
+</property>
+<property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
+</property>
+<property name="showGrid"><bool>false</bool>
+</property>
+<property name="toolTip"><string>Everything that blocks or weakens the study. Selecting a row selects the part.</string>
+</property>
+<property name="uses" stdset="0"><string>Engine</string>
+</property>
+<property name="req" stdset="0"><string>REQ-RUN-005</string>
+</property><attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute><attribute name="horizontalHeaderDefaultSectionSize"><number>270</number></attribute><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><row/><row/><column>
+<property name="text"><string>Level</string>
+</property></column><column>
+<property name="text"><string>Problem</string>
+</property></column><column>
+<property name="text"><string>Where</string>
+</property></column><column>
+<property name="text"><string>What to do</string>
+</property></column>
+<item row="0" column="0">
+<property name="text"><string>○ Missing</string>
+</property>
+</item>
+<item row="0" column="1">
+<property name="text"><string>PFFDTD is not installed</string>
+</property>
+</item>
+<item row="0" column="2">
+<property name="text"><string>Step: sound at the ears</string>
+</property>
+</item>
+<item row="0" column="3">
+<property name="text"><string>Install, or use rays only</string>
+</property>
+</item>
+<item row="1" column="0">
+<property name="text"><string>○ Missing</string>
+</property>
+</item>
+<item row="1" column="1">
+<property name="text"><string>Plugin grip-rule 0.3 is not installed</string>
+</property>
+</item>
+<item row="1" column="2">
+<property name="text"><string>Nerve loop</string>
+</property>
+</item>
+<item row="1" column="3">
+<property name="text"><string>Install from file</string>
+</property>
+</item>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_jobs"><attribute name="title"><string>Jobs (0)</string></attribute>
+<layout class="QVBoxLayout" name="layout_2631">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QTableWidget" name="tablewidget_2630">
+<property name="alternatingRowColors"><bool>true</bool>
+</property>
+<property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
+</property>
+<property name="showGrid"><bool>false</bool>
+</property>
+<property name="toolTip"><string>Running and finished work. The window can be closed while jobs run.</string>
+</property>
+<property name="uses" stdset="0"><string>Engine, Slurm</string>
+</property>
+<property name="req" stdset="0"><string>REQ-RUN-004</string>
+</property><attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute><attribute name="horizontalHeaderDefaultSectionSize"><number>220</number></attribute><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><row/><column>
+<property name="text"><string>Job</string>
+</property></column><column>
+<property name="text"><string>Where</string>
+</property></column><column>
+<property name="text"><string>State</string>
+</property></column><column>
+<property name="text"><string>Progress</string>
+</property></column><column>
+<property name="text"><string>Time left</string>
+</property></column>
+<item row="0" column="0">
+<property name="text"><string>Lift 20 N, run 7</string>
+</property>
+</item>
+<item row="0" column="1">
+<property name="text"><string>This laptop</string>
+</property>
+</item>
+<item row="0" column="2">
+<property name="text"><string>✓ Finished</string>
+</property>
+</item>
+<item row="0" column="3">
+<property name="text"><string>100 %</string>
+</property>
+</item>
+<item row="0" column="4">
+<property name="text"><string></string>
+</property>
+</item>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_plots"><attribute name="title"><string>Plots</string></attribute>
+<layout class="QVBoxLayout" name="layout_2633">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QLabel" name="label_2632">
+<property name="pixmap"><pixmap>images/plot_force.png</pixmap>
+</property>
+<property name="alignment"><set>Qt::AlignCenter</set>
+</property>
+<property name="sizePolicy"><sizepolicy hsizetype="Ignored" vsizetype="Ignored"><horstretch>1</horstretch><verstretch>1</verstretch></sizepolicy>
+</property>
+<property name="minimumSize"><size><width>200</width><height>120</height></size>
+</property>
+<property name="toolTip"><string>Values over time.</string>
+</property>
+<property name="uses" stdset="0"><string>ParaView</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-001</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_time"><attribute name="title"><string>Timeline</string></attribute>
+<layout class="QVBoxLayout" name="layout_2635">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QTableWidget" name="tablewidget_2634">
+<property name="alternatingRowColors"><bool>true</bool>
+</property>
+<property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum>
+</property>
+<property name="showGrid"><bool>false</bool>
+</property>
+<property name="toolTip"><string>Commands, loads, and cameras over time.</string>
+</property>
+<property name="uses" stdset="0"><string>Engine</string>
+</property><attribute name="horizontalHeaderStretchLastSection"><bool>true</bool></attribute><attribute name="horizontalHeaderDefaultSectionSize"><number>150</number></attribute><attribute name="verticalHeaderVisible"><bool>false</bool></attribute><row/><row/><row/><column>
+<property name="text"><string>Track</string>
+</property></column><column>
+<property name="text"><string>0.0 s</string>
+</property></column><column>
+<property name="text"><string>0.2 s</string>
+</property></column><column>
+<property name="text"><string>0.4 s</string>
+</property></column><column>
+<property name="text"><string>0.6 s</string>
+</property></column><column>
+<property name="text"><string>0.8 s</string>
+</property></column><column>
+<property name="text"><string>1.0 s</string>
+</property></column>
+<item row="0" column="0">
+<property name="text"><string>Command: lift</string>
+</property>
+</item>
+<item row="0" column="1">
+<property name="text"><string>0</string>
+</property>
+</item>
+<item row="0" column="2">
+<property name="text"><string>1</string>
+</property>
+</item>
+<item row="0" column="3">
+<property name="text"><string>1</string>
+</property>
+</item>
+<item row="0" column="4">
+<property name="text"><string>0</string>
+</property>
+</item>
+<item row="0" column="5">
+<property name="text"><string>0</string>
+</property>
+</item>
+<item row="0" column="6">
+<property name="text"><string>0</string>
+</property>
+</item>
+<item row="1" column="0">
+<property name="text"><string>Load on hand</string>
+</property>
+</item>
+<item row="1" column="1">
+<property name="text"><string>20 N</string>
+</property>
+</item>
+<item row="1" column="2">
+<property name="text"><string>20 N</string>
+</property>
+</item>
+<item row="1" column="3">
+<property name="text"><string>20 N</string>
+</property>
+</item>
+<item row="1" column="4">
+<property name="text"><string>20 N</string>
+</property>
+</item>
+<item row="1" column="5">
+<property name="text"><string>20 N</string>
+</property>
+</item>
+<item row="1" column="6">
+<property name="text"><string>20 N</string>
+</property>
+</item>
+<item row="2" column="0">
+<property name="text"><string>Camera 1</string>
+</property>
+</item>
+<item row="2" column="1">
+<property name="text"><string>Start</string>
+</property>
+</item>
+<item row="2" column="2">
+<property name="text"><string></string>
+</property>
+</item>
+<item row="2" column="3">
+<property name="text"><string></string>
+</property>
+</item>
+<item row="2" column="4">
+<property name="text"><string></string>
+</property>
+</item>
+<item row="2" column="5">
+<property name="text"><string></string>
+</property>
+</item>
+<item row="2" column="6">
+<property name="text"><string>End</string>
+</property>
+</item>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_sound"><attribute name="title"><string>Sound</string></attribute>
+<layout class="QVBoxLayout" name="layout_2644">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QWidget" name="widget_2643">
+<layout class="QVBoxLayout" name="layout_2642">
+<property name="leftMargin"><number>4</number>
+</property>
+<property name="topMargin"><number>4</number>
+</property>
+<property name="rightMargin"><number>4</number>
+</property>
+<property name="bottomMargin"><number>4</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<layout class="QHBoxLayout" name="layout_2640">
+<property name="leftMargin"><number>0</number>
+</property>
+<property name="topMargin"><number>0</number>
+</property>
+<property name="rightMargin"><number>0</number>
+</property>
+<property name="bottomMargin"><number>0</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPushButton" name="pushbutton_2636">
+<property name="text"><string>▶ Play</string>
+</property>
+<property name="toolTip"><string>Plays the simulated sound at the chosen ear.</string>
+</property>
+<property name="uses" stdset="0"><string>PFFDTD, Pyroomacoustics</string>
+</property>
+<property name="req" stdset="0"><string>REQ-VIEW-002</string>
+</property>
+<property name="opens" stdset="0"><string>sound</string>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QComboBox" name="combobox_2637">
+<item>
+<property name="text"><string>Robot's left ear</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Robot's right ear</string>
+</property>
+</item>
+<item>
+<property name="text"><string>Room microphone</string>
+</property>
+</item>
+</widget>
+</item>
+<item>
+<widget class="QSlider" name="slider_2638">
+<property name="orientation"><enum>Qt::Horizontal</enum>
+</property>
+<property name="value"><number>20</number>
+</property>
+</widget>
+</item>
+<item>
+<widget class="QLabel" name="label_2639">
+<property name="text"><string>0.2 s of 1.0 s</string>
+</property>
+</widget>
+</item>
+</layout>
+</item>
+<item>
+<widget class="QLabel" name="label_2641">
+<property name="pixmap"><pixmap>images/plot_sound.png</pixmap>
+</property>
+<property name="alignment"><set>Qt::AlignCenter</set>
+</property>
+<property name="sizePolicy"><sizepolicy hsizetype="Ignored" vsizetype="Ignored"><horstretch>1</horstretch><verstretch>1</verstretch></sizepolicy>
+</property>
+<property name="minimumSize"><size><width>200</width><height>120</height></size>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_python"><attribute name="title"><string>Python</string></attribute>
+<layout class="QVBoxLayout" name="layout_2646">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPlainTextEdit" name="plaintextedit_2645">
+<property name="plainText"><string>&gt;&gt;&gt; import matrix as mx
+&gt;&gt;&gt; arm = mx.open("arm.matrix")
+&gt;&gt;&gt; run = arm.studies["Lift 20 N"].run(cores=4)
+&gt;&gt;&gt; run["biceps"].force.max()
+241 N</string>
+</property>
+<property name="toolTip"><string>Everything the window does can be done here with the same commands.</string>
+</property>
+<property name="uses" stdset="0"><string>Python 3.13</string>
+</property>
+<property name="req" stdset="0"><string>REQ-START-001</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+<widget class="QWidget" name="low_log"><attribute name="title"><string>Log</string></attribute>
+<layout class="QVBoxLayout" name="layout_2648">
+<property name="leftMargin"><number>6</number>
+</property>
+<property name="topMargin"><number>6</number>
+</property>
+<property name="rightMargin"><number>6</number>
+</property>
+<property name="bottomMargin"><number>6</number>
+</property>
+<property name="spacing"><number>8</number>
+</property>
+<item>
+<widget class="QPlainTextEdit" name="plaintextedit_2647">
+<property name="readOnly"><bool>true</bool>
+</property>
+<property name="plainText"><string>12:40:01  Project opened. 2 tools missing, 5 items affected
+12:40:01  Settings for missing tools are kept unchanged</string>
+</property>
+<property name="toolTip"><string>Messages from the engine and solvers.</string>
+</property>
+<property name="uses" stdset="0"><string>Engine, FEBio</string>
+</property>
+</widget>
+</item>
+</layout>
+</widget>
+</widget>
+</item>
+</layout>
+</widget>
+<resources/>
+<connections/>
+</ui>
