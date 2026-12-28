@@ -48,6 +48,8 @@ struct Project {
             return true;
         }();
         REQUIRE(added);
+        ::setenv("XDG_CONFIG_HOME", (place.path() / "config").c_str(), 1);  // not those of the user
+        ::setenv("XDG_STATE_HOME", (place.path() / "state").c_str(), 1);
         REQUIRE(session.execute({"NewProject", {{"path", folder().string()}, {"name", "test"}}}).ok());
         fs::create_directories(folder() / "geometry");
         fs::copy_file(tests::body_part_file(shape), folder() / "geometry/part.obj");
