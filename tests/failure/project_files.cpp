@@ -3,6 +3,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
@@ -26,6 +27,7 @@ TEST_CASE("TST-CORE-103: a program stopped while it saves leaves the old or the 
     project.put({{"name", "part 0"}, {"settings", {{"size", 0}}}});
     project.write("studies/lift.yaml", kLift);
     project.run("ShowInfo");
+    const auto prepared = project.session.history().back().number;
     project.session.close();
     const auto manual = GENERATE(false, true);
     if (manual) project.run("UserSettings", {{"name", "saving.mode"}, {"value", "on_request"}});
@@ -34,12 +36,15 @@ TEST_CASE("TST-CORE-103: a program stopped while it saves leaves the old or the 
     std::uniform_int_distribution wait_us(2'000, 25'000);
     std::size_t finished_later = 0, most = 0;
     for (int round = 0; round < 100; ++round) {
+        int ready[2];
+        REQUIRE(::pipe(ready) == 0);
         const pid_t child = ::fork();
         REQUIRE(child >= 0);
         if (child == 0) {
             // Each step changes two files: the number in both must always be the same.
             Session session("child");
             if (!session.open(project.folder())) ::_exit(1);
+            if (::write(ready[1], "x", 1) != 1) ::_exit(4);
             for (int n = 1;; ++n) {
                 const auto text = kLift + "number: " + std::to_string(n) + "\n";
                 if (n % 5 == 4 && session.undo(1)) continue;
@@ -51,6 +56,11 @@ TEST_CASE("TST-CORE-103: a program stopped while it saves leaves the old or the 
                 if (!session.execute({"RenameItem", {{"item", "lift"}, {"name", "lift"}}})) ::_exit(2);
             }
         }
+        ::close(ready[1]);
+        // In every fourth round it may also be stopped while it still opens the project.
+        char byte = 0;
+        if (round % 4 != 0) REQUIRE(::read(ready[0], &byte, 1) == 1);
+        ::close(ready[0]);
         std::this_thread::sleep_for(std::chrono::microseconds(wait_us(random)));
         ::kill(child, SIGKILL);
         int status = 0;
@@ -71,8 +81,10 @@ TEST_CASE("TST-CORE-103: a program stopped while it saves leaves the old or the 
         REQUIRE(project.session.items().size() == 2);
         REQUIRE(project.session.find("lift").ok());
         most = std::max(most, project.session.history().size());
-        // Undo still knows every step.
-        if (project.session.can_undo()) REQUIRE(project.session.undo().ok());
+        // Undo still knows every step. The preparation stays, because each round needs it.
+        const auto lines = project.session.history();
+        const auto last = std::ranges::find(lines.rbegin(), lines.rend(), false, &HistoryLine::undone);
+        if (last != lines.rend() && last->number > prepared) REQUIRE(project.session.undo().ok());
         project.session.close();
     }
     CAPTURE(finished_later, most);
