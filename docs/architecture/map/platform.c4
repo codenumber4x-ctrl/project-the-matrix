@@ -478,7 +478,7 @@ model {
       }
     }
     engine = program 'Engine' {
-      technology 'Python, C++ where slow'
+      technology 'C++20'
       description 'Runs studies. Keeps going when the window closes.'
       metadata { folder 'engine' runs 'matrix-engine' }
       service = component 'Service' {
@@ -583,7 +583,7 @@ model {
       }
     }
     adapters = library 'Adapters' {
-      technology 'Python or C++'
+      technology 'C++20, with scripts inside a tool in Python'
       description 'One for each tool. No adapter knows another.'
       metadata { folder 'adapters' runs 'inside the engine, geometry worker, window, and Python' }
       contract = component 'Adapter contract' {
@@ -755,7 +755,7 @@ model {
       }
     }
     devices = program 'Device runtime' {
-      technology 'Python'
+      technology 'C++20, with the user\'s rules in Python'
       description 'Sensors, nerves, controllers, and muscle commands, at the rate of real electronics.'
       metadata { folder 'devices' runs 'matrix-devices' }
       runtime = component 'Runtime' {
@@ -886,7 +886,7 @@ model {
       }
     }
     manager = library 'Tools, plugins, and starter library' {
-      technology 'Python'
+      technology 'C++20'
       description 'What is installed and available.'
       metadata { folder 'core/manager' runs 'inside the window, command line, Python, and engine' }
       registry = component 'Tool manager' {

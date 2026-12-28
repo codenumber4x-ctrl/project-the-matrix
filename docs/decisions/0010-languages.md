@@ -1,6 +1,6 @@
 # 0010. C++20 and Python 3.13
 
-**Status:** accepted on 27 December 2026
+**Status:** accepted on 27 December 2026. Since [0027](0027-program-in-cpp.md), devices are C++ too.
 
 **Problem:** Which languages we use.
 

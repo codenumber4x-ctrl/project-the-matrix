@@ -3,7 +3,7 @@ kind: library
 title: Tools, plugins, and starter library
 process: inside the window, command line, Python, and engine
 folder: core/manager
-language: Python
+language: C++20
 does: What is installed and available.
 modules:
   registry:

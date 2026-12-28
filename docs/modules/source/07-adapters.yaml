@@ -3,7 +3,7 @@ kind: library
 title: Adapters
 process: inside the engine, geometry worker, window, and Python
 folder: adapters
-language: Python or C++
+language: C++20, with scripts inside a tool in Python
 does: One for each tool. No adapter knows another.
 modules:
   contract:

@@ -1,6 +1,6 @@
 # Planned tests in detail
 
-245 tests, each with its method, what it is compared with, and its limit. The 68
+291 tests, each with its method, what it is compared with, and its limit. The 68
 for deliverable 1 were approved by the project owner on 27 December 2026. The others are
 proposals. Which ones have code is shown by `python3 tests/check_ids.py`.
 
@@ -20,7 +20,11 @@ results-and-fitting
 world
 tools
 full-studies
+every-part-works
 ```
+
+46 of them, on [one page](every-part-works.md), test that every part of the platform works. They belong to every
+deliverable.
 
 ## How to read a test
 

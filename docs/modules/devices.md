@@ -8,7 +8,7 @@ Sensors, nerves, controllers, and muscle commands, at the rate of real electroni
 |---|---|
 | Runs | As its own process, `matrix-devices` |
 | Folder | `devices/` |
-| Written in | Python |
+| Written in | C++20, with the user's rules in Python |
 | Modules | 6 |
 | Functions | 24 |
 

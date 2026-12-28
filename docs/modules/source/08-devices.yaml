@@ -3,7 +3,7 @@ kind: program
 title: Device runtime
 process: matrix-devices
 folder: devices
-language: Python
+language: C++20, with the user's rules in Python
 does: Sensors, nerves, controllers, and muscle commands, at the rate of real electronics.
 modules:
   runtime:

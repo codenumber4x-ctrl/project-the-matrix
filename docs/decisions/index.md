@@ -32,6 +32,8 @@ decided against it. The page stays, with the reason.
 | 0024 | [Study files, checks, and results of the first version](0024-checks-in-python-first.md) | accepted |
 | 0025 | [A shape with holes stops a run](0025-holes-stop-a-run.md) | accepted |
 | 0026 | [The inner ear is used, as a test case of hearing](0026-inner-ear-as-a-test-case.md) | accepted |
+| 0027 | [The program is C++, and Python is for scripting](0027-program-in-cpp.md) | accepted |
+| 0029 | [Every part works first, realism comes later](0029-every-part-first.md) | accepted |
 
 ```{toctree}
 :hidden:

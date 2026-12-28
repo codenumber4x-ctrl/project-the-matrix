@@ -8,7 +8,7 @@ One for each tool. No adapter knows another.
 |---|---|
 | Runs | inside the engine, geometry worker, window, and Python |
 | Folder | `adapters/` |
-| Written in | Python or C++ |
+| Written in | C++20, with scripts inside a tool in Python |
 | Modules | 23 |
 | Functions | 75 |
 
