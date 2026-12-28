@@ -116,6 +116,9 @@ class WindowTest : public QObject {
         folder_ = std::make_unique<QTemporaryDir>();
         session_ = std::make_unique<Session>("window");
         window_ = std::make_unique<MainWindow>(*session_);
+        connect(&window_->link(), &SessionLink::failed, this, [](const QString& label, const Problem& problem) {
+            qInfo("%s: %s", qPrintable(label), problem.text.c_str());
+        });
         window_->resize(1440, 900);
         window_->show();
         QVERIFY(QTest::qWaitForWindowExposed(window_.get()));
@@ -246,6 +249,7 @@ class WindowTest : public QObject {
         const auto before = session_->items();
         window_->selection().set({id_of("Biceps")});
         window_->activateWindow();
+        QVERIFY(QTest::qWaitForWindowActive(window_.get()));
         QTest::keyClick(window_.get(), Qt::Key_K, Qt::ControlModifier);
         QTRY_VERIFY(top_window<SearchWindow>());
         auto* search = top_window<SearchWindow>();

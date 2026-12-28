@@ -78,6 +78,7 @@ void HistoryPanel::refresh() {
 }
 
 void HistoryPanel::go_to(int row) {
+    refresh();  // an action may have ended just now
     if (row < 0 || row >= static_cast<int>(lines_.size())) return;
     // Lines above are newer. Those that still count are undone, or this one and older ones are redone.
     int undo = 0;

@@ -46,7 +46,7 @@ pqServer* start(QMainWindow* window) {
     pqParaViewBehaviors::setEnableQuickLaunchShortcuts(false);
     pqParaViewBehaviors::setEnableCustomShortcutBehavior(false);
     pqParaViewBehaviors::setEnableLockPanelsBehavior(false);
-    new pqParaViewBehaviors(window, window);
+    new pqParaViewBehaviors(window, core.get());  // they serve every window, so they end with ParaView
 
     server = core->getObjectBuilder()->createServer(pqServerResource("builtin:"));
     pqActiveObjects::instance().setActiveServer(server);

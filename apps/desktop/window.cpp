@@ -4,6 +4,7 @@
 #include <QComboBox>
 #include <QDockWidget>
 #include <QFileInfo>
+#include <QHeaderView>
 #include <QLabel>
 #include <QMimeData>
 #include <QPushButton>
@@ -82,6 +83,7 @@ MainWindow::MainWindow(Session& session, QWidget* parent)
     make_actions();
     make_menus();
     connect_parts();
+    for (auto* header : findChildren<QHeaderView*>()) header->setAccessibleName(tr("Names of the columns"));
     use_unit(window_settings().value("length_unit", 0).toInt());
     if (!restoreGeometry(window_settings().value("place").toByteArray())) resize(1440, 900);
     refresh_project();
@@ -293,7 +295,10 @@ void MainWindow::connect_parts() {
         }
         if (running == 0 && !link_.jobs().empty()) say(tr("Ready"));
     });
-    connect(&link_, &SessionLink::acted, this, [this](const QString&, const QString& label) { say(tr("%1: done").arg(label)); });
+    connect(&link_, &SessionLink::acted, this, [this](const QString&, const QString& label) {
+        say(tr("%1: done").arg(label));
+        refresh_actions();  // at once, so that a quick Ctrl+Z and Ctrl+Y both count
+    });
     connect(&link_, &SessionLink::failed, this, [this](const QString& label, const Problem& problem) {
         say(label + ": " + qs(problem.text));
         lower_->setCurrentIndex(0);

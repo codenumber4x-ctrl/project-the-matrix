@@ -90,7 +90,11 @@ ResultsView::ResultsView(QMainWindow* window, QWidget* parent)
     restyle();
 }
 
-ResultsView::~ResultsView() = default;
+ResultsView::~ResultsView() {
+    if (!paraview_core::started() || !view_) return;
+    close_file();
+    pqApplicationCore::instance()->getObjectBuilder()->destroy(view_);
+}
 
 QWidget* ResultsView::view_widget() const { return view_ ? view_->widget() : nullptr; }
 
