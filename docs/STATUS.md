@@ -105,8 +105,7 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 - A mesh that is too far from its shape is refused: more than 5 % of the volume, or a skin that moved more than ten
   times the allowed distance and more than one element. Of the 899 stored meshes, 22 are beyond the limits: all 20
   damaged ones, and 2 of the 163 that changed somewhat. All 716 good ones are kept.
-- A stopped run can go on with the command `ResumeRun`, only when its study has `save:` under the step. The
-  command line has no word for it yet.
+- A stopped run can go on with the command `ResumeRun`, only when its study has `save:` under the step.
 - A new solver needs a class in `adapters/` and one line in `adapters/register.cpp`. The interfaces for
   renderers, sound methods, and equations are not written yet.
 - A study file reaches one part with one material: no contact, joints, or ten-point elements. The newer muscle

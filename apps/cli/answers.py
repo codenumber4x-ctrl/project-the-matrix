@@ -47,6 +47,7 @@ def of_the_history(answer: dict) -> str:
 TEXTS: dict[str, Callable[[dict], str]] = {
     "RunStudy": of_a_run,
     "WatchRun": of_a_run,
+    "ResumeRun": of_a_run,
     "ShowHistory": of_the_history,
     "RunTool": lambda answer: "" if sys.stdout.isatty() else answer["text"].rstrip(),  # a person has seen it already
 }
@@ -54,7 +55,7 @@ TEXTS: dict[str, Callable[[dict], str]] = {
 
 def show(command: str, value: dict, notes: list, as_json: bool) -> None:
     """Prints an answer. A run that failed and a check that was not passed end with their own exit code."""
-    if command in ("RunStudy", "WatchRun"):
+    if command in ("RunStudy", "WatchRun", "ResumeRun"):
         finished(value)
     if as_json:
         output.print_result(value | {"notes": [{"code": note.code, "text": note.text, "fix": note.fix} for note in notes]}, True, "")
