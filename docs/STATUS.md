@@ -19,7 +19,7 @@ Green is done, yellow is in progress, and grey is not started.
 flowchart TD
   S0["0 Requirements<br/>approved, five questions open"]:::now
   S1["1 Design<br/>approved as a starting point"]:::now
-  S2["2 Trials: 1 of 13 finished,<br/>T2 partly answered"]:::now
+  S2["2 Trials: 1 of 14 finished,<br/>T2 partly answered"]:::now
   S3["3 Foundation<br/>begun"]:::now
   S4["4 Geometry and mesh<br/>first code"]:::now
   S5["5 First physics: tissue<br/>first code"]:::now
@@ -80,6 +80,7 @@ flowchart TD
 | Sound | Written | Detailed | Yes | T8 | No | Planned |
 | Light and rendering | Written | Detailed | Yes | T11, T13 | No | Planned |
 | Sensors, actuators, controllers | Written | Written | Yes | None planned | Begun: activation and fatigue of a muscle, not joined to a study | Begun |
+| Hearing | Written, not approved | Detailed, not approved | Not drawn yet | T14 | No. Ear shapes are measured and meshed | Planned |
 | Nerves and computation | Written | Written | Yes | None planned | No | Planned |
 | Custom equations and fitting | Written | Written | Yes | None planned | No | Planned |
 | Materials, fatigue, wear | Written | Written | Yes | None planned | Begun: values with source and valid range | Begun |
@@ -113,18 +114,18 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 
 | Item | Count |
 |---|---|
-| Requirements | 62 approved |
-| Designs | 97 approved, 1 proposed: the new wording of `DES-PLAN-001` |
-| Planned tests | 245 in 39 groups. The first 68 are approved: 27 have code, and 17 more have code for a part. `python3 tests/check_ids.py` lists them |
-| Decisions | 24 accepted, 1 tentative, 1 rejected |
+| Requirements | 62 approved, 4 proposed for hearing |
+| Designs | 97 approved, 9 proposed: 8 for hearing, and the new wording of `DES-PLAN-001` |
+| Planned tests | 277 in 40 groups, 32 of them for hearing. The first 68 are approved: 27 have code, and 17 more have code for a part. `python3 tests/check_ids.py` lists them |
+| Decisions | 24 accepted, 1 tentative, 1 rejected, 1 proposed |
 | Tools documented | 31 |
 | File formats documented | 43 |
 | FEBio features listed | 1,429, with 3,011 settings |
 | ParaView features listed | 242 sources, 277 filters |
 | Gmsh features listed | 370 functions, 719 settings |
 | Mitsuba features listed | 104 parts |
-| Code design | 11 programs and libraries, 101 modules, 459 functions, 93 data records, 105 commands, 35 errors |
-| System map | 137 views, with every module, function, and call; 36 tools; 14 flows |
+| Code design | 11 programs and libraries, 103 modules, 477 functions, 95 data records, 105 commands, 35 errors |
+| System map | 139 views, with every module, function, and call; 36 tools; 14 flows |
 | Mockup | 61 page views and 149 windows, in two themes, with the functions behind each |
 
 Every requirement has a design, and every design has a planned test. The
@@ -140,6 +141,11 @@ Every requirement has a design, and every design has a planned test. The
    fail. All are [stored as test cases](testing/test-plan.md).
 3. Muscles move bones, with Project Chrono.
 4. Heat, touch, and surroundings.
+   Hearing is [planned in full](components/hearing.md), with five links that can be built without shapes: outer ear, middle ear,
+   cochlea, hair cell, and nerve. A trial program ran them, and several comparisons with people fail. True 3D, the path to the
+   brain, and balance are only planned. The [ear shapes](references/ear-shapes.md) are measured and meshed, and one study presses on the
+   eardrum. The cochlea of the atlas has less than one true turn, and the platform still lacks vibration,
+   joined parts, and better elements for thin sheets.
 5. Beside these: trials T3 and T5. Bring the remaining
    "Written" designs to "Detailed", starting with meshing, mechanics, and flow.
 
@@ -148,7 +154,8 @@ Every requirement has a design, and every design has a planned test. The
 1. The new wording of the [first deliverable](first-deliverable.md).
 2. The papers and raw data still missing for the gracilis, listed in [muscle
    data](references/muscle-data.md). Its measurements judge the muscle model, and nothing more.
-3. The open questions in the [user journey](requirements/user-journey.md).
+3. The seven questions about [hearing](components/hearing.md), and the [tools proposed](decisions/0027-solving-hearing.md) for it.
+4. The open questions in the [user journey](requirements/user-journey.md).
 
 ## Keeping this page honest
 

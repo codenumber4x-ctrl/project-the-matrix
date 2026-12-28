@@ -42,10 +42,10 @@ def triangles_of(obj, graph) -> np.ndarray:
     return world[corners]
 
 
-def write_stl(path: Path, triangles: np.ndarray) -> None:
+def write_stl(path: Path, triangles: np.ndarray, credit: str = "Z-Anatomy, CC BY-SA 4.0") -> None:
     record = np.zeros(len(triangles), dtype=[("n", "<f4", 3), ("p", "<f4", (3, 3)), ("a", "<u2")])
     record["p"] = triangles
-    path.write_bytes(b"Z-Anatomy, CC BY-SA 4.0".ljust(80) + struct.pack("<I", len(triangles)) + record.tobytes())
+    path.write_bytes(credit.encode().ljust(80) + struct.pack("<I", len(triangles)) + record.tobytes())
 
 
 def main(folder: Path) -> None:
@@ -75,4 +75,5 @@ def main(folder: Path) -> None:
     print(f"{len(parts)} parts written, {len(skipped)} left out")
 
 
-main(Path(sys.argv[sys.argv.index("--") + 1]))
+if __name__ == "__main__":  # export_ear.py uses the functions above
+    main(Path(sys.argv[sys.argv.index("--") + 1]))
