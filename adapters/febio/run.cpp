@@ -13,9 +13,7 @@ namespace {
 
 namespace fs = std::filesystem;
 
-constexpr double end_time = 1.0;
-
-/// The last block of numbers in one of FEBio's text logs.
+/// The numbers of one time in one of FEBio's text logs.
 struct Table {
     double time = 0.0;
     std::vector<double> values;  ///< row after row
@@ -42,38 +40,56 @@ Problem incomplete(const fs::path& path, std::string_view why) {
     return {"E-RESULT", std::format("{} is not complete: {}", path.string(), why), "Run it again"};
 }
 
-Outcome<Table> read_table(const fs::path& path, std::size_t rows, std::size_t columns) {
+Outcome<std::vector<Table>> read_tables(const fs::path& path, std::size_t rows, std::size_t columns) {
     const auto file = files::read_all(path);
     if (!file) return incomplete(path, "it cannot be read");
     std::string_view text = file.value();
     constexpr std::string_view mark = "*Time  =";
-    const auto start = text.rfind(mark);
-    if (start == std::string_view::npos) return incomplete(path, "it holds no results");
-    text.remove_prefix(start + mark.size());
-
-    Table table;
-    auto line = next_line(text);
-    if (!take_number(line, table.time)) return incomplete(path, "its time is not a number");
-    table.values.reserve(rows * columns);
-    std::size_t row = 0;
+    std::vector<Table> tables;
+    const auto is_whole = [&] { return tables.empty() || tables.back().values.size() == rows * columns; };
+    const auto too_short = [&] {
+        return incomplete(
+            path, std::format("it has {} lines, not {}", tables.back().values.size() / columns, rows));
+    };
     while (!text.empty()) {
-        line = next_line(text);
-        if (line.empty() || line.front() == '*') continue;
+        auto line = next_line(text);
+        if (line.starts_with(mark)) {
+            if (!is_whole()) return too_short();
+            line.remove_prefix(mark.size());
+            auto& table = tables.emplace_back();
+            if (!take_number(line, table.time)) return incomplete(path, "its time is not a number");
+            table.values.reserve(rows * columns);
+            continue;
+        }
+        if (tables.empty() || line.empty() || line.front() == '*') continue;
+        auto& values = tables.back().values;
+        const auto row = values.size() / columns + 1;
         double number = 0.0;
-        if (!take_number(line, number) || number != static_cast<double>(row + 1)) {
-            return incomplete(path, std::format("line {} is missing", row + 1));
+        if (!take_number(line, number) || number != static_cast<double>(row)) {
+            return incomplete(path, std::format("line {} is missing", row));
         }
         for (std::size_t i = 0; i < columns; ++i) {
             double value = 0.0;
             if (!take_number(line, value) || !std::isfinite(value)) {
-                return incomplete(path, std::format("line {} is damaged", row + 1));
+                return incomplete(path, std::format("line {} is damaged", row));
             }
-            table.values.push_back(value);
+            values.push_back(value);
         }
-        ++row;
     }
-    if (row != rows) return incomplete(path, std::format("it has {} lines, not {}", row, rows));
-    return table;
+    if (tables.empty()) return incomplete(path, "it holds no results");
+    if (!is_whole()) return too_short();
+    return tables;
+}
+
+/// The value of a curve as FEBio finds it.
+double share_at(const Curve& curve, double time, double seconds) {
+    if (curve.empty()) return time / seconds;
+    const auto after = std::ranges::find_if(curve, [&](const auto& pair) { return pair[0] >= time; });
+    if (after == curve.begin()) return curve.front()[1];
+    if (after == curve.end()) return curve.back()[1];
+    const auto& [t0, share0] = *(after - 1);
+    const auto& [t1, share1] = *after;
+    return share0 + (share1 - share0) * (time - t0) / (t1 - t0);
 }
 
 /// The last time at which FEBio found an answer, and whether it began to solve at all.
@@ -117,9 +133,57 @@ std::string message_of(std::string_view log) {
     return message.empty() ? last : message;
 }
 
-Outcome<Results> solve(const Model& model, const fs::path& folder, engine::Seconds limit, int threads) {
+namespace {
+
+constexpr std::size_t point_columns = 6, element_columns = 8;
+
+Results results_at(const Model& model, const Table& at_points, const Table& at_elements) {
+    const std::size_t points = model.mesh.points.size(), elements = model.mesh.tets.size();
+    Results results;
+    results.time_s = at_points.time;
+    results.move_m.resize(points);
+    results.reaction_N.resize(points);
+    for (std::size_t i = 0; i < points; ++i) {
+        for (std::size_t axis = 0; axis < 3; ++axis) {
+            results.move_m[i][axis] = at_points.values[point_columns * i + axis];
+        }
+    }
+    // FEBio writes the force of the solid on its holder, which is the opposite of the reaction. It leaves out
+    // a load placed on a held point, and at free points it writes the inner force, which is not a reaction.
+    std::vector<bool> held(points, false);
+    for (const auto& move : model.moves) {
+        for (const auto point : move.points) {
+            const auto i = static_cast<std::size_t>(point);
+            held[i] = true;
+            for (std::size_t axis = 0; axis < 3; ++axis) {
+                results.reaction_N[i][axis] = -at_points.values[point_columns * i + 3 + axis];
+            }
+        }
+    }
+    const double share = share_at(model.movement_curve, results.time_s, model.seconds);
+    for (const auto& load : model.loads) {
+        const Point each = (share / static_cast<double>(load.points.size())) * load.force_N;
+        for (const auto point : load.points) {
+            const auto i = static_cast<std::size_t>(point);
+            if (held[i]) results.reaction_N[i] = results.reaction_N[i] - each;
+        }
+    }
+    results.stress_Pa.resize(elements);
+    results.volume_ratio.resize(elements);
+    results.volume_m3.resize(elements);
+    for (std::size_t i = 0; i < elements; ++i) {
+        const double* row = &at_elements.values[element_columns * i];
+        std::copy_n(row, 6, results.stress_Pa[i].begin());
+        results.volume_ratio[i] = row[6];
+        results.volume_m3[i] = row[7];
+    }
+    return results;
+}
+
+Outcome<std::vector<Results>> run(const Model& model, const fs::path& folder, engine::Seconds limit,
+                                  int threads, bool every_step) {
     if (threads < 1) return Problem{"E-INPUT", std::format("Threads is {}", threads), "Give 1 or more"};
-    const auto input = write_feb(model);
+    const auto input = write_feb(model, every_step);
     if (!input) return input.problem();
     const auto program = make_adapter()->program();
     if (!program) return program.problem();
@@ -137,78 +201,65 @@ Outcome<Results> solve(const Model& model, const fs::path& folder, engine::Secon
         return written.problem();
     }
     // -noconfig: a settings file beside the program could choose another linear solver or load plugins.
-    const auto run = engine::run_program(
+    const auto done = engine::run_program(
         {program.value().string(), "-i", "model.feb", "-o", "model.log", "-nosplash", "-noconfig"}, folder,
         folder / "messages.txt", limit,
         {std::format("OMP_NUM_THREADS={}", threads), std::format("MKL_NUM_THREADS={}", threads),
          "OMP_WAIT_POLICY=passive"});
-    if (!run) return run.problem();
+    if (!done) return done.problem();
 
-    if (run.value().exit_code != 0) {
+    if (done.value().exit_code != 0) {
         const auto messages = files::read_all(folder / "messages.txt");
         const std::string log = messages ? messages.value() : std::string();
         const auto progress = progress_of(log);
-        if (run.value().exit_code < 128 && progress.started) {
+        if (done.value().exit_code < 128 && progress.started) {
             return Problem{"E-CONVERGE",
-                           std::format("FEBio stopped at {:.0f} % of the run: {}", 100.0 * progress.time,
-                                       message_of(log)),
+                           std::format("FEBio stopped at {:.0f} % of the run: {}",
+                                       100.0 * progress.time / model.seconds, message_of(log)),
                            progress.time > 0.0
                                ? "Use more steps, or a smaller load"
                                : std::format("Look at the holds and the size of the load, then read {}",
                                              (folder / "messages.txt").string())};
         }
         return Problem{"E-TOOL",
-                       std::format("FEBio ended with code {}: {}", run.value().exit_code, message_of(log)),
+                       std::format("FEBio ended with code {}: {}", done.value().exit_code, message_of(log)),
                        std::format("Read {}", (folder / "messages.txt").string())};
     }
 
-    const std::size_t points = model.mesh.points.size();
-    const std::size_t elements = model.mesh.tets.size();
-    const auto at_points = read_table(folder / "points.txt", points, 6);
+    const auto at_points = read_tables(folder / "points.txt", model.mesh.points.size(), point_columns);
     if (!at_points) return at_points.problem();
-    const auto at_elements = read_table(folder / "elements.txt", elements, 7);
+    const auto at_elements = read_tables(folder / "elements.txt", model.mesh.tets.size(), element_columns);
     if (!at_elements) return at_elements.problem();
-    if (const double time = std::min(at_points.value().time, at_elements.value().time);
-        std::abs(time - end_time) > 1e-6) {
-        return Problem{"E-CONVERGE", std::format("FEBio stopped at {:.0f} % of the run", 100.0 * time),
+    const std::size_t times = at_points.value().size();
+    if (at_elements.value().size() != times) {
+        return incomplete(folder / "elements.txt", "it has other times than points.txt");
+    }
+    if (const double time = std::min(at_points.value().back().time, at_elements.value().back().time);
+        std::abs(time / model.seconds - 1.0) > 1e-6) {
+        return Problem{"E-CONVERGE",
+                       std::format("FEBio stopped at {:.0f} % of the run", 100.0 * time / model.seconds),
                        "Use more steps, or a smaller load"};
     }
-
-    Results results;
-    results.seconds = run.value().seconds;
-    results.rounding_N = rounding_N(model);
-    results.move_m.resize(points);
-    results.reaction_N.resize(points);
-    for (std::size_t i = 0; i < points; ++i) {
-        for (std::size_t axis = 0; axis < 3; ++axis)
-            results.move_m[i][axis] = at_points.value().values[6 * i + axis];
-    }
-    // FEBio writes the force of the solid on its holder, which is the opposite of the reaction. It leaves out
-    // a load placed on a held point, and at free points it writes the inner force, which is not a reaction.
-    std::vector<bool> held(points, false);
-    for (const auto& move : model.moves) {
-        for (const auto point : move.points) {
-            const auto i = static_cast<std::size_t>(point);
-            held[i] = true;
-            for (std::size_t axis = 0; axis < 3; ++axis) {
-                results.reaction_N[i][axis] = -at_points.value().values[6 * i + 3 + axis];
-            }
-        }
-    }
-    for (const auto& load : model.loads) {
-        const Point each = (1.0 / static_cast<double>(load.points.size())) * load.force_N;
-        for (const auto point : load.points) {
-            const auto i = static_cast<std::size_t>(point);
-            if (held[i]) results.reaction_N[i] = results.reaction_N[i] - each;
-        }
-    }
-    results.stress_Pa.resize(elements);
-    results.volume_ratio.resize(elements);
-    for (std::size_t i = 0; i < elements; ++i) {
-        for (std::size_t j = 0; j < 6; ++j) results.stress_Pa[i][j] = at_elements.value().values[7 * i + j];
-        results.volume_ratio[i] = at_elements.value().values[7 * i + 6];
+    std::vector<Results> results;
+    for (std::size_t i = 0; i < times; ++i) {
+        results.push_back(results_at(model, at_points.value()[i], at_elements.value()[i]));
+        results.back().seconds = done.value().seconds;
+        results.back().rounding_N = rounding_N(model);
     }
     return results;
+}
+
+}  // namespace
+
+Outcome<Results> solve(const Model& model, const fs::path& folder, engine::Seconds limit, int threads) {
+    auto results = run(model, folder, limit, threads, false);
+    if (!results) return results.problem();
+    return std::move(results.value().back());
+}
+
+Outcome<std::vector<Results>> solve_over_time(const Model& model, const fs::path& folder,
+                                              engine::Seconds limit, int threads) {
+    return run(model, folder, limit, threads, true);
 }
 
 }  // namespace matrix::febio

@@ -23,7 +23,7 @@ struct VtkPiece {
     std::vector<VtkArray> on_points, on_cells;
 };
 
-inline constexpr int kVtkVertex = 1, kVtkTriangle = 5, kVtkPolygon = 7, kVtkTet = 10;
+inline constexpr int kVtkVertex = 1, kVtkTriangle = 5, kVtkPolygon = 7, kVtkTet = 10, kVtkCurvedTet = 24;
 
 /// Adds the points, cells, and regions of one piece. Polygons are cut into triangles.
 std::optional<Problem> add_piece(RawMesh& raw, const VtkPiece& piece, const std::string& file);

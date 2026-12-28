@@ -66,9 +66,11 @@ Outcome<std::string> write_vtu(const Mesh& mesh, const std::vector<Field>& field
     Blocks blocks;
     std::vector<std::int32_t> corners;
     std::vector<std::int64_t> ends;
-    std::vector<std::uint8_t> kinds(mesh.tets.size(), kVtkTet);
-    for (const auto& t : mesh.tets) {
-        corners.insert(corners.end(), t.begin(), t.end());
+    const bool curved = !mesh.middles.empty();
+    std::vector<std::uint8_t> kinds(mesh.tets.size(), curved ? kVtkCurvedTet : kVtkTet);
+    for (std::size_t n = 0; n < mesh.tets.size(); ++n) {
+        corners.insert(corners.end(), mesh.tets[n].begin(), mesh.tets[n].end());
+        if (curved) corners.insert(corners.end(), mesh.middles[n].begin(), mesh.middles[n].end());
         ends.push_back(static_cast<std::int64_t>(corners.size()));
     }
     std::vector<std::size_t> first_face;  // of each region, as a cell
