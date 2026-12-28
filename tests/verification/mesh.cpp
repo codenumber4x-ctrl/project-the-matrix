@@ -6,10 +6,12 @@
 #include <cstring>
 #include <format>
 #include <random>
+#include <set>
 
 #include "core/files/scratch.hpp"
 #include "core/geometry/mesh/fibres.hpp"
 #include "core/geometry/mesh/quality.hpp"
+#include "core/geometry/mesh/refine.hpp"
 #include "core/geometry/mesh/store.hpp"
 #include "core/geometry/repair/find.hpp"
 #include "tests/mesh_of.hpp"
@@ -234,5 +236,65 @@ TEST_CASE("mesh of the right tibia: skin, faults, and files", "[mesh]") {
         height.pop_back();
         CHECK(geometry::write_vtu(path, mesh, {{"height (m)", true, 1, height}}).problem().code ==
               "E-RESULT");
+    }
+}
+
+TEST_CASE("cutting elements in eight and adding middle points keep the solid", "[mesh]") {
+    static const auto mesh = tests::mesh_of(tests::body_part("FJ3387"), 15.0, 1.0);
+    const auto whole = geometry::find_problems(geometry::surface_of(mesh)).volume_m3;
+
+    SECTION("ten points: each middle point is halfway and shared") {
+        const auto ten = geometry::add_middle_points(mesh);
+        CHECK((ten.tets == mesh.tets));
+        REQUIRE(ten.middles.size() == mesh.tets.size());
+        std::set<std::pair<std::int32_t, std::int32_t>> edges;
+        double farthest = 0.0;
+        for (std::size_t n = 0; n < ten.tets.size(); ++n) {
+            for (std::size_t e = 0; e < 6; ++e) {
+                const auto a = ten.tets[n][geometry::tet_edges[e][0]],
+                           b = ten.tets[n][geometry::tet_edges[e][1]];
+                edges.insert(std::minmax({a, b}));
+                const auto at = [&](std::int32_t i) { return ten.points[static_cast<std::size_t>(i)]; };
+                farthest = std::max(farthest, geometry::length(2.0 * at(ten.middles[n][e]) - at(a) - at(b)));
+            }
+        }
+        CHECK(farthest < 1e-15);
+        CHECK(ten.points.size() == mesh.points.size() + edges.size());
+    }
+
+    SECTION("elements of half the size fill the same skin") {
+        const auto fine = geometry::halve_elements(mesh);
+        REQUIRE(fine.tets.size() == 8 * mesh.tets.size());
+        CHECK(geometry::check_quality(fine).inverted.empty());
+        // The volume inside the skin does not know the elements.
+        const auto skin = geometry::find_problems(geometry::surface_of(fine));
+        CHECK(skin.closed());
+        CHECK(std::abs(skin.volume_m3 / whole - 1.0) < 1e-12);
+        double wrong_part = 0.0;
+        for (std::size_t n = 0; n < fine.tets.size(); ++n) {
+            wrong_part = std::max(
+                wrong_part,
+                std::abs(8.0 * geometry::volume_of(fine, n) / geometry::volume_of(mesh, n / 8) - 1.0));
+        }
+        CHECK(wrong_part < 1e-9);
+    }
+
+    SECTION("a result file names the ten points in VTK's order") {
+        const auto ten = geometry::add_middle_points(mesh);
+        const files::ScratchFolder folder;
+        REQUIRE(geometry::write_vtu(folder.path() / "bone.vtu", ten, {}).ok());
+        const auto data = files::read_all(folder.path() / "bone.vtu").value();
+        const auto raw = data.find("encoding=\"raw\">\n_") + 17;
+        const auto place = [&](const std::string& name) {
+            const auto at = data.find("Name=\"" + name + "\"");
+            return raw + std::stoul(data.substr(data.find("offset=\"", at) + 8, 20));
+        };
+        const auto numbers = block_at<std::int32_t>(data, place("connectivity"));
+        REQUIRE(numbers.size() == 10 * ten.tets.size());
+        CHECK(std::equal(ten.tets[1].begin(), ten.tets[1].end(), numbers.begin() + 10));
+        CHECK(std::equal(ten.middles[1].begin(), ten.middles[1].end(), numbers.begin() + 14));
+        CHECK(block_at<std::int64_t>(data, place("offsets"))[1] == 20);
+        CHECK(
+            (block_at<std::uint8_t>(data, place("types")) == std::vector<std::uint8_t>(ten.tets.size(), 24)));
     }
 }
