@@ -33,8 +33,16 @@ QWidget* heading(const QString& text) {
 }  // namespace
 
 ResultsPanel::ResultsPanel(ResultsView& view, QWidget* parent)
-    : QWidget(parent), view_(view), name_(new QLabel), under_(new QLabel), depth_(new QStackedWidget),
-      value_(new QComboBox), part_(new QComboBox), map_(new QComboBox), moved_(new QComboBox), range_(new QLineEdit) {
+    : QWidget(parent),
+      view_(view),
+      name_(new QLabel),
+      under_(new QLabel),
+      depth_(new QStackedWidget),
+      value_(new QComboBox),
+      part_(new QComboBox),
+      map_(new QComboBox),
+      moved_(new QComboBox),
+      range_(new QLineEdit) {
     auto* column = new QVBoxLayout(this);
     column->setContentsMargins(scaled(12), scaled(10), scaled(12), scaled(8));
     column->setSpacing(scaled(8));
@@ -57,7 +65,8 @@ ResultsPanel::ResultsPanel(ResultsView& view, QWidget* parent)
     column->addWidget(heading(tr("Filters")));
     auto* chain = view_.pipeline();
     chain->setAccessibleName(tr("Filters"));
-    chain->setToolTip(tr("The run and its filters. New filters work on the chosen line. The eye shows or hides it."));
+    chain->setToolTip(
+        tr("The run and its filters. New filters work on the chosen line. The eye shows or hides it."));
     chain->setMinimumHeight(scaled(96));
     chain->setMaximumHeight(scaled(150));
     column->addWidget(chain);
@@ -91,7 +100,8 @@ ResultsPanel::ResultsPanel(ResultsView& view, QWidget* parent)
     add(tr("Value"), value_, tr("What the colour shows."), rows);
     add(tr("Part"), part_, tr("One direction of the value, or its overall size."), rows);
     add(tr("Range"), range_, tr("Smallest and largest value in the whole result."), rows);
-    add(tr("Colours"), map_, tr("Each step of the value looks equally large, also for colour-blind users."), rows);
+    add(tr("Colours"), map_, tr("Each step of the value looks equally large, also for colour-blind users."),
+        rows);
     inner->addLayout(rows);
     inner->addWidget(heading(tr("Movement")));
     auto* second = new QFormLayout;

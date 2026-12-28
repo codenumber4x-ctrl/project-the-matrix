@@ -42,8 +42,9 @@ ConsolePanel::ConsolePanel(SessionLink& link, QMainWindow* window, QWidget* pare
     : QWidget(parent), link_(link), window_(window) {
     auto* column = new QVBoxLayout(this);
     column->setContentsMargins(scaled(8), scaled(8), scaled(8), scaled(8));
-    auto* help = new QLabel(tr("Python with the open project as `project`, and all of ParaView. Actions of the window "
-                               "appear as the line that does the same."));
+    auto* help =
+        new QLabel(tr("Python with the open project as `project`, and all of ParaView. Actions of the window "
+                      "appear as the line that does the same."));
     help->setProperty("role", "hint");
     help->setWordWrap(true);
     column->addWidget(help);
@@ -70,11 +71,6 @@ void ConsolePanel::start() {
     paraview_core::start(window_);
     shell_ = new pqPythonShell;
     shell_->setAccessibleName(tr("Python"));
-    // The shell writes what it runs in this colour, which must be readable on both themes.
-    QPalette palette = shell_->palette();
-    palette.setColor(QPalette::Highlight, colours().accent);
-    palette.setColor(QPalette::Link, colours().accent);
-    shell_->setPalette(palette);
     layout()->addWidget(shell_);
     static_cast<QVBoxLayout*>(layout())->setStretchFactor(shell_, 1);
     share_session(&link_.session());

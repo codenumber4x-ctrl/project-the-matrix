@@ -91,14 +91,16 @@ QDialog* show_table(QWidget* parent, const QString& title, const QString& help, 
         }
     }
     table->resizeColumnsToContents();
-    for (int c = 0; c < table->columnCount(); ++c) table->setColumnWidth(c, std::min(table->columnWidth(c), scaled(300)));
+    for (int c = 0; c < table->columnCount(); ++c)
+        table->setColumnWidth(c, std::min(table->columnWidth(c), scaled(300)));
     table->horizontalHeader()->setStretchLastSection(true);
     column->addWidget(table, 1);
     QObject::connect(search, &QLineEdit::textChanged, table, [table](const QString& words) {
         for (int r = 0; r < table->rowCount(); ++r) {
             bool good = false;
             for (int c = 0; c < table->columnCount(); ++c) {
-                good = good || (table->item(r, c) && table->item(r, c)->text().contains(words, Qt::CaseInsensitive));
+                good = good ||
+                       (table->item(r, c) && table->item(r, c)->text().contains(words, Qt::CaseInsensitive));
             }
             table->setRowHidden(r, !good);
         }
@@ -142,12 +144,14 @@ QDialog* show_reference(QWidget* parent) {
     for (const auto& info : list_commands()) {
         rows.append({qs(info.label), qs(info.command_line), qs(info.python), qs(info.help), qs(info.group)});
     }
-    return show_table(parent, QDialog::tr("Reference"),
-                      QDialog::tr("Every action has the same name and does the same in the window, on the command line, and "
-                                  "in Python."),
-                      {QDialog::tr("Action"), QDialog::tr("Command line"), QDialog::tr("Python"), QDialog::tr("What it does"),
-                       QDialog::tr("Group")},
-                      rows);
+    return show_table(
+        parent, QDialog::tr("Reference"),
+        QDialog::tr(
+            "Every action has the same name and does the same in the window, on the command line, and "
+            "in Python."),
+        {QDialog::tr("Action"), QDialog::tr("Command line"), QDialog::tr("Python"),
+         QDialog::tr("What it does"), QDialog::tr("Group")},
+        rows);
 }
 
 }  // namespace matrix::desktop

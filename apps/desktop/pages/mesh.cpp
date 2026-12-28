@@ -15,7 +15,8 @@ Page mesh_page() {
     page.group = "Repair and mesh";
     page.kinds = {"mesh"};
     page.actions = {
-        {tr("Repair"), "RepairGeometry", tr("Finds and closes holes, crossings, and overlaps before meshing.")},
+        {tr("Repair"), "RepairGeometry",
+         tr("Finds and closes holes, crossings, and overlaps before meshing.")},
         {tr("Generate mesh"), "GenerateMesh",
          tr("Fills each part with small elements that the solvers need. Runs in the background."), true},
         {tr("Fibres"), "MakeFibres", tr("Finds the direction of the fibres in a muscle.")},
@@ -24,7 +25,8 @@ Page mesh_page() {
          tr("Repeats a study on finer meshes, to show how much the answer depends on the mesh.")},
     };
     page.empty_title = tr("Start here");
-    page.empty_text = tr("No mesh yet. A mesh divides each part into small elements, which the solvers need.");
+    page.empty_text =
+        tr("No mesh yet. A mesh divides each part into small elements, which the solvers need.");
     page.empty_actions = {
         {tr("Generate mesh"), "GenerateMesh", {}, true},
         {tr("Repair geometry first"), "RepairGeometry", {}},

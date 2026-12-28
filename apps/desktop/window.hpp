@@ -90,7 +90,8 @@ class MainWindow : public QMainWindow {
     void for_selected(const std::string& command, const std::function<Json(const Item&)>& inputs);
     void ask_name();
     void open_search();
-    void open_file_question(const QString& title, bool folder, bool writes, const std::function<void(const QString&)>& then);
+    void open_file_question(const QString& title, bool folder, bool writes,
+                            const std::function<void(const QString&)>& then);
     void show_raw(const QString& id);
     void show_item_menu(const QPoint& place);
     void fill_all_commands(QMenu& menu);

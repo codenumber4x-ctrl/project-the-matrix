@@ -110,7 +110,8 @@ QWidget* MainWindow::make_top_bar() {
     connect(search, &QPushButton::clicked, this, [this] { run_action({{}, "@search"}); });
     units_box_ = new QComboBox;
     units_box_->setAccessibleName(tr("Units shown"));
-    units_box_->setToolTip(tr("What lengths in the 3D view are shown in. Files and results keep their own unit."));
+    units_box_->setToolTip(
+        tr("What lengths in the 3D view are shown in. Files and results keep their own unit."));
     for (const auto& unit : kLengthUnits) units_box_->addItem(tr("Lengths: %1").arg(unit.name));
     connect(units_box_, &QComboBox::activated, this, &MainWindow::use_unit);
     auto* place = new QComboBox;
@@ -161,17 +162,19 @@ QWidget* MainWindow::make_page_area() {
             auto* button = new QPushButton(action.label);
             button->setProperty("main", action.main);
             button->setEnabled(can_run(action));
-            button->setToolTip(button->isEnabled() ? action.tip : action.tip + "\n" + tr("This comes in a later version."));
+            button->setToolTip(
+                button->isEnabled() ? action.tip : action.tip + "\n" + tr("This comes in a later version."));
             connect(button, &QPushButton::clicked, this, [this, action] { run_action(action); });
             flow->addWidget(button);
         }
         // Commands that this list does not know, such as those of a plugin, have a place too.
         std::vector<Action> more;
         for (const auto& info : list_commands()) {
-            const bool known = std::any_of(page.actions.begin(), page.actions.end(), [&](const Action& action) {
-                return action.command.toStdString() == info.name;
-            });
-            if (info.group == page.group && !known) more.push_back({qs(info.label), qs(info.name), qs(info.help)});
+            const bool known =
+                std::any_of(page.actions.begin(), page.actions.end(),
+                            [&](const Action& action) { return action.command.toStdString() == info.name; });
+            if (info.group == page.group && !known)
+                more.push_back({qs(info.label), qs(info.name), qs(info.help)});
         }
         if (!more.empty()) {
             auto* button = new QToolButton;
@@ -183,7 +186,8 @@ QWidget* MainWindow::make_page_area() {
             auto* menu = new QMenu(button);
             menu->setToolTipsVisible(true);
             for (const auto& action : more) {
-                auto* entry = menu->addAction(action.label + "...", this, [this, action] { run_action(action); });
+                auto* entry =
+                    menu->addAction(action.label + "...", this, [this, action] { run_action(action); });
                 entry->setToolTip(action.tip);
             }
             button->setMenu(menu);
@@ -235,8 +239,9 @@ void MainWindow::make_docks() {
     console_ = new ConsolePanel(link_, this);
     plot_ = new PlotView;
     plot_place_ = new QStackedWidget;
-    auto* none = new QLabel(tr("No curves yet. Choose Plot on the Results page, or any action that answers with a series of "
-                               "values."));
+    auto* none = new QLabel(
+        tr("No curves yet. Choose Plot on the Results page, or any action that answers with a series of "
+           "values."));
     none->setProperty("role", "hint");
     none->setWordWrap(true);
     none->setAlignment(Qt::AlignTop);
@@ -294,7 +299,8 @@ void MainWindow::connect_parts() {
         jobs_button_->setText(running > 0 ? tr("Jobs (%1)").arg(running) : tr("Jobs"));
         lower_->setTabText(1, tr("Jobs (%1)").arg(running));
         for (const auto& job : link_.jobs()) {
-            if (job->state == Job::State::kRunning) say(job->label + ": " + (job->text.isEmpty() ? tr("running") : job->text));
+            if (job->state == Job::State::kRunning)
+                say(job->label + ": " + (job->text.isEmpty() ? tr("running") : job->text));
         }
         if (running == 0 && !link_.jobs().empty()) say(tr("Ready"));
     });
@@ -318,8 +324,10 @@ void MainWindow::connect_parts() {
         for (const auto& item : link_.session().items()) {
             // A mesh and its part stand for each other, whichever of the two is drawn.
             if (item.kind != "mesh" || item.parent.empty()) continue;
-            if (drawn.contains(qs(item.id))) drawn << qs(item.parent);
-            else if (drawn.contains(qs(item.parent))) drawn << qs(item.id);
+            if (drawn.contains(qs(item.id)))
+                drawn << qs(item.parent);
+            else if (drawn.contains(qs(item.parent)))
+                drawn << qs(item.id);
         }
         scene_->highlight(drawn);
         refresh_actions();
@@ -340,8 +348,10 @@ void MainWindow::connect_parts() {
     });
     connect(scene_, &SceneView::cannot_draw, this, [this](const QString& id, const QString& why) {
         const auto item = link_.session().find(id.toStdString());
-        problems_->note(item ? qs(item.value().name) : id,
-                        {"E-FORMAT", why.toStdString(), tr("Import it again, or repair its file").toStdString()}, "failed");
+        problems_->note(
+            item ? qs(item.value().name) : id,
+            {"E-FORMAT", why.toStdString(), tr("Import it again, or repair its file").toStdString()},
+            "failed");
     });
     connect(outline_, &Outline::menu_wanted, this, &MainWindow::show_item_menu);
     connect(outline_, &Outline::opened, this, [this](const QString& id) {
@@ -350,7 +360,8 @@ void MainWindow::connect_parts() {
         const auto& pages = all_pages();
         // An item opens on its own page: a mesh on Mesh, and a run on Results.
         for (const auto& one : pages) {
-            if (one.key == "physics" || std::find(one.kinds.begin(), one.kinds.end(), item.value().kind) == one.kinds.end()) {
+            if (one.key == "physics" ||
+                std::find(one.kinds.begin(), one.kinds.end(), item.value().kind) == one.kinds.end()) {
                 continue;
             }
             open_page(one.key);
@@ -364,7 +375,8 @@ void MainWindow::connect_parts() {
     connect(view_bar_, &ViewBar::wanted, this, [this](const QString& name) { run_action({{}, name}); });
     connect(start_, &StartScreen::wanted, this, &MainWindow::run_action);
     connect(start_, &StartScreen::project_wanted, this, &MainWindow::open_project_window);
-    connect(problems_, &ProblemsPanel::counted, this, [this](int count) { lower_->setTabText(0, tr("Problems (%1)").arg(count)); });
+    connect(problems_, &ProblemsPanel::counted, this,
+            [this](int count) { lower_->setTabText(0, tr("Problems (%1)").arg(count)); });
     connect(timeline_, &Timeline::moved, this, [this](double time) {
         if (results_) results_->set_time(time);
     });
@@ -401,14 +413,16 @@ void MainWindow::refresh_project() {
         if (!asked_tools_ && find_command("CheckComputer")) {
             asked_tools_ = true;
             const auto answer = link_.session().execute({"CheckComputer", Json::object()});
-            if (answer && answer.value().value.contains("tools")) start_->show_tools(answer.value().value["tools"]);
+            if (answer && answer.value().value.contains("tools"))
+                start_->show_tools(answer.value().value["tools"]);
         }
         return;
     }
     const Json settings = session.settings();
     const QString folder = qs(session.folder());
-    const QString name = settings.contains("name") && settings["name"].is_string() ? qs(settings["name"].get<std::string>())
-                                                                                  : QFileInfo(folder).completeBaseName();
+    const QString name = settings.contains("name") && settings["name"].is_string()
+                             ? qs(settings["name"].get<std::string>())
+                             : QFileInfo(folder).completeBaseName();
     project_name_->setText(name);
     project_name_->setToolTip(folder);
     const auto items = session.items();
@@ -423,7 +437,8 @@ void MainWindow::refresh_project() {
 void MainWindow::draw_page() {
     const auto number = static_cast<std::size_t>(pages_->currentIndex());
     const Page& now = all_pages()[number];
-    for (std::size_t i = 0; i < page_bars_.size(); ++i) page_bars_[i]->setVisible(i == number && !now.actions.empty());
+    for (std::size_t i = 0; i < page_bars_.size(); ++i)
+        page_bars_[i]->setVisible(i == number && !now.actions.empty());
     details_->show_page(now);
     const bool shows_results = now.key == "results";
     if (shows_results && isVisible()) start_results();

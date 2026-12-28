@@ -12,7 +12,8 @@
 #include "apps/desktop/text.hpp"
 #include "core/project/project_io.hpp"
 
-// The files of a static library are left out unless something asks for them. Qt wants this outside a namespace.
+// The files of a static library are left out unless something asks for them. Qt wants this outside a
+// namespace.
 static void add_style_files() { Q_INIT_RESOURCE(window); }
 
 namespace matrix::desktop {
@@ -64,12 +65,14 @@ void set_theme(bool light, double text_scale) {
     palette.setColor(QPalette::AlternateBase, c.panel);
     palette.setColor(QPalette::Button, c.base);
     palette.setColor(QPalette::ToolTipBase, c.field);
-    for (const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText, QPalette::ToolTipText,
-                            QPalette::HighlightedText}) {
+    for (const auto role :
+         {QPalette::WindowText, QPalette::Text, QPalette::ButtonText, QPalette::ToolTipText}) {
         palette.setColor(role, c.text);
     }
     palette.setColor(QPalette::PlaceholderText, c.hint);
-    palette.setColor(QPalette::Highlight, c.chosen);
+    // ParaView's Python shell also writes in this colour, so it must be readable as text.
+    palette.setColor(QPalette::Highlight, c.accent);
+    palette.setColor(QPalette::HighlightedText, light ? Qt::white : c.panel);
     palette.setColor(QPalette::Link, c.accent);
     for (const auto role : {QPalette::WindowText, QPalette::Text, QPalette::ButtonText}) {
         palette.setColor(QPalette::Disabled, role, light ? QColor("#6d747c") : QColor("#8b9199"));
@@ -83,9 +86,9 @@ void set_theme(bool light, double text_scale) {
 }
 
 QSettings& window_settings() {
-    static QSettings settings(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) +
-                                  "/the-matrix/window.ini",
-                              QSettings::IniFormat);
+    static QSettings settings(
+        QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/the-matrix/window.ini",
+        QSettings::IniFormat);
     return settings;
 }
 
@@ -105,7 +108,9 @@ void remember_opening(const QString& folder) {
     window_settings().setValue(key_of(folder), QDateTime::currentDateTime());
 }
 
-FlowLayout::FlowLayout(QWidget* parent, int gap) : QLayout(parent), gap_(gap) { setContentsMargins(0, 0, 0, 0); }
+FlowLayout::FlowLayout(QWidget* parent, int gap) : QLayout(parent), gap_(gap) {
+    setContentsMargins(0, 0, 0, 0);
+}
 
 FlowLayout::~FlowLayout() { qDeleteAll(items_); }
 

@@ -6,8 +6,8 @@
 
 namespace matrix::desktop {
 
-/// What a click selects, how parts are drawn, and from where they are seen. Every button does an action of the
-/// window, so the bar only names it.
+/// What a click selects, how parts are drawn, and from where they are seen. Every button does an action of
+/// the window, so the bar only names it.
 class ViewBar : public QWidget {
     Q_OBJECT
   public:

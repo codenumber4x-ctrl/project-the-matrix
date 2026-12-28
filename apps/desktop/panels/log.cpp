@@ -17,7 +17,8 @@ LogPanel::LogPanel(SessionLink& link, QWidget* parent) : QPlainTextEdit(parent) 
         add(tr("done"), label + "    " + python);
     });
     connect(&link, &SessionLink::failed, this, [this](const QString& label, const Problem& problem) {
-        add(tr("failed"), label + ": " + qs(problem.text) + " [" + qs(problem.code) + "]. " + qs(problem.fix));
+        add(tr("failed"),
+            label + ": " + qs(problem.text) + " [" + qs(problem.code) + "]. " + qs(problem.fix));
     });
     connect(&link, &SessionLink::warned, this, [this](const QString& label, const Problem& problem) {
         add(tr("check"), label + ": " + qs(problem.text) + ". " + qs(problem.fix));

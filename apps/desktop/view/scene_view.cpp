@@ -27,8 +27,8 @@ namespace {
 
 constexpr long long kManyTriangles = 400'000;  // above this, a rough version is shown while the view turns
 constexpr std::size_t kViewsKept = 30;
-constexpr int kSmoothEdges = 4;      // samples of each pixel
-constexpr int kStillAfter = 400;     // ms without a change
+constexpr int kSmoothEdges = 4;   // samples of each pixel
+constexpr int kStillAfter = 400;  // ms without a change
 const QColor kChosen("#f0912d");
 
 void set_background(vtkRenderer* renderer) {
@@ -130,7 +130,8 @@ void SceneView::render_now() {
 void SceneView::render_quick() {
     if (!slow_) {
         widget_->makeCurrent();
-        const auto* name = reinterpret_cast<const char*>(widget_->context()->functions()->glGetString(GL_RENDERER));
+        const auto* name =
+            reinterpret_cast<const char*>(widget_->context()->functions()->glGetString(GL_RENDERER));
         const QString card = QString::fromLatin1(name);
         slow_ = card.contains("llvmpipe") || card.contains("softpipe");
     }
@@ -165,7 +166,8 @@ void SceneView::draw_scene(const std::vector<Item>& items, const std::filesystem
         wanted.insert(item.id);
         std::error_code error;
         const auto time = std::filesystem::last_write_time(file.path, error).time_since_epoch().count();
-        const std::string source = file.path.string() + "|" + file.unit + "|" + std::to_string(error ? 0 : time);
+        const std::string source =
+            file.path.string() + "|" + file.unit + "|" + std::to_string(error ? 0 : time);
         const auto known = shapes_.find(item.id);
         if (known != shapes_.end() && sources_[item.id] == source) {
             const QColor colour = colour_of(item);
@@ -229,7 +231,8 @@ void SceneView::recolour() {
         const QColor colour = chosen_.contains(id) ? kChosen : shape.colour;
         const std::array<double, 3> rgb{colour.redF(), colour.greenF(), colour.blueF()};
         const bool clear = clear_.contains(id) && !chosen_.contains(id);
-        for (vtkDataObject* data : {static_cast<vtkDataObject*>(shape.fine), static_cast<vtkDataObject*>(shape.rough)}) {
+        for (vtkDataObject* data :
+             {static_cast<vtkDataObject*>(shape.fine), static_cast<vtkDataObject*>(shape.rough)}) {
             looks_->SetBlockColor(data, rgb.data());
             looks_->SetBlockVisibility(data, !hidden_.contains(id));
             looks_->SetBlockOpacity(data, clear ? 0.25 : 1.0);
@@ -255,9 +258,10 @@ void SceneView::draw_floor() {
     vtkNew<vtkCellArray> lines;
     for (int i = -kLines; i <= kLines; ++i) {
         const double far = kLines * step;
-        for (const auto& [a, b, c, d] :
-             {std::array{x + i * step, y - far, x + i * step, y + far}, std::array{x - far, y + i * step, x + far, y + i * step}}) {
-            const vtkIdType ends[2] = {points->InsertNextPoint(a, b, box[4]), points->InsertNextPoint(c, d, box[4])};
+        for (const auto& [a, b, c, d] : {std::array{x + i * step, y - far, x + i * step, y + far},
+                                         std::array{x - far, y + i * step, x + far, y + i * step}}) {
+            const vtkIdType ends[2] = {points->InsertNextPoint(a, b, box[4]),
+                                       points->InsertNextPoint(c, d, box[4])};
             lines->InsertNextCell(2, ends);
         }
     }
@@ -384,7 +388,8 @@ void SceneView::frame(const double box[6]) {
     for (int corner = 0; corner < 8; ++corner) {
         const std::array<double, 3> from{box[corner & 1] - middle[0], box[2 + (corner >> 1 & 1)] - middle[1],
                                          box[4 + (corner >> 2 & 1)] - middle[2]};
-        const double side = std::max(std::abs(vtkMath::Dot(from, right)) / wide, std::abs(vtkMath::Dot(from, up)) / high);
+        const double side =
+            std::max(std::abs(vtkMath::Dot(from, right)) / wide, std::abs(vtkMath::Dot(from, up)) / high);
         far = std::max(far, side - vtkMath::Dot(from, ahead));
     }
     far *= 1.06;

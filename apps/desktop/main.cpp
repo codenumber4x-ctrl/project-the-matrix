@@ -44,7 +44,8 @@ void take_picture(matrix::desktop::MainWindow& window, const QString& file, bool
         if (zoom) window.run_action({{}, "@fit"});
         QTimer::singleShot(400, &window, [&window, file] {
             const bool good = window.save_window_picture(file);
-            if (!good) std::fprintf(stderr, "%s cannot be written. Choose another folder\n", qPrintable(file));
+            if (!good)
+                std::fprintf(stderr, "%s cannot be written. Choose another folder\n", qPrintable(file));
             QCoreApplication::exit(good ? 0 : kMistake);
         });
     });
@@ -54,11 +55,13 @@ void take_picture(matrix::desktop::MainWindow& window, const QString& file, bool
 }  // namespace
 
 int main(int argc, char** argv) {
-    const bool only_text = argc > 1 && (std::string(argv[1]) == "--help" || std::string(argv[1]) == "--version");
+    const bool only_text =
+        argc > 1 && (std::string(argv[1]) == "--help" || std::string(argv[1]) == "--version");
     if (only_text) qputenv("QT_QPA_PLATFORM", "offscreen");
     if (!choose_screen()) {
         return refuse(
-            "There is no screen, so the window cannot open. Use the command line: matrix --help. Or start the window "
+            "There is no screen, so the window cannot open. Use the command line: matrix --help. Or start "
+            "the window "
             "with: xvfb-run matrix-window --picture FILE");
     }
     // Before the program starts, so that every 3D view shares it.
@@ -71,19 +74,21 @@ int main(int argc, char** argv) {
     QApplication::setStyle("Fusion");
 
     QCommandLineParser parser;
-    parser.setApplicationDescription("The window of The Matrix. Without a project, it shows the start screen.");
+    parser.setApplicationDescription(
+        "The window of The Matrix. Without a project, it shows the start screen.");
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addPositionalArgument("project", "Folder of a project.", "[PROJECT]");
-    parser.addOptions({{"picture", "Saves a picture of the window as FILE, and ends.", "FILE"},
-                       {"page", "Opens the page NAME: build, mesh, physics, study, or results.", "NAME"},
-                       {"size", "Size of the window in pixels, such as 1440x900.", "WxH"},
-                       {"theme", "dark or light, for this start.", "NAME"},
-                       {"text", "Size of the text in percent, from 100 to 200, for this start.", "PERCENT"},
-                       {"select", "Selects items by ID or name.", "ITEM"},
-                       {"zoom", "Moves the view to the selected items."},
-                       {"panel", "Shows the lower panel NAME: problems, jobs, plots, python, log, or history.", "NAME"},
-                       {"result", "Opens a file with results.", "FILE"}});
+    parser.addOptions(
+        {{"picture", "Saves a picture of the window as FILE, and ends.", "FILE"},
+         {"page", "Opens the page NAME: build, mesh, physics, study, or results.", "NAME"},
+         {"size", "Size of the window in pixels, such as 1440x900.", "WxH"},
+         {"theme", "dark or light, for this start.", "NAME"},
+         {"text", "Size of the text in percent, from 100 to 200, for this start.", "PERCENT"},
+         {"select", "Selects items by ID or name.", "ITEM"},
+         {"zoom", "Moves the view to the selected items."},
+         {"panel", "Shows the lower panel NAME: problems, jobs, plots, python, log, or history.", "NAME"},
+         {"result", "Opens a file with results.", "FILE"}});
     parser.process(program);
 
     using matrix::desktop::window_settings;

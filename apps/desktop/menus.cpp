@@ -10,7 +10,8 @@ QString tr(const char* text) { return QCoreApplication::translate("Menus", text)
 
 std::vector<Menu> all_menus() {
     const MenuEntry line;
-    const auto entry = [](const char* label, const char* command, const char* keys = "", const char* tip = "") {
+    const auto entry = [](const char* label, const char* command, const char* keys = "",
+                          const char* tip = "") {
         return MenuEntry{{tr(label), command, *tip ? tr(tip) : QString()}, keys};
     };
     return {
@@ -57,7 +58,8 @@ std::vector<Menu> all_menus() {
              entry("Duplicate", "DuplicateItem", "Ctrl+D"),
              entry("Rename", "@rename", "F2"),
              entry("Delete", "@delete", "Del"),
-             entry("Suppress", "@suppress", "", "Leaves it out of studies without deleting it. Again: takes it back."),
+             entry("Suppress", "@suppress", "",
+                   "Leaves it out of studies without deleting it. Again: takes it back."),
              entry("Tags...", "TagItem"),
              line,
              entry("Select all", "@select_all", "Ctrl+A"),
@@ -119,7 +121,8 @@ std::vector<Menu> all_menus() {
              entry("Python console", "@panel:python", "Ctrl+Shift+Y"),
              entry("Unit converter", "ConvertUnit"),
              line,
-             entry("All commands", "@all_commands", "", "Every command of the window, command line, and Python."),
+             entry("All commands", "@all_commands", "",
+                   "Every command of the window, command line, and Python."),
          }},
         {tr("&Help"),
          {

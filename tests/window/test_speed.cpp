@@ -24,7 +24,8 @@ using namespace matrix::desktop;
 class SpeedTest : public QObject {
     Q_OBJECT
   private slots:
-    /// TST-GUI-103, with work on every core in the place of a solver. A click counts until its answer is drawn.
+    /// TST-GUI-103, with work on every core in the place of a solver. A click counts until its answer is
+    /// drawn.
     void clicks_are_quick_under_load() {
         const tests::ConfigFolder config;
         const QTemporaryDir folder;
@@ -41,7 +42,8 @@ class SpeedTest : public QObject {
         for (const std::string shape : {"FJ3368", "FJ1478"}) {
             const std::string file = "geometry/" + shape + ".obj";
             std::filesystem::copy_file(tests::body_part_file(shape), session.folder() / file);
-            const Json part = {{"kind", "part"}, {"name", shape}, {"file", file}, {"settings", {{"units", "mm"}}}};
+            const Json part = {
+                {"kind", "part"}, {"name", shape}, {"file", file}, {"settings", {{"units", "mm"}}}};
             QVERIFY(session.execute({"TestAddItem", part}).ok());
         }
         QTRY_VERIFY(window.scene()->drawn() == 2 && !window.scene()->loading());
@@ -68,7 +70,8 @@ class SpeedTest : public QObject {
         stop = true;
         for (auto& thread : work) thread.join();
         std::sort(times.begin(), times.end());
-        qInfo("Delay of a click: half below %lld ms, 95 %% below %lld ms, longest %lld ms", times[50], times[95], times[99]);
+        qInfo("Delay of a click: half below %lld ms, 95 %% below %lld ms, longest %lld ms", times[50],
+              times[95], times[99]);
         QVERIFY(times[95] < 100);
     }
 };

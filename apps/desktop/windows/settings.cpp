@@ -45,8 +45,8 @@ SettingsWindow::SettingsWindow(QWidget* parent) : QDialog(parent) {
         rows->addRow(name, box);
         return box;
     };
-    auto* theme = add(tr("Theme"), tr("Neutral grey, so that colours of results look right."), {tr("Dark"), tr("Light")},
-                      is_light() ? 1 : 0);
+    auto* theme = add(tr("Theme"), tr("Neutral grey, so that colours of results look right."),
+                      {tr("Dark"), tr("Light")}, is_light() ? 1 : 0);
     theme->setObjectName("theme");
     QStringList sizes;
     for (int size = 100; size <= 200; size += 25) sizes << QString("%1 %").arg(size);
@@ -55,8 +55,9 @@ SettingsWindow::SettingsWindow(QWidget* parent) : QDialog(parent) {
     size->setObjectName("text_size");
     QStringList units;
     for (const auto& unit : kLengthUnits) units << unit.name;
-    auto* unit = add(tr("Lengths in the 3D view"), tr("Used by the scale bar and by Measure. Files keep their own unit."),
-                     units, window_settings().value("length_unit", 0).toInt());
+    auto* unit = add(tr("Lengths in the 3D view"),
+                     tr("Used by the scale bar and by Measure. Files keep their own unit."), units,
+                     window_settings().value("length_unit", 0).toInt());
     auto* scroll = new QScrollArea;
     scroll->setWidgetResizable(true);
     scroll->setWidget(body);
@@ -70,7 +71,9 @@ SettingsWindow::SettingsWindow(QWidget* parent) : QDialog(parent) {
     buttons->addWidget(close);
     column->addLayout(buttons);
 
-    const auto show = [this, theme, size] { emit theme_wanted(theme->currentIndex() == 1, 1.0 + size->currentIndex() / 4.0); };
+    const auto show = [this, theme, size] {
+        emit theme_wanted(theme->currentIndex() == 1, 1.0 + size->currentIndex() / 4.0);
+    };
     connect(theme, &QComboBox::activated, this, show);
     connect(size, &QComboBox::activated, this, show);
     connect(unit, &QComboBox::activated, this, &SettingsWindow::unit_wanted);

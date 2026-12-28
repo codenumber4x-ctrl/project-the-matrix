@@ -50,8 +50,12 @@ namespace {
 
 constexpr double kMostlyFlat = 1e-300;
 
-void set_number(vtkSMProxy* proxy, const char* name, double value) { vtkSMPropertyHelper(proxy, name, true).Set(value); }
-void set_whole(vtkSMProxy* proxy, const char* name, int value) { vtkSMPropertyHelper(proxy, name, true).Set(value); }
+void set_number(vtkSMProxy* proxy, const char* name, double value) {
+    vtkSMPropertyHelper(proxy, name, true).Set(value);
+}
+void set_whole(vtkSMProxy* proxy, const char* name, int value) {
+    vtkSMPropertyHelper(proxy, name, true).Set(value);
+}
 void set_text(vtkSMProxy* proxy, const char* name, const std::string& value) {
     vtkSMPropertyHelper(proxy, name, true).Set(value.c_str());
 }
@@ -89,7 +93,8 @@ ResultsView::ResultsView(QMainWindow* window, QWidget* parent) : QWidget(parent)
     pipeline_->setRootIndex(pipeline_->getModel()->index(0, 0));  // without the line of the server
     pqActiveObjects::instance().setActiveView(view_);
     pipeline_->setActiveView(view_);
-    connect(&pqActiveObjects::instance(), &pqActiveObjects::viewChanged, pipeline_, &pqPipelineBrowserWidget::setActiveView);
+    connect(&pqActiveObjects::instance(), &pqActiveObjects::viewChanged, pipeline_,
+            &pqPipelineBrowserWidget::setActiveView);
     restyle();
 }
 
@@ -115,7 +120,8 @@ std::optional<Problem> ResultsView::open_file(const QString& file, const QString
         // The first reader that can open it, in place of ParaView's question window.
         auto* factory = vtkSMProxyManager::GetProxyManager()->GetReaderFactory();
         if (!factory->CanReadFile(file.toUtf8().constData(), server->session())) {
-            return problem(" cannot be read by any reader of ParaView", "Convert it first, or choose another file");
+            return problem(" cannot be read by any reader of ParaView",
+                           "Convert it first, or choose another file");
         }
         group = factory->GetReaderGroup();
         reader = factory->GetReaderName();
@@ -129,7 +135,8 @@ std::optional<Problem> ResultsView::open_file(const QString& file, const QString
     const auto* facts = source_->getOutputPort(0)->getDataInformation();
     if (!facts || facts->GetNumberOfPoints() == 0) {
         close_file();
-        return problem(" holds nothing that can be shown. It may be damaged", "Run the study again, or choose another file");
+        return problem(" holds nothing that can be shown. It may be damaged",
+                       "Run the study again, or choose another file");
     }
     file_ = file;
     read_fields();
@@ -137,7 +144,8 @@ std::optional<Problem> ResultsView::open_file(const QString& file, const QString
     if (!movement_.empty()) {
         moved_ = builder->createFilter("filters", "WarpVector", source_);
         moved_->rename(tr("Moved shape"));
-        vtkSMPropertyHelper(moved_->getProxy(), "SelectInputVectors").SetInputArrayToProcess(vtkDataObject::POINT, movement_.c_str());
+        vtkSMPropertyHelper(moved_->getProxy(), "SelectInputVectors")
+            .SetInputArrayToProcess(vtkDataObject::POINT, movement_.c_str());
         moved_->getProxy()->UpdateVTKObjects();
         last = moved_;
     }
@@ -190,7 +198,8 @@ void ResultsView::read_fields() {
         for (int i = 0; i < arrays->GetNumberOfArrays(); ++i) {
             const auto* array = arrays->GetArrayInformation(i);
             const auto field = describe_field(array->GetName(), array->GetNumberOfComponents(), on_points);
-            if (on_points && field.width == 3 && field.unit == "m" && movement_.empty()) movement_ = field.array;
+            if (on_points && field.width == 3 && field.unit == "m" && movement_.empty())
+                movement_ = field.array;
             fields_.push_back(field);
         }
     }
@@ -260,7 +269,8 @@ void ResultsView::update_legend(const QString& title) {
     set_whole(bar, "AutomaticLabelFormat", 0);
     for (const char* name : {"LabelFormat", "RangeLabelFormat"}) set_text(bar, name, "{:.3g}");
     for (const char* name : {"TitleFontSize", "LabelFontSize"}) set_whole(bar, name, scaled(13));
-    for (const char* name : {"TitleColor", "LabelColor", "ScalarBarOutlineColor"}) set_colour(bar, name, colours().text);
+    for (const char* name : {"TitleColor", "LabelColor", "ScalarBarOutlineColor"})
+        set_colour(bar, name, colours().text);
     bar->UpdateVTKObjects();
 }
 
@@ -297,7 +307,8 @@ QList<double> ResultsView::times() const {
 }
 
 void ResultsView::set_time(double time) {
-    if (auto* scene = pqPVApplicationCore::instance()->animationManager()->getActiveScene()) scene->setAnimationTime(time);
+    if (auto* scene = pqPVApplicationCore::instance()->animationManager()->getActiveScene())
+        scene->setAnimationTime(time);
 }
 
 void ResultsView::fill_filters(QMenu& menu, QMainWindow* window) {
@@ -378,7 +389,9 @@ bool ResultsView::save_picture(const QString& file, QSize size) {
 std::optional<Problem> ResultsView::export_table(const QString& file) {
     pqPipelineSource* from = pqActiveObjects::instance().activeSource();
     if (!from) from = shown_;
-    if (!from) return Problem{"E-NOTFOUND", tr("No result is open").toStdString(), tr("Open a run first").toStdString()};
+    if (!from)
+        return Problem{"E-NOTFOUND", tr("No result is open").toStdString(),
+                       tr("Open a run first").toStdString()};
     auto* factory = vtkSMProxyManager::GetProxyManager()->GetWriterFactory();
     const auto made = vtkSmartPointer<vtkSMProxy>::Take(factory->CreateWriter(
         file.toUtf8().constData(), vtkSMSourceProxy::SafeDownCast(from->getProxy()), 0));
@@ -388,8 +401,9 @@ std::optional<Problem> ResultsView::export_table(const QString& file) {
         writer->UpdatePipeline();
     }
     if (!QFileInfo::exists(file)) {
-        return Problem{"E-DISK", tr("%1 cannot be written").arg(file).toStdString(),
-                       tr("Choose a name that ends with .csv, in a folder that you may change").toStdString()};
+        return Problem{
+            "E-DISK", tr("%1 cannot be written").arg(file).toStdString(),
+            tr("Choose a name that ends with .csv, in a folder that you may change").toStdString()};
     }
     return std::nullopt;
 }

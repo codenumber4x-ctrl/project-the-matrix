@@ -69,7 +69,8 @@ void ProblemsPanel::show_problems() {
     const auto items = link_.session().items();
     for (const auto& item : items) {
         if (item.suppressed || item.note.empty()) continue;
-        if (item.state == "warning" || item.state == "missing" || item.state == "failed" || item.state == "out_of_date") {
+        if (item.state == "warning" || item.state == "missing" || item.state == "failed" ||
+            item.state == "out_of_date") {
             rows_.push_back({item.state, {"", item.note, ""}, qs(item.name), qs(item.id)});
         }
     }
@@ -85,7 +86,8 @@ void ProblemsPanel::show_problems() {
             continue;
         }
         const auto about = std::find_if(items.begin(), items.end(), [&](const Item& item) {
-            return problem.text.find(item.name) != std::string::npos || problem.text.find(item.id) != std::string::npos;
+            return problem.text.find(item.name) != std::string::npos ||
+                   problem.text.find(item.id) != std::string::npos;
         });
         const bool found = about != items.end();
         rows_.push_back({problem.code == "E-MISSING" ? "missing" : "warning", problem,
@@ -100,7 +102,9 @@ void ProblemsPanel::show_problems() {
         table_->setItem(i, 1, new QTableWidgetItem(qs(row.problem.text)));
         table_->setItem(i, 2, new QTableWidgetItem(row.place));
         const QString fix = qs(row.problem.fix);
-        table_->setItem(i, 3, new QTableWidgetItem(fix.isEmpty() && !row.item.isEmpty() ? tr("Select it to see more") : fix));
+        table_->setItem(
+            i, 3,
+            new QTableWidgetItem(fix.isEmpty() && !row.item.isEmpty() ? tr("Select it to see more") : fix));
     }
     table_->setVisible(!rows_.empty());
     none_->setVisible(rows_.empty());

@@ -15,7 +15,8 @@ Page world_page() {
     page.group = "World";
     page.later = true;
     page.empty_title = tr("Later");
-    page.empty_text = tr("Here the robot will step through a room or a street, and you see, hear, and feel what it does.");
+    page.empty_text =
+        tr("Here the robot will step through a room or a street, and you see, hear, and feel what it does.");
     return page;
 }
 

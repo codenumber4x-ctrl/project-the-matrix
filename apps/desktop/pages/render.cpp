@@ -15,7 +15,8 @@ Page render_page() {
     page.group = "Render";
     page.later = true;
     page.empty_title = tr("Later");
-    page.empty_text = tr("Realistic pictures and films are made here in a later version. Save picture works now.");
+    page.empty_text =
+        tr("Realistic pictures and films are made here in a later version. Save picture works now.");
     return page;
 }
 

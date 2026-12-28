@@ -1,5 +1,6 @@
 // The whole window, used as a person does: with the mouse and with keys.
 #include <QVTKOpenGLNativeWidget.h>
+#include <pqPythonShell.h>
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -17,9 +18,8 @@
 #include <QTabWidget>
 #include <QTableWidget>
 #include <QTemporaryDir>
-#include <algorithm>
 #include <QTest>
-#include <pqPythonShell.h>
+#include <algorithm>
 
 #include "adapters/commands/all_commands.hpp"
 #include "apps/desktop/forms/form_builder.hpp"
@@ -80,13 +80,21 @@ class WindowTest : public QObject {
         std::filesystem::create_directories(session_->folder() / "runs" / "run-1");
         std::filesystem::create_directories(session_->folder() / "geometry");
         for (const std::string shape : {"FJ3368", "FJ1478"}) {
-            std::filesystem::copy_file(tests::body_part_file(shape), session_->folder() / "geometry" / (shape + ".obj"));
+            std::filesystem::copy_file(tests::body_part_file(shape),
+                                       session_->folder() / "geometry" / (shape + ".obj"));
         }
         tests::write_result(session_->folder() / "runs" / "run-1" / "result.vtu");
-        add({{"kind", "part"}, {"name", "Humerus"}, {"file", "geometry/FJ3368.obj"},
-             {"tags", {"bone"}}, {"settings", {{"units", "mm"}}}});
-        add({{"kind", "part"}, {"name", "Biceps"}, {"file", "geometry/FJ1478.obj"},
-             {"tags", {"muscle"}}, {"settings", {{"units", "mm"}}}, {"state", "warning"},
+        add({{"kind", "part"},
+             {"name", "Humerus"},
+             {"file", "geometry/FJ3368.obj"},
+             {"tags", {"bone"}},
+             {"settings", {{"units", "mm"}}}});
+        add({{"kind", "part"},
+             {"name", "Biceps"},
+             {"file", "geometry/FJ1478.obj"},
+             {"tags", {"muscle"}},
+             {"settings", {{"units", "mm"}}},
+             {"state", "warning"},
              {"note", "Two edges are open"}});
         add({{"kind", "study"}, {"name", "Lift"}});
         add({{"kind", "run"}, {"name", "Lift, run 1"}, {"file", "runs/run-1"}});
@@ -117,9 +125,10 @@ class WindowTest : public QObject {
         folder_ = std::make_unique<QTemporaryDir>();
         session_ = std::make_unique<Session>("window");
         window_ = std::make_unique<MainWindow>(*session_);
-        connect(&window_->link(), &SessionLink::failed, this, [](const QString& label, const Problem& problem) {
-            qInfo("%s: %s", qPrintable(label), problem.text.c_str());
-        });
+        connect(&window_->link(), &SessionLink::failed, this,
+                [](const QString& label, const Problem& problem) {
+                    qInfo("%s: %s", qPrintable(label), problem.text.c_str());
+                });
         window_->resize(1440, 900);
         window_->show();
         QVERIFY(QTest::qWaitForWindowExposed(window_.get()));
@@ -178,7 +187,8 @@ class WindowTest : public QObject {
             ++forms;
         }
         QVERIFY(forms > 5);
-        for (const char* own : {"@settings", "@reference", "@keys", "@guide", "@about", "@licences", "@search"}) {
+        for (const char* own :
+             {"@settings", "@reference", "@keys", "@guide", "@about", "@licences", "@search"}) {
             window_->run_action({{}, own});
             auto* dialog = top_window<QDialog>();
             QVERIFY2(dialog, own);
@@ -201,7 +211,8 @@ class WindowTest : public QObject {
                 const auto* entry = entries[static_cast<qsizetype>(i)];
                 if (action.label.isEmpty() || entry->menu()) continue;
                 if (!can_run(action) || action.command == "@later") {
-                    QVERIFY2(!entry->isEnabled() && entry->text().contains("later"), qPrintable(action.label));
+                    QVERIFY2(!entry->isEnabled() && entry->text().contains("later"),
+                             qPrintable(action.label));
                 }
             }
         }
@@ -216,7 +227,8 @@ class WindowTest : public QObject {
             const auto texts = [&] {
                 QStringList all;
                 for (const auto* label : window_->details()->findChildren<QLabel*>()) all << label->text();
-                for (const auto* button : window_->details()->findChildren<QAbstractButton*>()) all << button->text();
+                for (const auto* button : window_->details()->findChildren<QAbstractButton*>())
+                    all << button->text();
                 return all.join('|');
             };
             const std::string key = page.key.toStdString();
@@ -294,7 +306,8 @@ class WindowTest : public QObject {
             if (box->isVisible()) QVERIFY2(!box->accessibleName().isEmpty(), qPrintable(box->currentText()));
         }
         for (const auto* view : window_->findChildren<QAbstractItemView*>()) {
-            if (view->isVisible()) QVERIFY2(!view->accessibleName().isEmpty(), view->metaObject()->className());
+            if (view->isVisible())
+                QVERIFY2(!view->accessibleName().isEmpty(), view->metaObject()->className());
         }
     }
 
@@ -321,7 +334,8 @@ class WindowTest : public QObject {
             const QRect whole(QPoint(0, 0), window_->size());
             QList<const QAbstractButton*> buttons;
             for (const auto* button : window_->findChildren<QAbstractButton*>()) {
-                if (!button->isVisible() || button->text().isEmpty() || button->objectName() == "search") continue;
+                if (!button->isVisible() || button->text().isEmpty() || button->objectName() == "search")
+                    continue;
                 if (button->parentWidget()->inherits("QTableWidget")) continue;
                 // Parts that scroll may lie outside until they are scrolled to.
                 bool scrolls = false;
@@ -330,12 +344,16 @@ class WindowTest : public QObject {
                 }
                 if (scrolls) continue;
                 const QRect place(button->mapTo(window_.get(), QPoint(0, 0)), button->size());
-                QVERIFY2(whole.contains(place), qPrintable(page.key + ": " + button->text() + " is out of reach"));
-                const int wanted = button->fontMetrics().horizontalAdvance(QString(button->text()).remove('&'));
-                QVERIFY2(button->width() >= wanted, qPrintable(page.key + ": " + button->text() + " is cut off"));
+                QVERIFY2(whole.contains(place),
+                         qPrintable(page.key + ": " + button->text() + " is out of reach"));
+                const int wanted =
+                    button->fontMetrics().horizontalAdvance(QString(button->text()).remove('&'));
+                QVERIFY2(button->width() >= wanted,
+                         qPrintable(page.key + ": " + button->text() + " is cut off"));
                 for (const auto* other : buttons) {
                     const QRect there(other->mapTo(window_.get(), QPoint(0, 0)), other->size());
-                    QVERIFY2(!there.intersects(place), qPrintable(button->text() + " covers " + other->text()));
+                    QVERIFY2(!there.intersects(place),
+                             qPrintable(button->text() + " covers " + other->text()));
                 }
                 buttons << button;
             }
@@ -412,9 +430,10 @@ class WindowTest : public QObject {
     /// A study is a text file. One value changes there, and the comment beside it stays.
     void details_change_a_study() {
         new_project();
-        const std::string text = "format: 1\nstudy: lift\nsteps:\n  - id: press\n    conditions:\n"
-                                 "      - {kind: load, where: hip, value: [0 N, 0 N, -684 N]}  # standing\n"
-                                 "    settings: {steps: 5}\n";
+        const std::string text =
+            "format: 1\nstudy: lift\nsteps:\n  - id: press\n    conditions:\n"
+            "      - {kind: load, where: hip, value: [0 N, 0 N, -684 N]}  # standing\n"
+            "    settings: {steps: 5}\n";
         add({{"kind", "study"}, {"name", "Lift"}, {"file", "studies/lift.yaml"}, {"text", text}});
         window_->selection().set({id_of("Lift")});
         const auto change = [&](const QString& place, const QString& now) {
@@ -425,9 +444,12 @@ class WindowTest : public QObject {
             QTest::keyClicks(field, now);
             QTest::keyClick(field, Qt::Key_Return);
         };
-        QCOMPARE(window_->details()->findChild<QLineEdit*>("steps[0].conditions[0].value")->text(), "0 N, 0 N, -684 N");
+        QCOMPARE(window_->details()->findChild<QLineEdit*>("steps[0].conditions[0].value")->text(),
+                 "0 N, 0 N, -684 N");
         change("steps[0].conditions[0].value", "0 N, 5 N, -700 N");
-        const auto study = [&] { return QString::fromStdString(session_->text("studies/lift.yaml").value()); };
+        const auto study = [&] {
+            return QString::fromStdString(session_->text("studies/lift.yaml").value());
+        };
         QTRY_VERIFY(study().contains("[0 N, 5 N, -700 N]}  # standing"));
         change("steps[0].settings.steps", "8");
         QTRY_VERIFY(study().contains("steps: 8"));
@@ -474,12 +496,14 @@ class WindowTest : public QObject {
         QSet<QString> named;
         const std::function<void(const QMenu*)> read = [&](const QMenu* menu) {
             for (const auto* entry : menu->actions()) {
-                entry->menu() ? read(entry->menu()) : static_cast<void>(named << QString(entry->text()).remove('&'));
+                entry->menu() ? read(entry->menu())
+                              : static_cast<void>(named << QString(entry->text()).remove('&'));
             }
         };
         read(&filters);
         QVERIFY2(named.size() > 100, qPrintable(QString::number(named.size())));
-        for (const char* name : {"Clip", "Slice", "Contour", "Stream Tracer", "Plot Over Line"}) QVERIFY2(named.contains(name), name);
+        for (const char* name : {"Clip", "Slice", "Contour", "Stream Tracer", "Plot Over Line"})
+            QVERIFY2(named.contains(name), name);
         const QString picture = folder_->filePath("result.png");
         QVERIFY(results->save_picture(picture, {800, 600}));
         QCOMPARE(QImage(picture).size(), QSize(800, 600));

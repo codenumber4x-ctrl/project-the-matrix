@@ -14,7 +14,6 @@
 
 #include <QRubberBand>
 #include <QTimer>
-#include <QTimer>
 #include <map>
 #include <optional>
 #include <set>

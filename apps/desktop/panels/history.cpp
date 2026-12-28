@@ -19,7 +19,8 @@ HistoryPanel::HistoryPanel(SessionLink& link, QWidget* parent)
     auto* column = new QVBoxLayout(this);
     column->setContentsMargins(scaled(8), scaled(8), scaled(8), scaled(8));
     auto* row = new QHBoxLayout;
-    auto* help = new QLabel(tr("Double-click a line to go back to that moment. Nothing is lost: you can come forward again."));
+    auto* help = new QLabel(
+        tr("Double-click a line to go back to that moment. Nothing is lost: you can come forward again."));
     help->setProperty("role", "hint");
     help->setWordWrap(true);
     auto* back = new QPushButton(tr("Go to this moment"));
@@ -62,9 +63,9 @@ void HistoryPanel::refresh() {
         const auto& line = lines_[static_cast<std::size_t>(i)];
         const auto* info = find_command(line.command.name);
         const auto time = QDateTime::fromString(qs(line.time), Qt::ISODate).toLocalTime();
-        const QStringList cells{QString::number(line.number), time.isValid() ? time.toString("HH:mm:ss") : qs(line.time),
-                                info ? qs(info->label) : qs(line.command.name), qs(line.source),
-                                show_as_python(line.command)};
+        const QStringList cells{
+            QString::number(line.number), time.isValid() ? time.toString("HH:mm:ss") : qs(line.time),
+            info ? qs(info->label) : qs(line.command.name), qs(line.source), show_as_python(line.command)};
         for (int c = 0; c < cells.size(); ++c) {
             auto* cell = new QTableWidgetItem(cells[c]);
             cell->setForeground(line.undone ? colours().hint : colours().text);

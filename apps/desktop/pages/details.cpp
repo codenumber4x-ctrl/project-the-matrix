@@ -49,7 +49,8 @@ Json from_text(const QString& text, const Json& before) {
         }
         return list;
     }
-    if (before.is_boolean() && (text == Details::tr("Yes") || text == Details::tr("No"))) return text == Details::tr("Yes");
+    if (before.is_boolean() && (text == Details::tr("Yes") || text == Details::tr("No")))
+        return text == Details::tr("Yes");
     if (before.is_string()) return text.toStdString();
     const Json value = Json::parse(text.toStdString(), nullptr, false);
     return value.is_discarded() ? Json(text.toStdString()) : value;
@@ -58,7 +59,8 @@ Json from_text(const QString& text, const Json& before) {
 /// Keys that say where something is or was, not how it is set.
 bool is_technical(const std::string& key) {
     return key.find("sha") != std::string::npos || key == "file" || key == "surface" || key == "source" ||
-           key == "format" || key == "original" || key.starts_with("original_") || key.ends_with("fingerprint");
+           key == "format" || key == "original" || key.starts_with("original_") ||
+           key.ends_with("fingerprint");
 }
 
 }  // namespace
@@ -139,7 +141,8 @@ void Details::add_state() {
         add_heading(tr("What to do"));
         add_text(qs(failure->problem.fix), "hint");
         if (tool) add_button({tr("Open the tool manager"), "@tools", {}, true});
-        Action again{tr("Try again with other values"), qs(failure->command.name), {}, !tool, failure->command.inputs};
+        Action again{
+            tr("Try again with other values"), qs(failure->command.name), {}, !tool, failure->command.inputs};
         add_button(again);
         auto* close = new QPushButton(tr("Close this message"));
         connect(close, &QPushButton::clicked, this, [this] { link_.clear_failure(); });
@@ -170,17 +173,20 @@ void Details::update_progress() {
 void Details::add_setting(const Item& item, const std::string& path, const Json& value) {
     const std::string key = path.substr(path.rfind('.') + 1);
     if (!all_settings_ && is_technical(key)) return;
-    const bool plain_list = value.is_array() && std::none_of(value.begin(), value.end(),
-                                                             [](const Json& one) { return one.is_structured(); });
+    const bool plain_list = value.is_array() && std::none_of(value.begin(), value.end(), [](const Json& one) {
+                                return one.is_structured();
+                            });
     if (value.is_array() && !plain_list) {
-        for (std::size_t i = 0; i < value.size(); ++i) add_setting(item, path + "[" + std::to_string(i) + "]", value[i]);
+        for (std::size_t i = 0; i < value.size(); ++i)
+            add_setting(item, path + "[" + std::to_string(i) + "]", value[i]);
         return;
     }
     if (value.is_object()) {
         // {value: 19.9 GPa, source: ...} is one setting that knows where it comes from.
         if (value.contains("value")) {
             add_setting(item, path + ".value", value["value"]);
-            if (all_settings_ && value.contains("source")) add_text(tr("Source: %1").arg(as_text(value["source"])), "hint");
+            if (all_settings_ && value.contains("source"))
+                add_text(tr("Source: %1").arg(as_text(value["source"])), "hint");
             return;
         }
         // A condition or step begins with what it is, so that the next lines are clear.
@@ -226,7 +232,8 @@ void Details::add_item(const Item& item) {
     connect(name, &QLineEdit::editingFinished, this, [this, name, item] {
         const std::string now = name->text().trimmed().toStdString();
         if (now.empty() || now == item.name) return;
-        QTimer::singleShot(0, this, [this, item, now] { link_.run({"RenameItem", {{"item", item.id}, {"name", now}}}); });
+        QTimer::singleShot(
+            0, this, [this, item, now] { link_.run({"RenameItem", {{"item", item.id}, {"name", now}}}); });
     });
     add_row(tr("Name"), name);
     if (!item.tags.empty()) {
@@ -241,7 +248,8 @@ void Details::add_item(const Item& item) {
     left_out->setChecked(item.suppressed);
     left_out->setEnabled(find_command("SuppressItem") != nullptr);
     connect(left_out, &QCheckBox::clicked, this, [this, id = item.id](bool on) {
-        QTimer::singleShot(0, this, [this, id, on] { link_.run({"SuppressItem", {{"item", id}, {"on", on}}}); });
+        QTimer::singleShot(0, this,
+                           [this, id, on] { link_.run({"SuppressItem", {{"item", id}, {"on", on}}}); });
     });
     column_->addWidget(left_out);
     if (!item.settings.empty()) {
@@ -290,7 +298,8 @@ void Details::refresh() {
         if (auto item = link_.session().find(id.toStdString())) chosen.push_back(item.value());
     }
     QString title = tr("Nothing selected");
-    QString under = link_.session().is_open() ? tr("Choose an item in the outline or the 3D view") : tr("No project is open");
+    QString under = link_.session().is_open() ? tr("Choose an item in the outline or the 3D view")
+                                              : tr("No project is open");
     if (chosen.size() == 1) {
         title = qs(chosen.front().name);
         const auto tissue = tissue_of(chosen.front());
@@ -316,7 +325,8 @@ void Details::refresh() {
         auto* raw = new QPushButton(tr("Raw file"));
         raw->setToolTip(tr("Shows the file of this item as it is."));
         raw->setEnabled(!chosen.front().file.empty());
-        connect(raw, &QPushButton::clicked, this, [this, id = qs(chosen.front().id)] { emit raw_wanted(id); });
+        connect(raw, &QPushButton::clicked, this,
+                [this, id = qs(chosen.front().id)] { emit raw_wanted(id); });
         row->addWidget(depth, 1);
         row->addWidget(raw, 1);
         column_->addLayout(row);

@@ -62,8 +62,9 @@ class PartsTest : public QObject {
 
     void curves_are_found_in_answers() {
         const Json full = {{"x", {{"name", "time"}, {"unit", "s"}, {"values", {0, 1, 2}}}},
-                           {"y", {{{"name", "force"}, {"unit", "N"}, {"values", {0, 5, 9}}},
-                                       {{"name", "too short"}, {"unit", "N"}, {"values", {0, 5}}}}}};
+                           {"y",
+                            {{{"name", "force"}, {"unit", "N"}, {"values", {0, 5, 9}}},
+                             {{"name", "too short"}, {"unit", "N"}, {"values", {0, 5}}}}}};
         const auto one = read_curves(full, "Force");
         QVERIFY(one.has_value());
         QCOMPARE(one->x_unit, "s");
@@ -85,7 +86,8 @@ class PartsTest : public QObject {
 
     void plot_exports_its_values() {
         PlotView view;
-        view.plot({"Force", "Time", "s", {{"Hip", "N", {0, 1}, {2.5, 684}}, {"Angle", "deg", {0, 1}, {1, 2}}}});
+        view.plot(
+            {"Force", "Time", "s", {{"Hip", "N", {0, 1}, {2.5, 684}}, {"Angle", "deg", {0, 1}, {1, 2}}}});
         // One axis has one unit, so the angle stays out.
         QCOMPARE(view.data().curves.size(), 1U);
         QTemporaryDir folder;
@@ -110,7 +112,8 @@ class PartsTest : public QObject {
             QVERIFY(!words.contains(look_of(state).word));
             words << look_of(state).word;
             // Without colour, the shapes must still differ.
-            const auto shape = state_icon(state).pixmap(64, 64).toImage().convertToFormat(QImage::Format_Alpha8);
+            const auto shape =
+                state_icon(state).pixmap(64, 64).toImage().convertToFormat(QImage::Format_Alpha8);
             QVERIFY(!shapes.contains(shape));
             shapes << shape;
         }
@@ -123,8 +126,8 @@ class PartsTest : public QObject {
         item.name = "Biceps, long head";
         item.state = "warning";
         item.tags = {"muscle", "left"};
-        for (const char* words : {"", "biceps", "long biceps", "kind:part", "kind:muscle", "state:check", "tag:left",
-                                  "tag:left head", "part-7"}) {
+        for (const char* words : {"", "biceps", "long biceps", "kind:part", "kind:muscle", "state:check",
+                                  "tag:left", "tag:left head", "part-7"}) {
             QVERIFY2(fits(item, words), words);
         }
         for (const char* words : {"triceps", "kind:mesh", "state:failed", "tag:right", "biceps tag:right"}) {
@@ -161,7 +164,8 @@ class PartsTest : public QObject {
     void skin_of_a_mesh_is_its_outside() {
         QTemporaryDir folder;
         const std::filesystem::path file = folder.filePath("arm.msh").toStdString();
-        const auto skin = geometry::read_surface(tests::body_part_file("FJ1478"), units::parse_unit("mm").value());
+        const auto skin =
+            geometry::read_surface(tests::body_part_file("FJ1478"), units::parse_unit("mm").value());
         geometry::Mesh mesh;
         mesh.points = skin.value().points;
         mesh.points.push_back(mesh.points.front());
@@ -170,14 +174,15 @@ class PartsTest : public QObject {
         QVERIFY(geometry::write_msh(file, mesh).ok());
         const auto drawn = read_shape(file, "m");
         QVERIFY2(drawn.ok(), drawn.ok() ? "" : drawn.problem().text.c_str());
-        // Sides between two elements are inside, so only the skin is left. This muscle has one triangle twice, and
-        // the two elements on it touch there.
+        // Sides between two elements are inside, so only the skin is left. This muscle has one triangle
+        // twice, and the two elements on it touch there.
         std::map<geometry::Triangle, int> times;
         for (auto t : skin.value().triangles) {
             std::sort(t.begin(), t.end());
             ++times[t];
         }
-        const auto single = std::count_if(times.begin(), times.end(), [](const auto& one) { return one.second == 1; });
+        const auto single =
+            std::count_if(times.begin(), times.end(), [](const auto& one) { return one.second == 1; });
         QCOMPARE(static_cast<int>(skin.value().triangles.size() - static_cast<std::size_t>(single)), 2);
         QCOMPARE(drawn.value()->GetNumberOfPolys(), static_cast<vtkIdType>(single));
     }

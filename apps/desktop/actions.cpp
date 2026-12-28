@@ -29,8 +29,9 @@ namespace matrix::desktop {
 namespace {
 
 const std::map<QString, Direction> kDirections = {
-    {"front", Direction::kFront}, {"back", Direction::kBack}, {"left", Direction::kLeft},    {"right", Direction::kRight},
-    {"top", Direction::kTop},     {"bottom", Direction::kBottom}, {"corner", Direction::kCorner}};
+    {"front", Direction::kFront},  {"back", Direction::kBack}, {"left", Direction::kLeft},
+    {"right", Direction::kRight},  {"top", Direction::kTop},   {"bottom", Direction::kBottom},
+    {"corner", Direction::kCorner}};
 
 const std::map<QString, ViewStyle> kStyles = {{"solid", ViewStyle::kSolid},
                                               {"see_through", ViewStyle::kSeeThrough},
@@ -43,9 +44,24 @@ bool needs_project(const QString& name) {
         const auto* info = find_command(name.toStdString());
         return info && info->needs_project;
     }
-    static const QStringList kAlways{"@open", "@recent", "@settings", "@quit", "@theme", "@larger", "@smaller",
-                                     "@full_screen", "@tools", "@all_commands", "@search", "@guide", "@reference",
-                                     "@keys", "@licences", "@about", "@group:One file, no project", "@units"};
+    static const QStringList kAlways{"@open",
+                                     "@recent",
+                                     "@settings",
+                                     "@quit",
+                                     "@theme",
+                                     "@larger",
+                                     "@smaller",
+                                     "@full_screen",
+                                     "@tools",
+                                     "@all_commands",
+                                     "@search",
+                                     "@guide",
+                                     "@reference",
+                                     "@keys",
+                                     "@licences",
+                                     "@about",
+                                     "@group:One file, no project",
+                                     "@units"};
     return !kAlways.contains(name);
 }
 
@@ -80,7 +96,8 @@ void MainWindow::run_action(const Action& action) {
         lower_->currentWidget()->setFocus();
     }
     if (kind == "@look" && kDirections.contains(value)) {
-        page() == "results" && results_ ? results_->look_from(kDirections.at(value)) : scene_->look_from(kDirections.at(value));
+        page() == "results" && results_ ? results_->look_from(kDirections.at(value))
+                                        : scene_->look_from(kDirections.at(value));
     }
     if (kind == "@style" && kStyles.contains(value)) {
         page() == "results" && results_ ? results_->set_style(kStyles.at(value))
@@ -108,7 +125,9 @@ void MainWindow::open_file_question(const QString& title, bool folder, bool writ
                                     const std::function<void(const QString&)>& then) {
     auto* dialog = new QFileDialog(this, title);
     dialog->setAttribute(Qt::WA_DeleteOnClose);
-    dialog->setFileMode(folder ? QFileDialog::Directory : writes ? QFileDialog::AnyFile : QFileDialog::ExistingFile);
+    dialog->setFileMode(folder   ? QFileDialog::Directory
+                        : writes ? QFileDialog::AnyFile
+                                 : QFileDialog::ExistingFile);
     if (writes) dialog->setAcceptMode(QFileDialog::AcceptSave);
     connect(dialog, &QFileDialog::fileSelected, this, then);
     dialog->open();
@@ -122,9 +141,11 @@ void MainWindow::ask_name() {
     question->setWindowTitle(tr("Rename"));
     question->setLabelText(tr("New name of %1").arg(qs(items.front().name)));
     question->setTextValue(qs(items.front().name));
-    connect(question, &QInputDialog::textValueSelected, this, [this, id = items.front().id](const QString& name) {
-        if (!name.trimmed().isEmpty()) link_.run({"RenameItem", {{"item", id}, {"name", name.trimmed().toStdString()}}});
-    });
+    connect(question, &QInputDialog::textValueSelected, this,
+            [this, id = items.front().id](const QString& name) {
+                if (!name.trimmed().isEmpty())
+                    link_.run({"RenameItem", {{"item", id}, {"name", name.trimmed().toStdString()}}});
+            });
     question->open();
 }
 
@@ -164,7 +185,8 @@ void MainWindow::open_search() {
 
 void MainWindow::make_actions() {
     own_["@open"] = [this] {
-        open_file_question(tr("Open project"), true, false, [this](const QString& folder) { open_project_window(folder); });
+        open_file_question(tr("Open project"), true, false,
+                           [this](const QString& folder) { open_project_window(folder); });
     };
     own_["@close"] = [this] { link_.close(); };
     own_["@project_folder"] = [this] {
@@ -178,9 +200,12 @@ void MainWindow::make_actions() {
         for (const auto& id : copied_) link_.run({"DuplicateItem", {{"item", id.toStdString()}}});
     };
     own_["@rename"] = [this] { ask_name(); };
-    own_["@delete"] = [this] { for_selected("DeleteItem", [](const Item& item) { return Json{{"item", item.id}}; }); };
+    own_["@delete"] = [this] {
+        for_selected("DeleteItem", [](const Item& item) { return Json{{"item", item.id}}; });
+    };
     own_["@suppress"] = [this] {
-        for_selected("SuppressItem", [](const Item& item) { return Json{{"item", item.id}, {"on", !item.suppressed}}; });
+        for_selected("SuppressItem",
+                     [](const Item& item) { return Json{{"item", item.id}, {"on", !item.suppressed}}; });
     };
     own_["@select_all"] = [this] { selection_.set(outline_->shown_ids()); };
     own_["@select_invert"] = [this] {
@@ -236,7 +261,8 @@ void MainWindow::make_actions() {
     };
 
     own_["@open_result"] = [this] {
-        open_file_question(tr("Open a result"), false, false, [this](const QString& file) { open_result(file); });
+        open_file_question(tr("Open a result"), false, false,
+                           [this](const QString& file) { open_result(file); });
     };
     own_["@filters"] = [this] {
         open_page("results");
@@ -249,14 +275,17 @@ void MainWindow::make_actions() {
     own_["@picture"] = [this] {
         open_file_question(tr("Save picture"), false, true, [this](const QString& file) {
             const QString name = QFileInfo(file).suffix().isEmpty() ? file + ".png" : file;
-            const bool good = page() == "results" && results_ ? results_->save_picture(name) : scene_->save_picture(name);
-            say(good ? tr("Saved %1").arg(name) : tr("%1 cannot be written. Choose another folder").arg(name));
+            const bool good =
+                page() == "results" && results_ ? results_->save_picture(name) : scene_->save_picture(name);
+            say(good ? tr("Saved %1").arg(name)
+                     : tr("%1 cannot be written. Choose another folder").arg(name));
         });
     };
     own_["@export_curves"] = [this] {
         open_file_question(tr("Export table"), false, true, [this](const QString& file) {
             const bool good = plot_->export_table(file);
-            say(good ? tr("Saved %1").arg(file) : tr("%1 cannot be written. Choose another folder").arg(file));
+            say(good ? tr("Saved %1").arg(file)
+                     : tr("%1 cannot be written. Choose another folder").arg(file));
         });
     };
     own_["@export_table"] = [this] {
@@ -290,7 +319,8 @@ void MainWindow::make_actions() {
     };
     own_["@guide"] = [this] {
         show_text(this, tr("First steps"),
-                  tr("<ol><li><b>Build:</b> import a shape. STL and OBJ files hold no unit, so say in which unit it is.</li>"
+                  tr("<ol><li><b>Build:</b> import a shape. STL and OBJ files hold no unit, so say in which "
+                     "unit it is.</li>"
                      "<li><b>Mesh:</b> select the part and choose Generate mesh.</li>"
                      "<li><b>Physics:</b> choose a material, then add holds and loads.</li>"
                      "<li><b>Study:</b> choose Check, correct what it finds, and choose Run.</li>"
@@ -300,17 +330,22 @@ void MainWindow::make_actions() {
     };
     own_["@about"] = [this] {
         show_text(this, tr("About"),
-                  tr("<h3>The Matrix 0.0.1</h3><p>Simulates robots and their surroundings. The first body has human-like "
-                     "muscles.</p><p>Made with Qt %1 and ParaView 6.2.1.</p><p>It never connects to the internet by "
+                  tr("<h3>The Matrix 0.0.1</h3><p>Simulates robots and their surroundings. The first body "
+                     "has human-like "
+                     "muscles.</p><p>Made with Qt %1 and ParaView 6.2.1.</p><p>It never connects to the "
+                     "internet by "
                      "itself.</p>")
                       .arg(qVersion()));
     };
     own_["@licences"] = [this] {
         show_text(this, tr("Licences"),
-                  tr("<p>This window uses Qt (LGPL 3), ParaView and VTK (BSD 3-Clause), and nlohmann JSON (MIT).</p>"
-                     "<p>Each solver and mesher has its own licence, and runs as its own program. The full list is in "
+                  tr("<p>This window uses Qt (LGPL 3), ParaView and VTK (BSD 3-Clause), and nlohmann JSON "
+                     "(MIT).</p>"
+                     "<p>Each solver and mesher has its own licence, and runs as its own program. The full "
+                     "list is in "
                      "docs/build/build-and-release.md.</p>"
-                     "<p>Shapes of BodyParts3D are CC BY 4.0, and those of Z-Anatomy are CC BY-SA 4.0. Name them when you "
+                     "<p>Shapes of BodyParts3D are CC BY 4.0, and those of Z-Anatomy are CC BY-SA 4.0. Name "
+                     "them when you "
                      "share a picture.</p>"));
     };
 }
@@ -371,7 +406,8 @@ void MainWindow::make_menus() {
                     for (const auto& info : list_commands()) {
                         if (info.group != group) continue;
                         const Action one{qs(info.label), qs(info.name), qs(info.help)};
-                        inner->addAction(one.label + "...", this, [this, one] { run_action(one); })->setToolTip(one.tip);
+                        inner->addAction(one.label + "...", this, [this, one] { run_action(one); })
+                            ->setToolTip(one.tip);
                     }
                     inner->setEnabled(!inner->isEmpty());
                     if (inner->isEmpty()) inner->menuAction()->setText(action.label + tr("    later"));
@@ -382,7 +418,7 @@ void MainWindow::make_menus() {
             const bool usable = can_run(action) && name != "@later";
             if (!usable) entry->setText(action.label + tr("    later"));
             const auto* info = find_command(name.toStdString());
-            entry->setToolTip(!usable              ? tr("This comes in a later version.")
+            entry->setToolTip(!usable                 ? tr("This comes in a later version.")
                               : !action.tip.isEmpty() ? action.tip
                               : info                  ? qs(info->help)
                                                       : QString(action.label).remove('&'));
@@ -411,13 +447,16 @@ void MainWindow::refresh_actions() {
     const Session& session = link_.session();
     const bool open = session.is_open();
     const bool chosen = !selection_.ids().isEmpty();
-    static const QStringList kForSelected{"@copy", "@rename", "@delete", "@suppress", "@fit", "@hide", "@hide_others", "@raw"};
+    static const QStringList kForSelected{"@copy", "@rename", "@delete",      "@suppress",
+                                          "@fit",  "@hide",   "@hide_others", "@raw"};
     for (const auto& [entry, action] : entries_) {
-        bool usable = action.command != "@later" && can_run(action) && (open || !needs_project(action.command));
+        bool usable =
+            action.command != "@later" && can_run(action) && (open || !needs_project(action.command));
         if (kForSelected.contains(action.command)) usable = usable && chosen;
         if (action.command == "@undo") usable = usable && session.can_undo();
         if (action.command == "@redo") usable = usable && session.can_redo();
-        if (action.command == "@paste") usable = usable && !copied_.isEmpty() && find_command("DuplicateItem");
+        if (action.command == "@paste")
+            usable = usable && !copied_.isEmpty() && find_command("DuplicateItem");
         entry->setEnabled(usable);
     }
 }
@@ -439,9 +478,10 @@ void MainWindow::show_item_menu(const QPoint& place) {
             for (const auto& action : page.actions) {
                 const auto* info = find_command(action.command.toStdString());
                 if (!info || !action.preset.empty()) continue;
-                const bool fits = std::any_of(info->inputs.begin(), info->inputs.end(), [&](const InputInfo& input) {
-                    return (input.kind == "item" || input.kind == "items") && kind_wanted(input) == kind;
-                });
+                const bool fits =
+                    std::any_of(info->inputs.begin(), info->inputs.end(), [&](const InputInfo& input) {
+                        return (input.kind == "item" || input.kind == "items") && kind_wanted(input) == kind;
+                    });
                 if (fits) add(action.label + "...", action);
             }
         }

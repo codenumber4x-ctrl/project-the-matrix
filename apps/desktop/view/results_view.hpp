@@ -20,11 +20,11 @@ namespace matrix::desktop {
 
 /// One value that a result holds, under a plain name.
 struct ResultField {
-    QString label;              ///< von Mises stress
-    std::string array;          ///< von Mises stress (Pa)
-    std::string unit;           ///< Pa, or empty
+    QString label;      ///< von Mises stress
+    std::string array;  ///< von Mises stress (Pa)
+    std::string unit;   ///< Pa, or empty
     bool on_points = true;
-    int width = 1;              ///< numbers for each point or element
+    int width = 1;               ///< numbers for each point or element
     std::vector<QString> parts;  ///< Overall size, X, Y, Z, or XX to XZ
 };
 
@@ -45,7 +45,8 @@ class ResultsView : public QWidget {
     ResultsView(QMainWindow* window, QWidget* parent = nullptr);
     ~ResultsView() override;
 
-    /// Opens a file with a reader that is known, so that no window asks which one. Answers a problem or nothing.
+    /// Opens a file with a reader that is known, so that no window asks which one. Answers a problem or
+    /// nothing.
     std::optional<Problem> open_file(const QString& file, const QString& name);
     void close_file();
     [[nodiscard]] QString file() const { return file_; }

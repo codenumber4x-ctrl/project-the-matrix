@@ -12,8 +12,8 @@ class ViewNotes : public QWidget {
 
     void set_unit(const QString& unit, double metres);
     void set_scale(double metres_per_pixel);
-    void set_text(const QString& text);        ///< top left, such as the moment shown
-    void set_measure(const QString& text);     ///< the last measured distance
+    void set_text(const QString& text);     ///< top left, such as the moment shown
+    void set_measure(const QString& text);  ///< the last measured distance
     [[nodiscard]] QString in_unit(double metres) const;
     [[nodiscard]] QString scale_text() const;  ///< such as 50 mm
 

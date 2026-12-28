@@ -39,7 +39,8 @@ QString when(const QDateTime& time) {
 
 }  // namespace
 
-StartScreen::StartScreen(QWidget* parent) : QWidget(parent), recent_(new QTableWidget(0, 3)), tools_(new QWidget) {
+StartScreen::StartScreen(QWidget* parent)
+    : QWidget(parent), recent_(new QTableWidget(0, 3)), tools_(new QWidget) {
     setObjectName("start_screen");
     auto* column = new QVBoxLayout(this);
     column->setContentsMargins(scaled(28), scaled(22), scaled(28), scaled(22));
@@ -56,7 +57,8 @@ StartScreen::StartScreen(QWidget* parent) : QWidget(parent), recent_(new QTableW
         {tr("New project"), "NewProject", tr("Makes a folder for a new project."), true},
         {tr("Open project..."), "@open", tr("Opens the folder of a project.")},
         {tr("Open an example"), "OpenExample", tr("Makes a copy of a finished example to try.")},
-        {tr("Work on one file"), "MeshFile", tr("Meshes a file without a project. Other steps are in the File menu.")},
+        {tr("Work on one file"), "MeshFile",
+         tr("Meshes a file without a project. Other steps are in the File menu.")},
     };
     for (const auto& action : starts) {
         auto* button = new QPushButton(action.label);

@@ -17,7 +17,10 @@ constexpr int kMost = 60;
 }  // namespace
 
 SearchWindow::SearchWindow(SessionLink& link, std::vector<Action> window_actions, QWidget* parent)
-    : QDialog(parent, Qt::Popup), link_(link), actions_(std::move(window_actions)), words_(new QLineEdit),
+    : QDialog(parent, Qt::Popup),
+      link_(link),
+      actions_(std::move(window_actions)),
+      words_(new QLineEdit),
       list_(new QListWidget) {
     setAttribute(Qt::WA_DeleteOnClose);
     setAccessibleName(tr("Search commands and parts"));
@@ -73,9 +76,11 @@ void SearchWindow::refresh() {
             const auto& action = actions_[i];
             const QString name = QString(action.label).remove('&').remove("...");
             const bool named = fits(name);
-            if (named != in_name || (!named && !fits(name + " " + action.tip + " " + action.command))) continue;
+            if (named != in_name || (!named && !fits(name + " " + action.tip + " " + action.command)))
+                continue;
             const bool usable = can_run(action);
-            add(name + (usable ? (action.tip.isEmpty() ? QString() : "    " + action.tip) : tr("    later")), usable)
+            add(name + (usable ? (action.tip.isEmpty() ? QString() : "    " + action.tip) : tr("    later")),
+                usable)
                 ->setData(kAction, static_cast<int>(i));
         }
     }

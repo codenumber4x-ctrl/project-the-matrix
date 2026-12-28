@@ -21,16 +21,20 @@ constexpr int kKey = Qt::UserRole + 1;  // of a group, to keep it open or closed
 
 /// The worst state wins for a group.
 int weight(const std::string& state) {
-    constexpr std::array<const char*, 6> kOrder{"ok", "out_of_date", "warning", "missing", "running", "failed"};
+    constexpr std::array<const char*, 6> kOrder{"ok",      "out_of_date", "warning",
+                                                "missing", "running",     "failed"};
     const auto found = std::find(kOrder.begin(), kOrder.end(), state);
     return found == kOrder.end() ? 0 : static_cast<int>(found - kOrder.begin());
 }
 
 QString group_name(const std::string& kind) {
     static const std::map<std::string, const char*> names = {
-        {"part", QT_TRANSLATE_NOOP("Outline", "Parts")},       {"mesh", QT_TRANSLATE_NOOP("Outline", "Meshes")},
-        {"material", QT_TRANSLATE_NOOP("Outline", "Materials")}, {"study", QT_TRANSLATE_NOOP("Outline", "Studies")},
-        {"run", QT_TRANSLATE_NOOP("Outline", "Results")},      {"view", QT_TRANSLATE_NOOP("Outline", "Saved views")},
+        {"part", QT_TRANSLATE_NOOP("Outline", "Parts")},
+        {"mesh", QT_TRANSLATE_NOOP("Outline", "Meshes")},
+        {"material", QT_TRANSLATE_NOOP("Outline", "Materials")},
+        {"study", QT_TRANSLATE_NOOP("Outline", "Studies")},
+        {"run", QT_TRANSLATE_NOOP("Outline", "Results")},
+        {"view", QT_TRANSLATE_NOOP("Outline", "Saved views")},
     };
     const auto found = names.find(kind);
     return found == names.end() ? plain(kind) + "s" : Outline::tr(found->second);
@@ -51,11 +55,14 @@ bool fits(const Item& item, const QString& words) {
         if (word.startsWith("kind:", Qt::CaseInsensitive)) {
             good = has(qs(item.kind)) || has(qs(tissue_of(item)));
         } else if (word.startsWith("state:", Qt::CaseInsensitive)) {
-            good = has(qs(item.state)) || has(look_of(item.state).word) || (item.suppressed && has("suppressed"));
+            good = has(qs(item.state)) || has(look_of(item.state).word) ||
+                   (item.suppressed && has("suppressed"));
         } else if (word.startsWith("tag:", Qt::CaseInsensitive)) {
-            good = std::any_of(item.tags.begin(), item.tags.end(), [&](const auto& tag) { return has(qs(tag)); });
+            good = std::any_of(item.tags.begin(), item.tags.end(),
+                               [&](const auto& tag) { return has(qs(tag)); });
         } else {
-            good = qs(item.name).contains(word, Qt::CaseInsensitive) || qs(item.id).compare(word, Qt::CaseInsensitive) == 0;
+            good = qs(item.name).contains(word, Qt::CaseInsensitive) ||
+                   qs(item.id).compare(word, Qt::CaseInsensitive) == 0;
         }
         if (!good) return false;
     }
@@ -88,7 +95,8 @@ Outline::Outline(SessionLink& link, Selection& selection, QWidget* parent)
     column->addWidget(tree_, 1);
 
     connect(search_, &QLineEdit::textChanged, this, &Outline::filter_outline);
-    connect(search_, &QLineEdit::returnPressed, this, [this] { selection_.set(filter_outline(search_->text())); });
+    connect(search_, &QLineEdit::returnPressed, this,
+            [this] { selection_.set(filter_outline(search_->text())); });
     connect(tree_, &QTreeWidget::itemSelectionChanged, this, &Outline::selection_from_tree);
     connect(tree_, &QTreeWidget::itemActivated, this, [this](QTreeWidgetItem* row) {
         const QString id = row->data(0, kId).toString();
@@ -117,14 +125,16 @@ void Outline::refresh_outline() {
     for (const auto& item : items) items_[item.id] = item;
     for (const auto& item : items) add(item);
     if (items.empty()) {
-        auto* row = new QTreeWidgetItem(tree_, {link_.session().is_open() ? tr("No parts yet") : tr("No project")});
+        auto* row =
+            new QTreeWidgetItem(tree_, {link_.session().is_open() ? tr("No parts yet") : tr("No project")});
         row->setFlags(Qt::ItemIsEnabled);
     }
     for (const auto& [key, row] : groups_) {
         row->setExpanded(!closed.contains(qs(key)));
         const std::string kind = key.substr(0, key.find('/'));
         row->setText(0, row->data(0, kKey).toString() + QString(" (%1)").arg(row->childCount()));
-        if (key == kind && groups_.contains(kind) && row->childCount() > 0 && row->child(0)->data(0, kId).isNull()) {
+        if (key == kind && groups_.contains(kind) && row->childCount() > 0 &&
+            row->child(0)->data(0, kId).isNull()) {
             row->setText(0, row->data(0, kKey).toString());
         }
     }
@@ -237,7 +247,8 @@ void Outline::selection_to_tree() {
     for (const auto& id : selection_.ids()) {
         const auto found = rows_.find(id.toStdString());
         if (found == rows_.end()) continue;
-        if (first) tree_->setCurrentItem(found->second, 0, QItemSelectionModel::Select | QItemSelectionModel::Rows);
+        if (first)
+            tree_->setCurrentItem(found->second, 0, QItemSelectionModel::Select | QItemSelectionModel::Rows);
         found->second->setSelected(true);
         if (first) tree_->scrollToItem(found->second);
         first = false;

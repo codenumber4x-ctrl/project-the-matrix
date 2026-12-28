@@ -26,7 +26,9 @@ std::set<std::string> SceneView::pick_blocks(int x0, int y0, int x1, int y1) {
     std::set<std::string> found;
     const int* size = renderer_->GetSize();
     if (shapes_.empty() || size[0] < 1 || size[1] < 1) return found;
-    const auto inside = [](int value, int most) { return static_cast<unsigned>(std::clamp(value, 0, most - 1)); };
+    const auto inside = [](int value, int most) {
+        return static_cast<unsigned>(std::clamp(value, 0, most - 1));
+    };
     vtkNew<vtkHardwareSelector> selector;
     selector->SetRenderer(renderer_);
     selector->SetFieldAssociation(vtkDataObject::FIELD_ASSOCIATION_CELLS);
@@ -37,7 +39,8 @@ std::set<std::string> SceneView::pick_blocks(int x0, int y0, int x1, int y1) {
         if (!facts->Has(vtkSelectionNode::COMPOSITE_INDEX())) continue;
         // Number 0 is the whole scene, so the first block has number 1.
         const int block = facts->Get(vtkSelectionNode::COMPOSITE_INDEX()) - 1;
-        if (block >= 0 && block < static_cast<int>(order_.size())) found.insert(order_[static_cast<std::size_t>(block)]);
+        if (block >= 0 && block < static_cast<int>(order_.size()))
+            found.insert(order_[static_cast<std::size_t>(block)]);
     }
     return found;
 }
@@ -56,7 +59,8 @@ QStringList SceneView::pick_in(const QRect& area) {
     const auto across = [&](int x) { return static_cast<int>(x * ratio); };
     const auto up = [&](int y) { return static_cast<int>((widget_->height() - 1 - y) * ratio); };
     QStringList ids;
-    for (const auto& id : pick_blocks(across(box.left()), up(box.bottom()), across(box.right()), up(box.top()))) {
+    for (const auto& id :
+         pick_blocks(across(box.left()), up(box.bottom()), across(box.right()), up(box.top()))) {
         ids << qs(id);
     }
     return ids;
@@ -132,7 +136,8 @@ bool SceneView::eventFilter(QObject* object, QEvent* event) {
         if (mouse->button() == Qt::RightButton) return true;
     }
     if (event->type() == QEvent::MouseMove && band_->isVisible()) {
-        band_->setGeometry(QRect(pressed_, static_cast<QMouseEvent*>(event)->position().toPoint()).normalized());
+        band_->setGeometry(
+            QRect(pressed_, static_cast<QMouseEvent*>(event)->position().toPoint()).normalized());
         return true;
     }
     if (event->type() == QEvent::ContextMenu) return true;

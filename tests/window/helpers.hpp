@@ -16,7 +16,8 @@ namespace matrix::tests {
 /// One BodyParts3D file. The shapes are downloaded, not stored.
 inline std::filesystem::path body_part_file(const std::string& id) {
     const char* set = std::getenv("MATRIX_ANATOMY");
-    const auto folder = set ? std::filesystem::path(set) : std::filesystem::path(MATRIX_SOURCE_FOLDER) / ".anatomy";
+    const auto folder =
+        set ? std::filesystem::path(set) : std::filesystem::path(MATRIX_SOURCE_FOLDER) / ".anatomy";
     const auto file = folder / "bodyparts3d" / "obj" / (id + ".obj");
     if (!std::filesystem::exists(file)) {
         qFatal("No anatomy. Run: bash packaging/anatomy/fetch_bodyparts3d.sh");
@@ -33,7 +34,8 @@ inline void write_result(const std::filesystem::path& file) {
     geometry::Mesh mesh;
     mesh.points = skin.value().points;
     geometry::Point middle{};
-    for (const auto& point : mesh.points) middle = middle + (1.0 / static_cast<double>(mesh.points.size())) * point;
+    for (const auto& point : mesh.points)
+        middle = middle + (1.0 / static_cast<double>(mesh.points.size())) * point;
     mesh.points.push_back(middle);
     const auto last = static_cast<std::int32_t>(mesh.points.size()) - 1;
     for (const auto& t : skin.value().triangles) mesh.tets.push_back({t[0], t[1], t[2], last});

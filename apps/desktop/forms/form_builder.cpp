@@ -28,7 +28,9 @@ QString as_text(const Json& value) {
     return value.is_string() ? qs(value.get<std::string>()) : qs(value.dump());
 }
 
-Json from_text(const QString& text) { return text.trimmed().isEmpty() ? Json() : Json(text.trimmed().toStdString()); }
+Json from_text(const QString& text) {
+    return text.trimmed().isEmpty() ? Json() : Json(text.trimmed().toStdString());
+}
 
 }  // namespace
 
@@ -183,7 +185,8 @@ void Form::make_item(Field& field) {
     };
     if (box->count() == 0) {
         field.mistake = [kind] {
-            return kind.empty() ? tr("The project has nothing to choose") : tr("The project has no %1 yet").arg(qs(kind));
+            return kind.empty() ? tr("The project has nothing to choose")
+                                : tr("The project has no %1 yet").arg(qs(kind));
         };
     }
 }
@@ -235,7 +238,9 @@ void Form::make_path(Field& field) {
         // Not exec: nothing may wait for an answer while the rest stands still.
         auto* dialog = new QFileDialog(this, tr("Choose"), line->text());
         dialog->setAttribute(Qt::WA_DeleteOnClose);
-        dialog->setFileMode(folder ? QFileDialog::Directory : writes ? QFileDialog::AnyFile : QFileDialog::ExistingFile);
+        dialog->setFileMode(folder   ? QFileDialog::Directory
+                            : writes ? QFileDialog::AnyFile
+                                     : QFileDialog::ExistingFile);
         if (writes) dialog->setAcceptMode(QFileDialog::AcceptSave);
         connect(dialog, &QFileDialog::fileSelected, line, &QLineEdit::setText);
         dialog->open();
@@ -278,7 +283,8 @@ Json Form::values() const {
 QString Form::check() {
     for (const auto& field : fields_) {
         QString mistake = field.mistake ? field.mistake() : QString();
-        if (mistake.isEmpty() && field.info.required && field.read().is_null()) mistake = tr("This is needed");
+        if (mistake.isEmpty() && field.info.required && field.read().is_null())
+            mistake = tr("This is needed");
         if (mistake.isEmpty()) continue;
         field.widget->setFocus();
         return plain(field.info.name) + ": " + mistake;

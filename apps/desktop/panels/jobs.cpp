@@ -23,7 +23,8 @@ JobsPanel::JobsPanel(SessionLink& link, QWidget* parent)
     : QWidget(parent), link_(link), table_(new QTableWidget(0, 6)) {
     auto* column = new QVBoxLayout(this);
     column->setContentsMargins(scaled(8), scaled(8), scaled(8), scaled(8));
-    auto* none = new QLabel(tr("Nothing is running. Long actions, such as meshing and solving, appear here."));
+    auto* none =
+        new QLabel(tr("Nothing is running. Long actions, such as meshing and solving, appear here."));
     none->setProperty("role", "hint");
     none->setAlignment(Qt::AlignTop);
     none_ = none;
@@ -71,10 +72,10 @@ void JobsPanel::refresh() {
     for (int i = 0; i < count; ++i) {
         const auto& job = jobs[static_cast<std::size_t>(count - 1 - i)];  // the newest is on top
         const bool runs = job->state == Job::State::kRunning;
-        const std::string state = runs                                    ? "running"
-                                  : job->state == Job::State::kFinished   ? "ok"
-                                  : job->state == Job::State::kStopped    ? "missing"
-                                                                          : "failed";
+        const std::string state = runs                                  ? "running"
+                                  : job->state == Job::State::kFinished ? "ok"
+                                  : job->state == Job::State::kStopped  ? "missing"
+                                                                        : "failed";
         table_->item(i, 1)->setIcon(state_icon(state));
         table_->item(i, 1)->setText(job->state == Job::State::kStopped    ? tr("Cancelled")
                                     : job->state == Job::State::kFinished ? tr("Finished")

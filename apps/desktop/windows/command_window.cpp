@@ -9,8 +9,8 @@
 
 namespace matrix::desktop {
 
-CommandWindow::CommandWindow(const CommandInfo& info, SessionLink& link, Selection& selection, const Json& preset,
-                             QWidget* parent)
+CommandWindow::CommandWindow(const CommandInfo& info, SessionLink& link, Selection& selection,
+                             const Json& preset, QWidget* parent)
     : QDialog(parent), info_(info), link_(link) {
     setAttribute(Qt::WA_DeleteOnClose);
     setWindowTitle(qs(info.label));
@@ -31,7 +31,8 @@ CommandWindow::CommandWindow(const CommandInfo& info, SessionLink& link, Selecti
     scroll->setWidget(form_);
     column->addWidget(scroll, 1);
     if (form_->asks_for_items()) {
-        connect(&selection, &Selection::changed, this, [this, &selection] { form_->take_selection(selection.ids()); });
+        connect(&selection, &Selection::changed, this,
+                [this, &selection] { form_->take_selection(selection.ids()); });
     }
 
     mistake_ = new QLabel;

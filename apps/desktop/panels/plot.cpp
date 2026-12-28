@@ -29,7 +29,8 @@ QColor curve_colour(std::size_t i) { return (is_light() ? kLight : kDark)[i]; }
 
 bool is_numbers(const Json& value) {
     return value.is_array() && value.size() > 1 &&
-           std::all_of(value.begin(), value.end(), [](const Json& one) { return one.is_number() || one.is_null(); });
+           std::all_of(value.begin(), value.end(),
+                       [](const Json& one) { return one.is_number() || one.is_null(); });
 }
 
 /// Without the places that have no value, such as those of a line outside the part.
@@ -41,7 +42,9 @@ void add_points(Curve& curve, const Json& x, const Json& y) {
     }
 }
 
-QString with_unit(const QString& name, const QString& unit) { return unit.isEmpty() ? name : name + " (" + unit + ")"; }
+QString with_unit(const QString& name, const QString& unit) {
+    return unit.isEmpty() ? name : name + " (" + unit + ")";
+}
 
 /// "force_N" and "force (N)" both give the name and the unit.
 Curve named(const std::string& key) {
@@ -73,7 +76,8 @@ std::optional<PlotData> read_curves(const Json& answer, const QString& title) {
         data.x_name = plain(axis.value("name", "x"));
         data.x_unit = qs(axis.value("unit", ""));
         for (const auto& one : answer["y"]) {
-            if (!one.contains("values") || !is_numbers(one["values"]) || one["values"].size() != x.size()) continue;
+            if (!one.contains("values") || !is_numbers(one["values"]) || one["values"].size() != x.size())
+                continue;
             Curve curve;
             curve.name = plain(one.value("name", ""));
             curve.unit = qs(one.value("unit", ""));
@@ -175,7 +179,8 @@ void PlotView::paintEvent(QPaintEvent*) {
     };
     QColor grid = c.line;
     grid.setAlpha(90);
-    for (const double y : round_steps(low_y_, high_y_, std::max(2, static_cast<int>(box.height()) / scaled(40)))) {
+    for (const double y :
+         round_steps(low_y_, high_y_, std::max(2, static_cast<int>(box.height()) / scaled(40)))) {
         const double level = at(low_x_, y).y();
         paint.setPen(QPen(grid, 1));
         paint.drawLine(QPointF(box.left(), level), QPointF(box.right(), level));
@@ -183,7 +188,8 @@ void PlotView::paintEvent(QPaintEvent*) {
         paint.drawText(QRectF(0, level - 12, box.left() - 8, 24), Qt::AlignRight | Qt::AlignVCenter,
                        QString::number(y, 'g', 4));
     }
-    for (const double x : round_steps(low_x_, high_x_, std::max(2, static_cast<int>(box.width()) / scaled(90)))) {
+    for (const double x :
+         round_steps(low_x_, high_x_, std::max(2, static_cast<int>(box.width()) / scaled(90)))) {
         paint.setPen(c.hint);
         paint.drawText(QRectF(at(x, low_y_).x() - 50, box.bottom() + 4, 100, scaled(18)), Qt::AlignHCenter,
                        QString::number(x, 'g', 4));
@@ -241,7 +247,9 @@ void PlotView::draw_pointer(QPainter& paint) const {
         lines << curve.name + ": " + QString::number(curve.y[row], 'g', 5) + " " + curve.unit;
     }
     const QString text = lines.join('\n');
-    QRectF note = QFontMetricsF(font()).boundingRect(QRectF(0, 0, 600, 600), Qt::AlignLeft, text).adjusted(0, 0, 18, 12);
+    QRectF note = QFontMetricsF(font())
+                      .boundingRect(QRectF(0, 0, 600, 600), Qt::AlignLeft, text)
+                      .adjusted(0, 0, 18, 12);
     note.moveTopLeft({x + 12 + note.width() > width() ? x - 12 - note.width() : x + 12, box.top()});
     paint.setPen(c.line);
     paint.setBrush(c.panel);

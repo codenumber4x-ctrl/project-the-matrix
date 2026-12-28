@@ -30,8 +30,9 @@ PageState show_state(const Page& page, const SessionLink& link) {
         return info && info->group == page.group;
     };
     const auto& jobs = link.jobs();
-    if (std::any_of(jobs.begin(), jobs.end(),
-                    [&](const auto& job) { return job->state == Job::State::kRunning && belongs(job->command); })) {
+    if (std::any_of(jobs.begin(), jobs.end(), [&](const auto& job) {
+            return job->state == Job::State::kRunning && belongs(job->command);
+        })) {
         return PageState::kBusy;
     }
     if (const Job* failure = link.last_failure(); failure && belongs(failure->command)) {

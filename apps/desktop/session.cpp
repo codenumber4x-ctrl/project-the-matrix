@@ -150,9 +150,8 @@ void SessionLink::open(const QString& folder) {
 void SessionLink::close() { session_.close(); }
 
 int SessionLink::running() const {
-    return static_cast<int>(std::count_if(jobs_.begin(), jobs_.end(), [](const auto& job) {
-        return job->state == Job::State::kRunning;
-    }));
+    return static_cast<int>(std::count_if(
+        jobs_.begin(), jobs_.end(), [](const auto& job) { return job->state == Job::State::kRunning; }));
 }
 
 void SessionLink::stop(int number) {

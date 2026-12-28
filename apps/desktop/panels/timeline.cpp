@@ -21,7 +21,8 @@ Timeline::Timeline(QWidget* parent)
     row->addWidget(slider_, 1);
     row->addWidget(text_);
     clock_.setInterval(100);
-    connect(&clock_, &QTimer::timeout, this, [this] { set_time((slider_->value() + 1) % static_cast<int>(times_.size())); });
+    connect(&clock_, &QTimer::timeout, this,
+            [this] { set_time((slider_->value() + 1) % static_cast<int>(times_.size())); });
     connect(play_, &QToolButton::toggled, this, &Timeline::play);
     connect(slider_, &QSlider::valueChanged, this, &Timeline::set_time);
     set_times({});

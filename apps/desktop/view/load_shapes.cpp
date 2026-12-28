@@ -19,18 +19,20 @@ namespace matrix::desktop {
 
 namespace {
 
-constexpr int kRoughCells = 14;             // boxes along each side of a part. Enough to know it while it turns
-constexpr vtkIdType kSmallEnough = 600;     // triangles that need no rough version
-constexpr double kSharpEdge = 45.0;         // degrees. Flatter edges look round
+constexpr int kRoughCells = 14;          // boxes along each side of a part. Enough to know it while it turns
+constexpr vtkIdType kSmallEnough = 600;  // triangles that need no rough version
+constexpr double kSharpEdge = 45.0;      // degrees. Flatter edges look round
 
 vtkSmartPointer<vtkPolyData> as_drawing(const std::vector<geometry::Point>& points,
                                         const std::vector<geometry::Triangle>& triangles) {
     vtkNew<vtkPoints> places;
     places->SetDataTypeToFloat();
     places->SetNumberOfPoints(static_cast<vtkIdType>(points.size()));
-    for (std::size_t i = 0; i < points.size(); ++i) places->SetPoint(static_cast<vtkIdType>(i), points[i].data());
+    for (std::size_t i = 0; i < points.size(); ++i)
+        places->SetPoint(static_cast<vtkIdType>(i), points[i].data());
     vtkNew<vtkCellArray> cells;
-    cells->AllocateExact(static_cast<vtkIdType>(triangles.size()), static_cast<vtkIdType>(3 * triangles.size()));
+    cells->AllocateExact(static_cast<vtkIdType>(triangles.size()),
+                         static_cast<vtkIdType>(3 * triangles.size()));
     for (const auto& corners : triangles) {
         const std::array<vtkIdType, 3> three{corners[0], corners[1], corners[2]};
         cells->InsertNextCell(3, three.data());
@@ -104,8 +106,9 @@ Outcome<vtkSmartPointer<vtkPolyData>> read_shape(const std::filesystem::path& fi
 
 std::string tissue_of(const Item& item) {
     const auto text = [&](const char* key) {
-        return item.settings.contains(key) && item.settings[key].is_string() ? item.settings[key].get<std::string>()
-                                                                            : std::string();
+        return item.settings.contains(key) && item.settings[key].is_string()
+                   ? item.settings[key].get<std::string>()
+                   : std::string();
     };
     for (const char* key : {"tissue", "kind"}) {
         if (const auto word = text(key); !word.empty()) return word;
@@ -127,8 +130,9 @@ QColor colour_of(const Item& item) {
 
 ShapeFile shape_file_of(const Item& item, const std::filesystem::path& project) {
     const auto text = [&](const char* key) {
-        return item.settings.contains(key) && item.settings[key].is_string() ? item.settings[key].get<std::string>()
-                                                                            : std::string();
+        return item.settings.contains(key) && item.settings[key].is_string()
+                   ? item.settings[key].get<std::string>()
+                   : std::string();
     };
     std::string file = text("surface");
     std::string unit = "m";
