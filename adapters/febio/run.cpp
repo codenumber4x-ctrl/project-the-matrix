@@ -4,6 +4,7 @@
 #include <format>
 #include <string_view>
 
+#include "adapters/febio/adapter.hpp"
 #include "adapters/febio/febio.hpp"
 #include "core/files/atomic_write.hpp"
 
@@ -75,7 +76,25 @@ Outcome<Table> read_table(const fs::path& path, std::size_t rows, std::size_t co
     return table;
 }
 
-/// The text inside FEBio's last box of asterisks that is headed ERROR, or else its last line.
+/// The last time at which FEBio found an answer, and whether it began to solve at all.
+struct Progress {
+    bool started = false;
+    double time = 0.0;
+};
+
+Progress progress_of(std::string_view log) {
+    Progress progress;
+    progress.started = log.find("beginning time step") != std::string_view::npos;
+    constexpr std::string_view mark = "converged at time :";
+    if (const auto at = log.rfind(mark); at != std::string_view::npos) {
+        auto rest = log.substr(at + mark.size());
+        take_number(rest, progress.time);
+    }
+    return progress;
+}
+
+}  // namespace
+
 std::string message_of(std::string_view log) {
     std::string message, last;
     bool inside = false;
@@ -98,30 +117,11 @@ std::string message_of(std::string_view log) {
     return message.empty() ? last : message;
 }
 
-/// The last time at which FEBio found an answer, and whether it began to solve at all.
-struct Progress {
-    bool started = false;
-    double time = 0.0;
-};
-
-Progress progress_of(std::string_view log) {
-    Progress progress;
-    progress.started = log.find("beginning time step") != std::string_view::npos;
-    constexpr std::string_view mark = "converged at time :";
-    if (const auto at = log.rfind(mark); at != std::string_view::npos) {
-        auto rest = log.substr(at + mark.size());
-        take_number(rest, progress.time);
-    }
-    return progress;
-}
-
-}  // namespace
-
 Outcome<Results> solve(const Model& model, const fs::path& folder, engine::Seconds limit, int threads) {
     if (threads < 1) return Problem{"E-INPUT", std::format("Threads is {}", threads), "Give 1 or more"};
     const auto input = write_feb(model);
     if (!input) return input.problem();
-    const auto program = engine::find_tool("febio", "febio4");
+    const auto program = make_adapter()->program();
     if (!program) return program.problem();
 
     // Results of an earlier run must never be taken for this one.
