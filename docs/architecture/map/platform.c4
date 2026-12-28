@@ -760,20 +760,24 @@ model {
       }
       sensors = component 'Sensors' {
         description 'Physics to signal.'
-        metadata { files 'sensors/touch.py, sensors/camera.py, sensors/ear.py, sensors/body.py' requirements 'REQ-DEV-002, REQ-DEV-003, REQ-VIEW-002, REQ-VIEW-003' }
+        metadata { files 'sensors/touch.py, sensors/camera.py, sensors/ear.py, sensors/outer_ear.py, sensors/middle_ear.py, sensors/cochlea.py, sensors/hair_cell.py, sensors/body.py' requirements 'REQ-DEV-002, REQ-DEV-003, REQ-VIEW-002, REQ-VIEW-003' }
         place_sensors = func 'place_sensors()' { description 'Even, from a picture, or painted' metadata { signature 'place_sensors(region: RegionId, density: Density) gives list[SensorId]' } }
         sample = func 'sample()' { description 'Reads the physics where the sensor sits' metadata { signature 'sample(sensor: SensorId, time: s) gives Quantity' } }
         to_signal = func 'to_signal()' { description 'Response, noise, limits, digitiser' metadata { signature 'to_signal(value: Quantity, sensor: SensorId) gives Signal' } }
         camera_image = func 'camera_image()' { description 'Photons to electrons to numbers, with noise and exposure' metadata { signature 'camera_image(light: Image, camera: CameraId) gives Image' } }
-        ear_signal = func 'ear_signal()' { description 'Direction, membrane, voltage' metadata { signature 'ear_signal(pressure: Signal, ear: SensorId) gives Signal' } }
+        ear_signal = func 'ear_signal()' { description 'Sound in the open to the hearing nerve, one model for each link' metadata { signature 'ear_signal(pressure: Signal, ear: SensorId) gives Signal' } }
+        to_eardrum = func 'to_eardrum()' { description 'Gain of head, outer ear, and ear canal' metadata { signature 'to_eardrum(pressure: Signal) gives Signal' } }
+        move = func 'move()' { description 'Small bones, fluid, and partition of the cochlea, together' metadata { signature 'move(eardrum: Signal) gives Signal' } }
+        voltage = func 'voltage()' { description 'Of an inner hair cell' metadata { signature 'voltage(movement: Signal) gives Signal' } }
       }
       nerves = component 'Nerves' {
         description 'Signals as real nerves carry them.'
-        metadata { files 'nerves/touch.py, nerves/muscle_senses.py, nerves/motor.py' requirements 'REQ-DEV-003, REQ-DEV-004' }
+        metadata { files 'nerves/touch.py, nerves/muscle_senses.py, nerves/motor.py, nerves/hearing.py' requirements 'REQ-DEV-003, REQ-DEV-004' }
         touch_spikes = func 'touch_spikes()' { description 'Skin pressure to spikes' metadata { signature 'touch_spikes(stress: Field, fibres: list[Fibre]) gives SpikeTrains' } }
         spindle_rate = func 'spindle_rate()' { description 'Muscle length and speed' metadata { signature 'spindle_rate(length: Signal, speed: Signal) gives Signal' } }
         tendon_rate = func 'tendon_rate()' { description 'Muscle force' metadata { signature 'tendon_rate(force: Signal) gives Signal' } }
         motor_pool = func 'motor_pool()' { description 'Drive to motor neurons to muscle command' metadata { signature 'motor_pool(drive: Signal, pool: MotorPool) gives Signal' } }
+        pulse_rate = func 'pulse_rate()' { description 'Synapse and hearing nerve, as a mean rate' metadata { signature 'pulse_rate(voltage: Signal) gives Signal' } }
         nerve_delay = func 'nerve_delay()' { description 'When it arrives' metadata { signature 'nerve_delay(signal: Signal, length: m, speed: m/s) gives Signal' } }
       }
       rule = component 'Controller' {
@@ -1375,6 +1379,10 @@ model {
   matrix.devices.sensors.to_signal -[calls]-> matrix.devices.nerves.spindle_rate
   matrix.devices.sensors.to_signal -[calls]-> matrix.devices.nerves.tendon_rate
   matrix.devices.sensors.to_signal -[calls]-> matrix.devices.sensors.ear_signal
+  matrix.devices.sensors.ear_signal -[calls]-> matrix.devices.sensors.to_eardrum
+  matrix.devices.sensors.ear_signal -[calls]-> matrix.devices.sensors.move
+  matrix.devices.sensors.ear_signal -[calls]-> matrix.devices.sensors.voltage
+  matrix.devices.sensors.ear_signal -[calls]-> matrix.devices.nerves.pulse_rate
   matrix.devices.nerves.touch_spikes -[calls]-> matrix.adapters.touchsim.spikes
   matrix.devices.rule.load_rule -[calls]-> matrix.core.trust.is_trusted
   matrix.devices.rule.load_rule -[calls]-> matrix.manager.plugins.load_plugin
