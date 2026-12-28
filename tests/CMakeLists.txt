@@ -43,16 +43,24 @@ foreach(file ${files})
     ENVIRONMENT "${environment}")
 endforeach()
 
-# The stored cases are in a private dataset, so this test shows as "Disabled" where they are missing.
+# These files are private, so their tests show as "Disabled" where they are missing.
 if(DEFINED ENV{MATRIX_ANATOMY})
   set(anatomy $ENV{MATRIX_ANATOMY})
 else()
   set(anatomy ${PROJECT_SOURCE_DIR}/.anatomy)
 endif()
-if(NOT EXISTS ${anatomy}/body-cases/complete)
-  message(STATUS "The test of the stored body cases is off. Run: bash packaging/anatomy/fetch_body_cases.sh")
-  set_tests_properties("integration: python test_body_cases" PROPERTIES DISABLED TRUE)
-endif()
+foreach(line "body_cases|body-cases/complete|Run: bash packaging/anatomy/fetch_body_cases.sh"
+    "ear_shapes|ear/complete|Run: bash packaging/anatomy/fetch_ear.sh"
+    "ear_cases|ear-cases/SHA256SUMS|Run: pixi run matrix-python examples/mesh_ear.py .anatomy/ear-cases 2")
+  string(REPLACE "|" ";" line "${line}")
+  list(GET line 0 name)
+  list(GET line 1 file)
+  list(GET line 2 help)
+  if(NOT EXISTS ${anatomy}/${file})
+    message(STATUS "The test ${name} is off. ${help}")
+    set_tests_properties("integration: python test_${name}" PROPERTIES DISABLED TRUE)
+  endif()
+endforeach()
 
 if(MATRIX_WINDOW)
   add_subdirectory(window)
