@@ -31,6 +31,13 @@ struct Surface {
 struct Mesh {
     std::vector<Point> points;
     std::vector<Tet> tets;
+    /// Empty, or for each element a point in the middle of its edges 1-2, 2-3, 3-1, 1-4, 2-4, and 3-4. This
+    /// is also the order of FEBio and VTK. Gmsh swaps the last two.
+    std::vector<std::array<std::int32_t, 6>> middles{};
 };
+
+/// Corners, from 0, at the ends of the edges that `middles` follows.
+inline constexpr std::array<std::array<std::size_t, 2>, 6> tet_edges{
+    {{0, 1}, {1, 2}, {2, 0}, {0, 3}, {1, 3}, {2, 3}}};
 
 }  // namespace matrix::geometry
