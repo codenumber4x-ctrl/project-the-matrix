@@ -14,7 +14,9 @@
 
 #include <QRubberBand>
 #include <QTimer>
+#include <QTimer>
 #include <map>
+#include <optional>
 #include <set>
 #include <vector>
 
@@ -68,7 +70,9 @@ class SceneView : public QWidget {
     [[nodiscard]] long long triangles() const { return triangles_; }
     [[nodiscard]] vtkCamera* camera() const { return renderer_->GetActiveCamera(); }
     [[nodiscard]] ViewNotes* notes() const { return notes_; }
+    /// Draws as soon as the present action is done.
     void render();
+    void render_now();  ///< and as well as it can
 
   signals:
     void picked(const QStringList& ids, bool add);
@@ -81,6 +85,7 @@ class SceneView : public QWidget {
     void resizeEvent(QResizeEvent* event) override;
 
   private:
+    void render_quick();
     void take_shapes();
     void rebuild();
     void recolour();
@@ -117,6 +122,8 @@ class SceneView : public QWidget {
     std::vector<vtkSmartPointer<vtkCamera>> before_;
     std::vector<std::array<double, 3>> measured_;
     QPoint pressed_;
+    QTimer soon_, still_;
+    std::optional<bool> slow_;  ///< the processor draws, because there is no graphics card
     bool fitted_ = false;
     bool box_pick_ = false;
     bool measure_ = false;

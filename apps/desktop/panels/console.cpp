@@ -70,6 +70,11 @@ void ConsolePanel::start() {
     paraview_core::start(window_);
     shell_ = new pqPythonShell;
     shell_->setAccessibleName(tr("Python"));
+    // The shell writes what it runs in this colour, which must be readable on both themes.
+    QPalette palette = shell_->palette();
+    palette.setColor(QPalette::Highlight, colours().accent);
+    palette.setColor(QPalette::Link, colours().accent);
+    shell_->setPalette(palette);
     layout()->addWidget(shell_);
     static_cast<QVBoxLayout*>(layout())->setStretchFactor(shell_, 1);
     share_session(&link_.session());

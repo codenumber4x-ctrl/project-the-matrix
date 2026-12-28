@@ -188,6 +188,8 @@ void Details::add_setting(const Item& item, const std::string& path, const Json&
             for (const char* start : {"id", "kind"}) {
                 if (value.contains(start)) add_text(plain(as_text(value[start]).toStdString()), "hint");
             }
+        } else if (path.find('.') != std::string::npos) {
+            add_text(plain(key), "hint");
         }
         for (const auto& [name, inner] : value.items()) add_setting(item, path + "." + name, inner);
         return;

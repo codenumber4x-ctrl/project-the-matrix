@@ -550,7 +550,10 @@ void MainWindow::place_panels() {
 
 bool MainWindow::settled() const { return !scene_->loading() && link_.running() == 0; }
 
-bool MainWindow::save_window_picture(const QString& file) { return grab().save(file); }
+bool MainWindow::save_window_picture(const QString& file) {
+    scene_->render_now();
+    return grab().save(file);
+}
 
 void MainWindow::closeEvent(QCloseEvent* event) {
     save_layout();

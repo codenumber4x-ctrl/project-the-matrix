@@ -17,6 +17,7 @@
 #include <QTabWidget>
 #include <QTableWidget>
 #include <QTemporaryDir>
+#include <algorithm>
 #include <QTest>
 #include <pqPythonShell.h>
 

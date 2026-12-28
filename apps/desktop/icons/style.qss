@@ -32,7 +32,7 @@ QToolButton { min-height: 16px; }
 QToolButton[plain="true"] { background: transparent; border: 1px solid transparent; padding: 3px 6px; min-height: 0; }
 QToolButton[plain="true"]:hover { background: @(#464d57, #e9f1f9); }
 QToolButton::menu-indicator { image: none; }
-#more { padding-left: 7px; padding-right: 7px; }
+#more { padding-left: 4px; padding-right: 4px; }
 QTreeView, QTableView, QListView { background: @(#1f2226, #ffffff); alternate-background-color: @(#24272c, #f3f5f7); border: 1px solid @(#3a3f46, #c9ced4); gridline-color: @(#31353b, #dde1e5); outline: 0; }
 QTreeView::item, QListView::item { padding: 3px 2px; }
 QTableView::item { padding: 3px 7px; }

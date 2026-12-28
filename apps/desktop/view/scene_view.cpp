@@ -12,6 +12,8 @@
 #include <vtkProperty.h>
 #include <vtkRenderWindowInteractor.h>
 
+#include <QOpenGLContext>
+#include <QOpenGLFunctions>
 #include <QVBoxLayout>
 #include <algorithm>
 #include <cmath>
@@ -25,6 +27,8 @@ namespace {
 
 constexpr long long kManyTriangles = 400'000;  // above this, a rough version is shown while the view turns
 constexpr std::size_t kViewsKept = 30;
+constexpr int kSmoothEdges = 4;      // samples of each pixel
+constexpr int kStillAfter = 400;     // ms without a change
 const QColor kChosen("#f0912d");
 
 void set_background(vtkRenderer* renderer) {
@@ -51,7 +55,7 @@ SceneView::SceneView(QWidget* parent) : QWidget(parent), widget_(new QVTKOpenGLN
     band_ = new QRubberBand(QRubberBand::Rectangle, widget_);
 
     vtkNew<vtkGenericOpenGLRenderWindow> window;
-    window->SetMultiSamples(4);
+    window->SetMultiSamples(kSmoothEdges);
     widget_->setRenderWindow(window);
     window->AddRenderer(renderer_);
     window->GetInteractor()->SetInteractorStyle(vtkSmartPointer<vtkInteractorStyleTrackballCamera>::New());
@@ -102,11 +106,40 @@ SceneView::SceneView(QWidget* parent) : QWidget(parent), widget_(new QVTKOpenGLN
     connect(&loader_, &ShapeLoader::loaded, this, &SceneView::take_shapes);
     connect(&loader_, &ShapeLoader::progress, this, &SceneView::load_progress);
     set_background(renderer_);
+    // One action can ask for several drawings. Only the last one counts, and the lists answer before it.
+    soon_.setSingleShot(true);
+    soon_.setInterval(0);
+    connect(&soon_, &QTimer::timeout, this, &SceneView::render_quick);
+    still_.setSingleShot(true);
+    still_.setInterval(kStillAfter);
+    connect(&still_, &QTimer::timeout, this, &SceneView::render_now);
 }
 
 SceneView::~SceneView() { loader_.stop(); }
 
-void SceneView::render() { widget_->renderWindow()->Render(); }
+void SceneView::render() { soon_.start(); }
+
+void SceneView::render_now() {
+    soon_.stop();
+    still_.stop();
+    widget_->renderWindow()->SetMultiSamples(kSmoothEdges);
+    widget_->renderWindow()->Render();
+}
+
+/// Without a graphics card, smooth edges double the time. They then come when nothing changes any more.
+void SceneView::render_quick() {
+    if (!slow_) {
+        widget_->makeCurrent();
+        const auto* name = reinterpret_cast<const char*>(widget_->context()->functions()->glGetString(GL_RENDERER));
+        const QString card = QString::fromLatin1(name);
+        slow_ = card.contains("llvmpipe") || card.contains("softpipe");
+    }
+    if (*slow_) {
+        widget_->renderWindow()->SetMultiSamples(0);
+        still_.start();
+    }
+    widget_->renderWindow()->Render();
+}
 
 void SceneView::resizeEvent(QResizeEvent* event) {
     QWidget::resizeEvent(event);
@@ -243,12 +276,13 @@ void SceneView::draw_floor() {
 
 void SceneView::start_turning() {
     remember_view();
+    still_.stop();
+    if (slow_.value_or(false)) widget_->renderWindow()->SetMultiSamples(0);
     if (triangles_ >= kManyTriangles) mapper_->SetInputDataObject(rough_);
 }
 
 void SceneView::end_turning() {
-    if (triangles_ < kManyTriangles) return;
-    mapper_->SetInputDataObject(fine_);
+    if (triangles_ >= kManyTriangles) mapper_->SetInputDataObject(fine_);
     render();
 }
 
@@ -421,7 +455,7 @@ void SceneView::set_section(bool on) {
 void SceneView::set_unit(const QString& unit, double metres) { notes_->set_unit(unit, metres); }
 
 bool SceneView::save_picture(const QString& file) {
-    render();
+    render_now();
     return widget_->grab().save(file);
 }
 
