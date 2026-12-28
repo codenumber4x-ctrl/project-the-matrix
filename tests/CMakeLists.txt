@@ -16,6 +16,7 @@ foreach(folder unit failure tools verification integration validation end-to-end
   catch_discover_tests(${program} TEST_PREFIX "${folder}: " ADD_TAGS_AS_LABELS
     WORKING_DIRECTORY ${PROJECT_SOURCE_DIR} PROPERTIES TIMEOUT 600)
 endforeach()
+add_dependencies(matrix_tests_integration matrix-engine)
 
 # Python tests, one program per file. They use the Python package in the build folder.
 find_package(Python 3.13 REQUIRED COMPONENTS Interpreter)
@@ -30,7 +31,6 @@ if(CMAKE_CXX_FLAGS MATCHES "fsanitize=address")
   endforeach()
   list(JOIN preload ":" preload)
   list(APPEND environment "LD_PRELOAD=${preload}" "ASAN_OPTIONS=detect_leaks=0")
-  target_compile_definitions(matrix_tests_integration PRIVATE MATRIX_PRELOAD="${preload}")
 endif()
 file(GLOB files CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*/test_*.py)
 foreach(file ${files})

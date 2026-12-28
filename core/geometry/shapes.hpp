@@ -1,5 +1,6 @@
 #pragma once
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdint>
@@ -20,6 +21,17 @@ inline double dot(const Point& a, const Point& b) { return a[0] * b[0] + a[1] * 
 inline double length(const Point& a) { return std::sqrt(dot(a, a)); }
 inline Point cross(const Point& a, const Point& b) {
     return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]};
+}
+
+/// Of the box around the points, whose sides follow x, y, and z.
+inline double longest_side(const std::vector<Point>& points) {
+    double longest = 0.0;
+    for (std::size_t axis = 0; axis < 3 && !points.empty(); ++axis) {
+        const auto [low, high] =
+            std::ranges::minmax(points, {}, [axis](const Point& point) { return point[axis]; });
+        longest = std::max(longest, high[axis] - low[axis]);
+    }
+    return longest;
 }
 
 /// A skin of triangles. Seen from outside, each triangle runs counter-clockwise.
