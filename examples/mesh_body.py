@@ -21,10 +21,10 @@ COLUMNS = ["id", "name", "kind", "side", "state", "elements", "points", "worst_s
            "largest_move_mm", "size_mm", "allowed_change_mm", "seconds", "remarks"]  # fmt: skip
 
 
-def mesh_part(part: dict, target: Path) -> dict:
-    row = {key: part[key] for key in ("id", "name", "kind", "side")}
+def mesh_part(part: dict, target: Path, source: Path = ANATOMY) -> dict:
+    row = {key: part[key] for key in COLUMNS if key in part}
     try:
-        made = mx.mesh(ANATOMY / part["file"], target / f"{part['id']}.msh", unit="m", limit="5 min")
+        made = mx.mesh(source / part["file"], target / f"{part['id']}.msh", unit="m", limit="5 min")
     except mx.MatrixError as error:
         return row | {"state": error.code, "remarks": error.text}
     return row | {
