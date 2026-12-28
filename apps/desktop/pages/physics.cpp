@@ -15,6 +15,8 @@ Page physics_page() {
     page.group = "Physics and materials";
     page.kinds = {"study"};
     page.actions = {
+        {tr("Name region"), "NameRegion",
+         tr("Names the faces that were picked in the 3D view, or found by a rule.")},
         {tr("Add physics"), "AddPhysics", tr("Turns on a kind of physics for the selected part."), true},
         {tr("Hold"), "AddCondition", tr("Fixes a surface in place."), false, {{"kind", "hold"}}},
         {tr("Load"), "AddCondition", tr("Adds a force, pressure, or weight."), false, {{"kind", "load"}}},

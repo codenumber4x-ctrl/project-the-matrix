@@ -18,12 +18,14 @@ records:
   FibreField: {does: Direction of muscle fibres, file: with the mesh, fields: "mesh MeshId, directions Array"}
   FibreFacts: {does: Measured fibres, file: none, fields: "length Quantity, angle Quantity"}
   Study: {does: "What to calculate, and in which order", file: studies/NAME.yaml, fields: "id StudyId, name str, steps list[Step], coupling list[Group], outputs list[Output], probes list[Probe], resources Limits"}
-  Step: {does: One solver doing one job, file: studies/NAME.yaml, fields: "id str, solver ToolName, physics list[Physics], regions list[RegionId], conditions list[Condition], end Quantity, after list[str], settings dict"}
+  Step: {does: One solver doing one job, file: studies/NAME.yaml, fields: "id str, solver ToolName, physics list[Physics], regions list[RegionId], conditions list[Condition], end Quantity, after list[str], settings dict, save Save"}
   Condition: {does: "A hold, load, contact, or stopping rule", file: studies/NAME.yaml, fields: "kind str, where RegionId, value Quantity, parameter str, axes AxesId, over_time Curve, native_name str"}
   Group: {does: Steps solved together, file: studies/NAME.yaml, fields: "steps list[str], fields list[FieldName], limit float, tries int"}
   RunPlan: {does: Jobs in order, file: runs/ID/plan.json, fields: "study StudyId, jobs list[Step], reuse list[RunId], estimate Estimate"}
   Estimate: {does: What a run will need, file: runs/ID/plan.json, fields: "time Quantity, memory Quantity, disk Quantity, graphics_memory Quantity, certainty str"}
   Limits: {does: What a run may use, file: studies/NAME.yaml, fields: "cores int, memory Quantity, time Quantity, gpus int"}
+  Abilities: {does: What a solver can do for a study, file: none, fields: "physics list[Physics], models list[str], conditions list[str], can_go_on bool, makes_own_mesh bool"}
+  Save: {does: When results are kept, file: studies/NAME.yaml, fields: "every_steps int, every Quantity, at list[Quantity]"}
   RunOptions: {does: Choices at the start of a run, file: runs/ID/settings.yaml, fields: "place ClusterId, limits Limits, note str"}
   RunInfo: {does: One finished or running run, file: runs/ID/run.json, fields: "id RunId, study StudyId, state str, times list[s], fields list[FieldName], origin Origin, parent RunId"}
   Origin: {does: How a result was made, file: runs/ID/origin.json, fields: "settings Tree, inputs dict[Path, Hash], tools dict[ToolName, str], computer Computer, seeds list[int], date str"}
