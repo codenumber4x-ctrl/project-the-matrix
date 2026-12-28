@@ -66,4 +66,6 @@ def test_meshing_again_stays_close_to_the_shape(name, tmp_path):
     assert made.inverted == 0
     assert abs(made.volume_change) <= 0.01
     assert made.largest_move_m <= 1e-3
-    assert made.elements == pytest.approx(stored["result"]["elements"], rel=0.1)
+    # In 13 tries the right settings gave 0.79 to 1.14 times the stored number. Twice the size gave 0.66 or
+    # less, and half the size 2.4 or more.
+    assert 0.7 < made.elements / stored["result"]["elements"] < 1.5
