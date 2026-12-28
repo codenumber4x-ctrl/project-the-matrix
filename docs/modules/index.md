@@ -13,17 +13,17 @@ outputs, what each one calls, and what can go wrong. Names are proposals until t
 | [Core](core.md) | inside the window, Python, geometry worker, and engine | `core/` | 14 | 71 |
 | [Geometry and mesh worker](geometry.md) | matrix-geometry | `core/geometry/` | 11 | 55 |
 | [Engine](engine.md) | matrix-engine | `engine/` | 11 | 56 |
-| [Adapters](adapters.md) | inside the engine, geometry worker, window, and Python | `adapters/` | 23 | 75 |
-| [Device runtime](devices.md) | matrix-devices | `devices/` | 6 | 24 |
+| [Adapters](adapters.md) | inside the engine, geometry worker, window, and Python | `adapters/` | 23 | 76 |
+| [Device runtime](devices.md) | matrix-devices | `devices/` | 8 | 41 |
 | [Results](results.md) | inside the engine, window, and Python | `core/results/` | 4 | 21 |
 | [Compare, fit, and report](analysis.md) | matrix-analysis | `engine/analysis/` | 4 | 15 |
 | [Tools, plugins, and starter library](manager.md) | inside the window, command line, Python, and engine | `core/manager/` | 4 | 20 |
-| **Total** | | | **101** | **459** |
+| **Total** | | | **103** | **477** |
 
 | Also | Holds |
 |---|---|
 | [Commands](commands.md) | 105 actions, each from the window, command line, and Python |
-| [Data records](data.md) | 93 records with every field, and where they are kept |
+| [Data records](data.md) | 95 records with every field, and where they are kept |
 | [Errors](errors.md) | 35 codes, who raises them, and what to do |
 | [Windows](windows.md) | 149 mockup windows, and the functions behind each |
 
@@ -68,6 +68,7 @@ flowchart TD
   desktop --> python
   desktop --> results
   devices --> adapters
+  devices --> analysis
   devices --> core
   devices --> manager
   devices --> results
