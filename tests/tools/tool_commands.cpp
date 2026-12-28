@@ -47,7 +47,7 @@ std::string run_folder() {
 TEST_CASE("tools are listed, described, and searched in small answers", "[commands][catalogue]") {
     Desk desk;
     const auto tools = desk.good("ListTools", Json::object())["tools"];
-    REQUIRE(tools.size() == 3);
+    REQUIRE(tools.size() == 4);
     for (const auto& tool : tools)
         CHECK((tool["state"] == "missing" || !tool["version"].get<std::string>().empty()));
 

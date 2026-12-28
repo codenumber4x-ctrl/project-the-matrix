@@ -47,7 +47,8 @@ std::optional<Problem> apply(const links::StudyOrder& order, Study& study,
 /// Decision 0025. A mesher fills a shape with holes without complaint, and the result can look right and be
 /// wrong.
 std::optional<Problem> refuse_holes(const Study& study) {
-    if (study.setup) return std::nullopt;  // its meshes are finished
+    // The meshes of a study with a list of parts are finished, and its solver looks at them
+    if (study.setup || study.shape.empty()) return std::nullopt;
     const auto shape = read_shape(study);
     if (!shape) return shape.problem();
     const auto holes = geometry::find_problems(shape.value()).open_edges;
@@ -77,12 +78,8 @@ bool lies_beside(const fs::path& folder, const fs::path& shape) {
 /// A new folder, away from the original shape. Old results are never replaced.
 Outcome<fs::path> create_run(const fs::path& asked, const Study& study) {
     const auto folder = wanted_folder(asked, study);
-    bool beside = !study.shape.empty() && lies_beside(folder, study.shape);
-    if (study.setup) {
-        beside = std::ranges::any_of(study.setup->parts,
-                                     [&](const auto& part) { return lies_beside(folder, part.shape); });
-    }
-    if (beside) {
+    const auto shapes = shapes_of(study);
+    if (std::ranges::any_of(shapes, [&](const fs::path& shape) { return lies_beside(folder, shape); })) {
         return Problem{"E-INPUT", std::format("{} lies in the folder of the original shape", folder.string()),
                        "Choose another folder"};
     }

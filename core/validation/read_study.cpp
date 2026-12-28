@@ -393,7 +393,9 @@ Outcome<Reading> read_study(const fs::path& file, const Surroundings& project) {
     Findings found;
     Reading reading;
     auto& study = reading.study;
-    const bool has_parts = documents[0]["parts"].IsDefined() || documents[0]["model_file"].IsDefined();
+    const bool has_parts =
+        std::ranges::any_of(std::array{"parts", "model_file", "space"},
+                            [&](const char* name) { return documents[0][name].IsDefined(); });
     Block top(found, documents[0], has_parts ? setup_fields() : study_fields(), "");
     if (const auto number = top.raw("format"); !number.empty() && number != "1") {
         top.note("format", std::format("Format \"{}\" is not known", number),

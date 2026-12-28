@@ -117,6 +117,8 @@ Json as_json(const Reading& reading) {
     }
     if (study.setup) all["study"]["setup"] = as_json(*study.setup);
     if (!study.mesher_own.empty()) all["study"]["mesher_own"] = study.mesher_own;
+    all["study"]["has_setup"] = study.setup.has_value();
+    all["study"]["end_s"] = study.setup ? study.setup->end_s() : 1.0;
     return all;
 }
 

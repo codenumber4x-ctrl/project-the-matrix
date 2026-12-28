@@ -40,6 +40,7 @@
 #include <QFileInfo>
 #include <QScopedValueRollback>
 #include <QVBoxLayout>
+#include <algorithm>
 #include <cmath>
 
 #include "apps/desktop/layout.hpp"
@@ -191,6 +192,12 @@ void ResultsView::close_file() {
     if (view_) view_->render();
 }
 
+/// The moment that the view shows. Without it, ParaView would take the first one.
+double ResultsView::shown_time() {
+    auto* scene = pqPVApplicationCore::instance()->animationManager()->getActiveScene();
+    return scene ? scene->getAnimationTime() : 0.0;
+}
+
 void ResultsView::read_fields() {
     fields_.clear();
     movement_.clear();
@@ -211,10 +218,11 @@ void ResultsView::draw_field(int number, int part) {
     if (!shown_ || !drawing_ || number < 0 || number >= static_cast<int>(fields_.size())) return;
     const ResultField& field = fields_[static_cast<std::size_t>(number)];
     const int kind = field.on_points ? vtkDataObject::POINT : vtkDataObject::CELL;
-    const auto* array =
-        source_->getOutputPort(0)->getDataInformation()->GetArrayInformation(field.array.c_str(), kind);
+    auto* reader = vtkSMSourceProxy::SafeDownCast(source_->getProxy());
+    reader->UpdatePipeline(shown_time());
+    auto* facts = source_->getOutputPort(0)->getDataInformation();
+    const auto* array = facts->GetArrayInformation(field.array.c_str(), kind);
     if (times().size() > 1) {  // one range of colours for all moments, so that they can be compared
-        auto* reader = vtkSMSourceProxy::SafeDownCast(source_->getProxy());
         auto* all = reader->GetOutputPort(0u)->GetTemporalDataInformation();
         if (const auto* found = all->GetArrayInformation(field.array.c_str(), kind)) array = found;
     }
@@ -239,7 +247,7 @@ void ResultsView::draw_field(int number, int part) {
     set_text(calculator, "Function", value + "*" + QString::number(unit.factor, 'g', 12).toStdString());
     set_text(calculator, "ResultArrayName", title.toStdString());
     calculator->UpdateVTKObjects();
-    shown_->updatePipeline();
+    vtkSMSourceProxy::SafeDownCast(calculator)->UpdatePipeline(shown_time());
 
     auto* look = drawing_->getProxy();
     vtkSMColorMapEditorHelper::SetScalarColoring(look, title.toUtf8().constData(), kind);
@@ -399,18 +407,18 @@ std::optional<Problem> ResultsView::export_table(const QString& file) {
     if (!from)
         return Problem{"E-NOTFOUND", tr("No result is open").toStdString(),
                        tr("Open a run first").toStdString()};
-    // The moment that is shown
-    auto* scene = pqPVApplicationCore::instance()->animationManager()->getActiveScene();
-    const double time = scene ? scene->getAnimationTime() : 0.0;
-    vtkSMSourceProxy::SafeDownCast(from->getProxy())->UpdatePipeline(time);
+    vtkSMSourceProxy::SafeDownCast(from->getProxy())->UpdatePipeline(shown_time());
     auto* factory = vtkSMProxyManager::GetProxyManager()->GetWriterFactory();
-    factory->UpdateAvailableWriters();  // else it may know none yet
+    factory->UpdateAvailableWriters();  // else it knows none until some other part has asked
     const auto made = vtkSmartPointer<vtkSMProxy>::Take(factory->CreateWriter(
         file.toUtf8().constData(), vtkSMSourceProxy::SafeDownCast(from->getProxy()), 0));
     auto* writer = vtkSMSourceProxy::SafeDownCast(made);
     if (writer) {
+        // A table has either points or elements. Elements only when nothing is known on points
+        const bool on_points = fields_.empty() || std::ranges::any_of(fields_, &ResultField::on_points);
+        if (writer->GetProperty("FieldAssociation")) set_whole(writer, "FieldAssociation", on_points ? 0 : 1);
         writer->UpdateVTKObjects();
-        writer->UpdatePipeline(time);
+        writer->UpdatePipeline(shown_time());
     }
     if (!QFileInfo::exists(file)) {
         return Problem{

@@ -370,8 +370,12 @@ const units::Dimension* find_dimension(std::string_view kind) {
         {"stiffness", {{0, 1, -2, 0, 0, 0, 0}}},
         {"acceleration", {{1, 0, -2, 0, 0, 0, 0}}},
         {"viscosity", {{-1, 1, -1, 0, 0, 0, 0}}},
-        {"conductivity", {{1, 1, -3, 0, -1, 0, 0}}},
-        {"heat_capacity", {{2, 0, -2, 0, -1, 0, 0}}}};
+        {"conductivity", {{1, 1, -3, -1, 0, 0, 0}}},
+        {"heat_capacity", {{2, 0, -2, -1, 0, 0, 0}}},
+        {"heat_flux", {{0, 1, -3, 0, 0, 0, 0}}},
+        {"flow_rate", {{3, 0, -1, 0, 0, 0, 0}}},
+        {"acceleration", {{1, 0, -2, 0, 0, 0, 0}}},
+        {"expansion", {{0, 0, 0, -1, 0, 0, 0}}}};
     const auto* found = std::ranges::find(known, kind, &std::pair<std::string_view, units::Dimension>::first);
     return found == std::end(known) ? nullptr : &found->second;
 }

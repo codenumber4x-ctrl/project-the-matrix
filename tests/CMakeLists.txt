@@ -25,6 +25,7 @@ add_library(matrix_stand_in SHARED ${files})
 target_link_libraries(matrix_stand_in PRIVATE matrix_engine)
 target_link_options(matrix_tests_swap PRIVATE "LINKER:--no-as-needed")
 target_link_libraries(matrix_tests_swap PRIVATE matrix_stand_in)
+add_dependencies(matrix_tests_swap matrix-engine)
 
 # Python tests, one program per file. They use the Python package in the build folder.
 find_package(Python 3.13 REQUIRED COMPONENTS Interpreter)
@@ -62,6 +63,23 @@ if(NOT EXISTS ${anatomy}/body-cases/complete)
   set_tests_properties("integration: python test_body_cases" PROPERTIES DISABLED TRUE)
 endif()
 
+# OpenFOAM comes from an environment of its own, so the tests of a flow show as "Disabled" where it is missing.
+set(without_openfoam FALSE)
+if(NOT EXISTS ${PROJECT_SOURCE_DIR}/.tools/openfoam/bin/blockMesh)
+  message(STATUS "The tests of a flow are off. Run: pixi run -e openfoam openfoam")
+  set(without_openfoam TRUE)
+  # The tests of a C++ program are known only once it is built, so this is read after them.
+  file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/without_openfoam.cmake
+    "set_tests_properties(\"swap: TST-TOOL-133 the solver of a flow follows the same rules\" PROPERTIES DISABLED TRUE)\n")
+  set_property(DIRECTORY APPEND PROPERTY TEST_INCLUDE_FILES ${CMAKE_CURRENT_BINARY_DIR}/without_openfoam.cmake)
+endif()
+set_tests_properties("integration: python test_flow" PROPERTIES
+  LABELS "python;engine;openfoam" DISABLED ${without_openfoam})
+
+# What every program that knows the stand-ins loads first. The memory checks must be the very first.
+set(stand_in ${preload} $<TARGET_FILE:matrix_stand_in>)
+list(JOIN stand_in ":" stand_in)
+target_compile_definitions(matrix_tests_swap PRIVATE MATRIX_STAND_IN="${stand_in}")
 set_property(TEST "swap: python test_stand_in" APPEND PROPERTY
   ENVIRONMENT "MATRIX_STAND_IN=$<TARGET_FILE:matrix_stand_in>")
 

@@ -15,7 +15,7 @@ class SwapTest : public QObject {
     Q_OBJECT
 
     /// Does a command as a button does, and gives the job when it is over.
-    static const Job& done(MainWindow& window, const std::string& command, const Json& inputs) {
+    static const Job* done(MainWindow& window, const std::string& command, const Json& inputs) {
         const auto before = window.link().jobs().size();
         window.link().run({command, inputs});
         const auto over = [&] {
@@ -23,7 +23,7 @@ class SwapTest : public QObject {
             return jobs.size() > before && jobs.back()->state != Job::State::kRunning;
         };
         static_cast<void>(QTest::qWaitFor(over, 120'000));
-        return *window.link().jobs().back();
+        return window.link().jobs().back().get();
     }
 
   private slots:
@@ -44,17 +44,18 @@ class SwapTest : public QObject {
                            {"name", "femur"}};
         QVERIFY(session.execute({"ImportFile", bone}).ok());
         QVERIFY(session.execute({"NewStudy", {{"name", "moved"}, {"part", "femur"}}}).ok());
-        const std::pair<const char*, Json> values[] = {{"mesh.mesher", "stand-in-mesher"},
-                                                       {"mesh.size", "6 mm"},
-                                                       {"steps[0].solver", "stand-in-solver"},
-                                                       {"steps[0].conditions[1].kind", "move"},
-                                                       {"steps[0].conditions[1].value", "0 mm, 0 mm, -1 mm"}};
+        const std::pair<const char*, Json> values[] = {
+            {"mesh.mesher", "stand-in-mesher"},
+            {"mesh.size", "6 mm"},
+            {"steps[0].solver", "stand-in-solver"},
+            {"steps[0].conditions[1]",
+             {{"kind", "move"}, {"where", "high_end"}, {"value", {"0 mm", "0 mm", "-1 mm"}}}}};
         for (const auto& [name, value] : values) {
             const auto set =
                 session.execute({"SetValue", {{"item", "moved"}, {"name", name}, {"value", value}}});
             QVERIFY2(set.ok(), set.ok() ? "" : (std::string(name) + ": " + set.problem().text).c_str());
         }
-        const auto* run = &done(window, "RunStudy", {{"study", "moved"}});
+        const auto* run = done(window, "RunStudy", {{"study", "moved"}});
         QVERIFY2(run->state == Job::State::kFinished, run->problem.text.c_str());
         const auto summary = files::read_all(std::filesystem::path(project) / "runs/run-1/summary.json");
         QVERIFY(summary.ok());

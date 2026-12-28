@@ -67,13 +67,14 @@ class StudyRun {
 
     Step keep_inputs() {
         facts_.inputs[shown(prepared_.study_file)] = files::fingerprint_of(prepared_.text);
-        std::vector<fs::path> used{study().shape, study().mesh_file};
-        if (study().setup) {
-            used.push_back(study().setup->model_file);
-            for (const auto& part : study().setup->parts) used.push_back(part.mesh_file);
-            for (const auto& region : study().setup->regions) used.push_back(region.file);
+        auto files = shapes_of(study());
+        const auto meshes = meshes_of(study());
+        files.insert(files.end(), meshes.begin(), meshes.end());
+        if (const auto& setup = study().setup) {
+            files.push_back(setup->model_file);
+            for (const auto& region : setup->regions) files.push_back(region.file);
         }
-        for (const auto& path : used) {
+        for (const auto& path : files) {
             if (path.empty()) continue;
             const auto print = files::fingerprint(path);
             if (!print) return print.problem();

@@ -12,8 +12,10 @@
 #include "adapters/commands/file_commands.hpp"
 #include "adapters/contract/mesher.hpp"
 #include "adapters/contract/solver.hpp"
+#include "core/commands/session.hpp"
 #include "core/files/atomic_write.hpp"
 #include "core/files/scratch.hpp"
+#include "engine/commands/study_commands.hpp"
 #include "engine/process/process.hpp"
 #include "engine/study/check.hpp"
 #include "engine/study/keep.hpp"
@@ -24,11 +26,25 @@
 
 namespace fs = std::filesystem;
 using namespace matrix;
-using adapters::list_meshers;
-using adapters::list_solvers;
 using Catch::Approx;
 
 namespace {
+
+/// The tools add themselves when the program starts, so they are asked for only after that. The studies here
+/// push a bone, so they are for every solver of structures. For a flow, see tests/integration/test_flow.py.
+auto list_solvers() {
+    commands::add_file_tools();
+    auto all = adapters::list_solvers();
+    std::erase_if(all, [](const auto& solver) {
+        const auto physics = solver->abilities().physics;
+        return std::ranges::find(physics, "structure") == physics.end();
+    });
+    return all;
+}
+auto list_meshers() {
+    commands::add_file_tools();
+    return adapters::list_meshers();
+}
 
 constexpr const char* kStudy = R"(format: 1
 study: moved
@@ -136,8 +152,50 @@ void wait_for_share(const adapters::Solver& solver, const fs::path& folder, doub
     FAIL("The solver does not get on");
 }
 
+void add_study_commands_once() {
+    static const bool done = [] {
+        add_study_commands();
+        return true;
+    }();
+    static_cast<void>(done);
+}
+
 constexpr int kManySteps = 200;
 const std::string kSaveTenths = "    save: {every: 0.1 s}\n";
+
+void check_rules(const std::vector<std::shared_ptr<const adapters::JobTool>>& tools) {
+    const files::ScratchFolder empty;
+    for (const auto& tool : tools) {
+        CAPTURE(tool->name());
+        CHECK_FALSE(tool->label().empty());
+        CHECK_FALSE(adapters::check_program(*tool).has_value());
+        CHECK_FALSE(adapters::version_of(*tool).value().empty());
+        const auto program = tool->program();
+        REQUIRE(program.ok());
+        if (program.value().empty()) continue;  // it is inside our own program
+        {
+            const tests::ToolFolder nowhere(empty.path());
+            const auto missing = adapters::check_program(*tool);
+            REQUIRE(missing.has_value());
+            CHECK(missing->code == "E-MISSING");
+            CHECK(missing->fix == "Run: " + tool->how_to_get());
+            CHECK(adapters::version_of(*tool).problem().code == "E-MISSING");
+        }
+        // Another program in its place has another version, and one that cannot start is noticed.
+        const auto copy = empty.path() / tool->name() / "bin" / program.value().filename();
+        fs::create_directories(copy.parent_path());
+        REQUIRE(files::write_safely(copy, "#!/bin/sh\nexit 0\n").ok());
+        fs::permissions(copy, fs::perms::owner_all);
+        const tests::ToolFolder other(empty.path());
+        CHECK(adapters::version_of(*tool).value() == "unknown");
+        CHECK_FALSE(adapters::check_program(*tool).has_value());
+        REQUIRE(files::write_safely(copy, "#!/bin/sh\nexit 127\n").ok());
+        fs::permissions(copy, fs::perms::owner_all);
+        const auto broken = adapters::check_program(*tool);
+        REQUIRE(broken.has_value());
+        CHECK(broken->text == tool->name() + " is broken");
+    }
+}
 
 }  // namespace
 
@@ -157,9 +215,11 @@ TEST_CASE("TST-RUN-130 results are saved at the times asked for", "[engine][solv
     check_times(times_kept(place.folder / "out"), times);
     const auto moments = fs::directory_iterator(place.folder / "out" / engine::kMoments);
     CHECK(static_cast<std::size_t>(std::distance(begin(moments), end(moments))) == times.size() - 1);
-    // Where the points were moved to at the end
-    const auto& moved = run.value().solved.move_m;
-    CHECK(std::ranges::max(moved, {}, geometry::length)[2] == Approx(-1e-4).epsilon(0.2));
+    // The end has the whole movement of the study.
+    const auto moved = std::ranges::count_if(run.value().solved.move_m, [](const geometry::Point& move) {
+        return std::abs(move[0]) < 1e-12 && std::abs(move[1]) < 1e-12 && std::abs(move[2] + 1e-4) < 1e-12;
+    });
+    CHECK(moved > 10);
 }
 
 TEST_CASE("without a word on saving, a run keeps only its end", "[engine][solver]") {
@@ -172,6 +232,16 @@ TEST_CASE("without a word on saving, a run keeps only its end", "[engine][solver
     for (const char* name : {"result.pvd", "moments", "go_on.json"}) {
         CHECK_FALSE(fs::exists(place.folder / "out" / name));
     }
+}
+
+TEST_CASE("the solver of a study that saves also takes curves of the user", "[engine][febio]") {
+    const Place place;
+    const std::string curve = "{id: 3, type: loadcurve, interpolate: LINEAR, points: {pt: [[0, 0], [1, 1]]}}";
+    const auto study = place.study(
+        "febio", 10, "    save: {every: 0.5 s}\n    raw: {LoadData: {load_controller: " + curve + "}}\n");
+    const auto run = engine::run_study(prepared_for(study, place.folder / "out"), kQuiet, false);
+    if (!run) FAIL(run.problem().text);
+    check_times(times_kept(place.folder / "out"), {0.5, 1.0});
 }
 
 TEST_CASE("TST-RUN-131 the folder of a run is complete", "[engine][solver]") {
@@ -261,43 +331,48 @@ TEST_CASE("TST-RUN-132 a run can go on, with the same end", "[engine][solver]") 
     CHECK(engine::prepare_to_go_on(folder, mistakes).problem().code == "E-CHECKPOINT");
 }
 
+TEST_CASE("TST-RUN-132 a stopped run goes on by command in the engine", "[engine][solver]") {
+    const tests::EngineFolder engine;
+    const Place place;
+    add_study_commands_once();
+    Session session("test");
+    const auto solver = GENERATE(from_range(list_solvers()));
+    CAPTURE(solver->name());
+    // The engine knows the stand-in only by this. Real solvers are started without it.
+    if (solver->name() == "stand-in-solver") ::setenv("LD_PRELOAD", MATRIX_STAND_IN, 1);
+    const auto folder = place.folder / "out";
+    const auto study = place.study(solver->name(), kManySteps, slowly(solver->name()) + kSaveTenths);
+    const auto run = [&](const std::string& name, const Json& inputs) {
+        auto result = session.execute({name, inputs});
+        if (!result) FAIL(result.problem().code << ": " << result.problem().text);
+        return result.value().value;
+    };
+    const Json this_run{{"run", folder.string()}};
+    run("RunStudy", {{"study", study.string()}, {"folder", folder.string()}, {"wait", false}});
+    CHECK(session.execute({"ResumeRun", this_run}).problem().code == "E-INPUT");  // it is still at work
+    wait_for_share(*solver, folder, 0.33);
+    CHECK(run("StopRun", this_run)["state"] == "stopped");
+    CHECK(times_kept(folder).size() >= 3);
+    CHECK(run("ResumeRun", this_run)["state"] == "ok");
+    CHECK(times_kept(folder).size() == 10);
+    CHECK(session.execute({"ResumeRun", this_run}).problem().code == "E-INPUT");  // it is finished
+    ::unsetenv("LD_PRELOAD");
+}
+
 TEST_CASE("TST-TOOL-133 every tool of a job follows the same rules", "[engine][solver]") {
-    commands::add_file_tools();
     std::vector<std::shared_ptr<const adapters::JobTool>> tools;
     for (const auto& one : list_solvers()) tools.push_back(one);
     for (const auto& one : list_meshers()) tools.push_back(one);
-    REQUIRE(tools.size() >= 4);
-    const files::ScratchFolder empty;
-    for (const auto& tool : tools) {
-        CAPTURE(tool->name());
-        CHECK_FALSE(tool->label().empty());
-        CHECK_FALSE(adapters::check_program(*tool).has_value());
-        CHECK_FALSE(adapters::version_of(*tool).value().empty());
-        const auto program = tool->program();
-        REQUIRE(program.ok());
-        if (program.value().empty()) continue;  // it is inside our own program
-        {
-            const tests::ToolFolder nowhere(empty.path());
-            const auto missing = adapters::check_program(*tool);
-            REQUIRE(missing.has_value());
-            CHECK(missing->code == "E-MISSING");
-            CHECK(missing->fix == "Run: " + tool->how_to_get());
-            CHECK(adapters::version_of(*tool).problem().code == "E-MISSING");
-        }
-        // Another program in its place has another version, and one that cannot start is noticed.
-        const auto copy = empty.path() / tool->name() / "bin" / program.value().filename();
-        fs::create_directories(copy.parent_path());
-        REQUIRE(files::write_safely(copy, "#!/bin/sh\nexit 0\n").ok());
-        fs::permissions(copy, fs::perms::owner_all);
-        const tests::ToolFolder other(empty.path());
-        CHECK(adapters::version_of(*tool).value() == "unknown");
-        CHECK_FALSE(adapters::check_program(*tool).has_value());
-        REQUIRE(files::write_safely(copy, "#!/bin/sh\nexit 127\n").ok());
-        fs::permissions(copy, fs::perms::owner_all);
-        const auto broken = adapters::check_program(*tool);
-        REQUIRE(broken.has_value());
-        CHECK(broken->text == tool->name() + " is broken");
-    }
+    REQUIRE(tools.size() >= 4);  // each stand-in, and at least one real tool of each job
+    check_rules(tools);
+}
+
+// tests/CMakeLists.txt knows this name, and turns the test off where OpenFOAM is missing.
+TEST_CASE("TST-TOOL-133 the solver of a flow follows the same rules", "[engine][solver][openfoam]") {
+    commands::add_file_tools();
+    const auto solver = adapters::find_solver("openfoam");
+    REQUIRE(solver.ok());
+    check_rules({solver.value()});
 }
 
 TEST_CASE("TST-TOOL-133 every mesher follows the same rules", "[mesher]") {
