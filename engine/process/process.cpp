@@ -7,7 +7,6 @@
 #include <unistd.h>
 
 #include <algorithm>
-#include <atomic>
 #include <cerrno>
 #include <cmath>
 #include <cstdlib>
@@ -36,7 +35,8 @@ void end_programs() { ++times_ended; }
 
 Outcome<ProcessResult> run_program(const std::vector<std::string>& command,
                                    const std::filesystem::path& folder, const std::filesystem::path& log,
-                                   Seconds limit, const std::vector<std::string>& extra_environment) {
+                                   Seconds limit, const std::vector<std::string>& extra_environment,
+                                   const std::atomic<bool>* stop) {
     using Clock = std::chrono::steady_clock;
     auto words = command;
     auto environment = extra_environment;
@@ -78,7 +78,7 @@ Outcome<ProcessResult> run_program(const std::vector<std::string>& command,
         if (done < 0 && errno != EINTR) {
             return Problem{"E-TOOL", std::format("{} was lost", words[0]), "Run it again"};
         }
-        const bool asked = times_ended != ended_before;
+        const bool asked = times_ended != ended_before || (stop != nullptr && *stop);
         if (asked || Seconds(Clock::now() - start) > limit) {
             ::kill(-process, SIGKILL);
             ::waitpid(process, &status, 0);
