@@ -14,14 +14,15 @@ using Json = nlohmann::ordered_json;
 
 /// One action. The window, the command line, and Python all send the same ones.
 struct Command {
-    std::string name;             ///< as in docs/modules/commands.md, for example RenameItem
+    std::string name;              ///< as in docs/modules/commands.md, for example RenameItem
     Json inputs = Json::object();  ///< by name. Quantities are text with a unit, such as "2 mm"
 };
 
 /// One input of a command. Forms, help texts, and checks are made from it.
 struct InputInfo {
     std::string name;
-    std::string kind;  ///< text, path, item, items, whole, number, flag, choice, table, or a dimension of units/parse.hpp
+    std::string kind;  ///< text, path, item, items, whole, number, flag, choice, table, or a dimension of
+                       ///< units/parse.hpp
     std::string help;
     bool required = true;
     Json standard = nullptr;           ///< value when it is left out
@@ -43,7 +44,8 @@ struct CommandInfo {
 
 /// How a long command reports, and how it is asked to end. Safe to use from another thread.
 struct Progress {
-    std::function<void(double share, const std::string& text)> tell;  ///< share from 0 to 1, below 0 when unknown
+    std::function<void(double share, const std::string& text)>
+        tell;  ///< share from 0 to 1, below 0 when unknown
     std::atomic<bool> stop{false};
 };
 
