@@ -29,6 +29,11 @@ Outcome<ProcessResult> run_program(const std::vector<std::string>& command,
 /// E-TOOL. May be used from another thread.
 void end_programs();
 
+/// The environment of this program, with these entries of the form NAME=value in place of its own.
+std::vector<std::string> environment_with(std::vector<std::string> ours);
+/// As posix_spawn wants a list of words. It points into `words`.
+std::vector<char*> as_c_list(std::vector<std::string>& words);
+
 /// Finds an installed tool: in $MATRIX_TOOLS if that is set, else in .tools of the project this was built
 /// from. Never in the current folder, because a folder from someone else could hold a harmful program.
 Outcome<std::filesystem::path> find_tool(const std::string& tool, const std::string& program);

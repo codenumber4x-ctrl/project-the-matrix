@@ -108,7 +108,20 @@ void read_part(Block& top, Study& study, const fs::path& folder, const Surroundi
     part->finish();
 }
 
+/// Settings that only this mesher has.
+void read_own_settings(Block& mesh, Study& study) {
+    if (!mesh.has(study.mesher)) return;
+    const auto own = mesh.table(study.mesher);
+    if (own.is_null()) return;
+    for (const auto& [name, value] : own.items()) {
+        study.mesher_own[name] = value.is_string() ? value.get<std::string>() : value.dump();
+    }
+}
+
 void read_mesh(Block& top, Study& study, const fs::path& folder, const Surroundings& project) {
+    if (const auto meshers = offered_tools(ToolJob::kMesher); !meshers.empty()) {
+        study.mesher = meshers.front();
+    }
     auto mesh = top.block("mesh");
     if (!mesh) return;
     if (mesh->has("item")) {
@@ -120,6 +133,7 @@ void read_mesh(Block& top, Study& study, const fs::path& folder, const Surroundi
         study.max_change_m = mesh->quantity("max_change");
     }
     study.mesher = mesh->text("mesher");
+    read_own_settings(*mesh, study);
     study.allow_holes = mesh->flag("allow_holes");
     mesh->finish();
 }
@@ -239,6 +253,17 @@ bool read_condition(Block& one, Study& study, int& activations) {
     return true;
 }
 
+/// Nothing is noted about a study without it, for it then does what studies always did.
+void read_save(Block& step, Study& study) {
+    if (!step.has("save")) return;
+    auto save = step.block("save");
+    if (!save) return;
+    if (save->has("every_steps")) study.save.every_steps = save->whole("every_steps");
+    if (save->has("every")) study.save.every_s = save->quantity("every");
+    if (save->has("at")) study.save.at_s = save->row("at").value_or(std::vector<double>());
+    save->finish();
+}
+
 void read_step(Block& top, Study& study) {
     auto steps = top.list("steps");
     if (steps.size() != 1) {
@@ -251,22 +276,23 @@ void read_step(Block& top, Study& study) {
     auto& step = steps[0];
     study.step = step.text("id");
     study.solver = step.text("solver");
-    static_cast<void>(step.words("physics"));  // there is only one choice so far
+    study.physics = step.words("physics");
+    if (study.physics.empty()) study.physics = {"structure"};  // the standard
     if (auto settings = step.block("settings")) {
         study.steps = settings->whole("steps");
         settings->finish();
     }
     study.raw = step.table("raw");
+    if (study.raw.is_null() && step.has(study.solver)) {
+        study.raw_name = study.solver;
+        study.raw = step.table(study.solver);
+    }
+    read_save(step, study);
     int activations = 0;
     bool all_known = true;
     for (auto& one : step.list("conditions")) all_known &= read_condition(one, study, activations);
     if (step.has("conditions") && all_known) validate_study(study, step, activations > 0);
     step.finish();
-}
-
-int cores_here() {
-    cpu_set_t usable;
-    return ::sched_getaffinity(0, sizeof usable, &usable) == 0 ? CPU_COUNT(&usable) : 1;
 }
 
 void read_resources(Block& top, Study& study) {
@@ -303,6 +329,11 @@ bool Study::is_active() const { return std::ranges::find(models, kActive) != mod
 
 std::size_t Reading::mistakes() const {
     return static_cast<std::size_t>(std::ranges::count(problems, true, &Mistake::stops));
+}
+
+int cores_here() {
+    cpu_set_t usable;
+    return ::sched_getaffinity(0, sizeof usable, &usable) == 0 ? CPU_COUNT(&usable) : 1;
 }
 
 bool is_file_name(const std::string& text) {

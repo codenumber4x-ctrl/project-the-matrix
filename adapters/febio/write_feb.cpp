@@ -350,6 +350,8 @@ void add_mesh_data(Text& text, const Model& model) {
     text.add("</MeshData>\n");
 }
 
+constexpr int kSaveCurve = 1000;  ///< away from those of a user
+
 void add_curve(Text& text, int id, const Curve& curve, double seconds) {
     text.add(
         "<load_controller id=\"{}\" type=\"loadcurve\"><interpolate>LINEAR</interpolate>"
@@ -359,6 +361,13 @@ void add_curve(Text& text, int id, const Curve& curve, double seconds) {
         text.add("<pt>{},{}</pt>", time, share);
     }
     text.add("</points></load_controller>\n");
+}
+
+/// FEBio stops exactly at the times of the curve that belongs to its longest step.
+void add_save_times(Text& text, const std::vector<double>& times, double step) {
+    Curve curve{{0.0, step}};
+    for (const double time : times) curve.push_back({time, step});
+    add_curve(text, kSaveCurve, curve, times.back());
 }
 
 }  // namespace
@@ -391,16 +400,21 @@ Outcome<std::string> write_feb(const Model& model, bool every_step) {
     // it.
     const double step = model.seconds / model.steps;
     const double smallest_N = rounding_N(model);
+    const bool saves = !model.save_at_s.empty();  // FEBio can go on only from a run that has a plot file
     text.add(
         "<Control><analysis>STATIC</analysis><time_steps>{}</time_steps><step_size>{}</step_size>\n"
-        "<plot_level>PLOT_NEVER</plot_level><output_level>{}</output_level>\n"
+        "<plot_level>{}</plot_level><output_level>{}</output_level>\n"
         "<time_stepper type=\"default\"><max_retries>10</max_retries><opt_iter>12</opt_iter><dtmin>{}</dtmin>"
-        "<dtmax>{}</dtmax><aggressiveness>1</aggressiveness><cutback>0.5</cutback></time_stepper>\n"
+        "<dtmax{}>{}</dtmax><aggressiveness>1</aggressiveness><cutback>0.5</cutback></time_stepper>\n"
         "<solver type=\"solid\"><symmetric_stiffness>symmetric</symmetric_stiffness><dtol>{}</dtol>"
         "<etol>0</etol><rtol>{}</rtol><min_residual>{}</min_residual><max_refs>25</max_refs><beta>0.5</beta>"
         "<qn_method type=\"BFGS\"><max_ups>0</max_ups></qn_method></solver></Control>\n",
-        model.steps, step, every_step ? "OUTPUT_MAJOR_ITRS" : "OUTPUT_FINAL", step / 2048.0, step,
-        model.tolerance, model.tolerance, smallest_N * smallest_N);
+        model.steps, step, saves ? "PLOT_FINAL" : "PLOT_NEVER",
+        every_step ? "OUTPUT_MAJOR_ITRS"
+        : saves    ? "OUTPUT_MUST_POINTS"
+                   : "OUTPUT_FINAL",
+        step / 2048.0, saves ? std::format(" lc=\"{}\"", kSaveCurve) : "", step, model.tolerance,
+        model.tolerance, smallest_N * smallest_N);
     add_material(text, model.material);
     add_mesh(text, model);
     add_mesh_data(text, model);
@@ -431,6 +445,7 @@ Outcome<std::string> write_feb(const Model& model, bool every_step) {
     text.add("<LoadData>\n");
     add_curve(text, 1, model.movement_curve, model.seconds);
     add_curve(text, 2, model.activation_curve, model.seconds);
+    if (saves) add_save_times(text, model.save_at_s, step);
     text.add(
         "</LoadData>\n<Output><logfile><node_data data=\"ux;uy;uz;Rx;Ry;Rz\" delim=\",\" "
         "file=\"points.txt\"/>"

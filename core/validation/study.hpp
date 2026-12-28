@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "core/project/project.hpp"
+#include "core/validation/save.hpp"
 #include "core/validation/setup.hpp"
 
 namespace matrix::validation {
@@ -42,8 +43,9 @@ struct Study {
     std::filesystem::path shape;
     std::string units;
     std::string credit;
-    std::string mesher = "ftetwild";
-    double size_m = 0.0;  ///< 0: chosen from the shape
+    std::string mesher;
+    std::map<std::string, std::string> mesher_own;  ///< settings in the words of the mesher
+    double size_m = 0.0;                            ///< 0: chosen from the shape
     double max_change_m = 0.0;
     std::filesystem::path mesh_file;  ///< a finished mesh, in place of a size
     bool allow_holes = false;
@@ -56,10 +58,13 @@ struct Study {
     std::string fibres_end;
     std::string step;
     std::string solver;
+    std::vector<std::string> physics;
     std::vector<Condition> conditions;
     double activation = 0.0;
     int steps = 10;
-    Json raw = nullptr;  ///< parts in the words of the solver, for its adapter
+    Save save;
+    Json raw = nullptr;            ///< parts in the words of the solver, for its adapter
+    std::string raw_name = "raw";  ///< the field of the step that holds them
     int cores = 1;
     double time_s = 3600.0;
     std::optional<Setup> setup;  ///< of a study with a list of parts. Then the fields above are empty
@@ -88,11 +93,17 @@ Outcome<Reading> read_study(const std::filesystem::path& file, const Surrounding
 /// Letters, digits, - and _ only, because the name of a study is also the name of a file and a folder.
 bool is_file_name(const std::string& text);
 
+/// Cores that this program may use.
+int cores_here();
+
 /// The folder with downloaded anatomy: $MATRIX_ANATOMY, or .anatomy in this folder or one above it.
 std::filesystem::path anatomy_folder();
 
 /// {code, text, fix, line, field, level}, the same names as in Python.
 Json as_json(const Mistake& mistake);
+Mistake mistake_from_json(const Json& mistake);
+/// For people, in one line: its place if that is known, what is wrong, and what to do.
+std::string as_text(const Mistake& mistake);
 Json as_json(const Reading& reading);
 
 /// What a study may need to know of items, for sending them to the engine.
