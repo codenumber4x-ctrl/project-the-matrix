@@ -60,6 +60,47 @@ std::vector<std::uint8_t> row(std::size_t count, const std::vector<std::int32_t>
     return values;
 }
 
+Problem wrong_count(const Field& field) {
+    return {"E-RESULT", std::format("{} has the wrong number of values", field.name),
+            "Read the results again"};
+}
+
+using CellFaces = std::vector<std::vector<std::int32_t>>;  ///< seen from inside, counter-clockwise
+
+/// The eight corners in the order of VTK, or none if the cell is no block of six faces with four corners.
+std::vector<std::int32_t> as_block(const CellFaces& faces) {
+    if (faces.size() != 6 || std::ranges::any_of(faces, [](const auto& f) { return f.size() != 4; }))
+        return {};
+    auto corners = faces.front();
+    const auto low = corners;
+    const auto is_low = [&](std::int32_t point) { return std::ranges::find(low, point) != low.end(); };
+    for (const auto corner : low) {
+        std::int32_t above = -1;
+        for (std::size_t f = 1; f < 6; ++f) {
+            for (std::size_t n = 0; n < 4; ++n) {
+                const auto a = faces[f][n], b = faces[f][(n + 1) % 4];
+                if (a == corner && !is_low(b)) above = b;
+                if (b == corner && !is_low(a)) above = a;
+            }
+        }
+        if (above < 0 || std::ranges::find(corners, above) != corners.end()) return {};
+        corners.push_back(above);
+    }
+    return corners;
+}
+
+std::vector<CellFaces> faces_of_cells(const CellMesh& mesh) {
+    std::vector<CellFaces> all(mesh.count);
+    for (std::size_t f = 0; f < mesh.ends.size(); ++f) {
+        auto corners = mesh.face(f);
+        const auto [first, second] = mesh.cells[f];
+        if (second >= 0) all[static_cast<std::size_t>(second)].push_back(corners);
+        std::ranges::reverse(corners);
+        all[static_cast<std::size_t>(first)].push_back(std::move(corners));
+    }
+    return all;
+}
+
 }  // namespace
 
 Outcome<std::string> write_vtu(const Mesh& mesh, const std::vector<Field>& fields, std::string_view note) {
@@ -96,8 +137,7 @@ Outcome<std::string> write_vtu(const Mesh& mesh, const std::vector<Field>& field
         for (const auto& field : fields) {
             if (field.on_points != on_points) continue;
             if (field.values.size() != field.width * (on_points ? mesh.points.size() : mesh.tets.size())) {
-                return Problem{"E-RESULT", std::format("{} has the wrong number of values", field.name),
-                               "Read the results again"};
+                return wrong_count(field);
             }
             text += array_tag("Float64", field.name, field.width, blocks.add(field.values));
         }
@@ -109,6 +149,56 @@ Outcome<std::string> write_vtu(const Mesh& mesh, const std::vector<Field>& field
             }
             if (std::ranges::find(values, 1) == values.end()) continue;
             text += array_tag("UInt8", std::string(kRegion) + region.name, 1, blocks.add(values));
+        }
+        text += std::format("</{}>\n", tag);
+    }
+    return text + end("UnstructuredGrid", blocks);
+}
+
+Outcome<std::string> write_vtu(const CellMesh& mesh, const std::vector<Field>& fields,
+                               std::string_view note) {
+    Blocks blocks;
+    std::vector<std::int64_t> corners, ends, faces, face_ends;
+    std::vector<std::uint8_t> kinds;
+    for (const auto& cell : faces_of_cells(mesh)) {
+        const auto block = as_block(cell);
+        kinds.push_back(block.empty() ? kVtkAnyCell : kVtkHex);
+        std::vector<std::int32_t> own = block;
+        if (block.empty()) {
+            faces.push_back(static_cast<std::int64_t>(cell.size()));
+            for (const auto& face : cell) {
+                faces.push_back(static_cast<std::int64_t>(face.size()));
+                faces.insert(faces.end(), face.begin(), face.end());
+                own.insert(own.end(), face.begin(), face.end());
+            }
+            std::ranges::sort(own);
+            own.erase(std::unique(own.begin(), own.end()), own.end());
+        }
+        corners.insert(corners.end(), own.begin(), own.end());
+        ends.push_back(static_cast<std::int64_t>(corners.size()));
+        face_ends.push_back(block.empty() ? static_cast<std::int64_t>(faces.size()) : -1);
+    }
+    std::string text = begin("UnstructuredGrid", note);
+    text +=
+        std::format("<Piece NumberOfPoints=\"{}\" NumberOfCells=\"{}\">\n", mesh.points.size(), mesh.count);
+    text += "<Points>\n" + array_tag("Float64", "Points", 3, blocks.add(flat(mesh.points)));
+    text += "</Points>\n<Cells>\n" + array_tag("Int64", "connectivity", 1, blocks.add(corners));
+    text += array_tag("Int64", "offsets", 1, blocks.add(ends));
+    text += array_tag("UInt8", "types", 1, blocks.add(kinds));
+    if (!faces.empty()) {
+        text += array_tag("Int64", "faces", 1, blocks.add(faces));
+        text += array_tag("Int64", "faceoffsets", 1, blocks.add(face_ends));
+    }
+    text += "</Cells>\n";
+    for (const bool on_points : {true, false}) {
+        const std::string_view tag = on_points ? "PointData" : "CellData";
+        text += std::format("<{}>\n", tag);
+        for (const auto& field : fields) {
+            if (field.on_points != on_points) continue;
+            if (field.values.size() != field.width * (on_points ? mesh.points.size() : mesh.count)) {
+                return wrong_count(field);
+            }
+            text += array_tag("Float64", field.name, field.width, blocks.add(field.values));
         }
         text += std::format("</{}>\n", tag);
     }

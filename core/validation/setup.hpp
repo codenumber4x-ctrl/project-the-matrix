@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "core/commands/command.hpp"
+#include "core/validation/flow.hpp"
 
 /// The one form of a study with a list of parts, for every kind of physics: solids, flow, heat, and so on.
 /// Everything here is in our own words and in SI units, so that another solver can take over. What only one
@@ -97,6 +98,7 @@ struct Setup {
     std::vector<SetupPart> parts;
     std::vector<SetupRegion> regions;  ///< those that the study uses
     std::vector<std::string> sides;    ///< named sides of the space around the parts, such as inlet or y_low
+    std::optional<FlowSpace> space;    ///< that a fluid flows through
     std::vector<SetupMaterial> materials;
     std::vector<SetupCurve> curves;
     std::vector<SetupCondition> conditions;  ///< in every step
