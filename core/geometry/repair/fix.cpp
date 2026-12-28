@@ -121,7 +121,8 @@ Agreed agree(const Surface& surface) {
                   std::vector<bool>(surface.triangles.size(), false)};
     for (Index first = 0; first < surface.triangles.size(); ++first) {
         if (result.group[first] != none) continue;
-        std::vector<Index> members{first};
+        std::vector<Index> members;
+        members.push_back(first);
         result.group[first] = first;
         std::size_t turned = 0;
         for (Index m = 0; m < members.size(); ++m) {
