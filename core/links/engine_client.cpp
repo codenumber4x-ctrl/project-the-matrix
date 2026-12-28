@@ -67,7 +67,7 @@ RunState from_wire(const wire::RunInfo& run) {
 
 wire::StudyRequest as_wire(const StudyOrder& order) {
     wire::StudyRequest request;
-    request.set_study(full(order.study).string());
+    if (!order.study.empty()) request.set_study(full(order.study).string());
     if (!order.folder.empty()) request.set_folder(full(order.folder).string());
     if (!order.project.folder.empty()) request.set_project(full(order.project.folder).string());
     request.set_items(validation::items_as_json(order.project.items).dump());
@@ -81,9 +81,10 @@ wire::StudyRequest as_wire(const StudyOrder& order) {
     return request;
 }
 
+/// The number of an engine that is gone may belong to another program by now.
 bool is_engine(int process) {
     const auto words = files::read_all(std::format("/proc/{}/cmdline", process));
-    return words && words.value().find("matrix.engine.service") != std::string::npos;
+    return words && words.value().find("matrix-engine") != std::string::npos;
 }
 
 /// What a run told, from its folder.
@@ -111,6 +112,17 @@ Outcome<RunState> read_when_over(const fs::path& folder) {
     return run;
 }
 
+Outcome<RunState> started(const Outcome<wire::RunAnswer>& answer) {
+    if (!answer) return answer.problem();
+    if (!answer.value().has_error()) return from_wire(answer.value().run());
+    auto problem = from_wire(answer.value().error());
+    for (const auto& one : answer.value().mistakes()) {
+        problem.text +=
+            std::format("\n  line {}, {}: {}. {}", one.line(), one.field(), one.text(), one.fix());
+    }
+    return problem;
+}
+
 }  // namespace
 
 Outcome<std::vector<validation::Mistake>> check_study(const StudyOrder& order) {
@@ -125,15 +137,19 @@ Outcome<std::vector<validation::Mistake>> check_study(const StudyOrder& order) {
 }
 
 Outcome<RunState> start_run(const StudyOrder& order) {
-    const auto answer = ask<wire::RunAnswer>(&wire::Engine::Stub::StartRun, as_wire(order));
-    if (!answer) return answer.problem();
-    if (!answer.value().has_error()) return from_wire(answer.value().run());
-    auto problem = from_wire(answer.value().error());
-    for (const auto& one : answer.value().mistakes()) {
-        problem.text +=
-            std::format("\n  line {}, {}: {}. {}", one.line(), one.field(), one.text(), one.fix());
+    return started(ask<wire::RunAnswer>(&wire::Engine::Stub::StartRun, as_wire(order)));
+}
+
+Outcome<RunState> resume_run(const fs::path& folder) {
+    const auto place = full(folder);
+    const auto run = read_run(place);
+    if (!run) return run.problem();
+    if (!run.value().is_over() || run.value().state == "ok") {
+        return Problem{"E-INPUT",
+                       std::format("The run is {}", run.value().is_over() ? "finished" : "still at work"),
+                       "Only a run that did not reach its end can go on"};
     }
-    return problem;
+    return started(ask<wire::RunAnswer>(&wire::Engine::Stub::ResumeRun, as_wire({.folder = place})));
 }
 
 Outcome<RunState> watch_run(const fs::path& folder, const std::function<void(const RunProgress&)>& tell,

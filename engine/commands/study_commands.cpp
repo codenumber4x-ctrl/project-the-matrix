@@ -4,6 +4,9 @@
 #include <filesystem>
 #include <format>
 
+#include "adapters/contract/mesher.hpp"
+#include "adapters/contract/solver.hpp"
+#include "core/settings/settings.hpp"
 #include "engine/commands/inputs.hpp"
 #include "engine/commands/new_study.hpp"
 #include "engine/study/check.hpp"
@@ -46,6 +49,17 @@ InputInfo optional(std::string name, std::string kind, std::string help, Json st
 
 namespace {
 
+/// The name of the tool that a setting of the program chooses for new studies.
+template <class Job>
+Outcome<std::string> tool_from(const std::string& setting,
+                               Outcome<std::shared_ptr<const Job>> (*find)(const std::string&)) {
+    const auto wanted = settings::value_of(setting);
+    const auto name = wanted.is_string() ? wanted.get<std::string>() : "";
+    const auto tool = find(name == "automatic" ? "" : name);
+    if (!tool) return tool.problem();
+    return tool.value()->name();
+}
+
 Outcome<Result> do_new(Session& session, const Json& inputs, Progress&) {
     const auto name = text_in(inputs, "name");
     const auto part = session.find(text_in(inputs, "part"));
@@ -55,7 +69,11 @@ Outcome<Result> do_new(Session& session, const Json& inputs, Progress&) {
                        std::format("\"{}\" is a {}, not a part", part.value().name, part.value().kind),
                        "Choose a part"};
     }
-    NewStudy study{name, part.value(), "", is_muscle(part.value())};
+    const auto mesher = tool_from<adapters::Mesher>("mesh.mesher", adapters::find_mesher);
+    if (!mesher) return mesher.problem();
+    const auto solver = tool_from<adapters::Solver>("solver.tissue", adapters::find_solver);
+    if (!solver) return solver.problem();
+    NewStudy study{name, part.value(), "", is_muscle(part.value()), mesher.value(), solver.value()};
     if (const auto kind = text_in(inputs, "kind"); !kind.empty()) study.is_muscle = kind == "muscle";
     if (const auto wanted = text_in(inputs, "mesh"); !wanted.empty()) {
         const auto mesh = session.find(wanted);
@@ -84,7 +102,7 @@ Outcome<Result> do_new(Session& session, const Json& inputs, Progress&) {
 Outcome<Result> do_check(Session& session, const Json& inputs, Progress&) {
     const auto study = choose_study(session, text_in(inputs, "study"));
     if (!study) return study.problem();
-    const auto problems = check_study(study.value().file, study.value().project);
+    const auto problems = check_all(study.value().file, study.value().project);
     if (!problems) return problems.problem();
     Result result;
     result.value["ready"] = std::ranges::none_of(problems.value(), &validation::Mistake::stops);

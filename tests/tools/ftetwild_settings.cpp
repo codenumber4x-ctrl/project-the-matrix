@@ -28,7 +28,7 @@ TEST_CASE("every setting that fTetWild lists is known here", "[ftetwild]") {
                                 folder.path() / "help.txt", engine::Seconds(20)));
     std::istringstream help(files::read_all(folder.path() / "help.txt").value());
     std::set<std::string> known;
-    for (const auto& setting : ftetwild::info().settings) known.insert(setting.name);
+    for (const auto& setting : ftetwild::settings()) known.insert(setting.name);
     std::size_t found = 0;
     for (std::string line; std::getline(help, line);) {
         const auto start = line.find("--");

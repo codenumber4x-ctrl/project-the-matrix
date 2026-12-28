@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "adapters/contract/adapter.hpp"
+#include "adapters/contract/tool_settings.hpp"
 
 namespace matrix::adapters {
 
@@ -36,11 +37,5 @@ std::filesystem::path user_folder();
 std::filesystem::path cache_folder();
 /// $MATRIX_TOOLS, or .tools of the project this was built from. The same rule as engine::find_tool.
 std::filesystem::path tools_folder();
-
-/// Changed settings of the tools in a project, by tool and then by FEATURE.SETTING. Empty if there are none.
-Outcome<Json> read_tool_settings(const std::filesystem::path& project_folder);
-/// The same, from the text of that file.
-Outcome<Json> tool_settings_in(const std::string& text);
-inline constexpr const char* kToolSettings = "tools.yaml";
 
 }  // namespace matrix::adapters
