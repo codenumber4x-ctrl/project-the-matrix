@@ -124,6 +124,7 @@ modules:
     functions:
       - "build_problem(equation: Equation, mesh: MeshId) -> PdeProblem | Unknowns, conditions, materials | equations.check_equation | E-EQUATION"
       - "solve(problem: PdeProblem, dt: s) -> StepResult | One step or a steady answer | | E-CONVERGE"
+      - "solve_vibration(problem: PdeProblem, frequencies: list[float]) -> list[Fields] | One frequency at a time, with complex numbers: solids, shells, and fluid in one solve. Trial T14 | fenicsx.build_problem | E-CONVERGE, E-MEMORY"
       - "heat_step(heat: Field, dt: s) -> Field | Body temperature from muscle and friction heat | actuators.heat_made, fenicsx.build_problem, fenicsx.solve"
   mfem:
     title: MFEM adapter
