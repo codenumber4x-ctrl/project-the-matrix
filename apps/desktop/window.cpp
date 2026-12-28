@@ -335,6 +335,11 @@ void MainWindow::connect_parts() {
         say(done < all ? tr("Loading %1 of %2 shapes").arg(done).arg(all) : tr("Ready"));
         scene_->notes()->set_text(done < all ? tr("Loading %1 of %2 shapes").arg(done).arg(all) : QString());
     });
+    connect(scene_, &SceneView::cannot_draw, this, [this](const QString& id, const QString& why) {
+        const auto item = link_.session().find(id.toStdString());
+        problems_->note(item ? qs(item.value().name) : id,
+                        {"E-FORMAT", why.toStdString(), tr("Import it again, or repair its file").toStdString()}, "failed");
+    });
     connect(outline_, &Outline::menu_wanted, this, &MainWindow::show_item_menu);
     connect(outline_, &Outline::opened, this, [this](const QString& id) {
         const auto item = link_.session().find(id.toStdString());

@@ -17,7 +17,6 @@ class ConsolePanel : public QWidget {
 
     /// Runs lines as if they were typed. Starts Python when it is not running yet.
     void run(const QString& lines);
-    void run_script(const QString& file);
     [[nodiscard]] QString text() const;
 
   protected:

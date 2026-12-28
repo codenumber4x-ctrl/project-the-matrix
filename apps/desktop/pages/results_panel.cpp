@@ -111,7 +111,8 @@ ResultsPanel::ResultsPanel(ResultsView& view, QWidget* parent)
     depth_->addWidget(view_.properties());
     column->addWidget(depth_, 1);
 
-    connect(how, &QComboBox::activated, depth_, &QStackedWidget::setCurrentIndex);
+    connect(how, &QComboBox::currentIndexChanged, depth_, &QStackedWidget::setCurrentIndex);
+    connect(&view_, &ResultsView::filter_added, this, [how] { how->setCurrentIndex(1); });
     connect(value_, &QComboBox::activated, this, [this] {
         show_parts();
         draw();

@@ -15,5 +15,10 @@ target_link_libraries(matrix_desktop PUBLIC matrix_core matrix_geometry_lib Qt6:
   ParaView::pqApplicationComponents ParaView::pqPython VTK::GUISupportQt VTK::InteractionStyle VTK::InteractionWidgets
   VTK::FiltersCore VTK::RenderingOpenGL2)
 
+# ParaView's own lists, from which its menus of filters are made.
+qt_add_resources(matrix_desktop paraview_lists PREFIX "/paraview"
+  BASE ${ParaView_PREFIX_PATH}/share/paraview-6.2/xmls
+  FILES ${ParaView_PREFIX_PATH}/share/paraview-6.2/xmls/ParaViewFilters.xml)
+
 add_executable(matrix-window main.cpp)
 target_link_libraries(matrix-window PRIVATE matrix_desktop matrix_adapters Qt6::Svg)

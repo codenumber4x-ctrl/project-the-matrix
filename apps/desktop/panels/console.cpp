@@ -4,7 +4,6 @@
 
 #include <QCoreApplication>
 #include <QDir>
-#include <QFile>
 #include <QLabel>
 #include <QPlainTextEdit>
 #include <QRegularExpression>
@@ -97,11 +96,6 @@ except Exception as _error:
 void ConsolePanel::run(const QString& lines) {
     if (!shell_) start();
     shell_->executeScript(lines);
-}
-
-void ConsolePanel::run_script(const QString& file) {
-    QFile script(file);
-    if (script.open(QIODevice::ReadOnly)) run(QString::fromUtf8(script.readAll()));
 }
 
 QString ConsolePanel::text() const {

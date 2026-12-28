@@ -36,6 +36,7 @@
 
 #include <QAbstractItemModel>
 #include <QFileInfo>
+#include <QScopedValueRollback>
 #include <QVBoxLayout>
 #include <cmath>
 
@@ -71,8 +72,7 @@ const char* known_reader(const QString& file) {
 
 }  // namespace
 
-ResultsView::ResultsView(QMainWindow* window, QWidget* parent)
-    : QWidget(parent) {
+ResultsView::ResultsView(QMainWindow* window, QWidget* parent) : QWidget(parent) {
     pqServer* server = paraview_core::start(window);
     pipeline_ = new pqPipelineBrowserWidget(window);
     properties_ = new pqPropertiesPanel(window);
@@ -80,6 +80,9 @@ ResultsView::ResultsView(QMainWindow* window, QWidget* parent)
     apply->registerPanel(properties_);
     auto* builder = pqApplicationCore::instance()->getObjectBuilder();
     view_ = qobject_cast<pqRenderView*>(builder->createView(pqRenderView::renderViewType(), server));
+    connect(builder, &pqObjectBuilder::filterCreated, this, [this] {
+        if (!opening_) emit filter_added();
+    });
     auto* column = new QVBoxLayout(this);
     column->setContentsMargins(0, 0, 0, 0);
     column->addWidget(view_->widget());
@@ -95,8 +98,6 @@ ResultsView::~ResultsView() {
     close_file();
     pqApplicationCore::instance()->getObjectBuilder()->destroy(view_);
 }
-
-QWidget* ResultsView::view_widget() const { return view_ ? view_->widget() : nullptr; }
 
 std::optional<Problem> ResultsView::open_file(const QString& file, const QString& name) {
     const auto problem = [&](const char* why, const char* fix) {
@@ -120,6 +121,7 @@ std::optional<Problem> ResultsView::open_file(const QString& file, const QString
         reader = factory->GetReaderName();
     }
     close_file();
+    const QScopedValueRollback own_filters(opening_, true);
     source_ = builder->createReader(qs(group), qs(reader), {file}, server);
     if (!source_) return problem(" cannot be opened", "Choose another file");
     source_->rename(name);
@@ -300,10 +302,7 @@ void ResultsView::set_time(double time) {
 
 void ResultsView::fill_filters(QMenu& menu, QMainWindow* window) {
     pqParaViewMenuBuilders::buildFiltersMenu(menu, window, false, false);
-}
-
-void ResultsView::fill_sources(QMenu& menu, QMainWindow* window) {
-    pqParaViewMenuBuilders::buildSourcesMenu(menu, window);
+    pqApplicationCore::instance()->loadConfiguration(":/paraview/ParaViewFilters.xml");  // fills the new menu
 }
 
 bool ResultsView::apply_filter(const QString& name) {

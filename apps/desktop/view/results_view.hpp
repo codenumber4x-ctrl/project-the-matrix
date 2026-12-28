@@ -58,15 +58,13 @@ class ResultsView : public QWidget {
     /// How many times larger the movement is drawn. 1 is the true size, and 0 the shape before.
     void set_deform(double factor);
     [[nodiscard]] bool can_deform() const { return !movement_.empty(); }
-    void set_edges(bool on);
     void set_style(ViewStyle style);
 
     [[nodiscard]] QList<double> times() const;
     void set_time(double time);
 
-    /// Fills a menu with all ParaView filters, or all its sources.
+    /// Fills a menu with all ParaView filters.
     static void fill_filters(QMenu& menu, QMainWindow* window);
-    static void fill_sources(QMenu& menu, QMainWindow* window);
     /// Adds a filter to what is chosen in the Pipeline Browser, by ParaView's own name.
     bool apply_filter(const QString& name);
 
@@ -79,7 +77,9 @@ class ResultsView : public QWidget {
 
     [[nodiscard]] pqPipelineBrowserWidget* pipeline() const { return pipeline_; }
     [[nodiscard]] pqPropertiesPanel* properties() const { return properties_; }
-    [[nodiscard]] QWidget* view_widget() const;
+
+  signals:
+    void filter_added();  ///< by the user, so its settings are wanted
 
   private:
     void read_fields();
@@ -90,7 +90,7 @@ class ResultsView : public QWidget {
     QPointer<pqRenderView> view_;
     QPointer<pqPipelineSource> source_, moved_, shown_;
     QPointer<pqDataRepresentation> drawing_;
-    ViewNotes* notes_ = nullptr;
+    bool opening_ = false;
     QString file_;
     std::vector<ResultField> fields_;
     std::string movement_;  ///< the array that moves the points

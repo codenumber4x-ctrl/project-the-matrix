@@ -444,7 +444,15 @@ class WindowTest : public QObject {
         QVERIFY(!results->apply_filter("NoSuchFilter"));
         QMenu filters;
         ResultsView::fill_filters(filters, window_.get());
-        QVERIFY(filters.actions().size() > 5);
+        QSet<QString> named;
+        const std::function<void(const QMenu*)> read = [&](const QMenu* menu) {
+            for (const auto* entry : menu->actions()) {
+                entry->menu() ? read(entry->menu()) : static_cast<void>(named << QString(entry->text()).remove('&'));
+            }
+        };
+        read(&filters);
+        QVERIFY2(named.size() > 100, qPrintable(QString::number(named.size())));
+        for (const char* name : {"Clip", "Slice", "Contour", "Stream Tracer", "Plot Over Line"}) QVERIFY2(named.contains(name), name);
         const QString picture = folder_->filePath("result.png");
         QVERIFY(results->save_picture(picture, {800, 600}));
         QCOMPARE(QImage(picture).size(), QSize(800, 600));
