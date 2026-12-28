@@ -42,7 +42,10 @@ struct Field {
 /// All fields of a study file, as one block.
 const Field& study_fields();
 
-/// All fields of a kind of file, for forms and the reference. So far only "study".
+/// The same for a study with a list of parts.
+const Field& setup_fields();
+
+/// All fields of a kind of file, for forms and the reference: study, or setup for one with a list of parts.
 Outcome<Json> make_schema(const std::string& kind);
 
 /// Finds "length" or "force". Nothing when the kind is not a quantity.
