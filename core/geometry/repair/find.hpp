@@ -1,5 +1,6 @@
 #pragma once
 
+#include "core/errors/outcome.hpp"
 #include "core/geometry/shapes.hpp"
 
 namespace matrix::geometry {
@@ -20,6 +21,9 @@ struct SurfaceReport {
 };
 
 SurfaceReport find_problems(const Surface& surface);
+
+/// The same in words, with what to do.
+std::vector<Problem> problems_of(const SurfaceReport& report);
 
 /// For each separate part of the surface, the diagonal of the box around it.
 std::vector<double> piece_sizes_m(const Surface& surface);

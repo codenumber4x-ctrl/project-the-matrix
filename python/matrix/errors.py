@@ -6,7 +6,7 @@ from dataclasses import dataclass
 EXIT_CODES = {
     "E-VERSION": 5, "E-CONFIG": 3, "E-INPUT": 2, "E-UNIT": 2, "E-NOTFOUND": 2, "E-DISK": 1,
     "E-READ": 1, "E-SHAPE": 3, "E-MESH": 3, "E-EXPORT": 2, "E-CHECK": 3, "E-MISSING": 5,
-    "E-TOOL": 4, "E-CONVERGE": 4, "E-RESULT": 1,
+    "E-TOOL": 4, "E-CONVERGE": 4, "E-RESULT": 1, "E-WORKER": 1,
 }  # fmt: skip
 
 
