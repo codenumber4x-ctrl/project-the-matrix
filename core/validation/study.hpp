@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "core/project/project.hpp"
+#include "core/validation/setup.hpp"
 
 namespace matrix::validation {
 
@@ -61,6 +62,7 @@ struct Study {
     Json raw = nullptr;  ///< parts in the words of the solver, for its adapter
     int cores = 1;
     double time_s = 3600.0;
+    std::optional<Setup> setup;  ///< of a study with a list of parts. Then the fields above are empty
 
     [[nodiscard]] bool is_active() const;  ///< the material pulls along its fibres
 };
