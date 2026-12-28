@@ -171,7 +171,7 @@ TEST_CASE("TST-MECH-102 bending a femur", "[febio][verification]") {
             "{} elements: movement off by {:.2e} and stress by {:.2e}. With four points {:.2e} and {:.2e}\n",
             mesh.tets.size(), last.move, last.stress, four_point.move, four_point.stress);
     }
-    WARN(report);
+    INFO(report);
     CHECK(last.move < 0.01);
     CHECK(last.stress < 0.01);
 }
@@ -188,13 +188,13 @@ TEST_CASE("TST-MECH-103 bending a femur that hardly changes volume", "[febio][ve
         report += std::format(
             "{} elements: movement off by {:.2e} and stress by {:.2e}. With four points {:.2e} and {:.2e}\n",
             mesh.tets.size(), found.move, found.stress, four_point.move, four_point.stress);
+        INFO(report);
         CHECK(found.move < 0.02);
         CHECK(found.stress < 0.02);
     }
-    WARN(report);
 }
 
-TEST_CASE("TST-MESH-103 finer elements reduce the error as theory says", "[febio][verification]") {
+TEST_CASE("TST-MESH-103 finer elements reduce the error as theory says", "[febio][verification][night]") {
     const bool curved = GENERATE(false, true);
     auto mesh = coarse_femur();
     if (!curved) mesh = geometry::halve_elements(mesh);
@@ -209,6 +209,6 @@ TEST_CASE("TST-MESH-103 finer elements reduce the error as theory says", "[febio
             report += std::format(", order {:.3f}", std::log2(errors[errors.size() - 2] / errors.back()));
         report += "\n";
     }
-    WARN((curved ? "ten points\n" : "four points\n") << report);
+    INFO((curved ? "ten points\n" : "four points\n") << report);
     CHECK(std::abs(std::log2(errors[1] / errors[2]) - (curved ? 3.0 : 2.0)) < 0.1);
 }

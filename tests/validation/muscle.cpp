@@ -125,7 +125,7 @@ Held held_at(Belly& belly, double stretch) {
         model.activation_curve = {{0.0, 0.0}, {0.2, 1.0}};
     }
     const files::ScratchFolder folder;
-    const auto results = febio::solve_over_time(model, folder.path(), limit, 2);
+    const auto results = febio::solve_over_time(model, folder.path(), std::chrono::seconds(550), 2);
     INFO((results ? "" : results.problem().code + ": " + results.problem().text));
     REQUIRE(results);
     Held held;
@@ -136,17 +136,19 @@ Held held_at(Belly& belly, double stretch) {
     return held;
 }
 
-/// The middle half of the muscle, where BodyParts3D shows flesh from skin to skin.
+/// The fleshy part. Below 0.42 of its length the muscle thins out into its tendon, and at the top it ends in
+/// the tendon at the hip. In between, its cross-section goes from 260 to 390 mm2.
 const geometry::Mesh& coarse_part() {
-    static const auto part = part_between(coarse_gracilis(), geometry::long_axis(coarse_gracilis().points), 0.42, 0.93);
+    static const auto part =
+        part_between(coarse_gracilis(), geometry::long_axis(coarse_gracilis().points), 0.42, 0.93);
     return part;
 }
 
 }  // namespace
 
 // Peak stress and best length set the material. Measured forces at other lengths, which judge it, are not in
-// the public part of the papers. So the curve that is compared is the published one of the fibres, and the test
-// shows that a whole muscle of real shape keeps it.
+// the public part of the papers. So the curve that is compared is the published one of the fibres, and the
+// test shows that a whole muscle of real shape keeps it.
 TEST_CASE("part of TST-MUS-104 force at fixed lengths", "[febio][validation][night]") {
     const Point along = geometry::long_axis(coarse_gracilis().points);
     auto belly = belly_of(coarse_part(), along);
@@ -157,7 +159,8 @@ TEST_CASE("part of TST-MUS-104 force at fixed lengths", "[febio][validation][nig
         const double stretch = 0.7 + 0.1 * i;
         const auto [resting, active] = held_at(belly, stretch);
         forces.push_back(active - resting);
-        report += std::format("{:.1f}: active {:.3f} N, resting {:.3f} N, {:.3f} of the published peak\n", stretch, active - resting, resting, forces.back() / published_N);
+        report += std::format("{:.1f}: active {:.3f} N, resting {:.3f} N, {:.3f} of the published peak\n",
+                              stretch, active - resting, resting, forces.back() / published_N);
     }
     const auto highest = std::ranges::max_element(forces);
     const auto at = static_cast<std::size_t>(highest - forces.begin());
@@ -168,15 +171,20 @@ TEST_CASE("part of TST-MUS-104 force at fixed lengths", "[febio][validation][nig
     const double shift = 0.5 * (right - left) / (2.0 * *highest - left - right);
     const double best = 0.7 + 0.1 * (static_cast<double>(at) + shift);
     const double peak = *highest + 0.25 * shift * (right - left);
-    WARN(report << "Peak " << peak / published_N << " of the published one, at " << best << " times the best length");
+    WARN(report << "Peak " << peak / published_N << " of the published one, at " << best
+                << " times the best length");
     CHECK(std::abs(peak / published_N - 1.0) < 0.10);
     CHECK(std::abs(best - 1.0) < 0.05);
 }
 
-TEST_CASE("TST-MUS-109 the peak force does not depend on the size of the elements", "[febio][verification][night]") {
+TEST_CASE("TST-MUS-109 the peak force does not depend on the size of the elements",
+          "[febio][verification][night]") {
     const Point along = geometry::long_axis(coarse_gracilis().points);
-    auto coarse = belly_of(coarse_part(), along), fine = belly_of(geometry::halve_elements(coarse_part()), along);
+    auto coarse = belly_of(coarse_part(), along),
+         fine = belly_of(geometry::halve_elements(coarse_part()), along);
     const double before = held_at(coarse, 1.0).active_N, now = held_at(fine, 1.0).active_N;
-    WARN(std::format("{} elements: {:.3f} N. {} elements: {:.3f} N. Changed by {:.2f} %", coarse.model.mesh.tets.size(), before, fine.model.mesh.tets.size(), now, 100.0 * (now / before - 1.0)));
+    WARN(std::format("{} elements: {:.3f} N. {} elements: {:.3f} N. Changed by {:.2f} %",
+                     coarse.model.mesh.tets.size(), before, fine.model.mesh.tets.size(), now,
+                     100.0 * (now / before - 1.0)));
     CHECK(std::abs(now / before - 1.0) < 0.02);
 }

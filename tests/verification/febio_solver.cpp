@@ -362,7 +362,8 @@ TEST_CASE("wrong inputs for FEBio are named before it runs", "[febio][unit]") {
     CHECK(code_of(bad) == expected);
 }
 
-TEST_CASE("a run that cannot finish says why", "[febio][failure]") {
+// The place of the failure is still missing.
+TEST_CASE("part of TST-RUN-105 a run that cannot finish says when and why", "[febio][failure]") {
     const files::ScratchFolder folder;
     SECTION("load far too large") {
         auto model = pressed_femur(coarse_femur());
@@ -372,6 +373,27 @@ TEST_CASE("a run that cannot finish says why", "[febio][failure]") {
         REQUIRE_FALSE(results);
         INFO(results.problem().text);
         CHECK(results.problem().code == "E-CONVERGE");
+    }
+    SECTION("the load is far too large only after half of the run") {
+        auto model = pressed_femur(coarse_femur());
+        model.steps = 10;
+        model.loads[0].force_N = 1e6 * model.loads[0].force_N;
+        model.movement_curve = {{0.0, 0.0}, {0.5, 1e-6}, {0.6, 1.0}};
+        const auto results = febio::solve(model, folder.path(), limit);
+        REQUIRE_FALSE(results);
+        const auto& problem = results.problem();
+        INFO(problem.text << ". " << problem.fix);
+        CHECK(problem.code == "E-CONVERGE");
+        double percent = 0.0;
+        std::string message(200, '\0');
+        REQUIRE(std::sscanf(problem.text.c_str(), "FEBio stopped at %lf %% of the run: %199[^\n]", &percent,
+                            message.data()) == 2);
+        CHECK(percent >= 50.0);
+        CHECK(percent < 60.0);
+        // FEBio's own words, as they stand in its log.
+        const auto log = files::read_all(folder.path() / "model.log").value();
+        CHECK(log.find(message.c_str()) != std::string::npos);
+        CHECK(problem.fix == "Use more steps, or a smaller load");
     }
     SECTION("no time") {
         const auto results =

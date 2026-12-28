@@ -90,6 +90,5 @@ TEST_CASE("part of TST-MAT-102 pull, press, and shear one element of each materi
     for (std::size_t i = 0; i < expected.size(); ++i) {
         INFO(test.value().unstable[i].text << " / " << expected[i]);
         CHECK(test.value().unstable[i].text.ends_with(expected[i]));
-        WARN(name << ": " << test.value().unstable[i].text);
     }
 }
