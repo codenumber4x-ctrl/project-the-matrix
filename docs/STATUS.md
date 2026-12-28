@@ -102,10 +102,9 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 - `computing.cores` counts only for a study that says no number, and only when the user has set it. Else such a study
   runs on one core, so that it can be repeated.
 - A parameter of the project, such as `hand_load`, cannot be used in a study file yet. Only commands understand it.
-- A mesh that is too far from its shape is refused. Of the 899 stored meshes, 57 are beyond the limits: all 20 damaged
-  ones, but also 31 changed ones and 6 good ones, whose skin moved a little more than ten times an allowed 0.02 to
-  0.08 mm. A larger allowed change lets them pass.
-  The volume of a shape with holes is not exact, so as much is allowed on top as its holes leave open.
+- A mesh that is too far from its shape is refused: more than 5 % of the volume, or a skin that moved more than ten
+  times the allowed distance and more than one element. Of the 899 stored meshes, 22 are beyond the limits: all 20
+  damaged ones, and 2 of the 163 that changed somewhat. All 716 good ones are kept.
 - A stopped run cannot be continued. Its finished steps stay in its folder.
 - A study with a list of parts takes no fibres or activation, no joints, and no ten-point elements yet. Studies with
   one part still do the muscles.

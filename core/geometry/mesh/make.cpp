@@ -63,12 +63,14 @@ Outcome<MeshedShape> make_mesh(const Surface& surface, const MeshOptions& option
     }
     result.quality = check_quality(result.mesh);
     result.change = measure_change(surface, skin);
-    if (auto problem = find_strays(result.change, result.used.max_change_m, result.before.volume_doubt))
+    if (auto problem = find_strays(result.change, result.used.max_change_m, result.before.volume_doubt,
+                                   result.used.size_m))
         return std::move(*problem);
     return result;
 }
 
-std::optional<Problem> find_strays(const Change& change, double max_change_m, double volume_doubt) {
+std::optional<Problem> find_strays(const Change& change, double max_change_m, double volume_doubt,
+                                   double size_m) {
     constexpr double farthest = 10.0;    // times the allowed change
     constexpr double most_apart = 0.05;  // a thin part can lose much, although its skin hardly moves
     if (std::abs(change.volume_change) > most_apart + volume_doubt) {
@@ -80,7 +82,7 @@ std::optional<Problem> find_strays(const Change& change, double max_change_m, do
                         100.0 * most_apart),
             "Use smaller elements, and allow a smaller change"};
     }
-    if (change.largest_move_m > farthest * max_change_m) {
+    if (change.largest_move_m > std::max(farthest * max_change_m, size_m)) {
         return Problem{"E-MESH",
                        std::format("The skin moved by {:.3g} mm at one place, more than {:.0f} times the "
                                    "allowed {:.3g} mm",

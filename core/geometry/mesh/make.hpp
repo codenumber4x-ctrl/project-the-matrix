@@ -62,8 +62,10 @@ struct MeshedShape {
 Outcome<MeshedShape> make_mesh(const Surface& surface, const MeshOptions& options, const Mesher& mesher);
 
 /// A mesh is refused if its volume changed by more than 5 %, or its skin moved more than ten times the
-/// allowed distance. The volume of a shape with holes is not exact, and its doubt is added to the 5 %.
-std::optional<Problem> find_strays(const Change& change, double max_change_m, double volume_doubt = 0.0);
+/// allowed distance and more than one element, because the last bit of a thin tip may be lost. The volume of
+/// a shape with holes is not exact, and its doubt is added to the 5 %.
+std::optional<Problem> find_strays(const Change& change, double max_change_m, double volume_doubt = 0.0,
+                                   double size_m = 0.0);
 
 /// Faults of the shape that the mesher worked around, and places where the skin moved far. The mesh is good
 /// all the same, but nobody would see them.
