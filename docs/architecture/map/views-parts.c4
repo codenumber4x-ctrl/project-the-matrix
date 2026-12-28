@@ -362,13 +362,13 @@ views '4. Functions and what they call' {
     title 'Engine: Study manager'
     description 'Which physics, in which order.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.adapters.febio, matrix.adapters.febio.test_material, matrix.analysis.fit, matrix.analysis.fit.fit, matrix.analysis.fit.screen, matrix.core.files, matrix.core.files.fingerprint, matrix.core.materials, matrix.core.materials.find_material, matrix.engine.coupling, matrix.engine.coupling.group_coupled, matrix.engine.jobs, matrix.engine.jobs.start_plan, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.preflight.estimate, matrix.engine.service, matrix.engine.service.start_run, matrix.geometry.meshing, matrix.geometry.meshing.make_mesh, matrix.results.balance, matrix.results.balance.estimate_error, matrix.results.origin, matrix.results.origin.record_origin
+    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.adapters.contract.saved_moments, matrix.adapters.febio, matrix.adapters.febio.test_material, matrix.analysis.fit, matrix.analysis.fit.fit, matrix.analysis.fit.screen, matrix.core.files, matrix.core.files.fingerprint, matrix.core.materials, matrix.core.materials.find_material, matrix.engine.coupling, matrix.engine.coupling.group_coupled, matrix.engine.jobs, matrix.engine.jobs.start_plan, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.preflight.estimate, matrix.engine.service, matrix.engine.service.start_run, matrix.geometry.meshing, matrix.geometry.meshing.make_mesh, matrix.results.balance, matrix.results.balance.estimate_error, matrix.results.origin, matrix.results.origin.record_origin
   }
   view fn_preflight of matrix.engine.preflight {
     title 'Engine: Preflight'
     description 'Stops a bad run in seconds, not hours.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.check, matrix.adapters.contract.estimate, matrix.adapters.febio, matrix.adapters.febio.check_raw, matrix.adapters.febio.check_room, matrix.core.validation, matrix.core.validation.validate_study, matrix.engine.service, matrix.engine.service.check_study, matrix.engine.ssh, matrix.engine.ssh.run_command, matrix.engine.study, matrix.engine.study.list_outputs, matrix.engine.study.run_study, matrix.manager.registry, matrix.manager.registry.compare_lock, matrix.manager.registry.list_tools
+    include matrix.adapters.contract, matrix.adapters.contract.check, matrix.adapters.contract.does_not_fit, matrix.adapters.contract.estimate, matrix.adapters.febio, matrix.adapters.febio.check_raw, matrix.adapters.febio.check_room, matrix.core.validation, matrix.core.validation.validate_study, matrix.engine.service, matrix.engine.service.check_study, matrix.engine.ssh, matrix.engine.ssh.run_command, matrix.engine.study, matrix.engine.study.list_outputs, matrix.engine.study.run_study, matrix.manager.registry, matrix.manager.registry.compare_lock, matrix.manager.registry.list_tools
   }
   view fn_jobs of matrix.engine.jobs {
     title 'Engine: Job manager'
