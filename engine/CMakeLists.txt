@@ -4,7 +4,10 @@ set(of_program "/engine/(main|jobs/worker|service/.*)\\.cpp$")
 list(FILTER files EXCLUDE REGEX ${of_program})
 list(FILTER program_files INCLUDE REGEX ${of_program})
 
-add_library(matrix_engine SHARED ${files})
+# What a tool can do for a study. The tools themselves are in adapters, which this library does not know.
+set(jobs job_tool solver mesher tool_settings)
+list(TRANSFORM jobs REPLACE "(.+)" "${PROJECT_SOURCE_DIR}/adapters/contract/\\1.cpp")
+add_library(matrix_engine SHARED ${files} ${jobs})
 target_link_libraries(matrix_engine PUBLIC matrix_geometry_lib)
 target_compile_definitions(matrix_engine PRIVATE MATRIX_TOOLS_FOLDER="${PROJECT_SOURCE_DIR}/.tools")
 

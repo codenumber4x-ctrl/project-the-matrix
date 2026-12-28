@@ -1,13 +1,15 @@
 #include "adapters/febio/study.hpp"
 
-#include "adapters/contract/tools.hpp"
+#include "adapters/febio/adapter.hpp"
 #include "adapters/febio/febio.hpp"
 
 namespace matrix::febio {
 namespace {
 
-using engine::SolverAnswer;
-using engine::SolverInput;
+namespace fs = std::filesystem;
+using adapters::Limits;
+using adapters::SolverResults;
+using adapters::SolverStep;
 
 Material material_of(const validation::Study& study) {
     const auto& values = study.values;
@@ -23,47 +25,99 @@ Material material_of(const validation::Study& study) {
     return material;
 }
 
-Model model_of(const SolverInput& input) {
-    const auto& study = input.study;
-    Model model{.mesh = input.mesh,
-                .fibres = input.fibres,
+Model model_of(const SolverStep& step) {
+    const auto& study = step.study;
+    Model model{.mesh = step.mesh,
+                .fibres = step.fibres,
                 .material = material_of(study),
                 .moves = {},
                 .loads = {},
                 .steps = study.steps,
                 .raw = study.raw,
-                .settings = input.settings};
+                .settings = step.settings};
     for (const auto& one : study.conditions) {
-        const auto& points = input.regions.at(one.where);
+        const auto& points = step.regions.at(one.where);
         if (one.kind == "load") {
             model.loads.push_back({points, Point{one.value}});
         } else {
             model.moves.push_back({points, std::vector<Point>(points.size(), Point{one.value})});
         }
     }
+    if (study.save.is_set()) model.save_at_s = study.save.times(model.seconds / model.steps, model.seconds);
     return model;
 }
 
-Outcome<SolverAnswer> solve_study(const SolverInput& input, const std::filesystem::path& folder,
-                                  engine::Seconds limit) {
-    auto solved = solve(model_of(input), folder, limit, input.study.cores);
-    if (!solved) return solved.problem();
-    auto& found = solved.value();
-    return SolverAnswer{std::move(found.move_m),    std::move(found.reaction_N),
-                        std::move(found.stress_Pa), std::move(found.volume_ratio),
-                        found.rounding_N,           found.seconds};
+template <class Rows>
+geometry::Field field_of(const char* name, bool on_points, const Rows& rows) {
+    geometry::Field field{name, on_points, rows.empty() ? 1 : rows.front().size(), {}};
+    field.values.reserve(rows.size() * field.width);
+    for (const auto& row : rows) field.values.insert(field.values.end(), row.begin(), row.end());
+    return field;
 }
 
-Outcome<Json> settings_of(const std::filesystem::path& project) {
-    const auto all = adapters::read_tool_settings(project);
-    if (!all) return all.problem();
-    return all.value().value("febio", Json::object());
+/// In the words of every solver.
+SolverResults results_of(std::vector<Results> moments, double rounding) {
+    namespace names = adapters::field_names;
+    SolverResults results;
+    results.rounding_N = rounding;
+    for (auto& one : moments) {
+        results.moments.push_back({one.time_s,
+                                   {field_of(names::kMovement, true, one.move_m),
+                                    field_of(names::kReaction, true, one.reaction_N),
+                                    field_of(names::kStress, false, one.stress_Pa),
+                                    {names::kVolumeRatio, false, 1, std::move(one.volume_ratio)}}});
+    }
+    return results;
 }
+
+class FebioSolver : public adapters::Solver {
+  public:
+    [[nodiscard]] std::string name() const override { return make_adapter()->card().name; }
+    [[nodiscard]] std::string label() const override { return "FEBio"; }
+    [[nodiscard]] std::string how_to_get() const override { return make_adapter()->card().get; }
+    [[nodiscard]] Outcome<fs::path> program() const override { return make_adapter()->program(); }
+
+    [[nodiscard]] adapters::SolverAbilities abilities() const override {
+        return {.physics = {"structure"},
+                .models = {"neo-Hookean", "active fiber stress"},
+                .conditions = {"hold", "move", "load", "activation"},
+                .can_go_on = true};
+    }
+
+    [[nodiscard]] std::vector<validation::Mistake> check(const validation::Study& study,
+                                                         const fs::path& folder) const override {
+        return check_study(study, folder);
+    }
+    [[nodiscard]] Outcome<std::vector<std::string>> write_input(const SolverStep& step,
+                                                                const fs::path& folder) const override {
+        if (auto problem = write_model(model_of(step), folder)) return *problem;
+        return std::vector<std::string>{kModelFile};
+    }
+    [[nodiscard]] Outcome<double> start(const SolverStep& step, const fs::path& folder,
+                                        const Limits& limits) const override {
+        return run_model(model_of(step), folder, limits, false);
+    }
+    [[nodiscard]] Outcome<double> go_on(const SolverStep& step, const fs::path& folder,
+                                        const Limits& limits) const override {
+        return run_model(model_of(step), folder, limits, true);
+    }
+    [[nodiscard]] adapters::SolverProgress progress(std::string_view messages) const override {
+        return {.share = share_reached(messages), .values = {}};
+    }
+    [[nodiscard]] SolverResults saved_moments(const SolverStep& step, const fs::path& folder) const override {
+        return results_of(febio::saved_moments(model_of(step), folder), 0.0);
+    }
+    [[nodiscard]] Outcome<SolverResults> read_results(const SolverStep& step,
+                                                      const fs::path& folder) const override {
+        const auto model = model_of(step);
+        auto moments = read_moments(model, folder);
+        if (!moments) return moments.problem();
+        return results_of(std::move(moments.value()), rounding_N(model));
+    }
+};
 
 }  // namespace
 
-engine::Solver study_solver() {
-    return {.check = check_study, .settings = settings_of, .solve = solve_study};
-}
+std::shared_ptr<const adapters::Solver> make_solver() { return std::make_shared<const FebioSolver>(); }
 
 }  // namespace matrix::febio

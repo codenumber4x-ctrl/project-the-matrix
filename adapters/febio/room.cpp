@@ -71,7 +71,8 @@ std::optional<Problem> check_room(const validation::Study& study, const fs::path
 std::vector<validation::Mistake> check_study(const validation::Study& study, const fs::path& folder) {
     std::vector<validation::Mistake> found;
     if (!study.raw.is_null()) {
-        if (const auto wrong = check_raw(study.raw)) found.push_back({*wrong, 0, "steps[1].raw", true});
+        if (const auto wrong = check_raw(study.raw))
+            found.push_back({*wrong, 0, "steps[1]." + study.raw_name, true});
     }
     if (const auto wrong = check_room(study, folder)) found.push_back({*wrong, 0, "mesh", true});
     return found;

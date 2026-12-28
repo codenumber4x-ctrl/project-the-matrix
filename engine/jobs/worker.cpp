@@ -132,7 +132,7 @@ void run(const links::StudyOrder& order, Listener& listener, Teller& teller) {
     const Tell tell = [&](const std::string& step, double share, const std::string& text) {
         teller.send({{"progress", as_json(links::RunProgress{step, share_of_run(step, share), text})}});
     };
-    SolverMessages messages(folder / "messages.txt", tell);
+    SolverMessages messages(folder / adapters::Solver::kMessages, tell, prepared.value().solver);
     const auto done = run_study(
         std::move(prepared.value()),
         [&](const std::string& step, double share, const std::string& text) {

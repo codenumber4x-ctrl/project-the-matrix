@@ -33,10 +33,12 @@ std::vector<validation::Mistake> as_warnings(const std::vector<Problem>& problem
     return warnings;
 }
 
-Outcome<RunMesh> make_new(validation::Study& study, const fs::path& folder, const std::atomic<bool>& stop) {
+Outcome<RunMesh> make_new(validation::Study& study, const fs::path& folder, const Tell& tell,
+                          const std::atomic<bool>& stop) {
     using Clock = std::chrono::steady_clock;
     const auto mesher = geometry::find_mesher(study.mesher);
     if (!mesher) return mesher.problem();
+    tell("mesh", -1.0, std::format("Meshing {} with {}", study.part, mesher.value().label));
     const auto unit = units::parse_unit(study.units);
     if (!unit) return unit.problem();
     const auto start = Clock::now();
@@ -45,6 +47,7 @@ Outcome<RunMesh> make_new(validation::Study& study, const fs::path& folder, cons
                                      .max_change_m = study.max_change_m,
                                      .cores = study.cores,
                                      .limit_s = study.time_s,
+                                     .own = study.mesher_own,
                                      .stop = &stop},
                                     mesher.value().mesh);
     if (!made) return made.problem();
@@ -85,8 +88,7 @@ Outcome<RunMesh> read_finished(const validation::Study& study, const fs::path& f
 Outcome<RunMesh> get_mesh(validation::Study& study, const fs::path& folder, const Tell& tell,
                           const std::atomic<bool>& stop) {
     if (study.mesh_file.empty()) {
-        tell("mesh", -1.0, std::format("Meshing {} with fTetWild", study.part));
-        return make_new(study, folder, stop);
+        return make_new(study, folder, tell, stop);
     }
     tell("mesh", -1.0, std::format("Reading the mesh {}", study.mesh_file.string()));
     return read_finished(study, folder);

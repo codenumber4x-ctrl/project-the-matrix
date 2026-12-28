@@ -4,11 +4,12 @@
 #include <ctime>
 #include <format>
 
+#include "adapters/contract/mesher.hpp"
+#include "adapters/contract/tool_settings.hpp"
 #include "core/files/atomic_write.hpp"
 #include "core/geometry/repair/find.hpp"
 #include "engine/study/check.hpp"
 #include "engine/study/shape.hpp"
-#include "engine/study/solver.hpp"
 
 namespace fs = std::filesystem;
 
@@ -93,17 +94,20 @@ Outcome<fs::path> create_run(const fs::path& asked, const Study& study) {
     return folder;
 }
 
-/// A finished mesh needs no mesher.
-Outcome<Json> versions_for(const Study& study) {
+Outcome<Json> versions_for(const Study& study, const adapters::Solver& solver) {
     Json versions = Json::object();
-    if (study.mesh_file.empty()) {
-        const auto mesher = version_of(study.mesher);
+    const auto add = [&](const adapters::JobTool& tool) -> std::optional<Problem> {
+        const auto version = adapters::version_of(tool);
+        if (!version) return version.problem();
+        versions[tool.name()] = version.value();
+        return std::nullopt;
+    };
+    if (study.mesh_file.empty() && !solver.abilities().makes_own_mesh) {
+        const auto mesher = adapters::find_mesher(study.mesher);
         if (!mesher) return mesher.problem();
-        versions[study.mesher] = mesher.value();
+        if (auto problem = add(*mesher.value())) return *problem;
     }
-    const auto solver = version_of(study.solver);
-    if (!solver) return solver.problem();
-    versions[study.solver] = solver.value();
+    if (auto problem = add(solver)) return *problem;
     return versions;
 }
 
@@ -129,19 +133,18 @@ Outcome<Prepared> prepare(const links::StudyOrder& order, std::vector<Mistake>& 
     if (auto problem = apply(order, study, prepared.from_command)) return *problem;
     if (auto problem = refuse_holes(study)) return *problem;
 
-    const auto* solver = find_solver(study.solver);
-    if (solver == nullptr) {
-        return Problem{"E-MISSING", std::format("There is no solver {}", study.solver), "Use febio"};
-    }
-    if (const auto found = solver->check(study, wanted_folder(order.folder, study)); !found.empty()) {
+    if (const auto found = check_solver(study, wanted_folder(order.folder, study)); !found.empty()) {
         return Problem(found.front());
     }
+    const auto solver = adapters::find_solver(study.solver);
+    if (!solver) return solver.problem();
+    prepared.solver = solver.value();
     if (!prepared.project.empty()) {
-        auto settings = solver->settings(prepared.project);
+        const auto settings = adapters::read_tool_settings(prepared.project);
         if (!settings) return settings.problem();
-        prepared.solver_settings = std::move(settings.value());
+        prepared.solver_settings = settings.value().value(study.solver, Json::object());
     }
-    auto versions = versions_for(study);
+    auto versions = versions_for(study, *prepared.solver);
     if (!versions) return versions.problem();
     prepared.versions = std::move(versions.value());
     auto text = files::read_all(order.study);

@@ -8,10 +8,11 @@ namespace matrix::engine {
 Outcome<std::vector<validation::Mistake>> check_all(const std::filesystem::path& file,
                                                     const validation::Surroundings& project = {});
 
-/// Tools that every study needs and that are missing or do not start.
-std::vector<validation::Mistake> check_tools();
+/// The mesher and the solver of a study, or the standard ones, if they are missing or do not start.
+std::vector<validation::Mistake> check_tools(const validation::Study& study = {});
 
-/// The exact source that a tool was built from. "unknown" for a user's own copy.
-Outcome<std::string> version_of(const std::string& tool);
+/// What the solver of a study cannot do, or finds wrong. Only for studies without other mistakes.
+std::vector<validation::Mistake> check_solver(const validation::Study& study,
+                                              const std::filesystem::path& folder);
 
 }  // namespace matrix::engine

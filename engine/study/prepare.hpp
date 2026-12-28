@@ -1,5 +1,6 @@
 #pragma once
 
+#include "adapters/contract/solver.hpp"
 #include "core/links/engine_client.hpp"
 #include "core/validation/study.hpp"
 
@@ -10,8 +11,10 @@ struct Prepared {
     std::filesystem::path study_file;
     std::string text;  ///< of the study, as it was when it was checked
     validation::Reading reading;
-    std::filesystem::path project;            ///< its folder, or empty
-    std::filesystem::path folder;             ///< of the run
+    std::filesystem::path project;  ///< its folder, or empty
+    std::filesystem::path folder;   ///< of the run
+    std::shared_ptr<const adapters::Solver> solver{};
+    bool go_on = false;                       ///< `folder` holds a run that did not reach its end
     std::vector<std::string> from_command{};  ///< fields that the order gave in place of the study
     Json solver_settings = Json::object();    ///< changed by the project
     Json versions = Json::object();           ///< of the tools

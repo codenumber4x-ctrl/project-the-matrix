@@ -1,10 +1,10 @@
 #pragma once
 
-#include "engine/study/solver.hpp"
+#include "adapters/contract/solver.hpp"
 
 namespace matrix::febio {
 
 /// FEBio as the solver of a study.
-engine::Solver study_solver();
+std::shared_ptr<const adapters::Solver> make_solver();
 
 }  // namespace matrix::febio

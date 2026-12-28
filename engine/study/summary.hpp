@@ -11,18 +11,13 @@ struct RunFacts {
     Json seconds = Json::object();  ///< of each step
     Json mesh = Json::object();
     std::vector<validation::Mistake> mesh_warnings;
+    bool makes_own_mesh = false;  ///< the solver does. Then there are no regions by length and no fibres
     geometry::Point long_axis{};
     results::Regions regions;
 };
 
-/// For each element, from its stress xx yy zz xy yz xz.
-std::vector<double> von_mises(const std::vector<std::array<double, 6>>& stress_Pa);
-
-/// All fields of a run, for its .vtu file.
-std::vector<geometry::Field> fields_of(const FinishedRun& run);
-
 /// The text of summary.json: where the result comes from, the main numbers, and why not to trust them.
 Json summary_of(const Prepared& prepared, const FinishedRun& run, const RunFacts& facts,
-                const results::Balance& balance);
+                const results::Balance& balance, const adapters::SolverResults& results);
 
 }  // namespace matrix::engine

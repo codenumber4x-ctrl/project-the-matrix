@@ -154,22 +154,4 @@ Outcome<Result> link_tool(const std::string& name, const fs::path& path) {
         .warnings = {}};
 }
 
-Outcome<Json> read_tool_settings(const fs::path& project_folder) {
-    const auto file = project_folder / kToolSettings;
-    if (!fs::exists(file)) return Json::object();
-    const auto text = files::read_all(file);
-    if (!text) return text.problem();
-    return tool_settings_in(text.value());
-}
-
-Outcome<Json> tool_settings_in(const std::string& text) {
-    auto settings = yaml::read(text, kToolSettings);
-    if (settings && settings.value().is_null()) return Json::object();
-    if (settings && !settings.value().is_object()) {
-        return Problem{"E-CONFIG", std::format("{} does not list tools", kToolSettings),
-                       "Set a value again with: matrix tool set"};
-    }
-    return settings;
-}
-
 }  // namespace matrix::adapters

@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "core/project/project.hpp"
+#include "core/validation/save.hpp"
 
 namespace matrix::validation {
 
@@ -41,8 +42,9 @@ struct Study {
     std::filesystem::path shape;
     std::string units;
     std::string credit;
-    std::string mesher = "ftetwild";
-    double size_m = 0.0;  ///< 0: chosen from the shape
+    std::string mesher;
+    std::map<std::string, std::string> mesher_own;  ///< settings in the words of the mesher
+    double size_m = 0.0;                            ///< 0: chosen from the shape
     double max_change_m = 0.0;
     std::filesystem::path mesh_file;  ///< a finished mesh, in place of a size
     bool allow_holes = false;
@@ -55,10 +57,13 @@ struct Study {
     std::string fibres_end;
     std::string step;
     std::string solver;
+    std::vector<std::string> physics;
     std::vector<Condition> conditions;
     double activation = 0.0;
     int steps = 10;
-    Json raw = nullptr;  ///< parts in the words of the solver, for its adapter
+    Save save;
+    Json raw = nullptr;            ///< parts in the words of the solver, for its adapter
+    std::string raw_name = "raw";  ///< the field of the step that holds them
     int cores = 1;
     double time_s = 3600.0;
 

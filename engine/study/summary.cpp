@@ -43,7 +43,7 @@ double share_of_changed_volume(const FinishedRun& run) {
 }
 
 Json numbers_of(const FinishedRun& run, const Study& study, const results::Regions& regions) {
-    const auto& [move_m, reaction_N, stress_Pa, volume_ratio, rounding_N, seconds] = run.solved;
+    const auto& [move_m, reaction_N, stress_Pa, volume_ratio, rounding_N] = run.solved;
     const auto most_moved = std::ranges::max_element(move_m, {}, geometry::length);
     const auto [smallest, largest] = std::ranges::minmax(volume_ratio);
     std::set<std::string> held, loaded;
@@ -63,6 +63,18 @@ Json numbers_of(const FinishedRun& run, const Study& study, const results::Regio
             {"volume_ratio_smallest", smallest},
             {"volume_ratio_largest", largest},
             {"share_of_volume_changed_by_over_10_percent", share_of_changed_volume(run)}};
+}
+
+/// For a physics without movement: how low and high each field goes at the end.
+Json ranges_of(const adapters::SolverResults& results) {
+    Json ranges = Json::object();
+    if (results.moments.empty()) return ranges;
+    for (const auto& field : results.moments.back().fields) {
+        if (field.values.empty()) continue;
+        const auto [smallest, largest] = std::ranges::minmax(field.values);
+        ranges[field.name] = {{"smallest", smallest}, {"largest", largest}};
+    }
+    return ranges;
 }
 
 /// Where the material was used beyond what its values stand for: the worst place on one side.
@@ -113,8 +125,10 @@ Json warnings_of(const Prepared& prepared, const FinishedRun& run, const RunFact
     notes.push_back(
         "This result was not compared with a measurement. Use it to see how the program works, "
         "not to judge a body");
-    add_outside_range(run, prepared.reading.study, notes);
-    if (!balance.passed) {
+    if (!run.solved.move_m.empty()) add_outside_range(run, prepared.reading.study, notes);
+    if (run.solved.move_m.empty()) {
+        notes.push_back("Nothing moves in this study, so there was no balance of forces to judge");
+    } else if (!balance.passed) {
         notes.push_back(
             "The study holds or loads the part in the words of the solver, so the balance of "
             "forces was not judged");
@@ -132,38 +146,15 @@ Json warnings_of(const Prepared& prepared, const FinishedRun& run, const RunFact
 
 }  // namespace
 
-std::vector<double> von_mises(const std::vector<std::array<double, 6>>& stress_Pa) {
-    std::vector<double> values;
-    values.reserve(stress_Pa.size());
-    for (const auto& [xx, yy, zz, xy, yz, xz] : stress_Pa) {
-        const double pulls = (xx - yy) * (xx - yy) + (yy - zz) * (yy - zz) + (zz - xx) * (zz - xx);
-        values.push_back(std::sqrt(pulls / 2.0 + 3.0 * (xy * xy + yz * yz + xz * xz)));
-    }
-    return values;
-}
-
-std::vector<geometry::Field> fields_of(const FinishedRun& run) {
-    const auto rows = [](std::string name, bool on_points, const auto& table) {
-        geometry::Field field{std::move(name), on_points, table.empty() ? 1 : table.front().size(), {}};
-        for (const auto& row : table) field.values.insert(field.values.end(), row.begin(), row.end());
-        return field;
-    };
-    std::vector<geometry::Field> fields{rows("movement (m)", true, run.solved.move_m),
-                                        rows("reaction (N)", true, run.solved.reaction_N),
-                                        rows("stress (Pa)", false, run.solved.stress_Pa),
-                                        {"von Mises stress (Pa)", false, 1, run.von_mises_Pa},
-                                        {"volume ratio", false, 1, run.solved.volume_ratio}};
-    if (!run.fibres.empty()) fields.push_back(rows("fibres", false, run.fibres));
-    return fields;
-}
-
 Json summary_of(const Prepared& prepared, const FinishedRun& run, const RunFacts& facts,
-                const results::Balance& balance) {
+                const results::Balance& balance, const adapters::SolverResults& results) {
     const auto& study = prepared.reading.study;
-    const auto numbers = numbers_of(run, study, facts.regions);
+    const bool moved = !run.solved.move_m.empty();
+    const auto numbers = moved ? numbers_of(run, study, facts.regions) : ranges_of(results);
+    const double changed_volume =
+        moved ? numbers["share_of_volume_changed_by_over_10_percent"].get<double>() : 0.0;
     Json regions = Json::object();
-    for (const auto& [name, shares] : study.regions)
-        regions[name] = {{"points", facts.regions.at(name).size()}};
+    for (const auto& [name, points] : facts.regions) regions[name] = {{"points", points.size()}};
     Json summary{{"format", 1}, {"study", study.name}};
     summary.update(results::record_origin(study, prepared.versions));
     summary.update({{"seconds", facts.seconds},
@@ -174,8 +165,7 @@ Json summary_of(const Prepared& prepared, const FinishedRun& run, const RunFacts
                     {"regions", regions},
                     {"results", numbers},
                     {"balance", as_json(balance)},
-                    {"warnings", warnings_of(prepared, run, facts, balance,
-                                             numbers["share_of_volume_changed_by_over_10_percent"])}});
+                    {"warnings", warnings_of(prepared, run, facts, balance, changed_volume)}});
     return summary;
 }
 

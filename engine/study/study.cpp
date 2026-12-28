@@ -10,6 +10,7 @@
 #include "core/geometry/mesh/select.hpp"
 #include "core/geometry/mesh/store.hpp"
 #include "core/results/origin.hpp"
+#include "engine/study/keep.hpp"
 #include "engine/study/shape.hpp"
 #include "engine/study/summary.hpp"
 
@@ -39,6 +40,7 @@ class StudyRun {
     StudyRun(Prepared prepared, const Tell& tell, const std::atomic<bool>& stop)
         : prepared_(std::move(prepared)), tell_(tell), stop_(stop) {
         run_.folder = prepared_.folder;
+        facts_.makes_own_mesh = prepared_.solver->abilities().makes_own_mesh;
     }
 
     Outcome<FinishedRun> go() {
@@ -74,6 +76,7 @@ class StudyRun {
     }
 
     Step mesh() {
+        if (facts_.makes_own_mesh) return std::nullopt;
         auto made = get_mesh(study(), run_.folder, tell_, stop_);
         if (!made) return made.problem();
         run_.mesh = std::move(made.value().mesh);
@@ -96,6 +99,7 @@ class StudyRun {
 
     /// Regions lie along the longest direction of the original shape, so the mesh does not change it.
     Step find_regions() {
+        if (facts_.makes_own_mesh) return std::nullopt;
         const auto shape = read_shape(study());
         if (!shape) return shape.problem();
         facts_.long_axis = geometry::long_axis(shape.value().points);
@@ -111,7 +115,7 @@ class StudyRun {
     }
 
     Step find_fibres() {
-        if (!study().is_active()) return std::nullopt;
+        if (facts_.makes_own_mesh || !study().is_active()) return std::nullopt;
         tell_("fibres", -1.0, "Finding the fibre directions");
         auto fibres = geometry::make_fibres(run_.mesh, facts_.regions.at(study().fibres_start),
                                             facts_.regions.at(study().fibres_end));
@@ -120,29 +124,57 @@ class StudyRun {
         return std::nullopt;
     }
 
+    [[nodiscard]] adapters::SolverStep step() {
+        return {study(), run_.mesh, facts_.regions, run_.fibres, prepared_.solver_settings};
+    }
+
     Step solve() {
-        tell_("solve", 0.0, std::format("Solving {} elements with FEBio", run_.mesh.tets.size()));
+        const auto& solver = *prepared_.solver;
+        const auto what =
+            facts_.makes_own_mesh ? study().part : std::format("{} elements", run_.mesh.tets.size());
+        tell_("solve", 0.0, std::format("Solving {} with {}", what, solver.label()));
         // One limit for the mesher and the solver together
-        const Seconds left(study().time_s - seconds_since(begin_));
-        if (left.count() <= 0.0) {
+        const double left_s = study().time_s - seconds_since(begin_);
+        if (left_s <= 0.0) {
             return Problem{
                 "E-TOOL",
                 std::format("The time of the study, {:g} s, was used up before solving", study().time_s),
                 "Allow more time in resources.time, or use larger elements"};
         }
-        const SolverInput input{study(), run_.mesh, facts_.regions, run_.fibres, prepared_.solver_settings};
-        auto solved = find_solver(study().solver)->solve(input, run_.folder, left);
-        if (!solved) return solved.problem();
-        run_.solved = std::move(solved.value());
+        auto files = solver.write_input(step(), run_.folder);
+        if (!files) return files.problem();
+        solver_files_ = std::move(files.value());
+        const adapters::Limits limits{left_s, study().cores, &stop_};
+        const auto seconds = prepared_.go_on ? solver.go_on(step(), run_.folder, limits)
+                                             : solver.start(step(), run_.folder, limits);
+        if (!seconds) return keep_finished(seconds.problem());
+        facts_.seconds["solver"] = seconds.value();
+        auto results = solver.read_results(step(), run_.folder);
+        if (!results) return keep_finished(results.problem());
+        results_ = std::move(results.value());
+        if (results_.mesh) run_.mesh = *results_.mesh;
+        run_.solved = answer_of(results_);
         run_.von_mises_Pa = von_mises(run_.solved.stress_Pa);
-        facts_.seconds["solver"] = run_.solved.seconds;
         return std::nullopt;
     }
 
+    /// The solver did not reach the end. What it finished is worth keeping, but the first problem counts.
+    Problem keep_finished(const Problem& problem) {
+        if (study().save.is_set()) {
+            const auto finished = prepared_.solver->saved_moments(step(), run_.folder);
+            static_cast<void>(keep_moments(finished, run_.mesh, run_.fibres, run_.folder, false));
+        }
+        return problem;
+    }
+
     Step keep_results() {
-        const auto written = geometry::write_vtu(run_.folder / "result.vtu", run_.mesh, fields_of(run_));
-        if (!written) return written.problem();
-        for (const char* name : {"mesh.msh", "model.feb", "result.vtu"}) {
+        const auto kept = keep_moments(results_, run_.mesh, run_.fibres, run_.folder, true);
+        if (!kept) return kept.problem();
+        std::vector<std::string> names;
+        if (!facts_.makes_own_mesh) names.emplace_back("mesh.msh");
+        names.insert(names.end(), solver_files_.begin(), solver_files_.end());
+        names.insert(names.end(), kept.value().begin(), kept.value().end());
+        for (const auto& name : names) {
             const auto print = files::fingerprint(run_.folder / name);
             if (!print) return print.problem();
             facts_.outputs[name] = print.value();
@@ -152,10 +184,12 @@ class StudyRun {
 
     Step summarize() {
         const auto balance =
-            results::force_balance(study(), facts_.regions, run_.mesh.points, run_.solved.move_m,
-                                   run_.solved.reaction_N, run_.solved.rounding_N);
+            run_.solved.move_m.empty()
+                ? results::Balance{}
+                : results::force_balance(study(), facts_.regions, run_.mesh.points, run_.solved.move_m,
+                                         run_.solved.reaction_N, run_.solved.rounding_N);
         facts_.seconds["total"] = seconds_since(begin_);
-        run_.summary = summary_of(prepared_, run_, facts_, balance);
+        run_.summary = summary_of(prepared_, run_, facts_, balance, results_);
         if (auto problem = write("summary.json", text_of(run_.summary))) return problem;
         if (balance.passed.value_or(true)) return std::nullopt;
         return Problem{"E-RESULT", "The forces do not balance",
@@ -168,6 +202,8 @@ class StudyRun {
     Clock::time_point begin_ = Clock::now();
     FinishedRun run_{};
     RunFacts facts_{};
+    adapters::SolverResults results_{};
+    std::vector<std::string> solver_files_{};
 };
 
 }  // namespace
