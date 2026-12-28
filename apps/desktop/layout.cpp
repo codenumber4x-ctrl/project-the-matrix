@@ -7,10 +7,12 @@
 #include <QRegularExpression>
 #include <QStandardPaths>
 #include <QStyle>
+#include <QStyleHints>
 #include <algorithm>
 
 #include "apps/desktop/text.hpp"
 #include "core/project/project_io.hpp"
+#include "core/settings/settings.hpp"
 
 // The files of a static library are left out unless something asks for them. Qt wants this outside a
 // namespace.
@@ -90,6 +92,19 @@ QSettings& window_settings() {
         QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/the-matrix/window.ini",
         QSettings::IniFormat);
     return settings;
+}
+
+bool light_wanted() {
+    const auto theme = settings::value_of("appearance.theme");
+    if (theme != "system") return theme == "light";
+    return QGuiApplication::styleHints()->colorScheme() == Qt::ColorScheme::Light;
+}
+
+double text_scale_wanted() { return settings::value_of("appearance.text_size").get<double>() / 100; }
+
+void keep_theme(bool light, double text_scale) {
+    static_cast<void>(settings::write_setting("appearance.theme", light ? "light" : "dark"));
+    static_cast<void>(settings::write_setting("appearance.text_size", 100 * text_scale));
 }
 
 QStringList recent_projects() {

@@ -162,7 +162,8 @@ auto wait_for(Progress& progress, Work work) {
             const nb::gil_scoped_release others_may_run;
             if (answer.wait_for(std::chrono::milliseconds(100)) == std::future_status::ready) break;
         }
-        if (!interrupted && PyErr_CheckSignals() != 0) {
+        // In the window, the calls that wait give it its turn, and tell of its Stop button.
+        if (!interrupted && (PyErr_CheckSignals() != 0 || Py_MakePendingCalls() != 0)) {
             interrupted = true;
             PyErr_Clear();
             progress.stop = true;

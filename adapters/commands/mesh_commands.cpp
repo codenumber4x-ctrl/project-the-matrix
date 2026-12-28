@@ -87,7 +87,7 @@ void run_job(Job& job, const fs::path& folder, const geometry::MesherInfo& meshe
 Outcome<Result> run_jobs(Session& session, std::vector<Job> jobs, const Json& inputs, Progress& progress) {
     const auto wishes = mesh_options(inputs, progress);
     if (!wishes) return wishes.problem();
-    const auto mesher = geometry::find_mesher(text_of(inputs, "mesher"));
+    const auto mesher = wanted_mesher(inputs);
     if (!mesher) return mesher.problem();
     const auto given = inputs.find("again");
     const bool again = given != inputs.end() && given->is_boolean() && given->get<bool>();
