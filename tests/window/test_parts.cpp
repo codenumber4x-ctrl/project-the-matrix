@@ -103,8 +103,9 @@ class PartsTest : public QObject {
                  "project.execute(\"SuppressItem\", {\"item\": \"part-1\", \"on\": True})");
         QCOMPARE(show_as_python({"X", {{"a", {1, nullptr}}, {"b", {{"c", false}}}}}),
                  "project.execute(\"X\", {\"a\": [1, None], \"b\": {\"c\": False}})");
-        QCOMPARE(show_as_python(*find_command("ViewFile")),
-                 "project.execute(\"ViewFile\", {\"file\": \"...\"})");
+        CommandInfo info{.name = "ViewFile"};
+        info.inputs = {{"file", "path", "", true, nullptr, {}}, {"zoom", "number", "", false, nullptr, {}}};
+        QCOMPARE(show_as_python(info), "project.execute(\"ViewFile\", {\"file\": \"...\"})");
     }
 
     void states_differ_in_word_and_shape() {
