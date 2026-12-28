@@ -93,7 +93,9 @@ Json as_json(const Reading& reading) {
               {"steps", study.steps},
               {"raw", study.raw},
               {"cores", study.cores},
-              {"time_s", study.time_s}}},
+              {"time_s", study.time_s},
+              {"has_setup", study.setup.has_value()},
+              {"end_s", study.setup ? study.setup->end_s() : 1.0}}},
             {"problems", problems},
             {"defaults", reading.defaults}};
 }
@@ -105,6 +107,8 @@ Json items_as_json(const std::vector<Item>& items) {
                         {"kind", item.kind},
                         {"name", item.name},
                         {"file", item.file},
+                        {"parent", item.parent},
+                        {"state", item.state},
                         {"settings", item.settings}});
     }
     return list;
@@ -118,6 +122,8 @@ std::vector<Item> items_from_json(const Json& items) {
         item.kind = one.at("kind");
         item.name = one.at("name");
         item.file = one.at("file");
+        item.parent = one.value("parent", "");
+        item.state = one.value("state", "");
         item.settings = one.at("settings");
         list.push_back(std::move(item));
     }

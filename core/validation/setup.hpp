@@ -3,6 +3,7 @@
 #include <array>
 #include <filesystem>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -44,11 +45,23 @@ struct SetupCurve {
     std::string shape = "straight";  ///< between the points: straight, steps, or smooth
 };
 
+/// A kind of condition that a study can name. The list is open: a solver may add its own.
+struct ConditionKind {
+    std::string name;      ///< such as hold, load, contact, speed, or temperature
+    std::string quantity;  ///< of its value, as in a schema: force, speed, ... Empty: it has no value
+    int count = 1;         ///< of numbers in the value: 1, or 3 for x, y, and z
+    std::string help;
+};
+
+std::vector<ConditionKind> condition_kinds();
+/// For an adapter, when it is registered. A kind that is there already must have the same value.
+std::optional<Problem> add_condition_kind(ConditionKind kind);
+
 /// What happens at some place.
 struct SetupCondition {
     std::string name;
-    std::string kind;                ///< such as hold, load, contact, or inflow. "feature": only in `tools`
-    std::vector<std::string> where;  ///< names of regions, or of parts for all of them
+    std::string kind;                ///< one of condition_kinds(), or "feature" for what is only in `tools`
+    std::vector<std::string> where;  ///< names of regions, of parts for all of them, or of sides of the space
     std::vector<double> value;       ///< one number, or three for x, y, and z
     std::string over_time;           ///< a curve that the value is multiplied by
     std::string axes = "xyz";        ///< that a hold keeps
@@ -61,7 +74,8 @@ struct SetupStep {
     std::string id;
     std::string solver;
     std::string physics = "structure";  ///< its kind: structure, flow, or any that the solver offers
-    double end_time_s = 1.0;            ///< how long it lasts
+    bool steady = false;                ///< no time passes. `steps` is then the most rounds it may take
+    double end_time_s = 1.0;            ///< how long it lasts. 0 when it is steady
     int steps = 10;                     ///< small steps that it is solved in
     bool dynamic = false;               ///< mass resists a change of speed
     std::vector<SetupCondition> conditions;
@@ -71,7 +85,7 @@ struct SetupStep {
 /// Only one of the three ways to say when is used.
 struct SetupOutputs {
     std::vector<std::string> values;  ///< such as movement, stress, speed, or pressure
-    int every_steps = 1;              ///< 0: not by steps
+    int every_steps = 1;              ///< steps, or rounds of a steady solver. 0: not by steps
     double every_s = 0.0;             ///< 0: not by even times
     std::vector<double> at_s;
     Json tools = Json::object();  ///< lists of values in the words of a tool
@@ -81,6 +95,7 @@ struct Setup {
     std::filesystem::path model_file;  ///< a file of the solver with mesh and regions, in place of parts
     std::vector<SetupPart> parts;
     std::vector<SetupRegion> regions;  ///< those that the study uses
+    std::vector<std::string> sides;    ///< named sides of the space around the parts, such as inlet or y_low
     std::vector<SetupMaterial> materials;
     std::vector<SetupCurve> curves;
     std::vector<SetupCondition> conditions;  ///< in every step
