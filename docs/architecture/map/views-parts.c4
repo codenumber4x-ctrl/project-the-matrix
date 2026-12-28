@@ -434,7 +434,7 @@ views '4. Functions and what they call' {
     title 'Adapters: FEBio adapter'
     description 'Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later.'
     include *
-    include matrix.adapters.catalogue, matrix.adapters.catalogue.find_feature, matrix.adapters.contract, matrix.adapters.contract.advance, matrix.adapters.contract.read_results, matrix.adapters.contract.write_input, matrix.core.materials, matrix.core.materials.find_material, matrix.devices.actuators, matrix.devices.actuators.active_stress, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.process, matrix.engine.process.start_process, matrix.engine.study, matrix.engine.study.test_material
+    include matrix.adapters.catalogue, matrix.adapters.catalogue.find_feature, matrix.adapters.contract, matrix.adapters.contract.advance, matrix.adapters.contract.read_results, matrix.adapters.contract.write_input, matrix.core.materials, matrix.core.materials.find_material, matrix.devices.actuators, matrix.devices.actuators.active_stress, matrix.devices.hearing_shapes, matrix.devices.hearing_shapes.solve_link, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.process, matrix.engine.process.start_process, matrix.engine.study, matrix.engine.study.test_material
   }
   view fn_chrono of matrix.adapters.chrono {
     title 'Adapters: Project Chrono adapter'
@@ -464,7 +464,7 @@ views '4. Functions and what they call' {
     title 'Adapters: FEniCSx adapter'
     description 'Heat in the body, and the user\'s own PDEs.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.advance, matrix.adapters.contract.write_input, matrix.analysis.equations, matrix.analysis.equations.check_equation, matrix.analysis.equations.make_exact_test, matrix.devices.actuators, matrix.devices.actuators.heat_made, matrix.geometry.fibres, matrix.geometry.fibres.make_fibres
+    include matrix.adapters.contract, matrix.adapters.contract.advance, matrix.adapters.contract.write_input, matrix.analysis.equations, matrix.analysis.equations.check_equation, matrix.analysis.equations.make_exact_test, matrix.devices.actuators, matrix.devices.actuators.heat_made, matrix.devices.hearing_shapes, matrix.devices.hearing_shapes.solve_link, matrix.geometry.fibres, matrix.geometry.fibres.make_fibres
   }
   view fn_mfem of matrix.adapters.mfem {
     title 'Adapters: MFEM adapter'
@@ -566,13 +566,25 @@ views '4. Functions and what they call' {
     title 'Device runtime: Sensors'
     description 'Physics to signal.'
     include *
-    include matrix.core.project, matrix.core.project.apply_change, matrix.devices.circuits, matrix.devices.circuits.solve_circuit, matrix.devices.nerves, matrix.devices.nerves.spindle_rate, matrix.devices.nerves.tendon_rate, matrix.devices.nerves.touch_spikes, matrix.devices.runtime, matrix.devices.runtime.run_devices, matrix.engine.world, matrix.engine.world.make_senses, matrix.results.reader, matrix.results.reader.value_at
+    include matrix.core.project, matrix.core.project.apply_change, matrix.devices.circuits, matrix.devices.circuits.solve_circuit, matrix.devices.hearing, matrix.devices.hearing.canal_response, matrix.devices.hearing.ear_signal, matrix.devices.nerves, matrix.devices.nerves.spindle_rate, matrix.devices.nerves.tendon_rate, matrix.devices.nerves.touch_spikes, matrix.devices.runtime, matrix.devices.runtime.run_devices, matrix.engine.world, matrix.engine.world.make_senses, matrix.results.reader, matrix.results.reader.value_at
   }
   view fn_nerves of matrix.devices.nerves {
     title 'Device runtime: Nerves'
     description 'Signals as real nerves carry them.'
     include *
     include matrix.adapters.touchsim, matrix.adapters.touchsim.spikes, matrix.devices.runtime, matrix.devices.runtime.run_devices, matrix.devices.sensors, matrix.devices.sensors.to_signal
+  }
+  view fn_hearing of matrix.devices.hearing {
+    title 'Device runtime: Hearing, first chain'
+    description 'One human ear, from sound to nerve signals. Each link is a table, a circuit, or a line, and can be exchanged for a 3D study. The first trial is in Python, and moves to C++ before a study uses it.'
+    include *
+    include matrix.analysis.compare, matrix.analysis.compare.load_dataset, matrix.devices.hearing_shapes, matrix.devices.hearing_shapes.solve_link, matrix.devices.sensors, matrix.devices.sensors.to_signal
+  }
+  view fn_hearing_shapes of matrix.devices.hearing_shapes {
+    title 'Device runtime: Hearing on true shapes'
+    description 'The same links in 3D, on published scans. Planned, after the first chain.'
+    include *
+    include matrix.adapters.febio, matrix.adapters.febio.solve, matrix.adapters.fenicsx, matrix.adapters.fenicsx.solve_vibration, matrix.devices.hearing, matrix.devices.hearing.ear_signal
   }
   view fn_rule of matrix.devices.rule {
     title 'Device runtime: Controller'
@@ -620,7 +632,7 @@ views '4. Functions and what they call' {
     title 'Compare, fit, and report: Compare'
     description 'Is the model right?'
     include *
-    include matrix.analysis.fit, matrix.analysis.fit.fit, matrix.analysis.fit.judge, matrix.core.history, matrix.core.history.compare, matrix.core.units, matrix.core.units.parse_quantity, matrix.python.results_api, matrix.python.results_api.compare, matrix.results.reader, matrix.results.reader.read_field, matrix.results.reader.read_signal
+    include matrix.analysis.fit, matrix.analysis.fit.fit, matrix.analysis.fit.judge, matrix.core.history, matrix.core.history.compare, matrix.core.units, matrix.core.units.parse_quantity, matrix.devices.hearing, matrix.devices.hearing.compare_with_people, matrix.python.results_api, matrix.python.results_api.compare, matrix.results.reader, matrix.results.reader.read_field, matrix.results.reader.read_signal
   }
   view fn_equations of matrix.analysis.equations {
     title 'Compare, fit, and report: The user\'s own equations'
