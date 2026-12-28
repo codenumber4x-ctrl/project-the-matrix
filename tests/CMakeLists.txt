@@ -25,6 +25,8 @@ add_library(matrix_stand_in SHARED ${files})
 target_link_libraries(matrix_stand_in PRIVATE matrix_engine)
 target_link_options(matrix_tests_swap PRIVATE "LINKER:--no-as-needed")
 target_link_libraries(matrix_tests_swap PRIVATE matrix_stand_in)
+target_compile_definitions(matrix_tests_swap PRIVATE MATRIX_STAND_IN="$<TARGET_FILE:matrix_stand_in>")
+add_dependencies(matrix_tests_swap matrix-engine)
 
 # Python tests, one program per file. They use the Python package in the build folder.
 find_package(Python 3.13 REQUIRED COMPONENTS Interpreter)
