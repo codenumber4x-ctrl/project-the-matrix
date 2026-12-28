@@ -221,6 +221,14 @@ Outcome<Result> export_file(const std::string& source, const std::string& target
                             progress);
 }
 
+Outcome<Result> save_skins(const Skins& skins, Progress& progress) {
+    Json job{{"job", "moments"},       {"source", skins.source},   {"target", ""},
+             {"folder", skins.folder}, {"times", skins.times},     {"field", skins.field},
+             {"part", skins.part},     {"colours", skins.colours}, {"moved", skins.moved}};
+    if (skins.limits) job["limits"] = *skins.limits;
+    return adapter().do_job(std::move(job), progress);
+}
+
 Outcome<Result> look(const std::string& source, Progress& progress) {
     return adapter().do_job({{"job", "look"}, {"source", source}, {"target", ""}}, progress);
 }

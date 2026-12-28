@@ -334,7 +334,7 @@ Origins find_origins(const Model& before, const Model& after) {
     const auto parameters = changed_parameters(before, after);
     for (const auto& old : before.entries()) {
         const Item& item = old->item;
-        if (item.kind == "run" || item.kind == "view") continue;
+        if (is_result(item.kind) || item.kind == "view") continue;
         const Entry* now = after.find(item.id);
         if (now == nullptr) {
             origins.add(*old);
@@ -384,7 +384,7 @@ void mark_out_of_date(const Model& before, Model& after, const std::set<std::str
                 const auto origin = origins.all.find(name);
                 if (origin == origins.all.end()) continue;
                 cause.emplace(item.id, origin->second);
-                if (item.kind != "mesh" && item.kind != "run") {
+                if (item.kind != "mesh" && !is_result(item.kind)) {
                     const std::string shown = origin->second;
                     origins.all.emplace(item.id, shown);
                     origins.all.emplace(item.name, shown);
@@ -400,7 +400,7 @@ void mark_out_of_date(const Model& before, Model& after, const std::set<std::str
         if (spared.contains(item.id) || (item.state != "ok" && item.state != "warning")) continue;
         const auto& causes = item.kind == "mesh" ? origins.shapes : cause;
         const auto found = causes.find(item.kind == "mesh" ? item.parent : item.id);
-        if ((item.kind != "mesh" && item.kind != "run") || found == causes.end()) continue;
+        if ((item.kind != "mesh" && !is_result(item.kind)) || found == causes.end()) continue;
         outdated.push_back(item);
         outdated.back().state = "out_of_date";
         outdated.back().note = std::format("{} was changed after this was made", found->second);
@@ -441,7 +441,7 @@ Needs needs_of(const Model& model, const Item& item) {
         needs.parameters.insert(found.parameters.begin(), found.parameters.end());
         for (const auto& entry : model.entries()) {
             const auto& kind = entry->item.kind;
-            if (kind == "study" || kind == "mesh" || kind == "run" || kind == "view") continue;
+            if (kind == "study" || kind == "mesh" || kind == "view" || is_result(kind)) continue;
             const bool named = found.names.contains(entry->item.id) || found.names.contains(entry->item.name);
             if (named && !holds(open, entry->item.id)) open.push_back(entry->item.id);
         }
@@ -467,7 +467,7 @@ void find_names(const Json& data, bool below, const yaml::Path& path, const std:
                 std::vector<std::pair<yaml::Path, std::string>>& found) {
     static const std::set<std::string> fields{"part",     "parts",     "region",  "regions", "where",
                                               "material", "materials", "devices", "fibres",  "of",
-                                              "on",       "a",         "b"};
+                                              "on",       "a",         "b",       "look"};
     if (data.is_string() && below) {
         const auto& text = data.get_ref<const std::string&>();
         if (text == name || text.starts_with(name + ".")) found.emplace_back(path, text);
