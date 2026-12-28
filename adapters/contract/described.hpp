@@ -42,7 +42,4 @@ class DescribedTool : public Adapter {
     Description about_;
 };
 
-/// The exact source that a tool of ours was built from, or empty.
-std::string commit_of(const std::filesystem::path& program);
-
 }  // namespace matrix::adapters

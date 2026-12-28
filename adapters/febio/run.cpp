@@ -127,11 +127,7 @@ struct Progress {
 Progress progress_of(std::string_view log) {
     Progress progress;
     progress.started = log.find("beginning time step") != std::string_view::npos;
-    constexpr std::string_view mark = "converged at time :";
-    if (const auto at = log.rfind(mark); at != std::string_view::npos) {
-        auto rest = log.substr(at + mark.size());
-        take_number(rest, progress.time);
-    }
+    progress.time = share_reached(log).value_or(0.0);
     return progress;
 }
 
@@ -206,21 +202,86 @@ Results results_at(const Model& model, const Table& at_points, const Table& at_e
     return results;
 }
 
+constexpr const char* kPoints = "points.txt";
+constexpr const char* kElements = "elements.txt";
+constexpr const char* kMessages = "messages.txt";
+constexpr const char* kGoOnFile = "model.dmp";
+
+/// Points that FEBio wrote after its last point to go on from are written again when it goes on, and the last
+/// table may be cut. Only whole tables stay.
+std::optional<Problem> keep_whole_tables(const fs::path& path) {
+    const auto file = files::read_all(path);
+    if (!file) return incomplete(path, "it cannot be read");
+    const auto& text = file.value();
+    const auto last = text.rfind(time_mark);
+    if (text.ends_with('\n') || last == std::string::npos) return std::nullopt;
+    const auto written = files::write_safely(path, text.substr(0, last));
+    return written ? std::nullopt : std::optional(written.problem());
+}
+
+/// A time that is there twice was calculated again after going on. The later one counts.
+void drop_repeated(std::vector<Table>& tables) {
+    std::vector<Table> kept;
+    for (auto& table : tables) {
+        while (!kept.empty() && kept.back().time >= table.time) kept.pop_back();
+        kept.push_back(std::move(table));
+    }
+    tables = std::move(kept);
+}
+
+Problem why_it_ended(int exit_code, const Model& model, const fs::path& folder) {
+    const auto messages = files::read_all(folder / kMessages);
+    const std::string log = messages ? messages.value() : std::string();
+    const auto progress = progress_of(log);
+    const auto place = (folder / kMessages).string();
+    if (exit_code < 128 && progress.started) {
+        return {"E-CONVERGE",
+                std::format("FEBio stopped at {:.0f} % of the run: {}", 100.0 * progress.time / model.seconds,
+                            message_of(log)),
+                progress.time > 0.0
+                    ? "Use more steps, or a smaller load"
+                    : std::format("Look at the holds and the size of the load, then read {}", place)};
+    }
+    return or_full_disk(folder,
+                        {"E-TOOL", std::format("FEBio ended with code {}: {}", exit_code, message_of(log)),
+                         std::format("Read {}", place)});
+}
+
 Outcome<std::vector<Results>> run(const Model& model, const fs::path& folder, engine::Seconds limit,
                                   int threads, bool every_step) {
     if (threads < 1) return Problem{"E-INPUT", std::format("Threads is {}", threads), "Give 1 or more"};
-    if (auto problem = check_room(
-            static_cast<double>(model.mesh.points.size()),
-            static_cast<double>(model.mesh.tets.size()) * (every_step ? model.steps : 1), folder)) {
-        return *problem;
+    if (const auto problem = write_model(model, folder, every_step)) return *problem;
+    const auto seconds = run_model(model, folder, {limit.count(), threads}, false);
+    if (!seconds) return seconds.problem();
+    auto results = read_moments(model, folder);
+    if (results) {
+        for (auto& one : results.value()) one.seconds = seconds.value();
+    }
+    return results;
+}
+
+}  // namespace
+
+std::optional<double> share_reached(std::string_view messages) {
+    constexpr std::string_view mark = "converged at time :";
+    const auto place = messages.rfind(mark);
+    if (place == std::string_view::npos) return std::nullopt;
+    auto rest = messages.substr(place + mark.size());
+    double time = 0.0;
+    return take_number(rest, time) ? std::optional(time) : std::nullopt;
+}
+
+std::optional<Problem> write_model(const Model& model, const fs::path& folder, bool every_step) {
+    const auto moments = every_step ? static_cast<std::size_t>(std::max(1, model.steps))
+                                    : std::max<std::size_t>(1, model.save_at_s.size());
+    if (auto problem = check_room(static_cast<double>(model.mesh.points.size()),
+                                  static_cast<double>(model.mesh.tets.size() * moments), folder)) {
+        return problem;
     }
     const auto input = write_feb(model, every_step);
     if (!input) return input.problem();
-    const auto program = make_adapter()->program();
-    if (!program) return program.problem();
-
     // Results of an earlier run must never be taken for this one.
-    for (const char* name : {"points.txt", "elements.txt", "model.log", "messages.txt"}) {
+    for (const char* name : {kPoints, kElements, "model.log", kMessages, kGoOnFile}) {
         std::error_code ignored;
         fs::remove(folder / name, ignored);
         if (fs::exists(folder / name, ignored)) {
@@ -228,47 +289,63 @@ Outcome<std::vector<Results>> run(const Model& model, const fs::path& folder, en
                            "Choose another folder"};
         }
     }
-    if (const auto written = files::write_safely(folder / "model.feb", input.value()); !written) {
-        return written.problem();
+    const auto written = files::write_safely(folder / kModelFile, input.value());
+    return written ? std::nullopt : std::optional(written.problem());
+}
+
+Outcome<double> run_model(const Model& model, const fs::path& folder, const adapters::Limits& limits,
+                          bool go_on) {
+    const auto program = make_adapter()->program();
+    if (!program) return program.problem();
+    if (go_on) {
+        if (!fs::exists(folder / kGoOnFile)) {
+            return Problem{"E-CHECKPOINT", std::format("{} holds no moment to go on from", folder.string()),
+                           "Run it again. To be able to go on, write save: under the step"};
+        }
+        for (const char* name : {kPoints, kElements}) {
+            if (auto problem = keep_whole_tables(folder / name)) return *problem;
+        }
     }
     // -noconfig: a settings file beside the program could choose another linear solver or load plugins.
-    const auto done = engine::run_program(
-        {program.value().string(), "-i", "model.feb", "-o", "model.log", "-nosplash", "-noconfig"}, folder,
-        folder / "messages.txt", limit,
-        {std::format("OMP_NUM_THREADS={}", threads), std::format("MKL_NUM_THREADS={}", threads),
-         "OMP_WAIT_POLICY=passive"});
+    std::vector<std::string> command{program.value().string(),
+                                     go_on ? "-r" : "-i",
+                                     go_on ? kGoOnFile : kModelFile,
+                                     "-o",
+                                     "model.log",
+                                     "-nosplash",
+                                     "-noconfig"};
+    if (!model.save_at_s.empty()) command.emplace_back("-dump=3");  // at each time to save
+    const auto done =
+        engine::run_program(command, folder, folder / kMessages, engine::Seconds(limits.time_s),
+                            {std::format("OMP_NUM_THREADS={}", limits.cores),
+                             std::format("MKL_NUM_THREADS={}", limits.cores), "OMP_WAIT_POLICY=passive"},
+                            limits.stop);
     if (!done) return done.problem();
-
     if (done.value().exit_code != 0) {
-        const auto messages = files::read_all(folder / "messages.txt");
-        const std::string log = messages ? messages.value() : std::string();
-        const auto progress = progress_of(log);
-        if (done.value().exit_code < 128 && progress.started) {
-            return Problem{"E-CONVERGE",
-                           std::format("FEBio stopped at {:.0f} % of the run: {}",
-                                       100.0 * progress.time / model.seconds, message_of(log)),
-                           progress.time > 0.0
-                               ? "Use more steps, or a smaller load"
-                               : std::format("Look at the holds and the size of the load, then read {}",
-                                             (folder / "messages.txt").string())};
+        const auto problem = why_it_ended(done.value().exit_code, model, folder);
+        // Stopped while it wrote the file to go on from
+        if (go_on && problem.code == "E-TOOL") {
+            return Problem{"E-CHECKPOINT", "The saved point cannot be used. " + problem.text, "Run it again"};
         }
-        return or_full_disk(
-            folder,
-            {"E-TOOL", std::format("FEBio ended with code {}: {}", done.value().exit_code, message_of(log)),
-             std::format("Read {}", (folder / "messages.txt").string())});
+        return problem;
     }
+    return done.value().seconds;
+}
 
-    const auto at_points = read_tables(folder / "points.txt", model.mesh.points.size(), point_columns);
-    const auto at_elements = read_tables(folder / "elements.txt", model.mesh.tets.size(), element_columns);
+Outcome<std::vector<Results>> read_moments(const Model& model, const fs::path& folder) {
+    auto at_points = read_tables(folder / kPoints, model.mesh.points.size(), point_columns);
+    auto at_elements = read_tables(folder / kElements, model.mesh.tets.size(), element_columns);
     if (!at_points || !at_elements) {
         const auto problem = or_full_disk(folder, at_points ? at_elements.problem() : at_points.problem());
         std::error_code ignored;  // tables that end anywhere must not be taken for a result
-        for (const char* name : {"points.txt", "elements.txt"}) fs::remove(folder / name, ignored);
+        for (const char* name : {kPoints, kElements}) fs::remove(folder / name, ignored);
         return problem;
     }
+    drop_repeated(at_points.value());
+    drop_repeated(at_elements.value());
     const std::size_t times = at_points.value().size();
     if (at_elements.value().size() != times) {
-        return incomplete(folder / "elements.txt", "it has other times than points.txt");
+        return incomplete(folder / kElements, "it has other times than points.txt");
     }
     if (const double time = std::min(at_points.value().back().time, at_elements.value().back().time);
         std::abs(time / model.seconds - 1.0) > 1e-6) {
@@ -279,13 +356,10 @@ Outcome<std::vector<Results>> run(const Model& model, const fs::path& folder, en
     std::vector<Results> results;
     for (std::size_t i = 0; i < times; ++i) {
         results.push_back(results_at(model, at_points.value()[i], at_elements.value()[i]));
-        results.back().seconds = done.value().seconds;
         results.back().rounding_N = rounding_N(model);
     }
     return results;
 }
-
-}  // namespace
 
 Outcome<Results> solve(const Model& model, const fs::path& folder, engine::Seconds limit, int threads) {
     auto results = run(model, folder, limit, threads, false);
@@ -294,9 +368,10 @@ Outcome<Results> solve(const Model& model, const fs::path& folder, engine::Secon
 }
 
 std::vector<Results> saved_moments(const Model& model, const fs::path& folder) {
-    const auto at_points = read_whole_tables(folder / "points.txt", model.mesh.points.size(), point_columns);
-    const auto at_elements =
-        read_whole_tables(folder / "elements.txt", model.mesh.tets.size(), element_columns);
+    auto at_points = read_whole_tables(folder / kPoints, model.mesh.points.size(), point_columns);
+    auto at_elements = read_whole_tables(folder / kElements, model.mesh.tets.size(), element_columns);
+    drop_repeated(at_points);
+    drop_repeated(at_elements);
     std::vector<Results> moments;
     for (std::size_t i = 0; i < std::min(at_points.size(), at_elements.size()); ++i) {
         moments.push_back(results_at(model, at_points[i], at_elements[i]));
