@@ -48,7 +48,7 @@ One short command for each common task. All are listed in the command table. Opt
 | `do_run(study: str, on: ClusterId) -> RunId` | Checks, then runs here or on a cluster | [`study_api.check`](python.md#study-api), [`study_api.run`](python.md#study-api) |  |
 | `do_world(action: walk, step: s, until: Condition, start: s) -> RunId` | Steps the robot without a window | [`world_api.step`](python.md#world-api), [`world_api.run_until`](python.md#world-api), [`world_api.branch`](python.md#world-api) |  |
 | `do_render(study: str, camera: CameraId) -> Path` | Makes pictures or a film in memory, with no screen | [`results_api.render`](python.md#results-api) |  |
-| `do_logs(run: RunId) -> None` | Prints what a run and its solver have said so far. matrix watch follows it | [`study_api.log`](python.md#study-api) |  |
+| `do_logs(run: RunId, follow: bool) -> None` | Prints progress and solver messages | [`study_api.log`](python.md#study-api), [`study_api.watch`](python.md#study-api) |  |
 | `do_doctor() -> list[Problem]` | Checks the computer, tools, and licences | [`registry.check_computer`](manager.md#registry) |  |
 
 **Used by:** [cli_main](cli.md#cli-main)

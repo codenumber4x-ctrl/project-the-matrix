@@ -24,7 +24,7 @@ regions:
 constexpr const char* kOwnMesh =
     R"(# Without a size, elements are 1/20 of the diagonal of the shape. Smaller ones are more exact, and slower.
 mesh:
-  mesher: ftetwild
+  mesher: {mesher}
   # size: 5 mm           # length of element edges
   # max_change: 0.3 mm   # how far the skin may move
   allow_holes: false     # true runs a shape with holes too. The mesher then closes them as it can
@@ -51,7 +51,7 @@ material:
 
 steps:
   - id: press
-    solver: febio
+    solver: {solver}
     physics: [structure]
     # hold: stays where it is. move: value is a distance. load: value is a force, shared by the region.
     # Values are along x, y, and z.
@@ -89,7 +89,7 @@ fibres: {start: low_end, end: high_end}
 
 steps:
   - id: contract
-    solver: febio
+    solver: {solver}
     physics: [structure]
     conditions:
       - {kind: hold, where: low_end}
@@ -104,18 +104,51 @@ resources:
   time: 20 min   # for the mesher and the solver together
 )";
 
+std::string with(std::string text, const std::string& place, const std::string& name) {
+    return text.replace(text.find(place), place.size(), name);
+}
+
+/// No example values: the conditions come from commands or by hand.
+constexpr const char* kParts = R"(format: 1
+study: {0}
+
+# Add more with AddPart. The material is the one that the part has in the project, or one from here.
+parts:
+  - {{item: {1}{2}}}
+
+steps:
+  - id: step-1
+    solver: {3}
+    physics: structure
+    end_time: 1 s
+    settings: {{steps: 10}}
+
+# When: every_steps: 1, or every: 0.1 s, or at: [0.2 s, 1 s]
+outputs:
+  values: [movement, stress]
+  every_steps: 1
+
+resources:
+  cores: 2
+  time: 20 min
+)";
+
 }  // namespace
 
 std::string text_of(const NewStudy& study) {
+    if (study.for_parts) {
+        const auto mesh = study.mesh.empty() ? "" : ", mesh: " + study.mesh;
+        return std::format(kParts, study.name, study.part.id, mesh, study.solver);
+    }
     const auto* what = study.is_muscle ? "Held at both ends and fully active"
                                        : "Held at the low end, pressed at the high end";
-    const auto mesh =
-        study.mesh.empty() ? std::string(kOwnMesh) : std::format("mesh: {{item: {}}}\n", study.mesh);
+    const auto mesh = study.mesh.empty() ? with(kOwnMesh, "{mesher}", study.mesher)
+                                         : std::format("mesh: {{item: {}}}\n", study.mesh);
     auto name = study.part.name;
     std::ranges::replace_if(
         name, [](char c) { return c == '\n' || c == '\r'; }, ' ');  // it stands in a comment
     return std::format(kStart, study.name, what, study.part.id, name, mesh) +
-           (study.is_muscle ? kMuscle : kBone) + kEnd;
+           with(study.is_muscle ? kMuscle : kBone, "{solver}", study.solver) + kEnd;
 }
 
 bool is_muscle(const Item& part) {

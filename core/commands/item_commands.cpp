@@ -19,7 +19,8 @@ bool has_text(const Model& model, const Item& item) { return model.text(item.fil
 
 /// A name for people on one line, and only once for each kind.
 std::optional<Problem> check_name(const Session& session, const std::string& kind, const std::string& name) {
-    if (name.empty() || name.front() == ' ' || name.back() == ' ' || holds(name, '\n')) {
+    const bool has_control = std::ranges::any_of(name, [](unsigned char c) { return c < ' ' || c == 127; });
+    if (name.empty() || name.front() == ' ' || name.back() == ' ' || has_control) {
         return Problem{"E-INPUT", std::format("\"{}\" cannot be a name", name), "Give a name on one line"};
     }
     for (const auto& item : session.items()) {

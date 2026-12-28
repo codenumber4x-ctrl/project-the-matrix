@@ -24,6 +24,7 @@ class Outline;
 class PictureView;
 class PlotView;
 class ProblemsPanel;
+class RegionPick;
 class ResultsPanel;
 class ResultsView;
 class SceneView;
@@ -125,6 +126,7 @@ class MainWindow : public QMainWindow {
     QSplitter* sides_;
     QStackedWidget *middle_, *right_;
     SceneView* scene_;
+    RegionPick* region_pick_;
     QWidget* results_place_;
     ResultsView* results_ = nullptr;
     ResultsPanel* results_panel_ = nullptr;

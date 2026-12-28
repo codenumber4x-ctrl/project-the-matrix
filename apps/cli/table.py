@@ -107,6 +107,10 @@ def choose_material(given: dict) -> Chosen:
     return "EditMaterial", given | {"values": dict(map(split, given["values"]))}
 
 
+def choose_feature(given: dict) -> Chosen:
+    return "AddPhysics", given | ({"values": dict(map(split, given["values"]))} if "values" in given else {})
+
+
 CHANGE = {"change": ("NAME=VALUE", "What to change")}
 
 # A name of two words is a command in a group.
@@ -146,9 +150,19 @@ VERBS: dict[str, Verb] = {
     "camera looks": verb("ListLooks"),
     "render": Verb(("RenderImage", "RenderAnimation"), ("run",), choose=choose_render,
                    extra={"film": ("flag", "Makes pictures over the time of a run, or along the path of the camera")}),
+    "study part": verb("AddPart", "study", "part"),
+    "study condition": verb("AddCondition", "study", "kind", "region"),
+    "study contact": verb("AddContact", "study", "a", "b"),
+    "study feature": verb("AddPhysics", "study", "feature", "values...", choose=choose_feature),
+    "study step": verb("AddStep", "study", "name"),
+    "study curve": verb("SetCurve", "study", "name", "points"),
+    "study outputs": verb("ChooseOutputs", "study"),
+    "region add": verb("NameRegion", "part", "name", "faces"),
+    "region show": verb("MeasureRegion", "region"),
     "status": verb("ListRuns"),
     "watch": verb("WatchRun", "run"),
     "stop": verb("StopRun", "run"),
+    "continue": verb("ResumeRun", "run"),
     "results": Verb(("ReadResult", "FindValues", "CheckResult", "SavePicture"), ("run",), choose=choose_results, names=OUTPUT,
                     extra={"find": ("FIELD", "Finds the places with its largest values, or those beyond a limit"),
                            "checks": ("flag", "Checks the balance of forces, the volume, the numbers, and the files"),

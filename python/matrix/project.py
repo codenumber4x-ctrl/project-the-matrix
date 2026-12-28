@@ -13,6 +13,13 @@ from matrix.errors import MatrixError, Problem
 from matrix.results import Run
 
 
+def names_of(places: Any) -> Any:
+    """Studies speak of regions and parts by their names."""
+    if isinstance(places, (list, tuple)):
+        return [names_of(one) for one in places]
+    return getattr(places, "name", places)
+
+
 class Item(Commands):
     """One thing of a project. Any value of it can be read and changed: lift["steps[1].end_time"] = "2 s", or
     femur.source = "a scan"."""
@@ -135,6 +142,10 @@ class Part(Item):
         """Directions of a meshed muscle: biceps.make_fibres("0:0.25", "0.72:1")."""
         return self._do("MakeFibres", muscle=self._id, start=start, end=end)
 
+    def name_region(self, name: str, rules: Any, kind: str = "faces") -> "Region":
+        """femur.name_region("knee", {"by": "side", "direction": [0, 0, -1], "angle": "30 deg"})"""
+        return self._project[self._do("NameRegion", part=self._id, name=name, faces=rules, kind=kind)["item"]]
+
     def export(self, path: str | Path, **settings: Any) -> dict:
         """Writes the shape, or for a format of solids the mesh. Gives what the format cannot hold."""
         return self._do("ExportItem", item=self._id, target=path, **settings)
@@ -149,7 +160,41 @@ class Mesh(Item):
         return self
 
 
+class Region(Item):
+    """A named place on a part. It stays when the part is meshed again."""
+
+    def measure(self) -> dict:
+        """Its size and place on the newest mesh of its part."""
+        return self._do("MeasureRegion", region=self._id)
+
+
 class Study(Item):
+    def add_part(self, part: Item | str, **settings: Any) -> None:
+        """press.add_part("tibia", rigid=True)"""
+        self._do("AddPart", study=self._id, part=getattr(part, "id", part), **settings)
+
+    def add_condition(self, kind: str, region: Any, value: Any = None, **settings: Any) -> None:
+        """press.add_condition("load", "hip", ["0 N", "0 N", "-700 N"], over_time="ramp")"""
+        self._do("AddCondition", study=self._id, kind=kind, region=names_of(region), value=value, **settings)
+
+    def add_contact(self, a: Item | str, b: Item | str, kind: str = "sliding", **settings: Any) -> None:
+        self._do("AddContact", study=self._id, a=getattr(a, "id", a), b=getattr(b, "id", b), kind=kind, **settings)
+
+    def add_physics(self, feature: str, region: Any = None, values: dict | None = None, **settings: Any) -> None:
+        """Any feature of the solver: press.add_physics("load/pressure", "hip", {"pressure": "5 kPa"})"""
+        self._do("AddPhysics", study=self._id, feature=feature, region=names_of(region), values=values, **settings)
+
+    def add_step(self, name: str, **settings: Any) -> None:
+        self._do("AddStep", study=self._id, name=name, **settings)
+
+    def set_curve(self, name: str, points: Any, shape: str | None = None) -> None:
+        """press.set_curve("ramp", [["0 s", 0], ["1 s", 1]])"""
+        self._do("SetCurve", study=self._id, name=name, points=points, shape=shape)
+
+    def choose_outputs(self, values: list[str] | None = None, **when: Any) -> None:
+        """press.choose_outputs(["movement", "stress"], every="0.1 s")"""
+        self._do("ChooseOutputs", study=self._id, values=values, **when)
+
     def check(self) -> list[Problem]:
         """Finds problems, solves nothing."""
         return [Problem(**one) for one in self._do("CheckStudy", study=self._id)["problems"]]
@@ -171,12 +216,10 @@ class ProjectRun(Item, Run):
     __repr__ = Item.__repr__
     __getitem__ = Run.__getitem__
 
-    def render(self, camera: "Camera | str | None" = None, **settings: Any) -> "Picture":
-        """run.render("front", time="0.5 s")"""
-        return self._project._camera(camera).render(self, **settings)
-
-    def film(self, camera: "Camera | str | None" = None, **settings: Any) -> "Picture":
-        return self._project._camera(camera).film(self, **settings)
+    def resume(self, say: Say | None = None, wait: bool = True) -> "ProjectRun":
+        """Goes on with a run that was stopped, from its last saved moment."""
+        finished(self._do("ResumeRun", _say=say, run=self._id, wait=wait))
+        return self._project[self._id]
 
 
 class Camera(Item):
@@ -208,7 +251,7 @@ class Picture(Item):
         return sorted(self.file.glob("picture*.png"))
 
 
-KINDS = {"camera": Camera, "picture": Picture, "part": Part, "mesh": Mesh, "study": Study, "run": ProjectRun}
+KINDS = {"camera": Camera, "picture": Picture, "part": Part, "mesh": Mesh, "region": Region, "study": Study, "run": ProjectRun}
 
 
 class Items:
@@ -303,6 +346,7 @@ class Project(Commands):
 
     parts = property(lambda self: Items(self, "part"))
     meshes = property(lambda self: Items(self, "mesh"))
+    regions = property(lambda self: Items(self, "region"))
     materials = property(lambda self: Items(self, "material"))
     studies = property(lambda self: Items(self, "study"))
     runs = property(lambda self: Items(self, "run"))

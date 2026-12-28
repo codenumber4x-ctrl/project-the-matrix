@@ -11,7 +11,7 @@ from matrix.study import run
 from matrix.tools import Tools
 
 settings = UserSettings()  # mx.settings["saving.mode"]
-tools = Tools()  # mx.tools.febio.describe("neo-Hookean")
+tools = Tools()  # mx.tools["NAME"].describe("FEATURE")
 
 __all__ = ["Material", "MatrixError", "Problem", "Project", "Q", "Tools", "UserSettings", "__version__", "check", "convert",
            "current", "doctor", "looks", "mesh", "new", "open", "open_run", "repair", "results", "run", "settings", "show",

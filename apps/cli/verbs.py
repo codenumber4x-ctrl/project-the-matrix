@@ -2,13 +2,12 @@
 
 from pathlib import Path
 
-from matrix import files, study
+from matrix import computer, files, study
 from matrix.cli.answers import run_text
 from matrix.cli.output import ask_unit, say
 from matrix.cli.send import project_folder, send
 from matrix.cli.table import only_one, split
 from matrix.errors import Problem
-from matrix.manager import registry
 
 STUDY_ENDINGS = (".yaml", ".yml")
 
@@ -66,7 +65,7 @@ def do_mesh(sources: list[str] | None, target: str, unit: str | None, settings: 
             as_json: bool) -> tuple[files.Quality, str]:  # fmt: skip
     source = only_one(sources)
     unit = ask_unit(unit, source, as_json)
-    say(f"Meshing {source} with fTetWild")
+    say(f"Meshing {source}")
     given = {name: value for name, value in settings.items() if value is not None and name != "options"}
     options = dict(map(split, settings["options"].split(","))) if settings["options"] else None
     made = files.mesh(source, target, unit, options=options, **given)
@@ -87,8 +86,8 @@ def do_run(name: str, folder: str | None, cores: int | None, mesh: str | None,
     return {"folder": str(run.folder), "summary": run.summary}, run_text(str(run.folder), run.summary)
 
 
-def do_doctor() -> tuple[list[registry.ToolState], str, int]:
-    states = registry.check_computer()
+def do_doctor() -> tuple[list[computer.ToolState], str, int]:
+    states = computer.check_computer()
     lines = []
     for one in states:
         lines.append(f"{one.state:<10} {one.name:<12} {one.does}{f', {one.version[:9]}' if one.version else ''}")

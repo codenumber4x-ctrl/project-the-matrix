@@ -51,6 +51,8 @@ Read only what the task needs.
   `docs/tools/links-and-releases.md`
 - A part we build: its page in `docs/components/`
 - GUI, CLI, Python, or configuration: `docs/interfaces/`, with mockups in `design/gui/`
+- Before joining a finished part, or choosing a tool, language, or format: the skill `check-plan`, which
+  finds where the code has left the plan. `tests/check_plan.py` is its automatic half
 - Why something was chosen: `docs/decisions/`, and how it changed: `docs/history.md`
 
 ## Who this is for

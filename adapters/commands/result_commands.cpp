@@ -64,7 +64,7 @@ Outcome<Result> read_result(Session& session, const Json& inputs, Progress& prog
     if (name.empty()) {
         if (!target.empty()) return Problem{"E-INPUT", "A table needs a field", "Give the field"};
         result.value.update({{"points", one.points().size()},
-                             {"elements", one.elements().size()},
+                             {"elements", one.cells()},
                              {"fields", Json::array()},
                              {"results", one.summary().value("results", Json::object())}});
         for (const auto& info : one.fields()) result.value["fields"].push_back(overview(one, info, ""));

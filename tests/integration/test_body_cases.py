@@ -78,11 +78,16 @@ def test_meshing_again_stays_close_to_the_shape(name, tmp_path):
     assert 0.7 < made.elements / stored["result"]["elements"] < 1.5
 
 
-def test_a_mesh_that_lost_the_part_is_refused(tmp_path, own_settings):
-    """Of this thin sheet with holes, the mesher leaves one element, or loose pieces. It never got the part right."""
-    stored = case("popliteal-fascia-r")
+LOST = ["popliteal-fascia-r", "longus-colli-muscle-l", "tendon-of-extensor-digitorum-longus-l"]
+
+
+@pytest.mark.parametrize("name", LOST)
+def test_a_mesh_that_lost_the_part_is_refused(name, tmp_path, own_settings):
+    """Part of TST-MESH-131. Of the first, a thin sheet with holes, the mesher leaves one element, or loose pieces. All the stored ones of
+    this kind take many minutes, so these are three of 19."""
+    stored = case(name)
     part, settings = stored["part"], stored["mesh"]
-    assert stored["result"]["elements"] == 1 and stored["result"]["volume_change"] < -0.99
+    assert abs(stored["result"]["volume_change"]) > 0.3
     sizes = {"size": settings["size"], "max_change": settings["max_change"], "limit": settings["time"]}
     with pytest.raises(mx.MatrixError) as alone:
         mx.mesh(place(part["file"]), tmp_path / "sheet.msh", unit=part["units"], **sizes)

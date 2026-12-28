@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <cmath>
 #include <format>
+#include <list>
+#include <mutex>
 #include <utility>
 
 #include "core/pictures/picture.hpp"
@@ -50,8 +52,17 @@ Field part() {
             }};
 }
 
-Field mesh() {
-    return {
+/// What only one tool has. It stays in the file when the user takes another one.
+Field section_of(const std::string& tool, std::vector<std::string> unless = {}) {
+    return {.name = tool,
+            .kind = "table",
+            .help = std::format("Settings that only {} has, in its own words. Others leave them alone", tool),
+            .required = false,
+            .unless = std::move(unless)};
+}
+
+Field mesh(const std::vector<std::string>& meshers) {
+    Field all{
         .name = "mesh",
         .kind = "block",
         .help = "The elements that fill the part",
@@ -67,8 +78,8 @@ Field mesh() {
                  .kind = "choice",
                  .help = "The program that makes the mesh",
                  .required = false,
-                 .standard = "ftetwild",
-                 .choices = {"ftetwild"}},
+                 .standard = meshers.empty() ? "" : meshers.front(),
+                 .choices = meshers},
                 {.name = "size",
                  .kind = "length",
                  .help = "Length of element edges. Without it, 1/20 of the diagonal of the shape",
@@ -88,6 +99,8 @@ Field mesh() {
                  .standard = "false"},
             },
         .required = false};
+    for (const auto& mesher : meshers) all.fields.push_back(section_of(mesher));
+    return all;
 }
 
 Field regions() {
@@ -156,7 +169,29 @@ Field material() {
                  .required = false}}};
 }
 
-Field steps() {
+Field save() {
+    return {
+        .name = "save",
+        .kind = "block",
+        .help = "When results are kept. Without it, only at the end. A step lasts 1 s in all",
+        .fields = {{.name = "every_steps",
+                    .kind = "whole",
+                    .help = "After so many steps",
+                    .required = false,
+                    .low = 1,
+                    .high = 1e6,
+                    .with_limits = true},
+                   {.name = "every", .kind = "time", .help = "After so long", .required = false, .low = 0},
+                   {.name = "at",
+                    .kind = "time",
+                    .help = "At these times",
+                    .required = false,
+                    .low = 0,
+                    .count = 0}},
+        .required = false};
+}
+
+Field steps(const std::vector<std::string>& solvers) {
     Field conditions{.name = "conditions", .kind = "list", .help = "What holds, moves, or loads the part"};
     conditions.fields = {
         {.name = "kind",
@@ -185,13 +220,13 @@ Field steps() {
          .with_limits = true,
          .when = {"kind", {"activation"}}},
     };
-    return {
+    Field all{
         .name = "steps",
         .kind = "list",
         .help = "What is calculated. Only one step can be run so far",
         .fields = {
             {.name = "id", .kind = "text", .help = "Name of the step"},
-            {.name = "solver", .kind = "choice", .help = "The program that solves it", .choices = {"febio"}},
+            {.name = "solver", .kind = "choice", .help = "The program that solves it", .choices = solvers},
             {.name = "physics",
              .kind = "choice",
              .help = "What is calculated",
@@ -211,10 +246,13 @@ Field steps() {
                          .with_limits = true}},
              .required = false},
             std::move(conditions),
+            save(),
             {.name = "raw",
              .kind = "table",
              .help = "Anything else the solver can do, in its own words, by section of its own file",
              .required = false}}};
+    for (const auto& solver : solvers) all.fields.push_back(section_of(solver, {"raw"}));
+    return all;
 }
 
 Field resources() {
@@ -248,7 +286,7 @@ Json as_json(const Field& field) {
     if (std::isfinite(field.low)) out["low"] = field.low;
     if (std::isfinite(field.high)) out["high"] = field.high;
     if (std::isfinite(field.low) || std::isfinite(field.high)) out["with_limits"] = field.with_limits;
-    if (field.count > 1) out["count"] = field.count;
+    if (field.count != 1) out["count"] = field.count;
     if (!field.when.field.empty()) out["when"] = as_json(field.when);
     if (!field.needed_when.field.empty()) out["needed_when"] = as_json(field.needed_when);
     if (!field.unless.empty()) out["unless"] = field.unless;
@@ -256,10 +294,21 @@ Json as_json(const Field& field) {
     return out;
 }
 
-}  // namespace
+struct OfferedTools {
+    std::vector<std::string> meshers, solvers;
 
-const Field& study_fields() {
-    static const Field all{
+    std::vector<std::string>& of(ToolJob job) { return job == ToolJob::kMesher ? meshers : solvers; }
+    bool operator==(const OfferedTools&) const = default;
+};
+
+std::mutex alone;  ///< for the tools and the fields made of them
+OfferedTools& offered() {
+    static OfferedTools tools;
+    return tools;
+}
+
+Field make_study_fields(const OfferedTools& tools) {
+    return {
         .name = "study",
         .kind = "block",
         .help = "What to calculate",
@@ -268,7 +317,7 @@ const Field& study_fields() {
             {.name = "study", .kind = "text", .help = "Name of the study: letters, digits, - and _"},
             {.name = "description", .kind = "text", .help = "What it is for", .required = false},
             part(),
-            mesh(),
+            mesh(tools.meshers),
             regions(),
             material(),
             {.name = "fibres",
@@ -278,15 +327,36 @@ const Field& study_fields() {
                         {.name = "end", .kind = "text", .help = "Region where they end"}},
              .required = false,
              .needed_when = {"material.mechanical.model", {kMuscle}}},
-            steps(),
+            steps(tools.solvers),
             resources()}};
-    return all;
+}
+
+}  // namespace
+
+void offer_tool(ToolJob job, const std::string& name) {
+    const std::scoped_lock lock(alone);
+    offered().of(job).push_back(name);
+}
+
+std::vector<std::string> offered_tools(ToolJob job) {
+    const std::scoped_lock lock(alone);
+    return offered().of(job);
+}
+
+const Field& study_fields() {
+    static std::list<std::pair<OfferedTools, Field>> made;  // older ones may still be in use
+    const std::scoped_lock lock(alone);
+    if (made.empty() || made.back().first != offered()) {
+        made.emplace_back(offered(), make_study_fields(offered()));
+    }
+    return made.back().second;
 }
 
 Outcome<Json> make_schema(const std::string& kind) {
     if (kind == "study") return as_json(study_fields());
     if (kind == "camera") return as_json(pictures::setup_fields());
-    return Problem{"E-INPUT", std::format("There is no kind of file \"{}\"", kind), "Use study or camera"};
+    if (kind == "setup") return as_json(setup_fields());
+    return Problem{"E-INPUT", std::format("There is no kind of file \"{}\"", kind), "Use study, setup, or camera"};
 }
 
 const units::Dimension* find_dimension(std::string_view kind) {
@@ -298,7 +368,17 @@ const units::Dimension* find_dimension(std::string_view kind) {
         {"force", units::kForce},
         {"pressure", units::kPressure},
         {"temperature", units::kTemperature},
-        {"density", units::kDensity}};
+        {"density", units::kDensity},
+        {"speed", {{1, 0, -1, 0, 0, 0, 0}}},
+        {"stiffness", {{0, 1, -2, 0, 0, 0, 0}}},
+        {"acceleration", {{1, 0, -2, 0, 0, 0, 0}}},
+        {"viscosity", {{-1, 1, -1, 0, 0, 0, 0}}},
+        {"conductivity", {{1, 1, -3, -1, 0, 0, 0}}},
+        {"heat_capacity", {{2, 0, -2, -1, 0, 0, 0}}},
+        {"heat_flux", {{0, 1, -3, 0, 0, 0, 0}}},
+        {"flow_rate", {{3, 0, -1, 0, 0, 0, 0}}},
+        {"acceleration", {{1, 0, -2, 0, 0, 0, 0}}},
+        {"expansion", {{0, 0, 0, -1, 0, 0, 0}}}};
     const auto* found = std::ranges::find(known, kind, &std::pair<std::string_view, units::Dimension>::first);
     return found == std::end(known) ? nullptr : &found->second;
 }

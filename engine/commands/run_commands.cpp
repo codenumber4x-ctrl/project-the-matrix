@@ -87,6 +87,19 @@ fs::path new_folder(const fs::path& study) {
     return fs::absolute("runs") / std::format("{}-{}", study.stem().string(), text);
 }
 
+/// If the caller wants to wait. A cancel then stops the run.
+Outcome<Result> wait_for_end(Session& session, const Json& inputs, RunState begun, std::optional<Item>& item,
+                             Progress& progress) {
+    if (!flag_in(inputs, "wait", true)) return result_of(begun, item);
+    auto run = follow(begun.folder, progress);
+    if (run && !run.value().is_over() && progress.stop) run = links::stop_run(begun.folder);
+    if (!run) return run.problem();
+    if (item) {
+        if (auto problem = update_item(session, run.value(), *item)) return *problem;
+    }
+    return result_of(run.value(), item);
+}
+
 Outcome<Result> do_run(Session& session, const Json& inputs, Progress& progress) {
     const auto study = choose_study(session, text_in(inputs, "study"));
     if (!study) return study.problem();
@@ -129,15 +142,21 @@ Outcome<Result> do_run(Session& session, const Json& inputs, Progress& progress)
         item->state = "running";
         if (const auto added = session.put(*item); !added) return added;
     }
-    if (flag_in(inputs, "wait", true)) {
-        run = follow(order.folder, progress);
-        if (run && !run.value().is_over() && progress.stop) run = links::stop_run(order.folder);
-        if (!run) return run.problem();
-        if (item) {
-            if (auto problem = update_item(session, run.value(), *item)) return *problem;
-        }
+    return wait_for_end(session, inputs, std::move(run.value()), item, progress);
+}
+
+Outcome<Result> do_resume(Session& session, const Json& inputs, Progress& progress) {
+    auto chosen = choose_run(session, text_in(inputs, "run"));
+    if (!chosen) return chosen.problem();
+    auto run = links::resume_run(chosen.value().folder);
+    if (!run) return run.problem();
+    auto& item = chosen.value().item;
+    if (item) {
+        item->state = "running";
+        item->note.clear();
+        if (const auto changed = session.put(*item); !changed) return changed;
     }
-    return result_of(run.value(), item);
+    return wait_for_end(session, inputs, std::move(run.value()), item, progress);
 }
 
 Outcome<Result> do_stop(Session& session, const Json& inputs, Progress&) {
@@ -194,6 +213,8 @@ void add_run_commands() {
     const InputInfo run{
         "run", "item",  "A run of the project, a study for its last run, or the folder of a run",
         true,  nullptr, {}};
+    const auto wait = optional(
+        "wait", "flag", "Wait for the end. Cancel then stops the run. Else it goes on by itself", true);
     add_command(
         {.name = "RunStudy",
          .group = kGroup,
@@ -201,9 +222,7 @@ void add_run_commands() {
          .help =
              "Checks a study, meshes its part, solves it, and keeps the results in a folder of their own.",
          .inputs = {study, optional("cores", "whole", "In place of the number in the study"),
-                    optional("allow_holes", "flag", "Run although the shape has holes", false),
-                    optional("wait", "flag",
-                             "Wait for the end. Cancel then stops the run. Else it goes on by itself", true),
+                    optional("allow_holes", "flag", "Run although the shape has holes", false), wait,
                     optional("mesh", "path", "A finished .msh file. Makes the run repeatable"),
                     optional("folder", "path", "New folder, for a study without a project")},
          .needs_project = false,
@@ -212,6 +231,17 @@ void add_run_commands() {
          .command_line = "matrix run STUDY",
          .python = "study.run()"},
         do_run);
+    add_command({.name = "ResumeRun",
+                 .group = kGroup,
+                 .label = "Go on",
+                 .help = "Goes on with a run that did not reach its end, from the last moment that it saved.",
+                 .inputs = {run, wait},
+                 .needs_project = false,
+                 .changes_project = true,
+                 .is_long = true,
+                 .command_line = "matrix continue RUN",
+                 .python = "run.resume()"},
+                do_resume);
     // The next three change the project only when a run has ended since: then its item gets the new state.
     add_command({.name = "StopRun",
                  .group = kGroup,

@@ -100,9 +100,15 @@ TEST_CASE("a mesh that is another body than the shape is refused, and nothing is
     CHECK(mesh_with([](auto& point) { point[0] += 0.015; }));
 }
 
-TEST_CASE("the limits for a mesh are 5 % of the volume and ten times the allowed distance", "[mesh]") {
+TEST_CASE("the limits for a mesh are 5 % of the volume, and ten times the allowed distance", "[mesh]") {
     CHECK_FALSE(geometry::find_strays({.largest_move_m = 0.0099, .volume_change = -0.049}, 1e-3));
     CHECK(geometry::find_strays({.largest_move_m = 0.0, .volume_change = -0.051}, 1e-3));
     CHECK(geometry::find_strays({.largest_move_m = 0.0, .volume_change = 0.051}, 1e-3));
     CHECK(geometry::find_strays({.largest_move_m = 0.0101, .volume_change = 0.0}, 1e-3));
+    // A thin tip shorter than one element may be lost.
+    CHECK_FALSE(geometry::find_strays({.largest_move_m = 0.0149, .volume_change = 0.0}, 1e-3, 0.0, 0.015));
+    CHECK(geometry::find_strays({.largest_move_m = 0.0151, .volume_change = 0.0}, 1e-3, 0.0, 0.015));
+    // The volume of a shape with holes is in doubt.
+    CHECK_FALSE(geometry::find_strays({.largest_move_m = 0.0, .volume_change = 0.5}, 1e-3, 0.46));
+    CHECK(geometry::find_strays({.largest_move_m = 0.0101, .volume_change = 0.0}, 1e-3, 0.46));
 }

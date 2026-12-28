@@ -89,6 +89,35 @@ void SceneView::set_measure(bool on) {
     render();
 }
 
+void SceneView::set_pick_places(bool on) {
+    pick_places_ = on;
+    widget_->setCursor(on ? Qt::CrossCursor : Qt::ArrowCursor);
+}
+
+void SceneView::show_faces(const std::vector<std::vector<double>>& faces) {
+    faces_shown_ = static_cast<long long>(faces.size());
+    faces_->SetVisibility(!faces.empty());
+    vtkNew<vtkPoints> points;
+    vtkNew<vtkCellArray> cells;
+    for (const auto& face : faces) {
+        vtkIdType corners[3];
+        for (std::size_t i = 0; i < 3; ++i) corners[i] = points->InsertNextPoint(&face[3 * i]);
+        cells->InsertNextCell(3, corners);
+    }
+    vtkNew<vtkPolyData> drawn;
+    drawn->SetPoints(points);
+    drawn->SetPolys(cells);
+    vtkNew<vtkPolyDataMapper> mapper;
+    mapper->SetInputData(drawn);
+    mapper->SetResolveCoincidentTopologyToPolygonOffset();
+    mapper->SetRelativeCoincidentTopologyPolygonOffsetParameters(-2, -2000);
+    faces_->SetMapper(mapper);
+    faces_->GetProperty()->SetColor(0.98, 0.62, 0.2);
+    faces_->GetProperty()->SetAmbient(0.5);
+    faces_->PickableOff();
+    render();
+}
+
 void SceneView::add_measure(const QPoint& point) {
     std::array<double, 3> place{};
     if (!place_at(point, place.data())) {
@@ -160,6 +189,11 @@ bool SceneView::eventFilter(QObject* object, QEvent* event) {
             QTimer::singleShot(0, this, [this, point, add] {
                 if (measure_) {
                     add_measure(point);
+                } else if (pick_places_) {
+                    double place[3];
+                    const QString id = pick(point);
+                    if (!id.isEmpty() && place_at(point, place))
+                        emit place_picked(id, place[0], place[1], place[2], add);
                 } else {
                     const QString id = pick(point);
                     emit picked(id.isEmpty() ? QStringList() : QStringList(id), add);
