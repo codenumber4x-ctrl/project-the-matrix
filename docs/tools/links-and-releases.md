@@ -108,6 +108,8 @@ tools.
 
 | Tool | Could be used for | Links |
 |---|---|---|
+| Code_Aster | Hearing in 3D, second answer | [documentation](https://docaster-en-codeaster-doc-4113bb35b8213385c636b94f1536856d7f617.gitlab.io/) |
+| Elmer | Hearing in 3D, fluid with viscosity | [source](https://github.com/ElmerCSC/elmerfem), [models manual](https://www.nic.funet.fi/pub/sci/physics/elmer/doc/ElmerModelsManual.pdf) |
 | Steam Audio 4.8.1 | High-frequency sound, ear responses | [source](https://github.com/ValveSoftware/steam-audio), [documentation](https://valvesoftware.github.io/steam-audio/) |
 
 ## Keeping this page correct

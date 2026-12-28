@@ -27,7 +27,7 @@ Is the model right?
 | `compare_runs(runs: list[RunId]) -> Comparison` | Differences between runs | [`reader.read_field`](results.md#reader), [`history.compare`](core.md#history) |  |
 | `compare_picture(image: Path, photograph: Path) -> PictureError` | Where a render differs from a photograph |  |  |
 
-**Used by:** [fit](analysis.md#fit), [results_api](python.md#results-api)
+**Used by:** [fit](analysis.md#fit), [hearing](devices.md#hearing), [results_api](python.md#results-api)
 
 (equations)=
 ## The user's own equations: `equations`
