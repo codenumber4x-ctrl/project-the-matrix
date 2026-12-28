@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 # The same numbers as in docs/modules/errors.md. A test compares them.
 EXIT_CODES = {
-    "E-VERSION": 5, "E-CONFIG": 3, "E-INPUT": 2, "E-UNIT": 2, "E-NOTFOUND": 2, "E-DISK": 1,
+    "E-VERSION": 5, "E-CONFIG": 3, "E-INPUT": 2, "E-UNIT": 2, "E-NOTFOUND": 2, "E-DISK": 1, "E-CHECKPOINT": 1,
     "E-READ": 1, "E-SHAPE": 3, "E-MESH": 3, "E-EXPORT": 2, "E-CHECK": 3, "E-MISSING": 5,
     "E-TOOL": 4, "E-CONVERGE": 4, "E-RESULT": 1, "E-ENGINE": 1, "E-WORKER": 1,
     "E-FORMAT": 1, "E-LOCKED": 1, "E-DECLINED": 2, "E-MEMORY": 3,

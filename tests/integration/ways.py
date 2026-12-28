@@ -101,7 +101,7 @@ def read_project(folder: Path, meshed_here: tuple[str, ...] = ()) -> dict[str, A
             item.pop("file")
             item["settings"] = {name: one for name, one in item["settings"].items() if name not in CHANCE}
     texts = {str(file.relative_to(folder)): file.read_text("utf-8")
-             for part in ("studies", "materials", "geometry") for file in sorted((folder / part).glob("*"))}  # fmt: skip
+             for part in ("studies", "materials", "geometry", "regions") for file in sorted((folder / part).glob("*"))}  # fmt: skip
     history = [json.loads(line) for line in (folder / "history.jsonl").read_text("utf-8").splitlines()]
     names = [one.get("command") or next(iter(one)) for one in history]  # or undo, redo, and save
     runs = {run.name: read_run(run) for run in sorted((folder / "runs").glob("*"))}

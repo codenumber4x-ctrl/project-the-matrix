@@ -3,6 +3,8 @@
 **Status:** accepted on 27 December 2026, with choice B. The C++ of the plan stays the goal, so the plan pages
 stay as they are.
 
+**Later:** 1, 2, and 5 are in C++ since 28 December 2026, with the engine of [0027](0027-program-in-cpp.md).
+
 **Problem:** The first version that runs from a study to a result differs from the plan in five places.
 
 | | The plan says | Now |
