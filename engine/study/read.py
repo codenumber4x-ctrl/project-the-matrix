@@ -52,6 +52,7 @@ class Study:
     material: str = ""
     models: list[str] = field(default_factory=list)
     values: dict[str, Value] = field(default_factory=dict)
+    valid_strain: tuple[float, float] | None = None  # what the values of the material stand for
     fibres: tuple[str, str] | None = None  # from this region to that
     step: str = ""
     solver: str = ""
@@ -351,6 +352,12 @@ def read_material(top: Block, study: Study):
                                f"Above {LOCKING}, our elements are much too stiff, by 9 to 36 % in our own trials",
                                "Use a lower value, or do not trust the forces", level="warn")  # fmt: skip
         mechanical.finish()
+    if limits := material.block("valid_for", required=False):
+        study.valid_strain = limits.row("strain", 2, "number")
+        if study.valid_strain and not -1 <= study.valid_strain[0] <= 0 <= study.valid_strain[1]:
+            limits.problem(limits.fields["strain"], "strain", "This is not a range with the part at rest in it",
+                           "Give shares of the length, such as [-0.3, 0.6]")  # fmt: skip
+        limits.finish()
     material.finish()
 
 
