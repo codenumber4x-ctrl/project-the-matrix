@@ -17,15 +17,14 @@ modules:
       - "save_state() -> bytes | For saved points, with the random seed"
   sensors:
     title: Sensors
-    files: [sensors/touch.py, sensors/camera.py, sensors/ear.py, sensors/body.py]
+    files: [sensors/touch.py, sensors/camera.py, sensors/body.py]
     does: Physics to signal.
     req: [REQ-DEV-002, REQ-DEV-003, REQ-VIEW-002, REQ-VIEW-003]
     functions:
       - "place_sensors(region: RegionId, density: Density) -> list[SensorId] | Even, from a picture, or painted | project.apply_change"
       - "sample(sensor: SensorId, time: s) -> Quantity | Reads the physics where the sensor sits | reader.value_at"
-      - "to_signal(value: Quantity, sensor: SensorId) -> Signal | Response, noise, limits, digitiser | circuits.solve_circuit, nerves.touch_spikes, nerves.spindle_rate, nerves.tendon_rate, sensors.ear_signal"
+      - "to_signal(value: Quantity, sensor: SensorId) -> Signal | Response, noise, limits, digitiser | circuits.solve_circuit, nerves.touch_spikes, nerves.spindle_rate, nerves.tendon_rate, hearing.ear_signal, hearing.canal_response"
       - "camera_image(light: Image, camera: CameraId) -> Image | Photons to electrons to numbers, with noise and exposure"
-      - "ear_signal(pressure: Signal, ear: SensorId) -> Signal | Direction, membrane, voltage"
   nerves:
     title: Nerves
     files: [nerves/touch.py, nerves/muscle_senses.py, nerves/motor.py]
@@ -37,6 +36,35 @@ modules:
       - "tendon_rate(force: Signal) -> Signal | Muscle force"
       - "motor_pool(drive: Signal, pool: MotorPool) -> Signal | Drive to motor neurons to muscle command"
       - "nerve_delay(signal: Signal, length: m, speed: m/s) -> Signal | When it arrives"
+  hearing:
+    title: Hearing, first chain
+    files: [sensors/ear.py, sensors/outer_ear.py, sensors/middle_ear.py, sensors/cochlea.py, sensors/hair_cell.py, nerves/hearing.py]
+    does: "One human ear, from sound to nerve signals. Each link is a table, a circuit, or a line, and can be exchanged for a 3D study. The first trial is in Python, and moves to C++ before a study uses it."
+    req: [REQ-HEAR-001, REQ-HEAR-002, REQ-HEAR-003]
+    functions:
+      - "read_ear(name: str, changes: dict) -> Ear | All values of all links, with source, species, and range | hearing.check_ear | E-INPUT"
+      - "check_ear(ear: Ear) -> list[Problem] | Units, ranges, and a load that is counted twice"
+      - "ear_signal(sound: Signal, ear: Ear) -> EarSignal | Every link in order. Warns above the valid level | hearing.read_ear, hearing.to_eardrum, hearing.move, hearing.voltage, hearing.pulse_rate, hearing.pulses, hearing.brain_waves, hearing_shapes.solve_link | E-INPUT, E-CONVERGE"
+      - "to_eardrum(sound: Signal, ear: Ear) -> Signal | Free field to pressure at the eardrum, from a measured table"
+      - "solve_tones(ear: Ear, frequencies: list[float]) -> Curve | Middle ear and cochlea, one frequency at a time, at a fixed gain"
+      - "move(pressure: Signal, ear: Ear) -> Fields | The same two links together, in time. The gain falls with movement | | E-CONVERGE"
+      - "voltage(shear: Signal, ear: Ear) -> Signal | Movement of the bundle to voltage"
+      - "pulse_rate(voltage: Signal, ear: Ear) -> Signal | Voltage to spikes for each second, three kinds of fibre"
+      - "pulses(voltage: Signal, ear: Ear, seed: int) -> SpikeTrains | The same as single spikes, random but repeatable"
+      - "brain_waves(rate: Signal, ear: Ear) -> Signal | Cochlear nucleus and inferior colliculus. Planned, after the first chain"
+      - "threshold(ear: Ear, frequencies: list[float]) -> Curve | Quietest level that the nerve notices | hearing.ear_signal"
+      - "compare_with_people(ear: Ear) -> list[Comparison] | Every link against measured ears, and the known failures | hearing.solve_tones, hearing.threshold, compare.load_dataset"
+      - "canal_response(turn: Signal, ear: Ear) -> Signal | Balance: turning of the head to movement of the cupula. Planned, a later step"
+  hearing_shapes:
+    title: Hearing on true shapes
+    files: [hearing/shapes.py, hearing/solid.py]
+    does: "The same links in 3D, on published scans. Planned, after the first chain."
+    req: [REQ-HEAR-002, REQ-HEAR-004]
+    functions:
+      - "find_missing(parts: list[PartId]) -> list[Gap] | Parts that hearing needs and the shapes lack. Nothing is drawn"
+      - "fit_ears(moving: PartId, fixed: PartId) -> Change | Joins shapes of two people. Gives move, scale, largest gap, and overlap | | E-SHAPE"
+      - "solve_link(link: str, ear: Ear, frequencies: list[float]) -> Fields | Outer ear, middle ear, or cochlea, one frequency at a time. Each is a job of its own | hearing_shapes.find_missing, hearing_shapes.fit_ears, hearing_shapes.split_membrane, fenicsx.solve_vibration, febio.solve | E-SHAPE, E-MEMORY"
+      - "split_membrane(mesh: MeshId, places: Field) -> list[RegionId] | Shelf, bridge, and basilar membrane, from a place value on each point"
   rule:
     title: Controller
     files: [rule.py, rule_host.py]

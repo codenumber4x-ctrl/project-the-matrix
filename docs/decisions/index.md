@@ -33,6 +33,7 @@ decided against it. The page stays, with the reason.
 | 0025 | [A shape with holes stops a run](0025-holes-stop-a-run.md) | accepted |
 | 0026 | [The inner ear is used, as a test case of hearing](0026-inner-ear-as-a-test-case.md) | accepted |
 | 0027 | [The program is C++, and Python is for scripting](0027-program-in-cpp.md) | accepted |
+| 0028 | [Hearing: circuits first, then one frequency at a time in 3D](0028-solving-hearing.md) | proposed |
 
 ```{toctree}
 :hidden:
