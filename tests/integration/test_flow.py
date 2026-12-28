@@ -104,6 +104,36 @@ def test_a_stop_leaves_the_moments_that_were_finished__part_of_TST_RUN_131(chann
         assert fields(file)["elements"] == 100 * 20 * 20
 
 
+def test_a_stopped_flow_goes_on_to_the_same_end__part_of_TST_RUN_132(channel, tmp_path):
+    study = changed(channel, ("steps: 50", "steps: 400"), ("every: 0.2 s", "every: 0.1 s"))
+    whole, out = tmp_path / "whole", tmp_path / "out"
+    mx.run(study, whole)
+    engine.start_run(study, out)
+    wait_until(lambda: (out / "openfoam/0.3/uniform/time").exists(), 120)
+    assert engine.stop_run(out)["state"] == "stopped"
+    assert 2 <= len(saved(out)) < 10
+    session = _core.Session("python")
+    session.execute("ResumeRun", {"run": str(out)})
+    session.close()
+    assert list(saved(out)) == pytest.approx(list(saved(whole)), rel=1e-6)
+    ends = [{field["name"]: field for field in fields(folder)["fields"]} for folder in (whole, out)]
+    for name in ("velocity", "pressure"):
+        for end in ("smallest", "largest"):
+            size = ends[0][name]["largest"]["value"]
+            assert ends[1][name][end]["value"] == pytest.approx(ends[0][name][end]["value"], abs=1e-6 * size)
+
+
+@pytest.mark.parametrize(
+    ("save", "times"),
+    [("", [0.02 * (n + 1) for n in range(50)]),  # the common form of a study then saves each step
+     ("outputs: {every_steps: 15}\n", [0.3, 0.6, 0.9, 1]),
+     ("outputs: {at: [0.05 s, 0.25 s, 700 ms]}\n", [0.05, 0.25, 0.7, 1])],
+)  # fmt: skip
+def test_a_flow_is_saved_at_the_times_asked_for__part_of_TST_RUN_130(channel, tmp_path, save, times):
+    mx.run(changed(channel, ("outputs: {every: 0.2 s}\n", save)), tmp_path / "out")
+    assert list(saved(tmp_path / "out")) == pytest.approx(times, rel=1e-6)
+
+
 INLET = "      - {kind: speed, name: incoming, where: inlet, value: [0.05 m/s, 0 m/s, 0 m/s]}\n"
 
 
