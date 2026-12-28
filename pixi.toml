@@ -62,6 +62,13 @@ _openmp_mutex = { version = "*", build = "*_llvm" }
 ftetwild = "bash packaging/ftetwild/build.sh"
 febio = "bash packaging/febio/build.sh"
 
+# Air, water, and heat. OpenFOAM is GPL, so our program only starts its programs, and never links to them.
+[feature.openfoam.dependencies]
+openfoam = "2412.*"
+
+[feature.openfoam.tasks]
+openfoam = "bash packaging/openfoam/link.sh"
+
 # The window, and everything ParaView can read, filter, and write. Without it, all commands still work on a
 # computer that has no screen.
 [feature.window.dependencies]
@@ -82,3 +89,4 @@ window = "build/window/apps/desktop/matrix-window"
 [environments]
 window = { features = ["window"] }
 tools = { features = ["tools"], no-default-feature = true }
+openfoam = { features = ["openfoam"], no-default-feature = true }
