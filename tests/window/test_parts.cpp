@@ -12,6 +12,7 @@
 #include "apps/desktop/pages/outline.hpp"
 #include "apps/desktop/panels/jobs.hpp"
 #include "apps/desktop/panels/plot.hpp"
+#include "apps/desktop/text.hpp"
 #include "apps/desktop/view/load_shapes.hpp"
 #include "apps/desktop/view/results_view.hpp"
 #include "tests/window/helpers.hpp"
@@ -34,6 +35,13 @@ class PartsTest : public QObject {
         // The order of our result files is xx yy zz xy yz xz.
         QCOMPARE(describe_field("stress (Pa)", 6, false).parts[5], "XZ");
         QCOMPARE(describe_field("volume ratio", 1, false).unit, "");
+    }
+
+    void labels_name_their_unit() {
+        QCOMPARE(label_of("volume_m3"), "Volume (m³)");
+        QCOMPARE(label_of("size_m"), "Size (m)");
+        QCOMPARE(label_of("worst_element"), "Worst element");
+        QCOMPARE(label_of("steps"), "Steps");
     }
 
     void units_read_well() {

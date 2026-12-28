@@ -32,6 +32,7 @@ class Details : public QScrollArea {
     void add_state();
     void update_progress();
     void add_item(const Item& item);
+    void add_file_values(const Item& item);
     void add_setting(const Item& item, const std::string& path, const Json& value);
     void add_row(const QString& name, QWidget* field);
 

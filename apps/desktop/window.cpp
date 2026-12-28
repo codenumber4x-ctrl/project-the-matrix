@@ -156,7 +156,7 @@ QWidget* MainWindow::make_page_area() {
         const int tab = pages_->addTab(page.name);
         if (page.later) pages_->setTabToolTip(tab, page.empty_text);
         auto* bar = new QWidget;
-        auto* flow = new FlowLayout(bar, scaled(8));
+        auto* flow = new FlowLayout(bar, scaled(6));
         for (const auto& action : page.actions) {
             auto* button = new QPushButton(action.label);
             button->setProperty("main", action.main);
@@ -175,7 +175,10 @@ QWidget* MainWindow::make_page_area() {
         }
         if (!more.empty()) {
             auto* button = new QToolButton;
-            button->setText(tr("More"));
+            button->setText("···");
+            button->setObjectName("more");
+            button->setAccessibleName(tr("More actions"));
+            button->setToolTip(tr("More actions"));
             button->setPopupMode(QToolButton::InstantPopup);
             auto* menu = new QMenu(button);
             menu->setToolTipsVisible(true);

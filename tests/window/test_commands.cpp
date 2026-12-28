@@ -46,6 +46,9 @@ Outcome<Result> add_item(Session& session, const Json& inputs, Progress&) {
     item.note = inputs.value("note", "");
     if (inputs.contains("tags")) item.tags = inputs["tags"].get<std::vector<std::string>>();
     if (inputs.contains("settings")) item.settings = inputs["settings"];
+    if (inputs.contains("text")) {
+        if (const auto written = session.write_text(item.file, inputs["text"]); !written) return written;
+    }
     return session.put(item);
 }
 
@@ -54,7 +57,7 @@ Outcome<Result> add_item(Session& session, const Json& inputs, Progress&) {
 void add_test_commands() {
     auto info = about("TestAddItem", "Test", true, false);
     info.inputs.clear();
-    for (const char* name : {"kind", "name", "file", "state", "note", "tags", "settings"}) {
+    for (const char* name : {"kind", "name", "file", "state", "note", "tags", "settings", "text"}) {
         const std::string text = name;
         const bool needed = text == "kind" || text == "name";
         const std::string kind = text == "tags" || text == "settings" ? "table" : "text";

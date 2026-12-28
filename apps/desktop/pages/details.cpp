@@ -6,11 +6,13 @@
 #include <QPushButton>
 #include <QScrollBar>
 #include <QTimer>
+#include <algorithm>
 
 #include "apps/desktop/icons.hpp"
 #include "apps/desktop/layout.hpp"
 #include "apps/desktop/text.hpp"
 #include "apps/desktop/view/load_shapes.hpp"
+#include "core/files/yaml.hpp"
 
 namespace matrix::desktop {
 
@@ -34,6 +36,23 @@ QString as_text(const Json& value) {
         return parts.join(", ");
     }
     return qs(value.dump());
+}
+
+/// The other way round, for what the user typed. Text in the place of a number stays text, such as "2 mm".
+Json from_text(const QString& text, const Json& before) {
+    if (before.is_array()) {
+        Json list = Json::array();
+        const QStringList parts = text.split(',');
+        for (int i = 0; i < parts.size(); ++i) {
+            const auto at = static_cast<std::size_t>(i);
+            list.push_back(from_text(parts[i].trimmed(), at < before.size() ? before[at] : Json("")));
+        }
+        return list;
+    }
+    if (before.is_boolean() && (text == Details::tr("Yes") || text == Details::tr("No"))) return text == Details::tr("Yes");
+    if (before.is_string()) return text.toStdString();
+    const Json value = Json::parse(text.toStdString(), nullptr, false);
+    return value.is_discarded() ? Json(text.toStdString()) : value;
 }
 
 /// Keys that say where something is or was, not how it is set.
@@ -151,37 +170,46 @@ void Details::update_progress() {
 void Details::add_setting(const Item& item, const std::string& path, const Json& value) {
     const std::string key = path.substr(path.rfind('.') + 1);
     if (!all_settings_ && is_technical(key)) return;
+    const bool plain_list = value.is_array() && std::none_of(value.begin(), value.end(),
+                                                             [](const Json& one) { return one.is_structured(); });
+    if (value.is_array() && !plain_list) {
+        for (std::size_t i = 0; i < value.size(); ++i) add_setting(item, path + "[" + std::to_string(i) + "]", value[i]);
+        return;
+    }
     if (value.is_object()) {
         // {value: 19.9 GPa, source: ...} is one setting that knows where it comes from.
         if (value.contains("value")) {
             add_setting(item, path + ".value", value["value"]);
-            if (value.contains("source")) add_text(tr("Source: %1").arg(as_text(value["source"])), "hint");
+            if (all_settings_ && value.contains("source")) add_text(tr("Source: %1").arg(as_text(value["source"])), "hint");
             return;
+        }
+        // A condition or step begins with what it is, so that the next lines are clear.
+        if (path.ends_with(']')) {
+            for (const char* start : {"id", "kind"}) {
+                if (value.contains(start)) add_text(plain(as_text(value[start]).toStdString()), "hint");
+            }
         }
         for (const auto& [name, inner] : value.items()) add_setting(item, path + "." + name, inner);
         return;
     }
     const std::string shown = path.ends_with(".value") ? path.substr(0, path.size() - 6) : path;
-    const bool simple = value.is_primitive();
     auto* field = new QLineEdit(as_text(value));
     field->setObjectName(qs(path));
     field->setToolTip(qs(path));
     field->setCursorPosition(0);
-    field->setReadOnly(!simple || !find_command("SetValue") || is_technical(key));
+    // What a mesher or solver found out is not for typing.
+    const bool found_out = item.kind == "mesh" || item.kind == "run";
+    field->setReadOnly(found_out || !find_command("SetValue") || is_technical(key));
     connect(field, &QLineEdit::editingFinished, this, [this, field, id = item.id, path, value] {
         const QString text = field->text();
         if (field->isReadOnly() || text == as_text(value)) return;
-        Json now = text.toStdString();
-        if (value.is_number() || value.is_boolean()) {
-            now = Json::parse(text.toStdString(), nullptr, false);
-            if (now.is_discarded()) now = text.toStdString();
-        }
+        const Json now = from_text(text, value);
         // The answer rebuilds this panel, so it runs after the field is done.
         QTimer::singleShot(0, this, [this, id, path, now] {
             link_.run({"SetValue", {{"item", id}, {"name", path}, {"value", now}}});
         });
     });
-    add_row(plain(shown.substr(shown.rfind('.') + 1)), field);
+    add_row(label_of(shown.substr(shown.rfind('.') + 1)), field);
 }
 
 void Details::add_item(const Item& item) {
@@ -214,9 +242,11 @@ void Details::add_item(const Item& item) {
         QTimer::singleShot(0, this, [this, id, on] { link_.run({"SuppressItem", {{"item", id}, {"on", on}}}); });
     });
     column_->addWidget(left_out);
-    if (item.settings.empty()) return;
-    add_heading(tr("Settings"));
-    for (const auto& [key, value] : item.settings.items()) add_setting(item, key, value);
+    if (!item.settings.empty()) {
+        add_heading(item.kind == "mesh" ? tr("What was made") : tr("Settings"));
+        for (const auto& [key, value] : item.settings.items()) add_setting(item, key, value);
+    }
+    add_file_values(item);
     if (!all_settings_) return;
     auto* file = new QLineEdit(qs(item.file));
     file->setReadOnly(true);
@@ -224,6 +254,22 @@ void Details::add_item(const Item& item) {
     auto* id = new QLineEdit(qs(item.id));
     id->setReadOnly(true);
     add_row(tr("ID"), id);
+}
+
+/// A study or material is a text file, and its values can be changed here like any other.
+void Details::add_file_values(const Item& item) {
+    if (!item.file.ends_with(".yaml")) return;
+    const auto text = link_.session().text(item.file);
+    const auto values = text ? yaml::read(text.value(), item.file) : Outcome<Json>(text.problem());
+    if (!values || !values.value().is_object()) return;
+    for (const auto& [key, value] : values.value().items()) {
+        if (value.is_structured()) {
+            add_heading(plain(key));
+            add_setting(item, key, value);
+        } else if (key != "format" && key != item.kind) {
+            add_setting(item, key, value);
+        }
+    }
 }
 
 void Details::refresh() {

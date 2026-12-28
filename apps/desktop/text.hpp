@@ -16,4 +16,7 @@ inline QString plain(const std::string& word) {
     return text;
 }
 
+/// The label of a value, with the unit that its name ends with: volume_m3 becomes Volume (m³).
+QString label_of(const std::string& key);
+
 }  // namespace matrix::desktop

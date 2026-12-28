@@ -408,6 +408,32 @@ class WindowTest : public QObject {
         QTRY_COMPARE(window_->scene()->drawn(), 1);
     }
 
+    /// A study is a text file. One value changes there, and the comment beside it stays.
+    void details_change_a_study() {
+        new_project();
+        const std::string text = "format: 1\nstudy: lift\nsteps:\n  - id: press\n    conditions:\n"
+                                 "      - {kind: load, where: hip, value: [0 N, 0 N, -684 N]}  # standing\n"
+                                 "    settings: {steps: 5}\n";
+        add({{"kind", "study"}, {"name", "Lift"}, {"file", "studies/lift.yaml"}, {"text", text}});
+        window_->selection().set({id_of("Lift")});
+        const auto change = [&](const QString& place, const QString& now) {
+            QTRY_VERIFY(window_->details()->findChild<QLineEdit*>(place));
+            auto* field = window_->details()->findChild<QLineEdit*>(place);
+            field->setFocus();
+            field->selectAll();
+            QTest::keyClicks(field, now);
+            QTest::keyClick(field, Qt::Key_Return);
+        };
+        QCOMPARE(window_->details()->findChild<QLineEdit*>("steps[0].conditions[0].value")->text(), "0 N, 0 N, -684 N");
+        change("steps[0].conditions[0].value", "0 N, 5 N, -700 N");
+        const auto study = [&] { return QString::fromStdString(session_->text("studies/lift.yaml").value()); };
+        QTRY_VERIFY(study().contains("[0 N, 5 N, -700 N]}  # standing"));
+        change("steps[0].settings.steps", "8");
+        QTRY_VERIFY(study().contains("steps: 8"));
+        window_->link().undo(2);
+        QCOMPARE(study().toStdString(), text);
+    }
+
     void history_goes_back_to_a_moment() {
         new_project();
         const auto lines = session_->history().size();
