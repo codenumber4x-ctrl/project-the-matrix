@@ -48,10 +48,10 @@ All 149 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Equation editor | WriteEquation | [`equations.parse_equation`](analysis.md#equations), [`equations.check_equation`](analysis.md#equations), [`equations.make_exact_test`](analysis.md#equations) |
 | Parameters | SetParameter | [`parameters.set_parameter`](core.md#parameters), [`parameters.where_used`](core.md#parameters), [`parameters.load_table`](core.md#parameters) |
 | Find contacts | FindContacts | [`parts.find_contacts`](geometry.md#parts), [`project.apply_change`](core.md#project) |
-| Nerve input | AddSensor | [`sensors.place_sensors`](devices.md#sensors), [`touchsim.make_fibres`](adapters.md#touchsim) |
+| Nerve input | AddSensor | [`sensors.place_sensors`](devices.md#sensors), [`touchsim.make_fibres`](adapters.md#touchsim), [`hearing.read_ear`](devices.md#hearing) |
 | Computation and commands | SetRule | [`rule.load_rule`](devices.md#rule) |
 | Nerve output | AddMuscleCommand | [`nerves.motor_pool`](devices.md#nerves), [`actuators.activate`](devices.md#actuators) |
-| Sensor | AddSensor | [`sensors.place_sensors`](devices.md#sensors), [`touchsim.make_fibres`](adapters.md#touchsim) |
+| Sensor | AddSensor | [`sensors.place_sensors`](devices.md#sensors), [`touchsim.make_fibres`](adapters.md#touchsim), [`hearing.read_ear`](devices.md#hearing) |
 | Circuit editor | EditCircuit | [`circuits.build_equations`](devices.md#circuits), [`circuits.solve_circuit`](devices.md#circuits) |
 | FEBio | SetSolverOption | [`contract.set_option`](adapters.md#contract) |
 | Kratos | SetSolverOption | [`contract.set_option`](adapters.md#contract) |
@@ -111,11 +111,11 @@ All 149 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | No connection for the download | none, it opens on error E-NET | [`problems.show_error`](desktop.md#problems) |
 | Add filter | ReadResult | [`reader.read_field`](results.md#reader), [`reader.value_at`](results.md#reader), [`paraview.call`](adapters.md#paraview) |
 | Plot | Plot | [`plots.plot`](desktop.md#plots) |
-| Compare runs | CompareRuns | [`compare.compare_run`](analysis.md#compare), [`compare.compare_runs`](analysis.md#compare) |
+| Compare runs | CompareRuns | [`compare.compare_run`](analysis.md#compare), [`compare.compare_runs`](analysis.md#compare), [`hearing.compare_with_people`](devices.md#hearing) |
 | Result checks | CheckResult | [`balance.force_balance`](results.md#balance), [`balance.energy_balance`](results.md#balance), [`balance.mass_balance`](results.md#balance) |
 | Fit to measurement | FitParameters | [`fit.screen`](analysis.md#fit), [`fit.fit`](analysis.md#fit), [`fit.judge`](analysis.md#fit) |
 | Report | MakeReport | [`report.make_report`](analysis.md#report) |
-| Sound at the ears | HearSound | [`pyroom.join_low_and_high`](adapters.md#pyroom), [`sensors.ear_signal`](devices.md#sensors), [`plots.play_sound`](desktop.md#plots) |
+| Sound at the ears | HearSound | [`pyroom.join_low_and_high`](adapters.md#pyroom), [`hearing.ear_signal`](devices.md#hearing), [`plots.play_sound`](desktop.md#plots) |
 | Camera and lens | EditLens | [`optiland.lens_data`](adapters.md#optiland), [`optiland.improve_lens`](adapters.md#optiland) |
 | Light | SetMaterial | [`materials.find_material`](core.md#materials) |
 | Render animation | RenderAnimation | [`mitsuba.render_film`](adapters.md#mitsuba) |

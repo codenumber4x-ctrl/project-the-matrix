@@ -3,7 +3,7 @@
 Status: **approved as a starting point** on 27 December 2026. This is the first requirements page. It follows one engineer
 from opening the platform to sharing a result. It says what the platform must do, not how.
 
-Each requirement has an ID, a coverage item from `PLAN.md` (`C1` to `C16`), and a check
+Each requirement has an ID, a coverage item from `PLAN.md` (`C1` to `C17`), and a check
 that shows it works. To add or edit one, see `planning-tools.md`.
 
 ## Who uses it
@@ -432,6 +432,48 @@ Follow a signal from the physics, through electronics, to the controller's input
 Move the robot from recorded motion, or from the actuators' own physics.
 
 **Check:** the same movement runs both ways.
+```
+
+```{req} A sound can be followed to the nerve
+:id: REQ-HEAR-001
+:status: proposed
+:tags: C5, C6, C17
+
+Follow a sound from the air through the outer ear, eardrum, small bones, and cochlea to the voltage of the hair cells
+and the spikes of the hearing nerve. Every value on the way can be viewed.
+
+**Check:** the hearing threshold is compared with the measured one, and each link with human ears.
+```
+
+```{req} Each link of hearing can be simple or exact
+:id: REQ-HEAR-002
+:status: proposed
+:tags: C8, C9, C17
+
+Choose a table, a circuit, a line, or true 3D anatomy for each link by itself. The others stay as they are.
+
+**Check:** replace one link, and run the rest unchanged.
+```
+
+```{req} Hearing results say what they rest on
+:id: REQ-HEAR-003
+:status: proposed
+:tags: C14, C17
+
+Show which values come from people, from animals, or from a fit, in which range they hold, and which comparisons
+with people failed.
+
+**Check:** a result above the valid level carries a warning, and known failures are listed beside it.
+```
+
+```{req} Ear shapes stay apart
+:id: REQ-HEAR-004
+:status: proposed
+:tags: C13, C17
+
+Keep ear shapes and all that is made from them private, with their licence. Name what a shape lacks, and never draw it.
+
+**Check:** export a project with ear shapes, and ask for a part that is missing.
 ```
 
 ## 7. Choose the environment

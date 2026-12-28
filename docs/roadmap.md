@@ -21,6 +21,7 @@ flowchart TD
   S5 --> S7[7 Environment: air, heat, sound, light]
   S6 --> S8[8 Coupling and cluster]
   S7 --> S8
+  S5 -.-> H["Hearing, a test case"] -.-> S8
   S8 --> S9[9 Fitting, plugins, release]
 ```
 
@@ -28,13 +29,14 @@ flowchart TD
 |---|---|---|
 | 0 Requirements | Journey, owner's answers, accuracy and size targets | Owner approves |
 | 1 Design | These documents, then the full GUI mockup | Owner approves both, and users complete five tasks in the mockup |
-| 2 Trials | T1 to T13 below | Each trial has a written answer and any changed decision |
+| 2 Trials | T1 to T14 below | Each trial has a written answer and any changed decision |
 | 3 Foundation | Build system, project files, commands, tool installer, command line, Python, empty window | A project is created in one interface and opened in the others; TST-CORE pass |
 | 4 Geometry and mesh | Import, repair, regions, meshes, quality, every part of Z-Anatomy | TST-GEO and TST-MESH pass |
 | 5 First physics | Adapter contract, catalogue, FEBio, results view, muscle H2 | TST-ADP, TST-VIS, and the tissue part of TST-MECH pass |
 | 6 Body and devices | Chrono, muscle H1, circuits, sensors, controllers, custom PDEs | E2 runs; TST-DEV, TST-NRV, and TST-EQN (custom equations) pass |
 | 7 Environment | Air, heat, dust, sound, light, camera, realistic images, starter library | E3, E4, and E5 run; TST-FLOW, TST-SND, TST-LGT, and TST-LIB pass |
 | 8 Coupling and cluster | preCICE, internal flow, Slurm, containers, restart, large results, then the World view in a room and a street | E1 and E6 run on a laptop and a cluster; TST-RUN and TST-WLD pass |
+| Hearing, a test case beside stages 5 to 8 | First chain, H1 to H5, then true shapes in 3D, H6 to H11, then brain and balance, as in [hearing](components/hearing.md) | First chain: its TST-HEAR tests run, and every known failure is stored. 3D: middle ear and passive cochlea pass theirs |
 | 9 Release | Fitting, plugins, large pack, installers, user guides | E7 runs; a new user installs and completes E1 on a clean computer |
 
 Stages 6 and 7 can run at the same time if there are enough people.
@@ -58,6 +60,7 @@ Small throwaway tests. They answer questions that reading could not.
 | T11 | Can an OpenUSD scene with skin, glass, and smoke be converted for Mitsuba 3? | Images match a hand-made scene | Test Cycles, which can be driven from OpenUSD |
 | T12 | Can body, eye, and ear step together in a small street? | Reaction delays are right, and the time per step is known | Fewer pictures, sound worked out beforehand, or a cluster only |
 | T13 | Does a rebuilt room corner match its photograph? | The [realism limits](components/light-and-rendering.md) are met | Find whether shape, material, or light is at fault, then improve that |
+| T14 | Can fluid on both sides of a thin membrane be solved one frequency at a time, on a real cochlea? | FEniCSx and a second tool agree within 1 dB on one slice at 1 kHz, and time and memory for a whole cochlea are known | Test Code_Aster and Elmer, or leave out viscosity and say so |
 
 **Early answers:** T1 passed on 27 December 2026: our own C++ window showed our menu and outline, a
 ParaView view with a solved thigh bone, all ParaView filters, and its Python shell. T2 is answered with limits: all 1,429
@@ -76,6 +79,8 @@ T1, T3, and T5 come first among the trials, because a failure there changes the 
 | Coupled solvers become unstable | Wrong or failed runs | Combined solve where the link is strong |
 | Z-Anatomy surfaces overlap or have gaps | Long manual repair | Take all parts through one path, one by one, and list those that fail |
 | The whole body in full detail is too large for a laptop | It cannot be solved at once there | One by one, or simplified with one region in detail. A cluster for the rest |
+| Hearing: the published models fail some human measurements | Users trust a wrong value | Failures are shown beside each result. No extra fitting |
+| Hearing: shapes come from different people, some not for sale | Joins with gaps, or shapes that must be removed | CC BY 4.0 sources first, kept apart, with the gap stated |
 | Missing material data | Precise-looking but wrong results | Source and uncertainty stored with every value |
 | A tool changes licence or stops | Part of the platform is lost | Adapters, and fixed versions |
 | Two versions of one library | Crashes | Each tool in its own environment |
