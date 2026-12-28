@@ -59,7 +59,7 @@ namespace {
 
 std::set<std::string> names_in(const fs::path& folder) {
     std::set<std::string> names{kProjectFile};
-    for (const char* below : {"studies", "materials", "devices"}) {
+    for (const char* below : {"studies", "materials", "devices", "cameras", "rooms"}) {
         std::error_code failed;
         for (const auto& entry : fs::directory_iterator(folder / below, failed)) {
             const auto name = entry.path().filename().string();

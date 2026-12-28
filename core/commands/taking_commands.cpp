@@ -250,7 +250,7 @@ Outcome<Result> take_items(Session& session, const Json& inputs, Progress&) {
                            std::format("{} items there are called \"{}\"", found.size(), name),
                            "Use the ID that the other project shows"};
         }
-        if (found[0]->item.kind == "run" || found[0]->item.kind == "mesh") {
+        if (project::is_result(found[0]->item.kind) || found[0]->item.kind == "mesh") {
             return Problem{"E-INPUT", std::format("A {} cannot be taken", found[0]->item.kind),
                            "Take the part or the study, and make it again"};
         }

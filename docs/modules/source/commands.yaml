@@ -18,7 +18,7 @@ groups:
     - "SetValue | item, name, value | yes | matrix set ITEM.NAME=VALUE | item.name = value | cfg_project, cfg_study, cfg_material | commands.execute, project.apply_change"
     - "RenameItem | item, name | yes | matrix rename ITEM NAME | item.rename(name) | main | project.apply_change"
     - "DeleteItem | item | yes | matrix delete ITEM | item.delete() | main | project.apply_change"
-    - "Undo, Redo | steps | yes | matrix undo 3 | project.undo(3) | history | commands.undo, commands.redo"
+    - "Undo, Redo | steps | yes | matrix undo 3, matrix redo 3 | project.undo(3) | history | commands.undo, commands.redo"
     - "RepeatAction | item, or other values | yes | matrix history --repeat | project.repeat(...) | main | history.repeat"
     - "ShowHistory | first, last, as_python, compare | not needed | matrix history --as-python | project.history() | history | history.as_python, history.compare"
     - "PackageProject | target, what to include | delete file | matrix package | project.package() | package | report.make_package, report.test_package"
@@ -111,7 +111,7 @@ groups:
     - "FindFaultyPlugin | answer each round | turns all on again | matrix --no-plugins | mx.plugins.find_faulty() | plugin_find | app.start_without_plugins, plugins.find_faulty"
     - "TurnOffPlugin | name | yes | matrix plugin off NAME | mx.plugins[name].off() | plugins | plugins.turn_off"
     - "ConvertUnit | value, unit | not needed | matrix unit 30N/cm2 MPa | mx.Q(\"30 N/cm²\").to(\"MPa\") | converter | units.parse_quantity, units.convert"
-    - "UserSettings | name, value, reset, search, changed, export, import | yes | matrix settings export FILE | mx.settings.export(path) | settings | layout.search_settings, settings.changed_settings, settings.reset_setting, settings.export_settings, settings.import_settings"
+    - "UserSettings | name, value, reset, search, changed, export, import | yes | matrix settings list, get, set, reset, export, import | mx.settings.export(path) | settings | layout.search_settings, settings.changed_settings, settings.reset_setting, settings.export_settings, settings.import_settings"
     - "TestNetwork | none | not needed | matrix doctor --network | mx.doctor(network=True) | set_network | network.test_connection"
     - "CheckComputer | none | not needed | matrix doctor | mx.doctor() | h_check | registry.check_computer"
 windows_without_command:

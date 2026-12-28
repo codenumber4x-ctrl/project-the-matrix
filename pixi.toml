@@ -36,14 +36,15 @@ format = "clang-format -i $(git ls-files '*.cpp' '*.hpp')"
 check = "clang-format --dry-run --Werror $(git ls-files '*.cpp' '*.hpp')"
 
 # The program itself, after `pixi run build`. The last two settings keep Python away from files in the
-# current folder and from packages outside this environment.
+# current folder and from packages outside this environment. Both run where you stand, because the project of
+# the current folder counts.
 [tasks.matrix]
-cmd = "python -m matrix"
+cmd = 'cd "$INIT_CWD" && python -m matrix'
 env = { PYTHONPATH = "$PIXI_PROJECT_ROOT/build/release/python", PYTHONSAFEPATH = "1", PYTHONNOUSERSITE = "1" }
 
 # Python with `import matrix`, for scripts
 [tasks.matrix-python]
-cmd = "python"
+cmd = 'cd "$INIT_CWD" && python'
 env = { PYTHONPATH = "$PIXI_PROJECT_ROOT/build/release/python", PYTHONSAFEPATH = "1", PYTHONNOUSERSITE = "1" }
 
 # fTetWild and FEBio expect an older CMake, so they are built apart from our own code.
@@ -79,6 +80,20 @@ build-window = "cmake --preset window && cmake --build --preset window"
 test-window = "cmake --preset window && cmake --build --preset window && ctest --preset window -L window"
 window = "build/window/apps/desktop/matrix-window"
 
+# Mitsuba 3 makes pictures. It needs LLVM to use all cores well. Its settings are read from the notes in its own
+# source, which packaging/mitsuba/fetch.sh gets.
+[feature.render.dependencies]
+python = "3.13.*"
+numpy = "2.*"
+libllvm21 = "21.1.*"
+
+[feature.render.pypi-dependencies]
+mitsuba = "==3.10.0"
+
+[feature.render.tasks]
+mitsuba = "bash packaging/mitsuba/fetch.sh"
+
 [environments]
 window = { features = ["window"] }
+render = { features = ["render"], no-default-feature = true }
 tools = { features = ["tools"], no-default-feature = true }
