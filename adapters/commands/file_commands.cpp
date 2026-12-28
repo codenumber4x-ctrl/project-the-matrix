@@ -49,7 +49,7 @@ Outcome<Result> mesh_file(const Json& inputs, Progress& progress) {
     if (!unit) return unit.problem();
     const auto options = mesh_options(inputs, progress);
     if (!options) return options.problem();
-    const auto mesher = geometry::find_mesher(text_of(inputs, "mesher"));
+    const auto mesher = wanted_mesher(inputs);
     if (!mesher) return mesher.problem();
     tell(progress, -1.0, mesher.value().label + " is meshing");
     const auto target = text_of(inputs, "target");
