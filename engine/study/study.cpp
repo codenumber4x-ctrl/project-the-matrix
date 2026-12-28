@@ -77,12 +77,24 @@ class StudyRun {
 
     Step mesh() {
         if (facts_.makes_own_mesh) return std::nullopt;
+        if (prepared_.go_on) return mesh_again();
         auto made = get_mesh(study(), run_.folder, tell_, stop_);
         if (!made) return made.problem();
         run_.mesh = std::move(made.value().mesh);
         facts_.mesh = std::move(made.value().facts);
         facts_.mesh_warnings = std::move(made.value().warnings);
         if (const auto seconds = made.value().seconds) facts_.seconds["mesh"] = *seconds;
+        return std::nullopt;
+    }
+
+    /// The mesh of the first part of this run.
+    Step mesh_again() {
+        auto mesh = geometry::read_mesh(run_.folder / "mesh.msh", std::nullopt);
+        if (!mesh) return mesh.problem();
+        run_.mesh = std::move(mesh.value());
+        facts_.mesh = prepared_.go_on->mesh;
+        study().size_m = facts_.mesh.value("size_m", study().size_m);
+        study().max_change_m = facts_.mesh.value("max_change_m", study().max_change_m);
         return std::nullopt;
     }
 
@@ -141,9 +153,7 @@ class StudyRun {
                 std::format("The time of the study, {:g} s, was used up before solving", study().time_s),
                 "Allow more time in resources.time, or use larger elements"};
         }
-        auto files = solver.write_input(step(), run_.folder);
-        if (!files) return files.problem();
-        solver_files_ = std::move(files.value());
+        if (auto problem = write_input()) return problem;
         const adapters::Limits limits{left_s, study().cores, &stop_};
         const auto seconds = prepared_.go_on ? solver.go_on(step(), run_.folder, limits)
                                              : solver.start(step(), run_.folder, limits);
@@ -156,6 +166,19 @@ class StudyRun {
         run_.solved = answer_of(results_);
         run_.von_mises_Pa = von_mises(run_.solved.stress_Pa);
         return std::nullopt;
+    }
+
+    /// When a run goes on, its files are there, and the solver has to find them as they are.
+    Step write_input() {
+        if (prepared_.go_on) {
+            solver_files_ = prepared_.go_on->solver_files;
+            return std::nullopt;
+        }
+        auto files = prepared_.solver->write_input(step(), run_.folder);
+        if (!files) return files.problem();
+        solver_files_ = std::move(files.value());
+        if (!study().save.is_set() || !prepared_.solver->abilities().can_go_on) return std::nullopt;
+        return write_go_on({prepared_.order, solver_files_, facts_.mesh}, run_.folder);
     }
 
     /// The solver did not reach the end. What it finished is worth keeping, but the first problem counts.
@@ -210,6 +233,14 @@ class StudyRun {
 
 Outcome<FinishedRun> run_study(Prepared prepared, const Tell& tell, const std::atomic<bool>& stop) {
     const auto folder = prepared.folder;
+    if (prepared.go_on) {  // what the first part of the run left when it failed
+        std::error_code ignored;
+        fs::remove(folder / "error.json", ignored);
+        int part = 1;
+        while (fs::exists(folder / std::format("messages-{}.txt", part), ignored)) ++part;
+        fs::rename(folder / adapters::Solver::kMessages, folder / std::format("messages-{}.txt", part),
+                   ignored);
+    }
     auto run = StudyRun(std::move(prepared), tell, stop).go();
     if (!run && !stop) {
         const auto& [code, text, fix] = run.problem();

@@ -118,9 +118,10 @@ double share_of_run(const std::string& step, double share) {
     return part == parts.end() ? 0.0 : part->start + std::max(share, 0.0) * (part->end - part->start);
 }
 
-void run(const links::StudyOrder& order, Listener& listener, Teller& teller) {
+void run(const Order& asked, Listener& listener, Teller& teller) {
     std::vector<validation::Mistake> mistakes;
-    auto prepared = prepare(order, mistakes);
+    auto prepared = asked.task == "go on" ? prepare_to_go_on(asked.study.folder, mistakes)
+                                          : prepare(asked.study, mistakes);
     if (!prepared) {
         teller.send({{"error", as_json(prepared.problem())}, {"mistakes", as_json(mistakes)}});
         return;
@@ -157,7 +158,7 @@ int work() {
     if (order.task == "check") {
         check(order.study, teller);
     } else {
-        run(order.study, listener, teller);
+        run(order, listener, teller);
     }
     return listener.stopped() ? kStopped : 0;
 }

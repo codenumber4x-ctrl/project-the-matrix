@@ -94,18 +94,27 @@ grpc::Status Service::CheckStudy(grpc::ServerContext*, const wire::StudyRequest*
 
 grpc::Status Service::StartRun(grpc::ServerContext*, const wire::StudyRequest* asked,
                                wire::RunAnswer* answer) {
+    return start("run", *asked, *answer);
+}
+
+grpc::Status Service::ResumeRun(grpc::ServerContext*, const wire::StudyRequest* asked,
+                                wire::RunAnswer* answer) {
+    return start("go on", *asked, *answer);
+}
+
+grpc::Status Service::start(const char* task, const wire::StudyRequest& asked, wire::RunAnswer& answer) {
     const Call call(*this);
     const auto refuse = [&](const Problem& problem) {
-        *answer->mutable_error() = as_wire(problem);
+        *answer.mutable_error() = as_wire(problem);
         return grpc::Status::OK;
     };
-    auto worker = start_worker("run", *asked);
+    auto worker = start_worker(task, asked);
     if (!worker) return refuse(worker.problem());
     const auto line = worker.value()->read();
     if (!line) return refuse(worker.value()->lost());
     if (line->contains("error")) {
         for (const auto& one : mistakes_from_json(line->at("mistakes")))
-            *answer->add_mistakes() = as_wire(one);
+            *answer.add_mistakes() = as_wire(one);
         return refuse(problem_from_json(line->at("error")));
     }
     const auto& ready = line->at("ready");
@@ -115,7 +124,7 @@ grpc::Status Service::StartRun(grpc::ServerContext*, const wire::StudyRequest* a
                                                       .state = "waiting",
                                                       .error = {}});
     if (!job) return refuse(job.problem());
-    *answer->mutable_run() = as_wire(job.value()->state());
+    *answer.mutable_run() = as_wire(job.value()->state());
     return grpc::Status::OK;
 }
 

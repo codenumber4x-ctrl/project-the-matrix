@@ -23,6 +23,8 @@ void add_mesher(std::shared_ptr<const Mesher> mesher) {
     meshers().push_back(std::move(mesher));
 }
 
+std::vector<std::shared_ptr<const Mesher>> list_meshers() { return meshers(); }
+
 Outcome<std::shared_ptr<const Mesher>> find_mesher(const std::string& name) {
     return find_known(meshers(), name, "mesher");
 }

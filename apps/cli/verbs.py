@@ -46,7 +46,7 @@ def do_check_file(name: str, unit: str | None) -> tuple[files.Report, str, int]:
 
 def do_mesh(source: str, target: str, unit: str | None, size: str | None, max_change: str | None,
             cores: int, limit: str) -> tuple[files.Quality, str]:  # fmt: skip
-    say(f"Meshing {source} with fTetWild")
+    say(f"Meshing {source}")
     made = files.mesh(source, target, unit, size, max_change, cores, limit)
     return made, "\n".join([
         f"{made.file}: {made.elements} elements, {made.points} points, in {made.seconds:.1f} s",

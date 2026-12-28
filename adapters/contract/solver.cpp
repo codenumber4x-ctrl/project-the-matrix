@@ -45,10 +45,11 @@ std::vector<validation::Mistake> does_not_fit(const validation::Study& study, co
         if (std::ranges::find(known, wanted) != known.end()) return;
         auto text = std::format("{} does not know the {} \"{}\"", solver.label(), kind, wanted);
         if (std::ranges::find(list, text, &validation::Mistake::text) != list.end()) return;
-        list.push_back({{"E-INPUT", std::move(text), "Choose another solver, or change this part of the study"},
-                        0,
-                        field,
-                        true});
+        list.push_back(
+            {{"E-INPUT", std::move(text), "Choose another solver, or change this part of the study"},
+             0,
+             field,
+             true});
     };
     for (const auto& one : study.physics) look_for(can.physics, one, "physics", "steps[1].physics");
     for (const auto& one : study.models) look_for(can.models, one, "model", "material.mechanical.model");

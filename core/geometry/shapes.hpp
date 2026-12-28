@@ -55,7 +55,7 @@ struct Mesh {
     std::vector<Tet> tets;
     std::vector<Region> regions{};
     /// Empty, or for each element a point in the middle of its edges 1-2, 2-3, 3-1, 1-4, 2-4, and 3-4. This
-    /// is also the order of FEBio and VTK. Gmsh swaps the last two.
+    /// is also the order of VTK. Gmsh swaps the last two.
     std::vector<std::array<std::int32_t, 6>> middles{};
 };
 

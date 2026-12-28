@@ -4,6 +4,9 @@
 #include <filesystem>
 #include <format>
 
+#include "adapters/contract/mesher.hpp"
+#include "adapters/contract/solver.hpp"
+#include "core/settings/settings.hpp"
 #include "engine/commands/inputs.hpp"
 #include "engine/commands/new_study.hpp"
 #include "engine/study/check.hpp"

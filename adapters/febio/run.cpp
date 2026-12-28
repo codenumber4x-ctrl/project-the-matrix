@@ -321,7 +321,14 @@ Outcome<double> run_model(const Model& model, const fs::path& folder, const adap
                              std::format("MKL_NUM_THREADS={}", limits.cores), "OMP_WAIT_POLICY=passive"},
                             limits.stop);
     if (!done) return done.problem();
-    if (done.value().exit_code != 0) return why_it_ended(done.value().exit_code, model, folder);
+    if (done.value().exit_code != 0) {
+        const auto problem = why_it_ended(done.value().exit_code, model, folder);
+        // Stopped while it wrote the file to go on from
+        if (go_on && problem.code == "E-TOOL") {
+            return Problem{"E-CHECKPOINT", "The saved point cannot be used. " + problem.text, "Run it again"};
+        }
+        return problem;
+    }
     return done.value().seconds;
 }
 

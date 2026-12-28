@@ -13,7 +13,7 @@
 namespace matrix::engine {
 
 struct Order {
-    std::string task;  ///< check or run
+    std::string task;  ///< check, run, or go on
     links::StudyOrder study;
 };
 

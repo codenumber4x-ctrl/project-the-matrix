@@ -14,8 +14,8 @@ bool starts(const std::filesystem::path& program) {
     const auto scratch = files::ScratchFolder::make();
     if (!scratch) return true;  // not a fault of the tool. The run itself names it
     const auto& folder = scratch.value().path();
-    const auto done =
-        engine::run_program({program.string(), "--help"}, folder, folder / "messages.txt", engine::Seconds(20));
+    const auto done = engine::run_program({program.string(), "--help"}, folder, folder / "messages.txt",
+                                          engine::Seconds(20));
     return done && done.value().exit_code < 126;
 }
 

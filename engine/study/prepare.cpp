@@ -8,6 +8,7 @@
 #include "adapters/contract/tool_settings.hpp"
 #include "core/files/atomic_write.hpp"
 #include "core/geometry/repair/find.hpp"
+#include "engine/jobs/lines.hpp"
 #include "engine/study/check.hpp"
 #include "engine/study/shape.hpp"
 
@@ -116,9 +117,8 @@ Problem has_mistakes(const fs::path& file, std::size_t count) {
             "Correct the marked fields"};
 }
 
-}  // namespace
-
-Outcome<Prepared> prepare(const links::StudyOrder& order, std::vector<Mistake>& mistakes) {
+/// All but the folder.
+Outcome<Prepared> check_order(const links::StudyOrder& order, std::vector<Mistake>& mistakes) {
     auto reading = validation::read_study(order.study, order.project);
     if (!reading) return reading.problem();
     std::ranges::copy_if(reading.value().problems, std::back_inserter(mistakes), &Mistake::stops);
@@ -129,10 +129,10 @@ Outcome<Prepared> prepare(const links::StudyOrder& order, std::vector<Mistake>& 
                       .reading = std::move(reading.value()),
                       .project = order.project.folder,
                       .folder = {}};
+    prepared.order = order;
     auto& study = prepared.reading.study;
     if (auto problem = apply(order, study, prepared.from_command)) return *problem;
     if (auto problem = refuse_holes(study)) return *problem;
-
     if (const auto found = check_solver(study, wanted_folder(order.folder, study)); !found.empty()) {
         return Problem(found.front());
     }
@@ -150,9 +150,63 @@ Outcome<Prepared> prepare(const links::StudyOrder& order, std::vector<Mistake>& 
     auto text = files::read_all(order.study);
     if (!text) return text.problem();
     prepared.text = std::move(text.value());
-    auto folder = create_run(order.folder, study);
+    return prepared;
+}
+
+Problem cannot_go_on(const std::string& why) {
+    return {"E-CHECKPOINT", why,
+            "Run the study again. To be able to go on later, write save: under its step"};
+}
+
+Outcome<GoOn> read_go_on(const fs::path& folder) {
+    const auto text = files::read_all(folder / GoOn::kFile);
+    if (!text) return cannot_go_on(std::format("{} holds no moment to go on from", folder.string()));
+    try {
+        const auto notes = Json::parse(text.value());
+        return GoOn{order_from_json(notes.at("order")).study, notes.at("solver_files"), notes.at("mesh")};
+    } catch (const Json::exception&) {
+        return cannot_go_on(std::format("{} is damaged", (folder / GoOn::kFile).string()));
+    }
+}
+
+}  // namespace
+
+Outcome<Prepared> prepare(const links::StudyOrder& order, std::vector<Mistake>& mistakes) {
+    auto prepared = check_order(order, mistakes);
+    if (!prepared) return prepared;
+    auto folder = create_run(order.folder, prepared.value().reading.study);
     if (!folder) return folder.problem();
-    prepared.folder = std::move(folder.value());
+    prepared.value().folder = std::move(folder.value());
+    return prepared;
+}
+
+std::optional<Problem> write_go_on(const GoOn& notes, const fs::path& folder) {
+    auto order = notes.order;
+    order.study = fs::absolute(order.study);
+    if (!order.mesh.empty()) order.mesh = fs::absolute(order.mesh);
+    const Json all{{"order", as_json(Order{"go on", order})},
+                   {"solver_files", notes.solver_files},
+                   {"mesh", notes.mesh}};
+    const auto written = files::write_safely(folder / GoOn::kFile,
+                                             all.dump(2, ' ', false, Json::error_handler_t::replace) + "\n");
+    return written ? std::nullopt : std::optional(written.problem());
+}
+
+Outcome<Prepared> prepare_to_go_on(const fs::path& folder, std::vector<Mistake>& mistakes) {
+    std::error_code ignored;
+    if (fs::exists(folder / "summary.json", ignored)) {
+        return Problem{"E-INPUT", "The run is finished", "Only a run that did not reach its end can go on"};
+    }
+    auto notes = read_go_on(folder);
+    if (!notes) return notes.problem();
+    auto prepared = check_order(notes.value().order, mistakes);
+    if (!prepared) return prepared;
+    const auto before = files::read_all(folder / "study.yaml");
+    if (!before || before.value() != prepared.value().text) {
+        return cannot_go_on("The study was changed since this run");
+    }
+    prepared.value().folder = folder;
+    prepared.value().go_on = std::move(notes.value());
     return prepared;
 }
 
