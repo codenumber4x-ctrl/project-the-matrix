@@ -182,6 +182,7 @@ Json facts_of(const geometry::MeshedShape& made) {
             {"worst_element", made.quality.worst + 1},
             {"volume_m3", made.quality.volume_m3},
             {"volume_change", made.change.volume_change},
+            {"volume_doubt", made.before.volume_doubt},
             {"largest_move_m", made.change.largest_move_m},
             {"size_m", made.used.size_m},
             {"max_change_m", made.used.max_change_m},

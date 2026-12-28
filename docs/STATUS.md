@@ -105,6 +105,7 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 - A mesh that is too far from its shape is refused. Of the 899 stored meshes, 57 are beyond the limits: all 20 damaged
   ones, but also 31 changed ones and 6 good ones, whose skin moved a little more than ten times an allowed 0.02 to
   0.08 mm. A larger allowed change lets them pass.
+  The volume of a shape with holes is not exact, so as much is allowed on top as its holes leave open.
 - A stopped run cannot be continued. Its finished steps stay in its folder.
 - A study file reaches one part with one material: no contact, joints, or ten-point elements. The newer muscle
   settings and results over time are in the code of the FEBio adapter only.

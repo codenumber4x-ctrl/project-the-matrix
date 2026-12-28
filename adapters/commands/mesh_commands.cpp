@@ -35,7 +35,7 @@ std::string settings_text(const std::string& mesher, const geometry::MeshOptions
 /// False for a stored mesh of an earlier version that would be refused today.
 bool is_close(const Json& facts) {
     return !geometry::find_strays({facts.value("largest_move_m", 0.0), facts.value("volume_change", 0.0)},
-                                  facts.value("max_change_m", 0.0));
+                                  facts.value("max_change_m", 0.0), facts.value("volume_doubt", 0.0));
 }
 
 /// Meshes one shape, or takes the stored mesh. Runs beside others, and does not touch the session.

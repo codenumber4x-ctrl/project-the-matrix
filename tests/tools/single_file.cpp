@@ -105,4 +105,7 @@ TEST_CASE("the limits for a mesh are 5 % of the volume and ten times the allowed
     CHECK(geometry::find_strays({.largest_move_m = 0.0, .volume_change = -0.051}, 1e-3));
     CHECK(geometry::find_strays({.largest_move_m = 0.0, .volume_change = 0.051}, 1e-3));
     CHECK(geometry::find_strays({.largest_move_m = 0.0101, .volume_change = 0.0}, 1e-3));
+    // The volume of a shape with holes is in doubt.
+    CHECK_FALSE(geometry::find_strays({.largest_move_m = 0.0, .volume_change = 0.5}, 1e-3, 0.46));
+    CHECK(geometry::find_strays({.largest_move_m = 0.0101, .volume_change = 0.0}, 1e-3, 0.46));
 }
