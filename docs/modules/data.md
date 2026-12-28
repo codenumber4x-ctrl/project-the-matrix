@@ -255,6 +255,7 @@ One solver doing one job. **Kept in:** studies/NAME.yaml
 | `end` | `Quantity` |
 | `after` | `list[str]` |
 | `settings` | `dict` |
+| `save` | `Save` |
 
 ## Condition
 
@@ -314,6 +315,28 @@ What a run may use. **Kept in:** studies/NAME.yaml
 | `memory` | `Quantity` |
 | `time` | `Quantity` |
 | `gpus` | `int` |
+
+## Abilities
+
+What a solver can do for a study. **Kept in:** none
+
+| Field | Type |
+|---|---|
+| `physics` | `list[Physics]` |
+| `models` | `list[str]` |
+| `conditions` | `list[str]` |
+| `can_go_on` | `bool` |
+| `makes_own_mesh` | `bool` |
+
+## Save
+
+When results are kept. **Kept in:** studies/NAME.yaml
+
+| Field | Type |
+|---|---|
+| `every_steps` | `int` |
+| `every` | `Quantity` |
+| `at` | `list[Quantity]` |
 
 ## RunOptions
 

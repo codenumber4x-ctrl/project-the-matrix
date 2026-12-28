@@ -10,14 +10,14 @@ One for each tool. No adapter knows another.
 | Folder | `adapters/` |
 | Written in | C++20, with scripts inside a tool in Python |
 | Modules | 23 |
-| Functions | 75 |
+| Functions | 78 |
 
 (contract)=
 ## Adapter contract: `contract`
 
 The same functions for every tool: solver, mesher, renderer, viewer, or analysis tool. Each call goes to the adapter of the chosen tool.
 
-**Files:** `contract/adapter.hpp`, `contract/adapter.py`  
+**Files:** `contract/job_tool.hpp`, `contract/solver.hpp`, `contract/mesher.hpp`, `contract/adapter.hpp`, `contract/tools.cpp`, `register.cpp`  
 **For:** {need}`REQ-PHY-001`, {need}`REQ-TOOL-001`
 
 | Function | Does | Calls | Errors |
@@ -31,6 +31,9 @@ The same functions for every tool: solver, mesher, renderer, viewer, or analysis
 | `write_input(step: Step, folder: Path) -> list[Path]` | The tool's own files, with units changed | [`units.convert`](core.md#units) | E-INPUT |
 | `render_input(step: Step) -> str` | The same files as text, to read or edit |  |  |
 | `read_raw(file: Path) -> list[Change]` | Finds lines changed by hand, and keeps them |  |  |
+| `abilities() -> Abilities` | Physics, models, and conditions it knows, and whether it can go on or makes its own mesh |  |  |
+| `does_not_fit(study: StudyId) -> list[Problem]` | What the study asks for and this solver cannot do | [`contract.abilities`](adapters.md#contract) |  |
+| `saved_moments(folder: Path) -> Fields` | All finished moments, also of a run that failed or was stopped |  |  |
 | `start(step: Step, limits: Limits) -> ProcessId` | Starts the program, or loads the library | [`process.start_process`](engine.md#process) | E-MISSING, E-TOOL |
 | `stop(process: ProcessId) -> None` | Ends it | [`process.end_process`](engine.md#process) |  |
 | `progress(process: ProcessId) -> stream[Progress]` | Time, convergence, memory | [`process.read_output`](engine.md#process) |  |
@@ -68,7 +71,7 @@ What every installed tool can do. Forms, commands, checks, and reference pages c
 
 Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later.
 
-**Files:** `febio/write_feb.cpp`, `febio/run.cpp`, `febio/room.cpp`, `febio/raw.cpp`, `febio/test_material.cpp`  
+**Files:** `febio/write_feb.cpp`, `febio/run.cpp`, `febio/study.cpp`, `febio/room.cpp`, `febio/raw.cpp`, `febio/test_material.cpp`  
 **Uses these parts of the tool:** .feb input, XML; febio4 -i lift.feb; .xplt results, .log messages; FECoreKernel, to list features  
 **For:** {need}`REQ-PHY-001`, {need}`REQ-PHY-003`
 
@@ -331,7 +334,7 @@ Networks of model neurons. A candidate.
 
 Meshes from imperfect shapes, such as an STL scan.
 
-**Files:** `ftetwild/run.cpp`  
+**Files:** `ftetwild/run.cpp`, `ftetwild/adapter.cpp`  
 **Uses these parts of the tool:** FloatTetwild_bin --input a.stl --output a.msh; -e, how far the surface may move  
 **For:** {need}`REQ-MESH-001`, {need}`REQ-OPEN-001`
 
