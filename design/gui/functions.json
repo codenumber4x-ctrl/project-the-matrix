@@ -624,7 +624,8 @@
    ],
    "functions": [
     "sensors.place_sensors",
-    "touchsim.make_fibres"
+    "touchsim.make_fibres",
+    "hearing.read_ear"
    ]
   },
   "nerve_in": {
@@ -633,7 +634,8 @@
    ],
    "functions": [
     "sensors.place_sensors",
-    "touchsim.make_fibres"
+    "touchsim.make_fibres",
+    "hearing.read_ear"
    ]
   },
   "nerve_out": {
@@ -818,7 +820,8 @@
    ],
    "functions": [
     "compare.compare_run",
-    "compare.compare_runs"
+    "compare.compare_runs",
+    "hearing.compare_with_people"
    ]
   },
   "fitting": {
@@ -837,7 +840,7 @@
    ],
    "functions": [
     "pyroom.join_low_and_high",
-    "sensors.ear_signal",
+    "hearing.ear_signal",
     "plots.play_sound"
    ]
   },
@@ -1561,7 +1564,7 @@
    "rule.call_rule"
   ],
   "Ear": [
-   "sensors.ear_signal"
+   "hearing.ear_signal"
   ],
   "Every 10 ms, one way": [
    "coupling.group_coupled"
@@ -5448,6 +5451,18 @@
    ],
    "adapters/fenicsx/problem.py"
   ],
+  "fenicsx.solve_vibration": [
+   "solve_vibration(problem: PdeProblem, frequencies: list[float]) -> list[Fields]",
+   "One frequency at a time, with complex numbers: solids, shells, and fluid in one solve. Trial T14",
+   [
+    "fenicsx.build_problem"
+   ],
+   [
+    "E-CONVERGE",
+    "E-MEMORY"
+   ],
+   "adapters/fenicsx/problem.py"
+  ],
   "fenicsx.heat_step": [
    "heat_step(heat: Field, dt: s) -> Field",
    "Body temperature from muscle and friction heat",
@@ -5767,7 +5782,8 @@
     "nerves.touch_spikes",
     "nerves.spindle_rate",
     "nerves.tendon_rate",
-    "sensors.ear_signal"
+    "hearing.ear_signal",
+    "hearing.canal_response"
    ],
    [],
    "devices/sensors/touch.py"
@@ -5775,13 +5791,6 @@
   "sensors.camera_image": [
    "camera_image(light: Image, camera: CameraId) -> Image",
    "Photons to electrons to numbers, with noise and exposure",
-   [],
-   [],
-   "devices/sensors/touch.py"
-  ],
-  "sensors.ear_signal": [
-   "ear_signal(pressure: Signal, ear: SensorId) -> Signal",
-   "Direction, membrane, voltage",
    [],
    [],
    "devices/sensors/touch.py"
@@ -5822,6 +5831,160 @@
    [],
    [],
    "devices/nerves/touch.py"
+  ],
+  "hearing.read_ear": [
+   "read_ear(name: str, changes: dict) -> Ear",
+   "All values of all links, with source, species, and range",
+   [
+    "hearing.check_ear"
+   ],
+   [
+    "E-INPUT"
+   ],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.check_ear": [
+   "check_ear(ear: Ear) -> list[Problem]",
+   "Units, ranges, and a load that is counted twice",
+   [],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.ear_signal": [
+   "ear_signal(sound: Signal, ear: Ear) -> EarSignal",
+   "Every link in order. Warns above the valid level",
+   [
+    "hearing.read_ear",
+    "hearing.to_eardrum",
+    "hearing.move",
+    "hearing.voltage",
+    "hearing.pulse_rate",
+    "hearing.pulses",
+    "hearing.brain_waves",
+    "hearing_shapes.solve_link"
+   ],
+   [
+    "E-INPUT",
+    "E-CONVERGE"
+   ],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.to_eardrum": [
+   "to_eardrum(sound: Signal, ear: Ear) -> Signal",
+   "Free field to pressure at the eardrum, from a measured table",
+   [],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.solve_tones": [
+   "solve_tones(ear: Ear, frequencies: list[float]) -> Curve",
+   "Middle ear and cochlea, one frequency at a time, at a fixed gain",
+   [],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.move": [
+   "move(pressure: Signal, ear: Ear) -> Fields",
+   "The same two links together, in time. The gain falls with movement",
+   [],
+   [
+    "E-CONVERGE"
+   ],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.voltage": [
+   "voltage(shear: Signal, ear: Ear) -> Signal",
+   "Movement of the bundle to voltage",
+   [],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.pulse_rate": [
+   "pulse_rate(voltage: Signal, ear: Ear) -> Signal",
+   "Voltage to spikes for each second, three kinds of fibre",
+   [],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.pulses": [
+   "pulses(voltage: Signal, ear: Ear, seed: int) -> SpikeTrains",
+   "The same as single spikes, random but repeatable",
+   [],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.brain_waves": [
+   "brain_waves(rate: Signal, ear: Ear) -> Signal",
+   "Cochlear nucleus and inferior colliculus. Planned, after the first chain",
+   [],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.threshold": [
+   "threshold(ear: Ear, frequencies: list[float]) -> Curve",
+   "Quietest level that the nerve notices",
+   [
+    "hearing.ear_signal"
+   ],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.compare_with_people": [
+   "compare_with_people(ear: Ear) -> list[Comparison]",
+   "Every link against measured ears, and the known failures",
+   [
+    "hearing.solve_tones",
+    "hearing.threshold",
+    "compare.load_dataset"
+   ],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing.canal_response": [
+   "canal_response(turn: Signal, ear: Ear) -> Signal",
+   "Balance: turning of the head to movement of the cupula. Planned, a later step",
+   [],
+   [],
+   "devices/sensors/ear.py"
+  ],
+  "hearing_shapes.find_missing": [
+   "find_missing(parts: list[PartId]) -> list[Gap]",
+   "Parts that hearing needs and the shapes lack. Nothing is drawn",
+   [],
+   [],
+   "devices/hearing/shapes.py"
+  ],
+  "hearing_shapes.fit_ears": [
+   "fit_ears(moving: PartId, fixed: PartId) -> Change",
+   "Joins shapes of two people. Gives move, scale, largest gap, and overlap",
+   [],
+   [
+    "E-SHAPE"
+   ],
+   "devices/hearing/shapes.py"
+  ],
+  "hearing_shapes.solve_link": [
+   "solve_link(link: str, ear: Ear, frequencies: list[float]) -> Fields",
+   "Outer ear, middle ear, or cochlea, one frequency at a time. Each is a job of its own",
+   [
+    "hearing_shapes.find_missing",
+    "hearing_shapes.fit_ears",
+    "hearing_shapes.split_membrane",
+    "fenicsx.solve_vibration",
+    "febio.solve"
+   ],
+   [
+    "E-SHAPE",
+    "E-MEMORY"
+   ],
+   "devices/hearing/shapes.py"
+  ],
+  "hearing_shapes.split_membrane": [
+   "split_membrane(mesh: MeshId, places: Field) -> list[RegionId]",
+   "Shelf, bridge, and basilar membrane, from a place value on each point",
+   [],
+   [],
+   "devices/hearing/shapes.py"
   ],
   "rule.load_rule": [
    "load_rule(source: Path|Callable) -> Rule",
