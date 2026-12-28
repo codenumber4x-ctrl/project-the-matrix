@@ -48,11 +48,18 @@ Then open a new terminal, and in this folder:
 pixi install                                      # compiler, libraries, Python
 pixi run -e tools ftetwild                        # builds the mesher, once
 pixi run -e tools febio                           # builds the solver, once, takes long
-pixi run -e openfoam openfoam                    # gets the solver for flow, only if you need it
 bash packaging/anatomy/fetch_bodyparts3d.sh       # real bones and muscles for the tests, 137 MB
 bash packaging/anatomy/fetch_body_cases.sh        # optional: stored cases of the whole body, private, 540 MB
 pixi run test
 pixi run matrix run examples/femur-stance.yaml    # a first study, about a minute
+```
+
+For water through a plain channel, get OpenFOAM (GPL, about 1 GB, optional), then run the example in a new project:
+
+```bash
+pixi run -e openfoam openfoam
+pixi run matrix new water.matrix && cd water.matrix
+pixi run matrix study new channel --kind channel && pixi run matrix run channel
 ```
 
 For a copy of the files, see the [commands below](#four-ways-to-look-at-the-plan). After a `git pull`, run
