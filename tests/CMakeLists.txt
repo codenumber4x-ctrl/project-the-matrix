@@ -2,7 +2,7 @@
 find_package(Catch2 3 REQUIRED)
 include(Catch)
 
-foreach(folder unit failure tools verification integration validation end-to-end)
+foreach(folder unit failure tools verification integration swap validation end-to-end)
   file(GLOB files CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/${folder}/*.cpp)
   if(NOT files)
     continue()
@@ -17,6 +17,14 @@ foreach(folder unit failure tools verification integration validation end-to-end
     WORKING_DIRECTORY ${PROJECT_SOURCE_DIR} PROPERTIES TIMEOUT 600)
 endforeach()
 add_dependencies(matrix_tests_integration matrix-engine)
+
+# A solver and a mesher made for tests. They add themselves when their library is loaded, so nothing else
+# knows them.
+file(GLOB files CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/swap/stand_in/*.cpp)
+add_library(matrix_stand_in SHARED ${files})
+target_link_libraries(matrix_stand_in PRIVATE matrix_engine)
+target_link_options(matrix_tests_swap PRIVATE "LINKER:--no-as-needed")
+target_link_libraries(matrix_tests_swap PRIVATE matrix_stand_in)
 
 # Python tests, one program per file. They use the Python package in the build folder.
 find_package(Python 3.13 REQUIRED COMPONENTS Interpreter)
@@ -53,6 +61,9 @@ if(NOT EXISTS ${anatomy}/body-cases/complete)
   message(STATUS "The test of the stored body cases is off. Run: bash packaging/anatomy/fetch_body_cases.sh")
   set_tests_properties("integration: python test_body_cases" PROPERTIES DISABLED TRUE)
 endif()
+
+set_property(TEST "swap: python test_stand_in" APPEND PROPERTY
+  ENVIRONMENT "MATRIX_STAND_IN=$<TARGET_FILE:matrix_stand_in>")
 
 if(MATRIX_WINDOW)
   add_subdirectory(window)
