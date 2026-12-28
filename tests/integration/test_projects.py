@@ -192,6 +192,7 @@ def test_every_planned_word_is_there():
     places = {
         "mx": mx, "project": mx.Project, "item": mx.project.Item, "part": mx.project.Part, "muscle": mx.project.Part,
         "mesh": mx.project.Mesh, "region": mx.project.Region, "study": mx.project.Study, "run": mx.project.ProjectRun,
+            "camera": mx.project.Camera,
     }  # fmt: skip
     for info in _core.list_commands():
         words = info["python"].split("(")[0].split("[")[0].split(" ")[0].split(".")
