@@ -50,6 +50,7 @@ struct Study {
     std::string material;
     std::vector<std::string> models;
     std::map<std::string, Value> values;
+    std::optional<std::array<double, 2>> valid_strain;  ///< what the values of the material stand for
     std::string fibres_start;
     std::string fibres_end;
     std::string step;

@@ -1,5 +1,6 @@
 """Runs a study: checks it, meshes the part, solves, and writes a run folder."""
 
+import contextlib
 import dataclasses
 import hashlib
 import json
@@ -93,6 +94,7 @@ def prepare(study_file: str | Path, folder: str | Path | None = None, cores: int
     refuse_holes(study)
     if study.raw is not None:
         _core.febio.check_raw(json.dumps(study.raw))
+    _core.febio.check_room(study.shape, study.units, study.size_m, study.mesh_file or "", Path(folder or "runs").absolute())
     if project.folder:
         study.changed_settings = json.loads(_core.febio.settings_of(project.folder))
     versions = {name: registry.tool_version(name) for name in registry.TOOLS if name != "ftetwild" or not study.mesh_file}
@@ -113,7 +115,8 @@ def solve(prepared: Prepared, tell: Tell) -> Run:
         return do_solve(prepared, tell)
     except MatrixError as error:
         text = json.dumps({"code": error.code, "what": error.text, "next": error.fix}, indent=2)
-        _core.write_safely(prepared.folder / "error.json", text + "\n")
+        with contextlib.suppress(MatrixError):  # on a full disk, the first error says more than this one
+            _core.write_safely(prepared.folder / "error.json", text + "\n")
         raise
 
 
@@ -196,7 +199,7 @@ def do_solve(prepared: Prepared, tell: Tell) -> Run:
 
     inputs = {shown(prepared.study_file): hashlib.sha256(prepared.text).hexdigest()}
     inputs |= {shown(path): fingerprint(path) for path in (study.shape, study.mesh_file) if path}
-    (folder / "study.yaml").write_bytes(prepared.text)
+    _core.write_safely(folder / "study.yaml", prepared.text.decode("utf-8"))
 
     solid, mesh_facts, seconds, mesh_problems = get_mesh(study, folder, tell)
     # Every value that is used, in SI, and which of them the study does not name
@@ -244,6 +247,7 @@ def do_solve(prepared: Prepared, tell: Tell) -> Run:
     found = numbers(run, study, regions)
     balanced = balance(run, study, regions)
     notes = [str(p) for p in (*reading.problems, *mesh_problems) if p.level == "warn"] + [str(NOT_VALIDATED)]
+    notes += outside_range(run, study)
     if balanced["passed"] is None:
         notes.append("The study holds or loads the part in the words of the solver, so the balance of forces was not judged")
     elif balanced["force_left_over"] is None:
@@ -316,6 +320,22 @@ def numbers(run: Run, study: Study, regions: dict) -> dict:
         "volume_ratio_largest": run.volume_ratio.max(),
         "share_of_volume_changed_by_over_10_percent": volumes[np.abs(run.volume_ratio - 1) > 0.1].sum() / volumes.sum(),
     }
+
+
+def outside_range(run: Run, study: Study) -> list[str]:
+    """Where the material was used beyond what its values stand for: the worst place on each side."""
+    if study.valid_strain is None:
+        return []
+    low, high = study.valid_strain
+    smallest, largest = _core.principal_strains(run.mesh, run.move_m).T
+    notes = []
+    for worst, strains, bad in ((smallest.argmin(), smallest, smallest < low), (largest.argmax(), largest, largest > high)):
+        if bad.any():
+            x, y, z = 1e3 * run.mesh.points[run.mesh.tets[worst]].mean(axis=0)
+            notes.append(f'The material "{study.material}" has a strain of {strains[worst]:.3g} in element {worst + 1}, '
+                         f"at {x:.1f}, {y:.1f}, {z:.1f} mm, and its range is {low:g} to {high:g}. "
+                         f"{bad.sum()} of {len(bad)} elements are outside. Do not trust the stress there")  # fmt: skip
+    return notes
 
 
 def balance(run: Run, study: Study, regions: dict) -> dict:

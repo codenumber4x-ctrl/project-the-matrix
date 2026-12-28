@@ -1,7 +1,5 @@
 #pragma once
 
-#include <optional>
-
 #include "core/validation/study.hpp"
 
 namespace matrix::engine {
@@ -10,9 +8,10 @@ namespace matrix::engine {
 Outcome<std::vector<validation::Mistake>> check_study(const std::filesystem::path& file,
                                                       const validation::Surroundings& project = {});
 
-/// What only the adapter of a solver can check: the parts of a study in the words of that solver.
-using RawCheck = std::optional<Problem> (*)(const Json& raw);
-void add_raw_check(const std::string& solver, RawCheck check);
+/// What only the adapter of a solver can check: parts in the words of that solver, and whether the study fits
+/// on this computer. It gets only studies without other mistakes.
+using SolverCheck = std::vector<validation::Mistake> (*)(const validation::Study& study);
+void add_solver_check(const std::string& solver, SolverCheck check);
 
 /// Tools that every study needs and that are missing or do not start.
 std::vector<validation::Mistake> check_tools();

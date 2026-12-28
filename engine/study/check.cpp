@@ -1,5 +1,6 @@
 #include "engine/study/check.hpp"
 
+#include <algorithm>
 #include <format>
 #include <map>
 
@@ -13,8 +14,8 @@ namespace {
 
 using validation::Mistake;
 
-std::map<std::string, RawCheck>& raw_checks() {
-    static std::map<std::string, RawCheck> all;
+std::map<std::string, SolverCheck>& solver_checks() {
+    static std::map<std::string, SolverCheck> all;
     return all;
 }
 
@@ -51,7 +52,7 @@ void check_shape(const validation::Study& study, std::vector<Mistake>& problems)
 
 }  // namespace
 
-void add_raw_check(const std::string& solver, RawCheck check) { raw_checks()[solver] = check; }
+void add_solver_check(const std::string& solver, SolverCheck check) { solver_checks()[solver] = check; }
 
 std::vector<Mistake> check_tools() {
     std::vector<Mistake> problems;
@@ -75,10 +76,9 @@ Outcome<std::vector<Mistake>> check_study(const std::filesystem::path& file,
     auto problems = std::move(reading.value().problems);
     const auto& study = reading.value().study;
     if (!study.shape.empty() && !study.units.empty()) check_shape(study, problems);
-    if (const auto check = raw_checks().find(study.solver);
-        !study.raw.is_null() && check != raw_checks().end()) {
-        if (const auto wrong = check->second(study.raw))
-            problems.push_back({*wrong, 0, "steps[1].raw", true});
+    const auto check = solver_checks().find(study.solver);
+    if (check != solver_checks().end() && std::ranges::none_of(problems, &Mistake::stops)) {
+        for (auto& found : check->second(study)) problems.push_back(std::move(found));
     }
     for (auto& missing : check_tools()) problems.push_back(std::move(missing));
     return problems;

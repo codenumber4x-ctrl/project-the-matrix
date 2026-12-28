@@ -31,12 +31,14 @@ if(CMAKE_CXX_FLAGS MATCHES "fsanitize=address")
   list(JOIN preload ":" preload)
   list(APPEND environment "LD_PRELOAD=${preload}" "ASAN_OPTIONS=detect_leaks=0")
 endif()
-file(GLOB files CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/integration/test_*.py)
+file(GLOB files CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*/test_*.py)
 foreach(file ${files})
   get_filename_component(name ${file} NAME_WE)
-  add_test(NAME "integration: python ${name}"
+  get_filename_component(folder ${file} DIRECTORY)
+  get_filename_component(folder ${folder} NAME)
+  add_test(NAME "${folder}: python ${name}"
     COMMAND ${Python_EXECUTABLE} -m pytest -q -p no:cacheprovider ${file} WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
-  set_tests_properties("integration: python ${name}" PROPERTIES TIMEOUT 900 LABELS "python;ftetwild;febio"
+  set_tests_properties("${folder}: python ${name}" PROPERTIES TIMEOUT 900 LABELS "python;ftetwild;febio"
     ENVIRONMENT "${environment}")
 endforeach()
 

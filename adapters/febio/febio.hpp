@@ -8,6 +8,7 @@
 
 #include "core/commands/command.hpp"
 #include "core/geometry/shapes.hpp"
+#include "core/validation/study.hpp"
 #include "engine/process/process.hpp"
 
 namespace matrix::febio {
@@ -90,16 +91,34 @@ double rounding_N(const Model& model);
 /// The .feb file as text.
 Outcome<std::string> write_feb(const Model& model, bool every_step = false);
 
+/// What a run needs, estimated from the size of its mesh.
+double memory_needed_bytes(double points);
+double disk_needed_bytes(double elements);
+
+/// E-MEMORY or E-DISK if this computer, or the disk of `folder`, is too small for a run of this size.
+std::optional<Problem> check_room(double points, double elements, std::filesystem::path folder);
+/// The same before there is a mesh. The size of the elements may be 0, then it is that of the mesher. The
+/// shape or the mesh is read, and its faults are not looked at here.
+std::optional<Problem> check_room(const validation::Study& study, const std::filesystem::path& folder);
+
 /// What FEBio says in its last box that is headed ERROR, or else its last line.
 std::string message_of(std::string_view log);
 
-/// Writes, runs, and reads back. Files stay in `folder`, which must exist.
+/// What can be found in a study before it runs: words that FEBio does not know, and too little room here.
+std::vector<validation::Mistake> check_study(const validation::Study& study);
+
+/// Writes, runs, and reads back. Files stay in `folder`, which must exist. Too little memory or disk is
+/// found before anything is written.
 Outcome<Results> solve(const Model& model, const std::filesystem::path& folder, engine::Seconds limit,
                        int threads = 1);
 
 /// The same, with the results of each step from the start to the end.
 Outcome<std::vector<Results>> solve_over_time(const Model& model, const std::filesystem::path& folder,
                                               engine::Seconds limit, int threads = 1);
+
+/// All steps in the folder of solve_over_time, also when it was stopped or is still at work. A last step that
+/// was cut is left out.
+std::vector<Results> saved_moments(const Model& model, const std::filesystem::path& folder);
 
 /// How one element of a material answers while its volume stays the same.
 struct MaterialTest {

@@ -169,6 +169,18 @@ void read_material(Block& top, Study& study) {
         }
         mechanical->finish();
     }
+    if (auto limits = material->block("valid_for")) {
+        if (const auto strain = limits->row("strain")) {
+            const double low = strain->front(), high = strain->back();
+            if (-1.0 <= low && low <= 0.0 && high >= 0.0) {
+                study.valid_strain = {low, high};
+            } else {
+                limits->note("strain", "This is not a range with the part at rest in it",
+                             "Give shares of the length, such as [-0.3, 0.6]");
+            }
+        }
+        limits->finish();
+    }
     material->finish();
 }
 

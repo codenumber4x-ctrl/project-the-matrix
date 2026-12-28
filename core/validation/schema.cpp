@@ -143,7 +143,15 @@ Field material() {
             .fields = {
                 {.name = "name", .kind = "text", .help = "Name of the material"},
                 with_source({.name = "density", .kind = "density", .help = "Mass for each volume", .low = 0}),
-                std::move(mechanical)}};
+                std::move(mechanical),
+                {.name = "valid_for",
+                 .kind = "block",
+                 .help = "Where the values can be trusted. A run warns when the part leaves this range",
+                 .fields = {{.name = "strain",
+                             .kind = "number",
+                             .help = "Smallest and largest share by which the length may change",
+                             .count = 2}},
+                 .required = false}}};
 }
 
 Field steps() {

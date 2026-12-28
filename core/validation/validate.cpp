@@ -84,6 +84,7 @@ Json as_json(const Reading& reading) {
               {"material", study.material},
               {"models", study.models},
               {"values", values},
+              {"valid_strain", study.valid_strain ? Json(*study.valid_strain) : Json()},
               {"fibres", has_fibres ? Json{study.fibres_start, study.fibres_end} : Json()},
               {"step", study.step},
               {"solver", study.solver},

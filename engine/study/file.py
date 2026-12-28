@@ -45,6 +45,7 @@ class Study:
     material: str
     models: list[str]
     values: dict[str, Value]
+    valid_strain: tuple[float, float] | None  # what the values of the material stand for
     fibres: tuple[str, str] | None  # from this region to that
     step: str
     solver: str

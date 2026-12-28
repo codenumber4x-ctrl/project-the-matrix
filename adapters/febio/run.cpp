@@ -40,11 +40,10 @@ Problem incomplete(const fs::path& path, std::string_view why) {
     return {"E-RESULT", std::format("{} is not complete: {}", path.string(), why), "Run it again"};
 }
 
-Outcome<std::vector<Table>> read_tables(const fs::path& path, std::size_t rows, std::size_t columns) {
-    const auto file = files::read_all(path);
-    if (!file) return incomplete(path, "it cannot be read");
-    std::string_view text = file.value();
-    constexpr std::string_view mark = "*Time  =";
+constexpr std::string_view time_mark = "*Time  =";
+
+Outcome<std::vector<Table>> tables_in(const fs::path& path, std::string_view text, std::size_t rows,
+                                      std::size_t columns) {
     std::vector<Table> tables;
     const auto is_whole = [&] { return tables.empty() || tables.back().values.size() == rows * columns; };
     const auto too_short = [&] {
@@ -53,9 +52,9 @@ Outcome<std::vector<Table>> read_tables(const fs::path& path, std::size_t rows, 
     };
     while (!text.empty()) {
         auto line = next_line(text);
-        if (line.starts_with(mark)) {
+        if (line.starts_with(time_mark)) {
             if (!is_whole()) return too_short();
-            line.remove_prefix(mark.size());
+            line.remove_prefix(time_mark.size());
             auto& table = tables.emplace_back();
             if (!take_number(line, table.time)) return incomplete(path, "its time is not a number");
             table.values.reserve(rows * columns);
@@ -79,6 +78,33 @@ Outcome<std::vector<Table>> read_tables(const fs::path& path, std::size_t rows, 
     if (tables.empty()) return incomplete(path, "it holds no results");
     if (!is_whole()) return too_short();
     return tables;
+}
+
+Outcome<std::vector<Table>> read_tables(const fs::path& path, std::size_t rows, std::size_t columns) {
+    const auto file = files::read_all(path);
+    if (!file) return incomplete(path, "it cannot be read");
+    return tables_in(path, file.value(), rows, columns);
+}
+
+/// A run that was stopped, or is still at work, may leave a last table that is cut. Without its last line
+/// end, a number may have lost digits.
+std::vector<Table> read_whole_tables(const fs::path& path, std::size_t rows, std::size_t columns) {
+    const auto file = files::read_all(path);
+    std::string_view text = file ? std::string_view(file.value()) : std::string_view();
+    auto tables = tables_in(path, text, rows, columns);
+    if (!tables || !text.ends_with('\n')) {
+        const auto last = text.rfind(time_mark);
+        tables = tables_in(path, text.substr(0, last == std::string_view::npos ? 0 : last), rows, columns);
+    }
+    return tables ? std::move(tables.value()) : std::vector<Table>();
+}
+
+/// FEBio does not say that the disk is full.
+Problem or_full_disk(const fs::path& folder, const Problem& problem) {
+    std::error_code error;
+    if (const auto disk = fs::space(folder, error); error || disk.available >= 65536) return problem;
+    return {"E-DISK", std::format("The disk of {} is full: {}", folder.string(), problem.text),
+            "Free space and run it again, or choose another folder"};
 }
 
 /// The value of a curve as FEBio finds it.
@@ -183,6 +209,11 @@ Results results_at(const Model& model, const Table& at_points, const Table& at_e
 Outcome<std::vector<Results>> run(const Model& model, const fs::path& folder, engine::Seconds limit,
                                   int threads, bool every_step) {
     if (threads < 1) return Problem{"E-INPUT", std::format("Threads is {}", threads), "Give 1 or more"};
+    if (auto problem = check_room(
+            static_cast<double>(model.mesh.points.size()),
+            static_cast<double>(model.mesh.tets.size()) * (every_step ? model.steps : 1), folder)) {
+        return *problem;
+    }
     const auto input = write_feb(model, every_step);
     if (!input) return input.problem();
     const auto program = make_adapter()->program();
@@ -221,15 +252,20 @@ Outcome<std::vector<Results>> run(const Model& model, const fs::path& folder, en
                                : std::format("Look at the holds and the size of the load, then read {}",
                                              (folder / "messages.txt").string())};
         }
-        return Problem{"E-TOOL",
-                       std::format("FEBio ended with code {}: {}", done.value().exit_code, message_of(log)),
-                       std::format("Read {}", (folder / "messages.txt").string())};
+        return or_full_disk(
+            folder,
+            {"E-TOOL", std::format("FEBio ended with code {}: {}", done.value().exit_code, message_of(log)),
+             std::format("Read {}", (folder / "messages.txt").string())});
     }
 
     const auto at_points = read_tables(folder / "points.txt", model.mesh.points.size(), point_columns);
-    if (!at_points) return at_points.problem();
     const auto at_elements = read_tables(folder / "elements.txt", model.mesh.tets.size(), element_columns);
-    if (!at_elements) return at_elements.problem();
+    if (!at_points || !at_elements) {
+        const auto problem = or_full_disk(folder, at_points ? at_elements.problem() : at_points.problem());
+        std::error_code ignored;  // tables that end anywhere must not be taken for a result
+        for (const char* name : {"points.txt", "elements.txt"}) fs::remove(folder / name, ignored);
+        return problem;
+    }
     const std::size_t times = at_points.value().size();
     if (at_elements.value().size() != times) {
         return incomplete(folder / "elements.txt", "it has other times than points.txt");
@@ -255,6 +291,17 @@ Outcome<Results> solve(const Model& model, const fs::path& folder, engine::Secon
     auto results = run(model, folder, limit, threads, false);
     if (!results) return results.problem();
     return std::move(results.value().back());
+}
+
+std::vector<Results> saved_moments(const Model& model, const fs::path& folder) {
+    const auto at_points = read_whole_tables(folder / "points.txt", model.mesh.points.size(), point_columns);
+    const auto at_elements =
+        read_whole_tables(folder / "elements.txt", model.mesh.tets.size(), element_columns);
+    std::vector<Results> moments;
+    for (std::size_t i = 0; i < std::min(at_points.size(), at_elements.size()); ++i) {
+        moments.push_back(results_at(model, at_points[i], at_elements[i]));
+    }
+    return moments;
 }
 
 Outcome<std::vector<Results>> solve_over_time(const Model& model, const fs::path& folder,

@@ -21,6 +21,7 @@
 #include "core/geometry/import/surface.hpp"
 #include "core/geometry/mesh/fibres.hpp"
 #include "core/geometry/mesh/select.hpp"
+#include "core/geometry/mesh/strain.hpp"
 #include "core/geometry/single_file.hpp"
 #include "python/bindings/bindings.hpp"
 
@@ -242,6 +243,12 @@ void bind_geometry(nb::module_& m) {
         },
         "mesh"_a, "Volume of each element");
     m.def(
+        "principal_strains",
+        [](const Mesh& mesh, const Rows<double, 3>& move_m) {
+            return given_away_rows<2>(geometry::principal_strains(mesh, rows_from<Point>(move_m)));
+        },
+        "mesh"_a, "move_m"_a, "Smallest and largest strain of each element");
+    m.def(
         "measure_change",
         [](const Surface& before, const Surface& after) {
             return wait_for([&] { return geometry::measure_change(before, after); });
@@ -355,6 +362,18 @@ void bind_febio(nb::module_ m) {
         .def_prop_ro("volume_ratio", [](const Results& r) { return given_away(r.volume_ratio); })
         .def_ro("rounding_N", &Results::rounding_N)
         .def_ro("seconds", &Results::seconds);
+    m.def(
+        "check_room",
+        [](const Path& shape, const std::string& units, double size_m, const Path& mesh, const Path& folder) {
+            validation::Study study;
+            study.shape = shape;
+            study.units = units;
+            study.size_m = size_m;
+            study.mesh_file = mesh;
+            if (const auto problem = febio::check_room(study, folder)) raise_error(*problem);
+        },
+        "shape"_a, "units"_a, "size_m"_a, "mesh"_a, "folder"_a,
+        "Raises E-MEMORY or E-DISK if a run of this size does not fit");
     m.def(
         "solve",
         [](const Mesh& mesh, const Material& material, const std::optional<Rows<double, 3>>& fibres,
