@@ -30,11 +30,12 @@ def test_a_bone_goes_to_cad_and_is_meshed_from_there(tmp_path, ending):
         assert not made.problems
 
 
-def test_a_thin_part_that_lost_much_volume_is_named(tmp_path):
+def test_a_thin_part_that_lost_much_volume_is_refused(tmp_path):
     nerve = body_part("FJ1310")  # 0.03 cm3, and thinner than 1 mm
-    made = mx.mesh(nerve, tmp_path / "nerve.msh", unit="mm", size="4 mm", max_change="0.3 mm")
-    assert made.volume_change < -0.1
-    assert [p.code for p in made.problems] == ["E-MESH"] and "less volume" in made.problems[0].text
+    with pytest.raises(mx.MatrixError) as wrong:
+        mx.mesh(nerve, tmp_path / "nerve.msh", unit="mm", size="4 mm", max_change="0.3 mm")
+    assert wrong.value.code == "E-MESH" and "less volume" in wrong.value.text
+    assert not list(tmp_path.iterdir())
 
 
 def test_repair_tells_every_change(femur, damaged, tmp_path):

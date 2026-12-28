@@ -18,14 +18,13 @@ std::string text(const Json& inputs, const char* name) {
 }
 
 Outcome<fs::path> place_of(const Session& session, const std::string& run) {
-    if (session.is_open()) {
-        const auto item = session.find(run);
-        if (item && item.value().kind == "run") {
-            const auto& file = item.value().file;
-            return session.folder() / (file.empty() ? "runs/" + item.value().id : file);
-        }
+    const auto item = session.is_open() ? find_run(session, run) : Outcome<Item>(Problem{});
+    if (item) {
+        const auto& file = item.value().file;
+        return session.folder() / (file.empty() ? "runs/" + item.value().id : file);
     }
     if (const auto path = fs::absolute(run); fs::exists(path)) return path;
+    if (session.is_open() && session.find(run)) return item.problem();
     return Problem{"E-NOTFOUND", std::format("There is no run {}", run), "Give its name, or its folder"};
 }
 

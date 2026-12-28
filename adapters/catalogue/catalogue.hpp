@@ -42,6 +42,9 @@ std::optional<Problem> check_values(const Json& feature, const Json& values);
 /// Text that a person typed, as the value that this setting needs: "1e-6" for a number, "0, 0, 1" for a list.
 Outcome<Json> read_value(const Json& setting, const std::string& words);
 
+/// The same for all values of a feature that are text. Where one number is asked for, there may be several.
+Outcome<Json> read_values(const Json& feature, Json values);
+
 /// Available, Tested, or Validated. The last two only with the ID of a test, from labels.yaml.
 struct Label {
     std::string name = "Available";

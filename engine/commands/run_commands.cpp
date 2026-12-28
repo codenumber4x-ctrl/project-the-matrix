@@ -19,14 +19,12 @@ struct ChosenRun {
 };
 
 Outcome<ChosenRun> choose_run(const Session& session, const std::string& wanted) {
-    if (session.is_open()) {
-        if (const auto item = session.find(wanted); item && item.value().kind == "run") {
-            return ChosenRun{session.folder() / item.value().file, item.value()};
-        }
-    }
+    const auto item = session.is_open() ? find_run(session, wanted) : Outcome<Item>(Problem{});
+    if (item) return ChosenRun{session.folder() / item.value().file, item.value()};
     std::error_code ignored;
     if (fs::is_regular_file(fs::path(wanted) / "run.json", ignored))
         return ChosenRun{fs::absolute(wanted), {}};
+    if (session.is_open() && session.find(wanted)) return item.problem();
     return Problem{"E-NOTFOUND", std::format("There is no run \"{}\"", wanted),
                    "Give the name of a run in the project, or its folder"};
 }
@@ -212,7 +210,9 @@ Outcome<Result> do_list(Session& session, const Json&, Progress&) {
 
 void add_run_commands() {
     const InputInfo study{"study", "item", "A study of the project, or a study file", true, nullptr, {}};
-    const InputInfo run{"run", "item", "A run of the project, or the folder of a run", true, nullptr, {}};
+    const InputInfo run{
+        "run", "item",  "A run of the project, a study for its last run, or the folder of a run",
+        true,  nullptr, {}};
     const auto wait = optional(
         "wait", "flag", "Wait for the end. Cancel then stops the run. Else it goes on by itself", true);
     add_command(
