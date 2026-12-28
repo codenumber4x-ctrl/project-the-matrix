@@ -1,23 +1,26 @@
 #include "engine/study/check.hpp"
 
 #include <algorithm>
+#include <array>
 #include <format>
-#include <map>
 
+#include "core/files/atomic_write.hpp"
 #include "core/files/scratch.hpp"
-#include "core/geometry/import/surface.hpp"
-#include "core/geometry/single_file.hpp"
+#include "core/geometry/repair/find.hpp"
 #include "engine/process/process.hpp"
+#include "engine/study/shape.hpp"
+#include "engine/study/solver.hpp"
 
 namespace matrix::engine {
 namespace {
 
 using validation::Mistake;
 
-std::map<std::string, SolverCheck>& solver_checks() {
-    static std::map<std::string, SolverCheck> all;
-    return all;
-}
+struct NeededTool {
+    const char* name;
+    const char* program;
+};
+constexpr std::array kNeeded{NeededTool{"ftetwild", "FloatTetwild_bin"}, NeededTool{"febio", "febio4"}};
 
 /// A program whose libraries are gone ends with 127 before it does anything.
 bool starts(const std::filesystem::path& program) {
@@ -29,35 +32,24 @@ bool starts(const std::filesystem::path& program) {
 }
 
 void check_shape(const validation::Study& study, std::vector<Mistake>& problems) {
-    const auto unit = units::parse_unit(study.units);
-    const auto surface =
-        unit ? geometry::read_surface(study.shape, unit.value()) : Outcome<geometry::Surface>(unit.problem());
+    const auto surface = read_shape(study);
     if (!surface) {
         problems.push_back({surface.problem(), 0, "part.file", true});
         return;
     }
     const auto report = geometry::find_problems(surface.value());
     const bool refused = report.open_edges > 0 && !study.allow_holes;
-    for (const auto& one : geometry::problems_of(report)) {
-        problems.push_back(
-            {{one.code, "The shape has a fault: " + one.text,
-              refused ? "A run stops here. Repair the shape, or write allow_holes: true under mesh"
-                      : "The mesher closes small holes only. Compare the mesh with the real part, "
-                        "or repair the shape"},
-             0,
-             "part.file",
-             false});
+    for (auto& one : shape_warnings(geometry::problems_of(report))) {
+        if (refused) one.fix = "A run stops here. Repair the shape, or write allow_holes: true under mesh";
+        problems.push_back(std::move(one));
     }
 }
 
 }  // namespace
 
-void add_solver_check(const std::string& solver, SolverCheck check) { solver_checks()[solver] = check; }
-
 std::vector<Mistake> check_tools() {
     std::vector<Mistake> problems;
-    for (const auto& [tool, program] :
-         {std::pair("ftetwild", "FloatTetwild_bin"), std::pair("febio", "febio4")}) {
+    for (const auto& [tool, program] : kNeeded) {
         const auto path = find_tool(tool, program);
         if (path && starts(path.value())) continue;
         problems.push_back({{"E-MISSING", std::format("{} is {}", tool, path ? "broken" : "missing"),
@@ -69,16 +61,27 @@ std::vector<Mistake> check_tools() {
     return problems;
 }
 
-Outcome<std::vector<Mistake>> check_study(const std::filesystem::path& file,
-                                          const validation::Surroundings& project) {
+Outcome<std::string> version_of(const std::string& tool) {
+    const auto* needed = std::ranges::find(kNeeded, tool, &NeededTool::name);
+    if (needed == kNeeded.end()) return std::string("unknown");
+    const auto program = find_tool(tool, needed->program);
+    if (!program) return program.problem();
+    const auto commit = files::read_all(program.value().parent_path().parent_path() / "commit");
+    if (!commit) return std::string("unknown");
+    const auto& text = commit.value();
+    return text.substr(0, text.find_last_not_of(" \r\n") + 1);
+}
+
+Outcome<std::vector<Mistake>> check_all(const std::filesystem::path& file,
+                                        const validation::Surroundings& project) {
     auto reading = validation::read_study(file, project);
     if (!reading) return reading.problem();
     auto problems = std::move(reading.value().problems);
     const auto& study = reading.value().study;
     if (!study.shape.empty() && !study.units.empty()) check_shape(study, problems);
-    const auto check = solver_checks().find(study.solver);
-    if (check != solver_checks().end() && std::ranges::none_of(problems, &Mistake::stops)) {
-        for (auto& found : check->second(study)) problems.push_back(std::move(found));
+    const auto* solver = find_solver(study.solver);
+    if (solver != nullptr && std::ranges::none_of(problems, &Mistake::stops)) {
+        for (auto& found : solver->check(study, "runs")) problems.push_back(std::move(found));
     }
     for (auto& missing : check_tools()) problems.push_back(std::move(missing));
     return problems;

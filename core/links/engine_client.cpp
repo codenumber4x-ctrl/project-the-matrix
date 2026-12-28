@@ -81,9 +81,10 @@ wire::StudyRequest as_wire(const StudyOrder& order) {
     return request;
 }
 
+/// The number of an engine that is gone may belong to another program by now.
 bool is_engine(int process) {
     const auto words = files::read_all(std::format("/proc/{}/cmdline", process));
-    return words && words.value().find("matrix.engine.service") != std::string::npos;
+    return words && words.value().find("matrix-engine") != std::string::npos;
 }
 
 /// What a run told, from its folder.

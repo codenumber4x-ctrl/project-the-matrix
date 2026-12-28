@@ -260,11 +260,6 @@ void read_step(Block& top, Study& study) {
     step.finish();
 }
 
-int cores_here() {
-    cpu_set_t usable;
-    return ::sched_getaffinity(0, sizeof usable, &usable) == 0 ? CPU_COUNT(&usable) : 1;
-}
-
 void read_resources(Block& top, Study& study) {
     auto limits = top.block("resources");
     if (!limits) return;
@@ -299,6 +294,11 @@ bool Study::is_active() const { return std::ranges::find(models, kActive) != mod
 
 std::size_t Reading::mistakes() const {
     return static_cast<std::size_t>(std::ranges::count(problems, true, &Mistake::stops));
+}
+
+int cores_here() {
+    cpu_set_t usable;
+    return ::sched_getaffinity(0, sizeof usable, &usable) == 0 ? CPU_COUNT(&usable) : 1;
 }
 
 bool is_file_name(const std::string& text) {

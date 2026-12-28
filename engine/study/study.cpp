@@ -1,0 +1,187 @@
+#include "engine/study/study.hpp"
+
+#include <chrono>
+#include <format>
+
+#include "core/files/atomic_write.hpp"
+#include "core/files/fingerprint.hpp"
+#include "core/files/yaml.hpp"
+#include "core/geometry/mesh/fibres.hpp"
+#include "core/geometry/mesh/select.hpp"
+#include "core/geometry/mesh/store.hpp"
+#include "core/results/origin.hpp"
+#include "engine/study/shape.hpp"
+#include "engine/study/summary.hpp"
+
+namespace fs = std::filesystem;
+
+namespace matrix::engine {
+namespace {
+
+/// The names of files may hold anything. JSON holds only UTF-8.
+std::string text_of(const Json& value) {
+    return value.dump(2, ' ', false, Json::error_handler_t::replace) + "\n";
+}
+
+using Clock = std::chrono::steady_clock;
+using geometry::Point;
+using validation::Study;
+
+double seconds_since(Clock::time_point start) {
+    return std::chrono::duration<double>(Clock::now() - start).count();
+}
+
+/// One run on its way from the study to its results. Each step answers with a problem, or with nothing.
+class StudyRun {
+  public:
+    using Step = std::optional<Problem>;
+
+    StudyRun(Prepared prepared, const Tell& tell, const std::atomic<bool>& stop)
+        : prepared_(std::move(prepared)), tell_(tell), stop_(stop) {
+        run_.folder = prepared_.folder;
+    }
+
+    Outcome<FinishedRun> go() {
+        for (const auto step :
+             {&StudyRun::keep_inputs, &StudyRun::mesh, &StudyRun::keep_settings, &StudyRun::find_regions,
+              &StudyRun::find_fibres, &StudyRun::solve, &StudyRun::keep_results, &StudyRun::summarize}) {
+            if (stop_) return Problem{"E-TOOL", "The run was stopped", "Run it again"};
+            if (auto problem = (this->*step)()) return *problem;
+        }
+        tell_("save", 1.0, "Done");
+        return std::move(run_);
+    }
+
+  private:
+    [[nodiscard]] Study& study() { return prepared_.reading.study; }
+    [[nodiscard]] std::string shown(const fs::path& path) const {
+        return results::without_home(path, prepared_.study_file.parent_path(), prepared_.project);
+    }
+    [[nodiscard]] Step write(const char* name, const std::string& text) const {
+        const auto written = files::write_safely(run_.folder / name, text);
+        return written ? std::nullopt : Step(written.problem());
+    }
+
+    Step keep_inputs() {
+        facts_.inputs[shown(prepared_.study_file)] = files::fingerprint_of(prepared_.text);
+        for (const auto& path : {study().shape, study().mesh_file}) {
+            if (path.empty()) continue;
+            const auto print = files::fingerprint(path);
+            if (!print) return print.problem();
+            facts_.inputs[shown(path)] = print.value();
+        }
+        return write("study.yaml", prepared_.text);
+    }
+
+    Step mesh() {
+        auto made = get_mesh(study(), run_.folder, tell_, stop_);
+        if (!made) return made.problem();
+        run_.mesh = std::move(made.value().mesh);
+        facts_.mesh = std::move(made.value().facts);
+        facts_.mesh_warnings = std::move(made.value().warnings);
+        if (const auto seconds = made.value().seconds) facts_.seconds["mesh"] = *seconds;
+        return std::nullopt;
+    }
+
+    /// Every value that is used, in SI, and which of them the study does not name.
+    Step keep_settings() {
+        Json settings = as_json(prepared_.reading)["study"];
+        settings["shape"] = shown(study().shape);
+        settings["mesh_file"] = study().mesh_file.empty() ? Json() : Json(shown(study().mesh_file));
+        settings["changed_settings"] = prepared_.solver_settings;
+        settings["from_defaults"] = prepared_.reading.defaults;
+        settings["from_command"] = prepared_.from_command;
+        return write("settings.yaml", yaml::write(settings));
+    }
+
+    /// Regions lie along the longest direction of the original shape, so the mesh does not change it.
+    Step find_regions() {
+        const auto shape = read_shape(study());
+        if (!shape) return shape.problem();
+        facts_.long_axis = geometry::long_axis(shape.value().points);
+        for (const auto& [name, shares] : study().regions) {
+            auto points = geometry::select_along(run_.mesh.points, facts_.long_axis, shares[0], shares[1]);
+            if (points.empty()) {
+                return Problem{"E-INPUT", std::format("The region \"{}\" holds no points of the mesh", name),
+                               "Make the region longer, or the elements smaller"};
+            }
+            facts_.regions[name] = std::move(points);
+        }
+        return std::nullopt;
+    }
+
+    Step find_fibres() {
+        if (!study().is_active()) return std::nullopt;
+        tell_("fibres", -1.0, "Finding the fibre directions");
+        auto fibres = geometry::make_fibres(run_.mesh, facts_.regions.at(study().fibres_start),
+                                            facts_.regions.at(study().fibres_end));
+        if (!fibres) return fibres.problem();
+        run_.fibres = std::move(fibres.value());
+        return std::nullopt;
+    }
+
+    Step solve() {
+        tell_("solve", 0.0, std::format("Solving {} elements with FEBio", run_.mesh.tets.size()));
+        // One limit for the mesher and the solver together
+        const Seconds left(study().time_s - seconds_since(begin_));
+        if (left.count() <= 0.0) {
+            return Problem{
+                "E-TOOL",
+                std::format("The time of the study, {:g} s, was used up before solving", study().time_s),
+                "Allow more time in resources.time, or use larger elements"};
+        }
+        const SolverInput input{study(), run_.mesh, facts_.regions, run_.fibres, prepared_.solver_settings};
+        auto solved = find_solver(study().solver)->solve(input, run_.folder, left);
+        if (!solved) return solved.problem();
+        run_.solved = std::move(solved.value());
+        run_.von_mises_Pa = von_mises(run_.solved.stress_Pa);
+        facts_.seconds["solver"] = run_.solved.seconds;
+        return std::nullopt;
+    }
+
+    Step keep_results() {
+        const auto written = geometry::write_vtu(run_.folder / "result.vtu", run_.mesh, fields_of(run_));
+        if (!written) return written.problem();
+        for (const char* name : {"mesh.msh", "model.feb", "result.vtu"}) {
+            const auto print = files::fingerprint(run_.folder / name);
+            if (!print) return print.problem();
+            facts_.outputs[name] = print.value();
+        }
+        return std::nullopt;
+    }
+
+    Step summarize() {
+        const auto balance =
+            results::force_balance(study(), facts_.regions, run_.mesh.points, run_.solved.move_m,
+                                   run_.solved.reaction_N, run_.solved.rounding_N);
+        facts_.seconds["total"] = seconds_since(begin_);
+        run_.summary = summary_of(prepared_, run_, facts_, balance);
+        if (auto problem = write("summary.json", text_of(run_.summary))) return problem;
+        if (balance.passed.value_or(true)) return std::nullopt;
+        return Problem{"E-RESULT", "The forces do not balance",
+                       std::format("Do not use the result. See {}", (run_.folder / "summary.json").string())};
+    }
+
+    Prepared prepared_;
+    const Tell& tell_;
+    const std::atomic<bool>& stop_;
+    Clock::time_point begin_ = Clock::now();
+    FinishedRun run_{};
+    RunFacts facts_{};
+};
+
+}  // namespace
+
+Outcome<FinishedRun> run_study(Prepared prepared, const Tell& tell, const std::atomic<bool>& stop) {
+    const auto folder = prepared.folder;
+    auto run = StudyRun(std::move(prepared), tell, stop).go();
+    if (!run && !stop) {
+        const auto& [code, text, fix] = run.problem();
+        const Json error{{"code", code}, {"what", text}, {"next", fix}};
+        // On a full disk, the first error says more than this one.
+        static_cast<void>(files::write_safely(folder / "error.json", text_of(error)));
+    }
+    return run;
+}
+
+}  // namespace matrix::engine

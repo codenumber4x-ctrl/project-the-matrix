@@ -104,8 +104,10 @@ std::optional<Problem> check_room(const validation::Study& study, const std::fil
 /// What FEBio says in its last box that is headed ERROR, or else its last line.
 std::string message_of(std::string_view log);
 
-/// What can be found in a study before it runs: words that FEBio does not know, and too little room here.
-std::vector<validation::Mistake> check_study(const validation::Study& study);
+/// What can be found in a study before it runs in `folder`: words that FEBio does not know, and too
+/// little room here.
+std::vector<validation::Mistake> check_study(const validation::Study& study,
+                                             const std::filesystem::path& folder);
 
 /// Writes, runs, and reads back. Files stay in `folder`, which must exist. Too little memory or disk is
 /// found before anything is written.
