@@ -13,6 +13,7 @@ struct SurfaceReport {
     std::size_t flat_triangles = 0;  ///< also those with two equal corners, whose edges are not counted
     std::size_t pieces = 0;          ///< separate parts of the surface
     double volume_m3 = 0.0;          ///< negative if the surface is inside out. Only exact when closed
+    double volume_doubt = 0.0;       ///< how much the holes leave open, as a part of the volume
     double area_m2 = 0.0;
     Point low{};
     Point high{};

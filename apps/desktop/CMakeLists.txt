@@ -12,7 +12,7 @@ set(CMAKE_AUTORCC ON)
 # Everything but main, so that the tests can use it.
 add_library(matrix_desktop STATIC ${files} window.qrc)
 target_link_libraries(matrix_desktop PUBLIC matrix_core matrix_geometry_lib Qt6::Widgets ParaView::RemotingViews
-  ParaView::pqApplicationComponents ParaView::pqPython VTK::GUISupportQt VTK::InteractionStyle VTK::InteractionWidgets
+  ParaView::pqApplicationComponents ParaView::pqPython VTK::GUISupportQt VTK::WrappingPythonCore VTK::InteractionStyle VTK::InteractionWidgets
   VTK::FiltersCore VTK::RenderingOpenGL2)
 
 # ParaView's own lists, from which its menus of filters are made.

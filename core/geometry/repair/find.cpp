@@ -52,11 +52,14 @@ SurfaceReport find_problems(const Surface& surface) {
     report.low = report.high = at(surface.triangles[0][0]);
     const Point origin = report.low;  // volumes are measured from a near point to lose fewer digits
 
+    Point missing{};  // sum of all faces with their directions. Zero if nothing is missing
     std::vector<Edge> edges;
     edges.reserve(3 * surface.triangles.size());
     for (const auto& t : surface.triangles) {
         const Point a = at(t[0]) - origin, b = at(t[1]) - origin, c = at(t[2]) - origin;
-        const double area = 0.5 * length(cross(b - a, c - a));
+        const Point face = 0.5 * cross(b - a, c - a);
+        const double area = length(face);
+        missing = missing + face;
         report.area_m2 += area;
         report.volume_m3 += dot(a, cross(b, c)) / 6.0;
         const double longest = std::max({length(b - a), length(c - b), length(a - c)});
@@ -71,6 +74,11 @@ SurfaceReport find_problems(const Surface& surface) {
                 report.high[x] = std::max(report.high[x], at(from)[x]);
             }
         }
+    }
+    // By so much the volume changes if it is measured from another point of the box.
+    if (report.volume_m3 != 0.0) {
+        report.volume_doubt =
+            length(missing) * length(report.high - report.low) / 6.0 / std::abs(report.volume_m3);
     }
     std::ranges::sort(edges, [](const Edge& a, const Edge& b) {
         return std::pair(a.low, a.high) < std::pair(b.low, b.high);

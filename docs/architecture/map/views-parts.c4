@@ -144,9 +144,9 @@ views '4. Functions and what they call' {
   }
   view fn_verbs of matrix.cli.verbs {
     title 'Command line: Single commands'
-    description 'One short command for each common task. All are listed in the command table.'
+    description 'One short command for each common task. All are listed in the command table. Options and help are made from what the core says about each command.'
     include *
-    include matrix.cli.cli_main, matrix.cli.cli_main.run, matrix.manager.registry, matrix.manager.registry.check_computer, matrix.python.file_api, matrix.python.file_api.convert, matrix.python.file_api.mesh, matrix.python.project_api, matrix.python.project_api.do, matrix.python.project_api.export_file, matrix.python.project_api.import_file, matrix.python.project_api.open, matrix.python.results_api, matrix.python.results_api.render, matrix.python.study_api, matrix.python.study_api.check, matrix.python.study_api.run, matrix.python.study_api.watch, matrix.python.world_api, matrix.python.world_api.branch, matrix.python.world_api.run_until, matrix.python.world_api.step
+    include matrix.cli.cli_main, matrix.cli.cli_main.run, matrix.core.commands, matrix.core.commands.list_commands, matrix.manager.registry, matrix.manager.registry.check_computer, matrix.python.file_api, matrix.python.file_api.convert, matrix.python.file_api.mesh, matrix.python.project_api, matrix.python.project_api.do, matrix.python.project_api.export_file, matrix.python.project_api.import_file, matrix.python.project_api.open, matrix.python.results_api, matrix.python.results_api.render, matrix.python.study_api, matrix.python.study_api.check, matrix.python.study_api.log, matrix.python.study_api.run, matrix.python.study_api.watch, matrix.python.world_api, matrix.python.world_api.branch, matrix.python.world_api.run_until, matrix.python.world_api.step
   }
   view fn_tool_cmd of matrix.cli.tool_cmd {
     title 'Command line: Tool commands'
@@ -164,7 +164,7 @@ views '4. Functions and what they call' {
     title 'Python interface: Project objects'
     description 'The project as Python objects with units.'
     include *
-    include matrix.cli.script_cmd, matrix.cli.script_cmd.do_python, matrix.cli.verbs, matrix.cli.verbs.do_command, matrix.cli.verbs.do_export, matrix.cli.verbs.do_import, matrix.cli.verbs.do_mesh, matrix.core.commands, matrix.core.commands.execute, matrix.core.commands.undo, matrix.core.parameters, matrix.core.parameters.set_parameter, matrix.core.project, matrix.core.project.find_item, matrix.core.project.open_project, matrix.core.project.save_project, matrix.desktop.console, matrix.desktop.console.run_script, matrix.geometry.selection, matrix.geometry.selection.select_by_rule
+    include matrix.cli.script_cmd, matrix.cli.script_cmd.do_python, matrix.cli.verbs, matrix.cli.verbs.do_command, matrix.cli.verbs.do_export, matrix.cli.verbs.do_import, matrix.cli.verbs.do_mesh, matrix.cli.verbs.open_session, matrix.core.commands, matrix.core.commands.execute, matrix.core.commands.undo, matrix.core.parameters, matrix.core.parameters.set_parameter, matrix.core.project, matrix.core.project.find_item, matrix.core.project.open_project, matrix.core.project.save_project, matrix.desktop.console, matrix.desktop.console.run_script, matrix.geometry.selection, matrix.geometry.selection.select_by_rule
   }
   view fn_file_api of matrix.python.file_api {
     title 'Python interface: Single files'
@@ -206,7 +206,7 @@ views '4. Functions and what they call' {
     title 'Core: Command layer'
     description 'Every change is a command with a name, inputs, and an undo.'
     include *
-    include matrix.core.geometry_link, matrix.core.geometry_link.send, matrix.core.history, matrix.core.history.record, matrix.core.history.repeat, matrix.core.logs, matrix.core.logs.write_log, matrix.core.project, matrix.core.project.apply_change, matrix.core.validation, matrix.core.validation.check_command, matrix.desktop.app, matrix.desktop.app.open_project_window, matrix.desktop.forms, matrix.desktop.forms.apply_form, matrix.desktop.pages, matrix.desktop.pages.run_action, matrix.desktop.tool_window, matrix.desktop.tool_window.call_from_form, matrix.desktop.view_tools, matrix.desktop.view_tools.save_view, matrix.desktop.view_tools.show_handles, matrix.python.project_api, matrix.python.project_api.do, matrix.python.project_api.export_file, matrix.python.project_api.import_file, matrix.python.project_api.undo
+    include matrix.cli.verbs, matrix.cli.verbs.add_commands, matrix.core.geometry_link, matrix.core.geometry_link.send, matrix.core.history, matrix.core.history.record, matrix.core.history.repeat, matrix.core.logs, matrix.core.logs.write_log, matrix.core.project, matrix.core.project.apply_change, matrix.core.validation, matrix.core.validation.check_command, matrix.desktop.app, matrix.desktop.app.open_project_window, matrix.desktop.forms, matrix.desktop.forms.apply_form, matrix.desktop.pages, matrix.desktop.pages.run_action, matrix.desktop.tool_window, matrix.desktop.tool_window.call_from_form, matrix.desktop.view_tools, matrix.desktop.view_tools.save_view, matrix.desktop.view_tools.show_handles, matrix.python.project_api, matrix.python.project_api.do, matrix.python.project_api.export_file, matrix.python.project_api.import_file, matrix.python.project_api.new, matrix.python.project_api.part, matrix.python.project_api.undo
   }
   view fn_history of matrix.core.history {
     title 'Core: History'
