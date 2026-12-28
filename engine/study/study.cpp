@@ -66,7 +66,9 @@ class StudyRun {
 
     Step keep_inputs() {
         facts_.inputs[shown(prepared_.study_file)] = files::fingerprint_of(prepared_.text);
-        for (const auto& path : shapes_of(study())) {
+        auto files = shapes_of(study());
+        files.append_range(meshes_of(study()));
+        for (const auto& path : files) {
             const auto print = files::fingerprint(path);
             if (!print) return print.problem();
             facts_.inputs[shown(path)] = print.value();

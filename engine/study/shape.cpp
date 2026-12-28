@@ -25,15 +25,20 @@ std::vector<validation::Mistake> shape_warnings(const std::vector<Problem>& prob
 
 std::vector<std::filesystem::path> shapes_of(const validation::Study& study) {
     std::vector<std::filesystem::path> all;
-    const auto add = [&](const std::filesystem::path& path) {
-        if (!path.empty()) all.push_back(path);
-    };
-    add(study.shape);
-    add(study.mesh_file);
+    if (!study.shape.empty()) all.push_back(study.shape);
     if (!study.setup) return all;
     for (const auto& part : study.setup->parts) {
-        add(part.shape);
-        add(part.mesh_file);
+        if (!part.shape.empty()) all.push_back(part.shape);
+    }
+    return all;
+}
+
+std::vector<std::filesystem::path> meshes_of(const validation::Study& study) {
+    std::vector<std::filesystem::path> all;
+    if (!study.mesh_file.empty()) all.push_back(study.mesh_file);
+    if (!study.setup) return all;
+    for (const auto& part : study.setup->parts) {
+        if (!part.mesh_file.empty()) all.push_back(part.mesh_file);
     }
     return all;
 }

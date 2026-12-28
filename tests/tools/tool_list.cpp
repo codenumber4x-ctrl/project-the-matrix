@@ -172,7 +172,7 @@ TEST_CASE("a faulty tool of a user is named, and hides no other", "[plugin][fail
     REQUIRE(link_tool("mine", folder));
     REQUIRE(files::write_safely(folder / "plugin.yaml", "name: [\n"));
     std::vector<Problem> problems;
-    CHECK(list_tools(&problems).size() == 3);
+    CHECK(list_tools(&problems).size() == 4);
     CHECK(problems.size() == 1);
 }
 

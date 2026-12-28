@@ -503,7 +503,7 @@ class CaseFolder {
             std::error_code failed;
             fs::create_directories(path.parent_path(), failed);
             if (fs::exists(path)) {
-                return Problem{"E-FILE", std::format("{} is there already", path.string()),
+                return Problem{"E-INPUT", std::format("{} is there already", path.string()),
                                "Choose a new folder"};
             }
             if (const auto done = files::write_safely(path, text); !done) return done.problem();
