@@ -437,10 +437,25 @@ class Writer {
         };
         const auto scaled = [&](double value) { return Json{{"lc", curve.value()}, {"value", value}}; };
         if (kind == "contact") return add_contact(condition, change, into);
+        if (kind == "spring") {
+            return add_springs(condition, change({{"type", "linear spring"}, {"E", condition.value.front()}}),
+                               true);
+        }
         for (const auto& where : condition.where) {
             const auto* rigid = rigid_part(where);
             const auto& place = parts_.places.at(where);
-            if (rigid != nullptr && kind != "pressure") {
+            if (kind == "gravity") {
+                if (place.tets.empty())
+                    return wrong(std::format("\"{}\" has no volume to pull at", where), "Name the part");
+                use(where, "elem_set");
+                Json pull = Json::array();  // FEBio counts it the other way round
+                for (const double one : condition.value) pull.push_back(-one);
+                put(into, kSlots.at("FEBodyLoad"),
+                    change({{"name", name},
+                            {"type", "body force"},
+                            {"elem_set", safe(where)},
+                            {"force", {{"lc", curve.value()}, {"value", pull}}}}));
+            } else if (rigid != nullptr && kind != "pressure") {
                 add_rigid(condition, safe(rigid->name), scaled, change, into);
             } else if (kind == "hold" || kind == "move") {
                 use(where, "node_set");
@@ -526,6 +541,38 @@ class Writer {
         return std::nullopt;
     }
 
+    /// From each point of the first region to the nearest one of the second. `shared`: together they are as
+    /// stiff as one.
+    Step add_springs(const SetupCondition& condition, Json material, bool shared) {
+        if (condition.where.size() != 2) {
+            return wrong(std::format("The springs \"{}\" need two regions", condition.name),
+                         "Name them under where");
+        }
+        const auto& from = parts_.places.at(condition.where[0]).points;
+        const auto& to = parts_.places.at(condition.where[1]).points;
+        const auto at = [&](std::int32_t point) {
+            return parts_.mesh.points[static_cast<std::size_t>(point)];
+        };
+        auto& pairs = springs_[safe(condition.name)];
+        for (const auto point : from) {
+            const auto nearest = std::ranges::min(
+                to, {}, [&](std::int32_t other) { return geometry::length(at(other) - at(point)); });
+            if (nearest != point) pairs.emplace_back(point, nearest);
+        }
+        if (pairs.empty())
+            return wrong(std::format("The springs \"{}\" join a region to itself", condition.name),
+                         "Choose two places");
+        if (shared) material["E"] = material["E"].get<double>() / static_cast<double>(pairs.size());
+        auto& section = raw_["Discrete"];
+        if (section.is_null()) section = {{"discrete_material", Json::array()}, {"discrete", Json::array()}};
+        const auto id = section["discrete"].size() + 1;
+        material["id"] = id;
+        material["name"] = safe(condition.name);
+        section["discrete_material"].push_back(std::move(material));
+        section["discrete"].push_back({{"dmat", id}, {"discrete_set", safe(condition.name)}});
+        return std::nullopt;
+    }
+
     /// `feature` in a section of FEBio chooses another one than ours.
     static void rename_type(Json& made) {
         if (!made.contains("feature")) return;
@@ -538,6 +585,14 @@ class Writer {
         const auto name = own.value("feature", "");
         const auto about = adapters::find_feature(catalogue_, name);
         if (!about) return about.problem();
+        if (about.value()["kind"] == "discrete material") {
+            Json settings = own;
+            settings.erase("feature");
+            auto made = values_.of(about.value(), settings);
+            if (!made) return made.problem();
+            made.value()["type"] = about.value()["name"];
+            return add_springs(condition, std::move(made.value()), false);
+        }
         const auto slot = kSlots.find(about.value()["base"].get<std::string>());
         if (slot == kSlots.end()) {
             return wrong(
@@ -661,6 +716,11 @@ class Writer {
                 add("</ElementSet>\n");
             }
         }
+        for (const auto& [name, pairs] : springs_) {
+            add("<DiscreteSet name=\"{}\">\n", name);
+            for (const auto& [a, b] : pairs) add("<delem>{},{}</delem>\n", a + 1, b + 1);
+            add("</DiscreteSet>\n");
+        }
         for (const auto& [name, both] : pairs_) {
             add("<SurfacePair name=\"{}\"><primary>{}</primary><secondary>{}</secondary></SurfacePair>\n",
                 name, both.first, both.second);
@@ -685,8 +745,19 @@ class Writer {
     std::set<std::string> made_;
     std::set<std::pair<std::string, std::string>> used_;
     std::map<std::string, std::pair<std::string, std::string>> pairs_;
+    std::map<std::string, std::vector<std::pair<std::int32_t, std::int32_t>>> springs_;
     std::string text_;
 };
+
+}  // namespace
+
+namespace {
+
+/// A list where FEBio wants a word, and the like. raw.hpp does not say each of these by itself.
+Problem not_understood(const Json::exception& error) {
+    return wrong(std::format("A value in the words of FEBio has the wrong form: {}", error.what()),
+                 "Compare it with: matrix tool describe NAME");
+}
 
 }  // namespace
 
@@ -777,10 +848,14 @@ double rounding_of(const adapters::SolverStep& step) {
 }
 
 Outcome<std::string> write_setup(const adapters::SolverStep& step, const Catalogue& catalogue) {
-    return Writer(step, catalogue).write();
+    try {
+        return Writer(step, catalogue).write();
+    } catch (const Json::exception& error) {
+        return not_understood(error);
+    }
 }
 
-std::vector<validation::Mistake> check_setup(const Setup& setup, const Catalogue& catalogue) {
+std::vector<validation::Mistake> check_setup(const Setup& setup, const Catalogue& catalogue) try {
     std::vector<validation::Mistake> found;
     const auto note = [&](const Problem& problem, std::string field) {
         found.push_back({problem, 0, std::move(field), true});
@@ -823,6 +898,8 @@ std::vector<validation::Mistake> check_setup(const Setup& setup, const Catalogue
     }
     if (const auto names = plot_variables(setup, catalogue); !names) note(names.problem(), "outputs");
     return found;
+} catch (const Json::exception& error) {
+    return {{not_understood(error), 0, "", true}};
 }
 
 }  // namespace matrix::febio

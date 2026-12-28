@@ -17,7 +17,10 @@ std::vector<ConditionKind>& kinds() {
         {"load", "force", 3, "Force along x, y, and z, shared by the whole region"},
         {"pressure", "pressure", 1, "Pressing on the region from outside"},
         {"contact", "", 1, "Two regions that touch, sliding or tied"},
+        {"gravity", "acceleration", 3, "Pulls the whole part, such as 9.81 m/s^2 downwards"},
         {"temperature", "temperature", 1, "It is kept at this temperature"},
+        {"spring", "stiffness", 1,
+         "Springs from each point of the first region to the second, together this stiff"},
         {"speed", "speed", 3, "Speed of the fluid along x, y, and z"}};
     return all;
 }

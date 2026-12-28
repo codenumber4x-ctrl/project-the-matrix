@@ -257,3 +257,74 @@ TEST_CASE("two parts of different materials, tied and sliding", "[engine][febio]
     CHECK(last[3] > 1.0);
     CHECK(last[3] == Catch::Approx(-last[6]).epsilon(0.01));
 }
+
+// covers TST-ADP-132
+TEST_CASE("each kind of condition acts in the direction that is expected",
+          "[engine][febio][ftetwild][setup]") {
+    Spine spine;
+    const auto add = [&](const char* kind, const char* region, Json value) {
+        Json inputs{{"study", "press"}, {"kind", kind}, {"region", region}};
+        if (!value.is_null()) inputs["value"] = std::move(value);
+        return spine.run("AddCondition", inputs);
+    };
+    const auto feature = [&](const char* name, Json region, Json values) {
+        spine.run("AddPhysics", {{"study", "press"},
+                                 {"feature", name},
+                                 {"region", std::move(region)},
+                                 {"values", std::move(values)}});
+    };
+    /// How far the disk goes up where it moves most.
+    const auto rises = [&] {
+        const auto run = spine.run("RunStudy", {{"study", "press"}});
+        INFO(run.dump(1));
+        times_in(run);
+        const auto moved = field_in(run, "result.vtu", "movement");
+        const auto points = spine.session.find("disk mesh").value().settings["points"].get<std::size_t>();
+        double most = 0.0;
+        for (std::size_t i = 2; i < 3 * points; i += 3) {  // the disk comes first
+            if (std::abs(moved[i]) > std::abs(most)) most = moved[i];
+        }
+        return most;
+    };
+    spine.run("ChooseOutputs", {{"study", "press"}, {"at", "[1 s]"}});
+    spine.run("SetValue", {{"item", "press"}, {"name", "steps[0].settings.steps"}, {"value", 4}});
+    add("hold", "under", nullptr);
+    SECTION("nothing acts") { CHECK(std::abs(rises()) < 1e-9); }
+    SECTION("moved") {
+        add("move", "over", "[0 mm, 0 mm, 0.2 mm]");
+        CHECK(rises() == Catch::Approx(2e-4).epsilon(0.05));
+    }
+    SECTION("pulled") {
+        add("load", "over", "[0 N, 0 N, 50 N]");
+        CHECK(rises() > 1e-7);
+    }
+    SECTION("pressed") {
+        add("pressure", "over", "50 kPa");
+        CHECK(rises() < -1e-7);
+    }
+    SECTION("weight") {
+        add("gravity", "disk", "[0 m/s^2, 0 m/s^2, -5000 m/s^2]");
+        CHECK(rises() < -1e-7);
+    }
+    SECTION("weight in the words of the solver, which counts it the other way round") {
+        feature("load/body force", nullptr, {{"force", "[0 N/kg, 0 N/kg, 5000 N/kg]"}});
+        CHECK(rises() < -1e-7);
+    }
+    SECTION("rigid part on springs") {
+        spine.run("AddPart", {{"study", "press"}, {"part", "vertebra"}, {"rigid", true}});
+        add("move", "vertebra", "[0 mm, 0 mm, 0.3 mm]");
+        spine.run(
+            "AddCondition",
+            {{"study", "press"}, {"kind", "spring"}, {"region", "[over, plate]"}, {"value", "100 N/mm"}});
+        const auto pulled = rises();
+        CHECK(pulled > 1e-6);
+        CHECK(pulled < 3e-4);
+    }
+    SECTION("a starting speed") {
+        spine.run("SetValue", {{"item", "press"}, {"name", "steps[0].settings.dynamic"}, {"value", true}});
+        spine.run("SetValue", {{"item", "press"}, {"name", "steps[0].end_time"}, {"value", "10 us"}});
+        spine.run("ChooseOutputs", {{"study", "press"}, {"every_steps", 4}});
+        feature("initial condition/velocity", "disk", {{"value", "[0 m/s, 0 m/s, 1 m/s]"}});
+        CHECK(rises() > 1e-6);
+    }
+}

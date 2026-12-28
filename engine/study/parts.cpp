@@ -87,8 +87,8 @@ results::Balance balance_of(const Setup& setup, const JoinedParts& parts, const 
     const bool known = !setup.steps.back().dynamic && setup.steps.back().physics == "structure" &&
                        std::ranges::all_of(conditions, [&](const auto& pair) {
                            const auto& one = *pair.first;
-                           if (!one.tools.empty()) return false;
-                           if (one.kind == "contact") return true;
+                           if (!one.tools.empty() || one.kind == "gravity") return false;
+                           if (one.kind == "contact" || one.kind == "spring") return true;
                            return std::ranges::none_of(
                                one.where, [&](const auto& where) { return is_on_rigid(setup, where); });
                        });

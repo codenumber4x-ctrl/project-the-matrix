@@ -89,6 +89,11 @@ class Change {
 
 /// A value as typed: text such as "[0 N, 0 N, -5 N]" is a list.
 Json as_typed(const Json& value) {
+    if (value.is_object()) {
+        Json all = Json::object();
+        for (const auto& [name, one] : value.items()) all[name] = as_typed(one);
+        return all;
+    }
     if (!value.is_string()) return value;
     const auto& text = value.get_ref<const std::string&>();
     if (text.empty() || (text.front() != '[' && text.front() != '{')) return value;

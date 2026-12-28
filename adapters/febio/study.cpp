@@ -120,10 +120,11 @@ class FebioSolver : public adapters::Solver {
                 if (one["kind"] == "analysis") physics.push_back(one["name"]);
             }
         }
-        return {.physics = std::move(physics),
-                .models = {"neo-Hookean", "active fiber stress"},
-                .conditions = {"hold", "move", "load", "activation", "pressure", "contact"},
-                .can_go_on = true};
+        return {
+            .physics = std::move(physics),
+            .models = {"neo-Hookean", "active fiber stress"},
+            .conditions = {"hold", "move", "load", "activation", "pressure", "contact", "spring", "gravity"},
+            .can_go_on = true};
     }
 
     [[nodiscard]] std::vector<validation::Mistake> check(const validation::Study& study,

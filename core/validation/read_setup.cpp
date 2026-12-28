@@ -200,8 +200,12 @@ void find_where(Block& one, SetupCondition& condition, Setup& setup, const Surro
 void read_contact(Block& one, SetupCondition& condition) {
     condition.how = one.text("how");
     condition.friction = one.quantity("friction");
+}
+
+void needs_two(Block& one, const SetupCondition& condition) {
     if (one.has("where") && condition.where.size() != 2) {
-        one.note("where", "A contact is between two regions", "Name two, such as [bone, cartilage]");
+        one.note("where", std::format("A {} is between two regions", condition.kind),
+                 "Name two, such as [bone, cartilage]");
     }
 }
 
@@ -222,6 +226,7 @@ SetupCondition read_condition(Block& one, Setup& setup, const Surroundings& proj
         }
     }
     if (condition.kind == "contact") read_contact(one, condition);
+    if (condition.kind == "contact" || condition.kind == "spring") needs_two(one, condition);
     condition.over_time = one.text("over_time");
     const auto curves = names_of(setup.curves);
     if (!condition.over_time.empty() && !holds(curves, condition.over_time)) {

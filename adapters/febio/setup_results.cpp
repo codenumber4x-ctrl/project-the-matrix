@@ -40,7 +40,9 @@ class Mean {
 class Fields {
   public:
     Fields(const Xplt& plot, const adapters::Catalogue& catalogue) : plot_(plot), catalogue_(catalogue) {
-        for (const auto& domain : plot.domains) elements_ += domain.elements.size();
+        for (const auto& domain : plot.domains) {
+            if (is_solid(domain)) elements_ += domain.elements.size();
+        }
     }
 
     std::vector<Field> at(const Xplt::Moment& moment) const {
@@ -68,6 +70,11 @@ class Fields {
   private:
     using Block = Xplt::Block;
 
+    /// Springs are a domain too, of lines.
+    static bool is_solid(const Xplt::Domain& domain) {
+        return !domain.elements.empty() && domain.elements.front().size() > 2;
+    }
+
     static void add_points(Mean& mean, const Xplt::Variable& about, const Block& block) {
         for (std::size_t i = 0; (i + 1) * about.width <= block.values.size(); ++i) {
             mean.add(i, &block.values[i * about.width]);
@@ -87,8 +94,11 @@ class Fields {
     }
 
     void add_domain(Mean& mean, const Xplt::Variable& about, const Block& block) const {
+        if (!is_solid(plot_.domains.at(block.region))) return;
         std::size_t first = 0;
-        for (std::size_t i = 0; i < block.region; ++i) first += plot_.domains.at(i).elements.size();
+        for (std::size_t i = 0; i < block.region; ++i) {
+            if (is_solid(plot_.domains[i])) first += plot_.domains[i].elements.size();
+        }
         const auto& elements = plot_.domains.at(block.region).elements;
         add_pieces(mean, about, block, elements, 0,
                    [&](std::size_t piece, std::size_t) { return first + piece; });
