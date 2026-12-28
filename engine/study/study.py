@@ -1,12 +1,12 @@
 """Runs a study: checks it, meshes the part, solves, and writes a run folder."""
 
+import contextlib
 import dataclasses
 import hashlib
 import json
 import math
 import os
 import platform
-import shutil
 import time
 from collections.abc import Callable
 from datetime import datetime, timezone
@@ -55,6 +55,11 @@ def check_study(study_file: str | Path) -> list[Problem]:
             problems += files.shape_warnings(found)
         except MatrixError as error:
             problems.append(Problem(error.code, error.text, error.fix, field="part.file"))
+    if not reading.mistakes:
+        try:
+            check_room(study, None)
+        except MatrixError as error:
+            problems.append(Problem(error.code, error.text, error.fix, field="mesh"))
     for tool in registry.list_tools():
         if tool.state != "installed":
             problems.append(Problem("E-MISSING", f"{tool.name} is {tool.state}", f"Run: {tool.get}"))
@@ -83,13 +88,29 @@ def run_study(study_file: str | Path, folder: str | Path | None = None, cores: i
         from_command.append("mesh.file")
     versions = {name: registry.tool_version(name) for name in registry.TOOLS if name != "ftetwild" or not study.mesh_file}
 
+    check_room(study, folder)
     folder = make_folder(folder, study)
     try:
         return solve(study_file, reading, folder, from_command, versions, say)
     except MatrixError as error:
         text = json.dumps({"code": error.code, "what": error.text, "next": error.fix}, indent=2)
-        _core.write_safely(folder / "error.json", text + "\n")
+        with contextlib.suppress(MatrixError):  # on a full disk, the first error says more than this one
+            _core.write_safely(folder / "error.json", text + "\n")
         raise
+
+
+def check_room(study: Study, folder: str | Path | None):
+    """E-MEMORY or E-DISK, before anything is meshed, solved, or written."""
+    if study.mesh_file:
+        solid = _core.read_mesh(study.mesh_file)
+        points, elements = len(solid.points), len(solid.tets)
+    else:
+        shape = _core.find_problems(_core.read_surface(study.shape, study.units))
+        size = study.size_m or math.dist(shape.low, shape.high) / 20  # as the mesher chooses it
+        # Counted on 12 meshes of fTetWild, of a femur, a humerus, and a biceps
+        elements = 3.75 * abs(shape.volume_m3) / size**3 + 9.1 * shape.area_m2 / size**2
+        points = elements / 5
+    _core.febio.check_room(points, elements, Path(folder or "runs").absolute())
 
 
 def make_folder(folder: str | Path | None, study: Study) -> Path:
@@ -167,7 +188,7 @@ def solve(study_file: Path, reading: Reading, folder: Path, from_command: list[s
     begin = time.monotonic()
     place = study_file.absolute().parent
     inputs = {without_home(path, place): fingerprint(path) for path in (study_file.absolute(), study.shape, study.mesh_file) if path}
-    shutil.copyfile(study_file, folder / "study.yaml")
+    _core.write_safely(folder / "study.yaml", study_file.read_bytes().decode("utf-8"))
 
     solid, mesh_facts, seconds, mesh_problems = get_mesh(study, folder, say)
     # Every value that is used, in SI, and which of them the study does not name
@@ -215,6 +236,7 @@ def solve(study_file: Path, reading: Reading, folder: Path, from_command: list[s
     found = numbers(run, study, regions)
     balanced = balance(run, study, regions)
     notes = [str(p) for p in (*reading.problems, *mesh_problems) if p.level == "warn"] + [str(NOT_VALIDATED)]
+    notes += outside_range(run, study)
     if balanced["force_left_over"] is None:
         notes.append("No force acts on the part. What is left is rounding")
     if (share := found["share_of_volume_changed_by_over_10_percent"]) > 0:
@@ -284,6 +306,22 @@ def numbers(run: Run, study: Study, regions: dict) -> dict:
         "volume_ratio_largest": run.volume_ratio.max(),
         "share_of_volume_changed_by_over_10_percent": volumes[np.abs(run.volume_ratio - 1) > 0.1].sum() / volumes.sum(),
     }
+
+
+def outside_range(run: Run, study: Study) -> list[str]:
+    """Where the material was used beyond what its values stand for: the worst place on each side."""
+    if study.valid_strain is None:
+        return []
+    low, high = study.valid_strain
+    smallest, largest = _core.principal_strains(run.mesh, run.move_m).T
+    notes = []
+    for worst, strains, bad in ((smallest.argmin(), smallest, smallest < low), (largest.argmax(), largest, largest > high)):
+        if bad.any():
+            x, y, z = 1e3 * run.mesh.points[run.mesh.tets[worst]].mean(axis=0)
+            notes.append(f'The material "{study.material}" has a strain of {strains[worst]:.3g} in element {worst + 1}, '
+                         f"at {x:.1f}, {y:.1f}, {z:.1f} mm, and its range is {low:g} to {high:g}. "
+                         f"{bad.sum()} of {len(bad)} elements are outside. Do not trust the stress there")  # fmt: skip
+    return notes
 
 
 def balance(run: Run, study: Study, regions: dict) -> dict:
