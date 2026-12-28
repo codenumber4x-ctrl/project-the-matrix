@@ -84,6 +84,7 @@ def test_a_bone_from_a_file_to_a_result(command, leg, femur, tmp_path):
     plotted = leg("plot", "stance", "--value", "von Mises stress", "--count", 5, "--json").json
     assert sum(plotted["y"][0]["values"]) == read["elements"]
     assert "NORMALTERMINATION" in leg("logs", "stance").out.replace(" ", "")
+    assert "NORMALTERMINATION" in leg("logs", "stance", "--follow").err.replace(" ", "")  # over already, so it ends at once
     assert leg("compare", "stance", "stance 1", "--json").json["same_mesh"] is True
 
     drawn = leg("results", "stance", "--picture", "bone.png", "--size", "200 x 150")

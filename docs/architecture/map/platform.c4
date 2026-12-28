@@ -150,7 +150,7 @@ model {
         do_run = func 'do_run()' { description 'Checks, then runs here or on a cluster' metadata { signature 'do_run(study: str, on: ClusterId) gives RunId' } }
         do_world = func 'do_world()' { description 'Steps the robot without a window' metadata { signature 'do_world(action: walk, step: s, until: Condition, start: s) gives RunId' } }
         do_render = func 'do_render()' { description 'Makes pictures or a film in memory, with no screen' metadata { signature 'do_render(study: str, camera: CameraId) gives Path' } }
-        do_logs = func 'do_logs()' { description 'Prints what a run and its solver have said so far. matrix watch follows it' metadata { signature 'do_logs(run: RunId) gives None' } }
+        do_logs = func 'do_logs()' { description 'Prints progress and solver messages' metadata { signature 'do_logs(run: RunId, follow: bool) gives None' } }
         do_doctor = func 'do_doctor()' { description 'Checks the computer, tools, and licences' metadata { signature 'do_doctor() gives list[Problem]' } }
       }
       tool_cmd = component 'Tool commands' {
@@ -1028,6 +1028,7 @@ model {
   matrix.cli.verbs.do_world -[calls]-> matrix.python.world_api.branch
   matrix.cli.verbs.do_render -[calls]-> matrix.python.results_api.render
   matrix.cli.verbs.do_logs -[calls]-> matrix.python.study_api.log
+  matrix.cli.verbs.do_logs -[calls]-> matrix.python.study_api.watch
   matrix.cli.verbs.do_doctor -[calls]-> matrix.manager.registry.check_computer
   matrix.cli.tool_cmd.do_tool -[calls]-> matrix.python.tools_api.describe
   matrix.cli.tool_cmd.do_tool -[calls]-> matrix.python.tools_api.option

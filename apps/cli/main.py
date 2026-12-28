@@ -109,10 +109,14 @@ def run_study(study: Annotated[str, typer.Argument(help="A study of the project,
 
 @app.command()
 def logs(run: Annotated[str, typer.Argument(help="A run of the project, a study for its last run, or the folder of a run")],
+         follow: Annotated[bool, typer.Option("--follow", help="Goes on until the run is over")] = False,
          json: Json = False) -> None:  # fmt: skip
-    """Prints all that a run and its solver have said so far. To follow a run, use watch."""
+    """Prints all that a run and its solver have said so far."""
     with told(json):
         value = script.do_log(run)
+        if follow:
+            output.say(value["log"])
+            return show("WatchRun", *send("WatchRun", {"run": run}, json), json)
         output.print_result(value, json, value["log"])
 
 

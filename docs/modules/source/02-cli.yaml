@@ -33,7 +33,7 @@ modules:
       - "do_run(study: str, on: ClusterId) -> RunId | Checks, then runs here or on a cluster | study_api.check, study_api.run"
       - "do_world(action: walk, step: s, until: Condition, start: s) -> RunId | Steps the robot without a window | world_api.step, world_api.run_until, world_api.branch"
       - "do_render(study: str, camera: CameraId) -> Path | Makes pictures or a film in memory, with no screen | results_api.render"
-      - "do_logs(run: RunId) -> None | Prints what a run and its solver have said so far. matrix watch follows it | study_api.log"
+      - "do_logs(run: RunId, follow: bool) -> None | Prints progress and solver messages | study_api.log, study_api.watch"
       - "do_doctor() -> list[Problem] | Checks the computer, tools, and licences | registry.check_computer"
   tool_cmd:
     title: Tool commands

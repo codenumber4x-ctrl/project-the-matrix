@@ -2861,10 +2861,11 @@
    "apps/cli/table.py"
   ],
   "verbs.do_logs": [
-   "do_logs(run: RunId) -> None",
-   "Prints what a run and its solver have said so far. matrix watch follows it",
+   "do_logs(run: RunId, follow: bool) -> None",
+   "Prints progress and solver messages",
    [
-    "study_api.log"
+    "study_api.log",
+    "study_api.watch"
    ],
    [],
    "apps/cli/table.py"
