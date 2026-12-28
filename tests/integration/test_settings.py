@@ -182,6 +182,16 @@ def solver_tissue(tmp_path, femur):
         assert project.settings.solver == "another"
 
 
+def solver_flow(tmp_path, femur):
+    yield "another"
+    session = _core.Session("python")
+    session.execute("NewProject", {"path": str(tmp_path / "water.matrix")})
+    with pytest.raises(mx.MatrixError) as wrong:
+        session.execute("NewStudy", {"name": "channel", "kind": "channel"})
+    session.close()
+    assert wrong.value.code == "E-INPUT" and "another" in wrong.value.text
+
+
 def mesh_mesher(tmp_path, femur):
     yield "another"
     with pytest.raises(mx.MatrixError) as wrong:
@@ -194,7 +204,7 @@ EFFECTS: dict[str, Callable] = {
     "saving.before_run": saving_before_run, "units.show": units_show, "computing.cores": computing_cores,
     "privacy.trusted_folders": privacy_trusted_folders, "privacy.new_projects": privacy_new_projects,
     "logs.detail": logs_detail, "logs.keep": logs_keep, "logs.size": logs_size, "solver.tissue": solver_tissue,
-    "mesh.mesher": mesh_mesher,
+    "solver.flow": solver_flow, "mesh.mesher": mesh_mesher,
 }  # fmt: skip
 
 

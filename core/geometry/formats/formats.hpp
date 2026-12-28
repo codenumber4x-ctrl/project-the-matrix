@@ -4,6 +4,7 @@
 #include <string_view>
 
 #include "core/geometry/formats/raw_mesh.hpp"
+#include "core/geometry/mesh/cells.hpp"
 #include "core/geometry/mesh/store.hpp"
 
 /// One reader and one writer for each file format. They work on the text of a file, in the file's own unit.
@@ -26,6 +27,7 @@ Outcome<RawMesh> read_vtk_xml(std::string_view data, const std::string& file);  
 /// Faces of regions become triangles beside the elements, unless there are fields, whose values belong to
 /// elements alone.
 Outcome<std::string> write_vtu(const Mesh& mesh, const std::vector<Field>& fields, std::string_view note);
+Outcome<std::string> write_vtu(const CellMesh& mesh, const std::vector<Field>& fields, std::string_view note);
 
 // Shapes
 Outcome<Surface> read_stl(std::string_view data, const std::string& file);

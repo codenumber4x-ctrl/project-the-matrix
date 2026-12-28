@@ -10,10 +10,8 @@ from matrix.cli import output
 from matrix.commands import finished
 
 
-def run_text(folder: str, summary: dict) -> str:
-    found, checks = summary["results"], summary["balance"]
+def tissue_lines(found: dict, checks: dict) -> list[str]:
     lines = [
-        folder,
         f"  largest movement        {1e3 * found['largest_movement_m']:.4g} mm",
         f"  largest stress          {1e-6 * found['largest_von_mises_Pa']:.4g} MPa (von Mises)",
         f"  99 % of elements below  {1e-6 * found['von_mises_of_99_percent_of_elements_below_Pa']:.4g} MPa",
@@ -23,6 +21,17 @@ def run_text(folder: str, summary: dict) -> str:
         lines.append(f"  force on {region:<14} {force[0]:.4g}, {force[1]:.4g}, {force[2]:.4g} N")
     if checks["force_left_over"] is not None:
         lines.append(f"  forces left over        {checks['force_left_over']:.1e} of the force through the part")
+    return lines
+
+
+def range_lines(found: dict) -> list[str]:
+    """For physics where nothing moves, such as a flow: how low and high each field goes at the end."""
+    return [f"  {name:<24}{ends['smallest']:.4g} to {ends['largest']:.4g}" for name, ends in found.items()]
+
+
+def run_text(folder: str, summary: dict) -> str:
+    found, checks = summary["results"], summary["balance"]
+    lines = [folder, *(tissue_lines(found, checks) if "largest_movement_m" in found else range_lines(found))]
     lines += [f"  Warning: {warning}" for warning in summary["warnings"]]
     lines.append("  Open result.vtu in ParaView. All numbers are in summary.json")
     return "\n".join(lines)

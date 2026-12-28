@@ -19,11 +19,11 @@ struct ProcessResult {
 
 /// Runs a program and waits. No shell is used, so names of files cannot become commands. Its
 /// messages go to `log`. After `limit`, or when `stop` becomes true, the program and all it started are
-/// ended (E-TOOL).
+/// ended (E-TOOL). With `keep_log`, new messages are added to those already there.
 Outcome<ProcessResult> run_program(const std::vector<std::string>& command,
                                    const std::filesystem::path& folder, const std::filesystem::path& log,
                                    Seconds limit, const std::vector<std::string>& extra_environment = {},
-                                   const std::atomic<bool>* stop = nullptr);
+                                   const std::atomic<bool>* stop = nullptr, bool keep_log = false);
 
 /// Ends every program that run_program is waiting for now, and all they started. Each call then answers
 /// E-TOOL. May be used from another thread.

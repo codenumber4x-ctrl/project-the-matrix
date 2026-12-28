@@ -97,6 +97,8 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 
 ## What does not work yet
 
+- **Flow:** only a plain channel was run, with one condition of each kind. Real parts in the flow, heat, whirls,
+  several cores, and import of cases have code or a plan, but no test
 - On the command line, `matrix revert` finds nothing to take back, because each command saves. Use `matrix undo`.
 - Stop in the Python panel ends loops and waiting commands, but not a single long call, such as `time.sleep(1000)`.
 - `computing.cores` counts only for a study that says no number, and only when the user has set it. Else such a study

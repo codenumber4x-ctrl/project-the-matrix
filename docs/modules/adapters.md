@@ -10,7 +10,7 @@ One for each tool. No adapter knows another.
 | Folder | `adapters/` |
 | Written in | C++20, with scripts inside a tool in Python |
 | Modules | 23 |
-| Functions | 78 |
+| Functions | 82 |
 
 (contract)=
 ## Adapter contract: `contract`
@@ -151,18 +151,22 @@ Contact and structures on many computers. A candidate until trial T5.
 
 Air, heat in air, wind, and dust.
 
-**Files:** `openfoam/write_case.py`, `openfoam/run.py`, `openfoam/read_case.py`  
+**Files:** `openfoam/solver.cpp`, `openfoam/flow_case.cpp`, `openfoam/write_case.cpp`, `openfoam/run.cpp`, `openfoam/read_case.cpp`, `openfoam/dictionary.cpp`, `openfoam/features.cpp`, `openfoam/adapter.cpp`  
 **Uses these parts of the tool:** system/controlDict, fvSchemes, fvSolution; blockMesh, snappyHexMesh, decomposePar, reconstructPar; constant/, 0/  
 **For:** {need}`REQ-PHY-001`, {need}`REQ-MESH-001`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
-| `write_case_folder(step: Step) -> Path` | Air values, walls, wind, dust, turbulence model | [`materials.find_material`](core.md#materials), [`openfoam.make_air_mesh`](adapters.md#openfoam) |  |
-| `make_air_mesh(space: PartId, layers: Layers) -> MeshId` | With layers at walls, then checkMesh | [`process.start_process`](engine.md#process), [`parts.make_fluid_space`](geometry.md#parts) | E-MESH |
-| `run_case(folder: Path, cores: int) -> Fields` | Splits, solves, joins | [`process.start_process`](engine.md#process), [`openfoam.wall_heat`](adapters.md#openfoam) | E-CONVERGE |
+| `write_case_folder(step: Step) -> Path` | Air values, walls, wind, dust, turbulence model | [`materials.find_material`](core.md#materials) |  |
+| `solve_case(folder: Path, limits: Limits) -> float` | Cells, then each stage up to the end | [`openfoam.make_cells`](adapters.md#openfoam), [`openfoam.run_task`](adapters.md#openfoam), [`openfoam.run_shared`](adapters.md#openfoam) | E-TOOL |
+| `make_cells(folder: Path) -> float` | A plain box with blockMesh. Around a part with snappyHexMesh, not tested yet | [`openfoam.run_task`](adapters.md#openfoam) | E-MESH |
+| `run_task(folder: Path, program: str) -> float` | One program of OpenFOAM, without code from the case | [`process.start_process`](engine.md#process) | E-TOOL |
+| `run_shared(folder: Path, cores: int) -> float` | Splits, solves, joins. Not tested yet | [`openfoam.run_task`](adapters.md#openfoam) | E-CONVERGE |
+| `read_flow(folder: Path) -> Fields` | Finished moments, and tables of flow and residuals |  | E-RESULT |
+| `ask_features(tool: Path) -> list[Feature]` | OpenFOAM lists its own conditions, models, schemes, and solvers | [`openfoam.run_task`](adapters.md#openfoam) | E-TOOL |
 | `wall_heat(folder: Path) -> Field` | Heat and force at the skin, for the other solvers |  |  |
 
-**Carries out these calls of the [contract](adapters.md#contract):** `write_input` with `write_case_folder`, `start` with `run_case`, `get_values` with `wall_heat`
+**Carries out these calls of the [contract](adapters.md#contract):** `write_input` with `write_case_folder`, `start` with `solve_case`, `read_results` with `read_flow`, `describe` with `ask_features`, `get_values` with `wall_heat`
 
 **Used by:** [contract](adapters.md#contract)
 

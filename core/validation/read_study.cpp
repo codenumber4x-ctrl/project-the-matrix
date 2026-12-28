@@ -40,12 +40,14 @@ fs::path path_of(Block& block, const std::string& name, const fs::path& folder) 
     return {};
 }
 
-/// An item of the project, by its ID, or by its name if only one has it.
-const Item* item_of(Block& block, const std::string& kind, const Surroundings& project) {
-    const auto wanted = block.text("item");
+}  // namespace
+
+const Item* item_in(Block& block, const std::string& field, const std::string& kind,
+                    const Surroundings& project) {
+    const auto wanted = block.text(field);
     if (wanted.empty()) return nullptr;
     if (project.folder.empty()) {
-        block.note("item", "Items belong to a project, and none is open",
+        block.note(field, "Items belong to a project, and none is open",
                    "Open the project, or name a file here");
         return nullptr;
     }
@@ -57,35 +59,37 @@ const Item* item_of(Block& block, const std::string& kind, const Surroundings& p
         known += (known.empty() ? "" : ", ") + item.name;
         if (item.name != wanted) continue;
         if (found != nullptr) {
-            block.note("item", std::format("More than one {} is called \"{}\"", kind, wanted),
+            block.note(field, std::format("More than one {} is called \"{}\"", kind, wanted),
                        std::format("Use an ID, such as {}", item.id), "E-NOTFOUND");
             return nullptr;
         }
         found = &item;
     }
     if (found == nullptr) {
-        block.note("item", std::format("The project has no {} \"{}\"", kind, wanted),
+        block.note(field, std::format("The project has no {} \"{}\"", kind, wanted),
                    std::format("Known here: {}", known.empty() ? "none" : known), "E-NOTFOUND");
     }
     return found;
 }
 
-fs::path file_of(Block& block, const Item& item, const Surroundings& project) {
+fs::path file_of(Block& block, const std::string& field, const Item& item, const Surroundings& project) {
     const auto path = project.folder / item.file;
     std::error_code ignored;
     if (!item.file.empty() && fs::is_regular_file(path, ignored)) return path;
-    block.note("item", std::format("The file of \"{}\" is gone: {}", item.name, path.string()),
+    block.note(field, std::format("The file of \"{}\" is gone: {}", item.name, path.string()),
                "Import it again", "E-NOTFOUND");
     return {};
 }
+
+namespace {
 
 void read_part(Block& top, Study& study, const fs::path& folder, const Surroundings& project) {
     auto part = top.block("part");
     if (!part) return;
     if (part->has("item")) {
-        if (const auto* item = item_of(*part, "part", project)) {
+        if (const auto* item = item_in(*part, "item", "part", project)) {
             study.part = item->name;
-            study.shape = file_of(*part, *item, project);
+            study.shape = file_of(*part, "item", *item, project);
             study.units = item->settings.value("units", "");
             for (const char* fact : {"source", "licence"}) {
                 const auto text = item->settings.value(fact, "");
@@ -122,8 +126,8 @@ void read_mesh(Block& top, Study& study, const fs::path& folder, const Surroundi
     auto mesh = top.block("mesh");
     if (!mesh) return;
     if (mesh->has("item")) {
-        if (const auto* item = item_of(*mesh, "mesh", project))
-            study.mesh_file = file_of(*mesh, *item, project);
+        if (const auto* item = item_in(*mesh, "item", "mesh", project))
+            study.mesh_file = file_of(*mesh, "item", *item, project);
     } else {
         study.mesh_file = path_of(*mesh, "file", folder);
         study.size_m = mesh->quantity("size");
@@ -389,7 +393,10 @@ Outcome<Reading> read_study(const fs::path& file, const Surroundings& project) {
     Findings found;
     Reading reading;
     auto& study = reading.study;
-    Block top(found, documents[0], study_fields(), "");
+    const bool has_parts =
+        std::ranges::any_of(std::array{"parts", "model_file", "space"},
+                            [&](const char* name) { return documents[0][name].IsDefined(); });
+    Block top(found, documents[0], has_parts ? setup_fields() : study_fields(), "");
     if (const auto number = top.raw("format"); !number.empty() && number != "1") {
         top.note("format", std::format("Format \"{}\" is not known", number),
                  "Use 1, or a newer version of The Matrix", "E-VERSION");
@@ -403,12 +410,16 @@ Outcome<Reading> read_study(const fs::path& file, const Surroundings& project) {
     }
     study.description = top.text("description");
     const auto folder = fs::absolute(file).parent_path();
-    read_part(top, study, folder, project);
-    read_mesh(top, study, folder, project);
-    read_regions(top, study);
-    read_material(top, study);
-    read_fibres(top, study);
-    read_step(top, study);
+    if (has_parts) {
+        read_setup(top, study, folder, project);
+    } else {
+        read_part(top, study, folder, project);
+        read_mesh(top, study, folder, project);
+        read_regions(top, study);
+        read_material(top, study);
+        read_fibres(top, study);
+        read_step(top, study);
+    }
     read_resources(top, study);
     top.finish();
     std::ranges::stable_sort(found.problems, {}, &Mistake::line);

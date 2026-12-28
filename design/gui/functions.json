@@ -5488,42 +5488,83 @@
    "write_case_folder(step: Step) -> Path",
    "Air values, walls, wind, dust, turbulence model",
    [
-    "materials.find_material",
-    "openfoam.make_air_mesh"
+    "materials.find_material"
    ],
    [],
-   "adapters/openfoam/write_case.py"
+   "adapters/openfoam/solver.cpp"
   ],
-  "openfoam.make_air_mesh": [
-   "make_air_mesh(space: PartId, layers: Layers) -> MeshId",
-   "With layers at walls, then checkMesh",
+  "openfoam.solve_case": [
+   "solve_case(folder: Path, limits: Limits) -> float",
+   "Cells, then each stage up to the end",
    [
-    "process.start_process",
-    "parts.make_fluid_space"
+    "openfoam.make_cells",
+    "openfoam.run_task",
+    "openfoam.run_shared"
+   ],
+   [
+    "E-TOOL"
+   ],
+   "adapters/openfoam/solver.cpp"
+  ],
+  "openfoam.make_cells": [
+   "make_cells(folder: Path) -> float",
+   "A plain box with blockMesh. Around a part with snappyHexMesh, not tested yet",
+   [
+    "openfoam.run_task"
    ],
    [
     "E-MESH"
    ],
-   "adapters/openfoam/write_case.py"
+   "adapters/openfoam/solver.cpp"
   ],
-  "openfoam.run_case": [
-   "run_case(folder: Path, cores: int) -> Fields",
-   "Splits, solves, joins",
+  "openfoam.run_task": [
+   "run_task(folder: Path, program: str) -> float",
+   "One program of OpenFOAM, without code from the case",
    [
-    "process.start_process",
-    "openfoam.wall_heat"
+    "process.start_process"
+   ],
+   [
+    "E-TOOL"
+   ],
+   "adapters/openfoam/solver.cpp"
+  ],
+  "openfoam.run_shared": [
+   "run_shared(folder: Path, cores: int) -> float",
+   "Splits, solves, joins. Not tested yet",
+   [
+    "openfoam.run_task"
    ],
    [
     "E-CONVERGE"
    ],
-   "adapters/openfoam/write_case.py"
+   "adapters/openfoam/solver.cpp"
+  ],
+  "openfoam.read_flow": [
+   "read_flow(folder: Path) -> Fields",
+   "Finished moments, and tables of flow and residuals",
+   [],
+   [
+    "E-RESULT"
+   ],
+   "adapters/openfoam/solver.cpp"
+  ],
+  "openfoam.ask_features": [
+   "ask_features(tool: Path) -> list[Feature]",
+   "OpenFOAM lists its own conditions, models, schemes, and solvers",
+   [
+    "openfoam.run_task"
+   ],
+   [
+    "E-TOOL"
+   ],
+   "adapters/openfoam/solver.cpp"
   ],
   "openfoam.wall_heat": [
    "wall_heat(folder: Path) -> Field",
    "Heat and force at the skin, for the other solvers",
    [],
    [],
-   "adapters/openfoam/write_case.py"
+   "adapters/openfoam/solver.cpp"
   ],
   "fenicsx.build_problem": [
    "build_problem(equation: Equation, mesh: MeshId) -> PdeProblem",

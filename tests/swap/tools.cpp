@@ -30,10 +30,16 @@ using Catch::Approx;
 
 namespace {
 
-/// The tools add themselves when the program starts, so they are asked for only after that.
+/// The tools add themselves when the program starts, so they are asked for only after that. The studies here
+/// push a bone, so they are for every solver of structures. For a flow, see tests/integration/test_flow.py.
 auto list_solvers() {
     commands::add_file_tools();
-    return adapters::list_solvers();
+    auto all = adapters::list_solvers();
+    std::erase_if(all, [](const auto& solver) {
+        const auto physics = solver->abilities().physics;
+        return std::ranges::find(physics, "structure") == physics.end();
+    });
+    return all;
 }
 auto list_meshers() {
     commands::add_file_tools();
@@ -156,6 +162,40 @@ void add_study_commands_once() {
 
 constexpr int kManySteps = 200;
 const std::string kSaveTenths = "    save: {every: 0.1 s}\n";
+
+void check_rules(const std::vector<std::shared_ptr<const adapters::JobTool>>& tools) {
+    const files::ScratchFolder empty;
+    for (const auto& tool : tools) {
+        CAPTURE(tool->name());
+        CHECK_FALSE(tool->label().empty());
+        CHECK_FALSE(adapters::check_program(*tool).has_value());
+        CHECK_FALSE(adapters::version_of(*tool).value().empty());
+        const auto program = tool->program();
+        REQUIRE(program.ok());
+        if (program.value().empty()) continue;  // it is inside our own program
+        {
+            const tests::ToolFolder nowhere(empty.path());
+            const auto missing = adapters::check_program(*tool);
+            REQUIRE(missing.has_value());
+            CHECK(missing->code == "E-MISSING");
+            CHECK(missing->fix == "Run: " + tool->how_to_get());
+            CHECK(adapters::version_of(*tool).problem().code == "E-MISSING");
+        }
+        // Another program in its place has another version, and one that cannot start is noticed.
+        const auto copy = empty.path() / tool->name() / "bin" / program.value().filename();
+        fs::create_directories(copy.parent_path());
+        REQUIRE(files::write_safely(copy, "#!/bin/sh\nexit 0\n").ok());
+        fs::permissions(copy, fs::perms::owner_all);
+        const tests::ToolFolder other(empty.path());
+        CHECK(adapters::version_of(*tool).value() == "unknown");
+        CHECK_FALSE(adapters::check_program(*tool).has_value());
+        REQUIRE(files::write_safely(copy, "#!/bin/sh\nexit 127\n").ok());
+        fs::permissions(copy, fs::perms::owner_all);
+        const auto broken = adapters::check_program(*tool);
+        REQUIRE(broken.has_value());
+        CHECK(broken->text == tool->name() + " is broken");
+    }
+}
 
 }  // namespace
 
@@ -320,42 +360,19 @@ TEST_CASE("TST-RUN-132 a stopped run goes on by command in the engine", "[engine
 }
 
 TEST_CASE("TST-TOOL-133 every tool of a job follows the same rules", "[engine][solver]") {
-    commands::add_file_tools();
     std::vector<std::shared_ptr<const adapters::JobTool>> tools;
     for (const auto& one : list_solvers()) tools.push_back(one);
     for (const auto& one : list_meshers()) tools.push_back(one);
     REQUIRE(tools.size() >= 4);  // each stand-in, and at least one real tool of each job
-    const files::ScratchFolder empty;
-    for (const auto& tool : tools) {
-        CAPTURE(tool->name());
-        CHECK_FALSE(tool->label().empty());
-        CHECK_FALSE(adapters::check_program(*tool).has_value());
-        CHECK_FALSE(adapters::version_of(*tool).value().empty());
-        const auto program = tool->program();
-        REQUIRE(program.ok());
-        if (program.value().empty()) continue;  // it is inside our own program
-        {
-            const tests::ToolFolder nowhere(empty.path());
-            const auto missing = adapters::check_program(*tool);
-            REQUIRE(missing.has_value());
-            CHECK(missing->code == "E-MISSING");
-            CHECK(missing->fix == "Run: " + tool->how_to_get());
-            CHECK(adapters::version_of(*tool).problem().code == "E-MISSING");
-        }
-        // Another program in its place has another version, and one that cannot start is noticed.
-        const auto copy = empty.path() / tool->name() / "bin" / program.value().filename();
-        fs::create_directories(copy.parent_path());
-        REQUIRE(files::write_safely(copy, "#!/bin/sh\nexit 0\n").ok());
-        fs::permissions(copy, fs::perms::owner_all);
-        const tests::ToolFolder other(empty.path());
-        CHECK(adapters::version_of(*tool).value() == "unknown");
-        CHECK_FALSE(adapters::check_program(*tool).has_value());
-        REQUIRE(files::write_safely(copy, "#!/bin/sh\nexit 127\n").ok());
-        fs::permissions(copy, fs::perms::owner_all);
-        const auto broken = adapters::check_program(*tool);
-        REQUIRE(broken.has_value());
-        CHECK(broken->text == tool->name() + " is broken");
-    }
+    check_rules(tools);
+}
+
+// tests/CMakeLists.txt knows this name, and turns the test off where OpenFOAM is missing.
+TEST_CASE("TST-TOOL-133 the solver of a flow follows the same rules", "[engine][solver][openfoam]") {
+    commands::add_file_tools();
+    const auto solver = adapters::find_solver("openfoam");
+    REQUIRE(solver.ok());
+    check_rules({solver.value()});
 }
 
 TEST_CASE("TST-TOOL-133 every mesher follows the same rules", "[mesher]") {

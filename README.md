@@ -54,6 +54,14 @@ pixi run test
 pixi run matrix run examples/femur-stance.yaml    # a first study, about a minute
 ```
 
+For water through a plain channel, get OpenFOAM (GPL, about 1 GB, optional), then run the example in a new project:
+
+```bash
+pixi run -e openfoam openfoam
+pixi run matrix new water.matrix && cd water.matrix
+pixi run matrix study new channel --kind channel && pixi run matrix run channel
+```
+
 For a copy of the files, see the [commands below](#four-ways-to-look-at-the-plan). After a `git pull`, run
 `pixi run build` again, and the two builds of tools only if a script in `packaging/` has changed.
 

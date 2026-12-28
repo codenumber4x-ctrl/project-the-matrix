@@ -13,12 +13,12 @@ outputs, what each one calls, and what can go wrong. Names are proposals until t
 | [Core](core.md) | inside the window, Python, geometry worker, and engine | `core/` | 14 | 71 |
 | [Geometry and mesh worker](geometry.md) | matrix-geometry | `core/geometry/` | 11 | 55 |
 | [Engine](engine.md) | matrix-engine | `engine/` | 11 | 56 |
-| [Adapters](adapters.md) | inside the engine, geometry worker, window, and Python | `adapters/` | 23 | 78 |
+| [Adapters](adapters.md) | inside the engine, geometry worker, window, and Python | `adapters/` | 23 | 82 |
 | [Device runtime](devices.md) | matrix-devices | `devices/` | 6 | 24 |
 | [Results](results.md) | inside the engine, window, and Python | `core/results/` | 4 | 21 |
 | [Compare, fit, and report](analysis.md) | matrix-analysis | `engine/analysis/` | 4 | 15 |
 | [Tools, plugins, and starter library](manager.md) | inside the window, command line, Python, and engine | `core/manager/` | 4 | 20 |
-| **Total** | | | **101** | **470** |
+| **Total** | | | **101** | **474** |
 
 | Also | Holds |
 |---|---|
