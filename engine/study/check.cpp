@@ -77,7 +77,8 @@ Outcome<std::vector<Mistake>> check_study(const std::filesystem::path& file,
     if (!study.shape.empty() && !study.units.empty()) check_shape(study, problems);
     if (const auto check = raw_checks().find(study.solver);
         !study.raw.is_null() && check != raw_checks().end()) {
-        if (const auto wrong = check->second(study.raw)) problems.push_back({*wrong, 0, "steps[1].raw", true});
+        if (const auto wrong = check->second(study.raw))
+            problems.push_back({*wrong, 0, "steps[1].raw", true});
     }
     for (auto& missing : check_tools()) problems.push_back(std::move(missing));
     return problems;
