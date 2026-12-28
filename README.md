@@ -6,7 +6,7 @@ cluster, with a window, a command line, and Python.
 
 **Current stage: the foundation has begun.** The plan was approved on 27 December 2026. A bone or
 muscle now goes from its file to a mesh, a study, a run, and a result, in a first
-[window](#the-window), in Python, and from a study file on the command line. No part is finished. To try
+[window](#the-window), on the command line, and in Python. No part is finished. To try
 it, see [build and test](#build-and-test).
 
 ![Mockup of the World page: a sample arm in an office, with its eye view and muscle stress](design/gui/screens/world-normal-dark.webp)
@@ -57,8 +57,12 @@ pixi run matrix run examples/femur-stance.yaml    # a first study, about a minut
 For a copy of the files, see the [commands below](#four-ways-to-look-at-the-plan). After a `git pull`, run
 `pixi run build` again, and the two builds of tools only if a script in `packaging/` has changed.
 
-What the `matrix` command does so far is in the [examples](examples/README.md): it checks, meshes, and runs.
-Projects can be made and changed in the window and in Python, but not on the command line yet.
+What the `matrix` command and Python do so far is in the [examples](examples/README.md). `pixi run matrix --help`
+lists all commands. They use the project of the folder you stand in. To have them in every folder:
+
+```bash
+alias matrix='pixi run --manifest-path ~/project-the-matrix/pixi.toml matrix'
+```
 
 One test needs `strace`, and the tests of the window need Xvfb: `sudo apt install strace xvfb`. The tests of
 result files and pictures use the ParaView of the window: `pixi install -e window`. To draw, ParaView needs
