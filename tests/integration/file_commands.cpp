@@ -101,6 +101,14 @@ TEST_CASE("one bone is imported, meshed, and exported", "[commands][ftetwild]") 
     std::ofstream(project.session.folder() / mesh.file, std::ios::app) << "changed by hand";
     const auto third = project.run("GenerateMesh", with(kCoarse, {{"parts", "femur"}}));
     CHECK(third["meshes"][0]["from_cache"] == false);
+    // A stored mesh from before such meshes were refused is not used either.
+    auto facts_file = project.session.folder() / mesh.file;
+    facts_file.replace_extension(".json");
+    auto facts = Json::parse(files::read_all(facts_file).value());
+    facts["facts"]["volume_change"] = -0.999;
+    REQUIRE(files::write_safely(facts_file, facts.dump()));
+    CHECK(project.run("GenerateMesh", with(kCoarse, {{"parts", "femur"}}))["meshes"][0]["from_cache"] ==
+          false);
     const auto finer =
         project.run("GenerateMesh", {{"parts", "femur"}, {"size", "15 mm"}, {"max_change", "2 mm"}});
     CHECK(finer["meshes"][0]["from_cache"] == false);
