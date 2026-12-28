@@ -10,7 +10,7 @@ Sensors, nerves, controllers, and muscle commands, at the rate of real electroni
 | Folder | `devices/` |
 | Written in | Python |
 | Modules | 6 |
-| Functions | 24 |
+| Functions | 28 |
 
 (runtime)=
 ## Runtime: `runtime`
@@ -33,7 +33,7 @@ Runs every device at its own rate inside each physics step.
 
 Physics to signal.
 
-**Files:** `sensors/touch.py`, `sensors/camera.py`, `sensors/ear.py`, `sensors/body.py`  
+**Files:** `sensors/touch.py`, `sensors/camera.py`, `sensors/ear.py`, `sensors/outer_ear.py`, `sensors/middle_ear.py`, `sensors/cochlea.py`, `sensors/hair_cell.py`, `sensors/body.py`  
 **For:** {need}`REQ-DEV-002`, {need}`REQ-DEV-003`, {need}`REQ-VIEW-002`, {need}`REQ-VIEW-003`
 
 | Function | Does | Calls | Errors |
@@ -42,7 +42,10 @@ Physics to signal.
 | `sample(sensor: SensorId, time: s) -> Quantity` | Reads the physics where the sensor sits | [`reader.value_at`](results.md#reader) |  |
 | `to_signal(value: Quantity, sensor: SensorId) -> Signal` | Response, noise, limits, digitiser | [`circuits.solve_circuit`](devices.md#circuits), [`nerves.touch_spikes`](devices.md#nerves), [`nerves.spindle_rate`](devices.md#nerves), [`nerves.tendon_rate`](devices.md#nerves), [`sensors.ear_signal`](devices.md#sensors) |  |
 | `camera_image(light: Image, camera: CameraId) -> Image` | Photons to electrons to numbers, with noise and exposure |  |  |
-| `ear_signal(pressure: Signal, ear: SensorId) -> Signal` | Direction, membrane, voltage |  |  |
+| `ear_signal(pressure: Signal, ear: SensorId) -> Signal` | Sound in the open to the hearing nerve, one model for each link | [`sensors.to_eardrum`](devices.md#sensors), [`sensors.move`](devices.md#sensors), [`sensors.voltage`](devices.md#sensors), [`nerves.pulse_rate`](devices.md#nerves) |  |
+| `to_eardrum(pressure: Signal) -> Signal` | Gain of head, outer ear, and ear canal |  |  |
+| `move(eardrum: Signal) -> Signal` | Small bones, fluid, and partition of the cochlea, together |  |  |
+| `voltage(movement: Signal) -> Signal` | Of an inner hair cell |  |  |
 
 **Used by:** [runtime](devices.md#runtime), [world](engine.md#world)
 
@@ -51,7 +54,7 @@ Physics to signal.
 
 Signals as real nerves carry them.
 
-**Files:** `nerves/touch.py`, `nerves/muscle_senses.py`, `nerves/motor.py`  
+**Files:** `nerves/touch.py`, `nerves/muscle_senses.py`, `nerves/motor.py`, `nerves/hearing.py`  
 **For:** {need}`REQ-DEV-003`, {need}`REQ-DEV-004`
 
 | Function | Does | Calls | Errors |
@@ -60,6 +63,7 @@ Signals as real nerves carry them.
 | `spindle_rate(length: Signal, speed: Signal) -> Signal` | Muscle length and speed |  |  |
 | `tendon_rate(force: Signal) -> Signal` | Muscle force |  |  |
 | `motor_pool(drive: Signal, pool: MotorPool) -> Signal` | Drive to motor neurons to muscle command |  |  |
+| `pulse_rate(voltage: Signal) -> Signal` | Synapse and hearing nerve, as a mean rate |  |  |
 | `nerve_delay(signal: Signal, length: m, speed: m/s) -> Signal` | When it arrives |  |  |
 
 **Used by:** [runtime](devices.md#runtime), [sensors](devices.md#sensors)
