@@ -118,6 +118,6 @@ std::string text_of(const NewStudy& study) {
            (study.is_muscle ? kMuscle : kBone) + kEnd;
 }
 
-bool is_muscle(const Item& part) { return std::ranges::find(part.tags, "muscle") != part.tags.end(); }
+bool is_muscle(const Item& part) { return part.settings.is_object() && part.settings.value("kind", "") == "muscle"; }
 
 }  // namespace matrix::engine

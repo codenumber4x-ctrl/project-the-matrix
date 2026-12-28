@@ -152,6 +152,7 @@ TEST_CASE("a folder with a list of its parts is one action", "[commands]") {
                             {"name", "Biceps.r"},
                             {"kind", "muscle"},
                             {"side", "right"},
+                            {"credit", "Another maker"},
                             {"file", "biceps-r.obj"}},
                            {{"id", "c"},
                             {"name", "Broken"},
@@ -166,6 +167,8 @@ TEST_CASE("a folder with a list of its parts is one action", "[commands]") {
         const auto muscle = project.item("Biceps.r");
         CHECK(muscle.settings["kind"] == "muscle");
         CHECK(muscle.settings["licence"] == "CC BY 4.0");
+        CHECK(muscle.settings["source"] == "Another maker");
+        CHECK(project.item("Femur.r").settings["source"] == "BodyParts3D");
         CHECK(muscle.settings["pieces"] == 3);  // with two specks of the makers
         REQUIRE(project.session.undo());
         CHECK(project.session.items().empty());

@@ -205,8 +205,8 @@ void Details::add_setting(const Item& item, const std::string& path, const Json&
     field->setObjectName(qs(path));
     field->setToolTip(qs(path));
     field->setCursorPosition(0);
-    // What a mesher or solver found out is not for typing.
-    const bool found_out = item.kind == "mesh" || item.kind == "run";
+    // What the program, a mesher, or a solver found out is not for typing.
+    const bool found_out = item.kind == "mesh" || item.kind == "run" || (item.kind == "part" && path != "kind" && path != "source" && path != "licence");
     field->setReadOnly(found_out || !find_command("SetValue") || is_technical(key));
     connect(field, &QLineEdit::editingFinished, this, [this, field, id = item.id, path, value] {
         const QString text = field->text();

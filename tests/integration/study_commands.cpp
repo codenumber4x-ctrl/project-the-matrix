@@ -14,47 +14,28 @@ using Catch::Matchers::ContainsSubstring;
 
 namespace {
 
-/// A project with one shape as its part, without the window and without an import.
+/// A project with one shape as its part.
 struct Project {
     files::ScratchFolder place;
     Session session{"test"};
     std::string part;
 
-    Project(const std::string& shape, const std::string& name, std::vector<std::string> tags = {}) {
+    Project(const std::string& shape, const std::string& name, const std::string& kind = "bone") {
         static const bool added = [] {
             add_all_commands();
-            add_command({.name = "AddTestPart",
-                         .group = "",
-                         .label = "",
-                         .help = "",
-                         .inputs = {{"name", "text", "", true, nullptr, {}},
-                                    {"file", "text", "", true, nullptr, {}},
-                                    {"tags", "table", "", true, nullptr, {}}},
-                         .changes_project = true,
-                         .command_line = "",
-                         .python = ""},
-                        [](Session& session, const Json& inputs, Progress&) -> Outcome<Result> {
-                            Item item;
-                            item.id = session.new_id("part");
-                            item.kind = "part";
-                            item.name = inputs.at("name");
-                            item.file = inputs.at("file");
-                            item.state = "ok";
-                            item.tags = inputs.at("tags").get<std::vector<std::string>>();
-                            item.settings = {{"units", "mm"}, {"credit", "BodyParts3D"}};
-                            if (const auto done = session.put(item); !done) return done;
-                            return Result{{{"item", item.id}}, {}};
-                        });
             return true;
         }();
         REQUIRE(added);
         ::setenv("XDG_CONFIG_HOME", (place.path() / "config").c_str(), 1);  // not those of the user
         ::setenv("XDG_STATE_HOME", (place.path() / "state").c_str(), 1);
         REQUIRE(session.execute({"NewProject", {{"path", folder().string()}, {"name", "test"}}}).ok());
-        fs::create_directories(folder() / "geometry");
-        fs::copy_file(tests::body_part_file(shape), folder() / "geometry/part.obj");
-        part =
-            run("AddTestPart", {{"name", name}, {"file", "geometry/part.obj"}, {"tags", tags}}).value["item"];
+        fs::copy_file(tests::body_part_file(shape), place.path() / "part.obj");
+        part = run("ImportFile", {{"path", (place.path() / "part.obj").string()},
+                                  {"units", "mm"},
+                                  {"kind", kind},
+                                  {"name", name}})
+                   .value["items"][0];
+        run("SetValue", {{"item", part}, {"name", "source"}, {"value", "BodyParts3D"}});
     }
 
     [[nodiscard]] fs::path folder() const { return place.path() / "body.matrix"; }
@@ -83,7 +64,7 @@ TEST_CASE("a new study of a bone or a muscle can be run at once", "[engine][febi
     const tests::EngineFolder engine;
     const bool muscle = GENERATE(false, true);
     Project project(muscle ? "FJ1478" : "FJ3365", muscle ? "biceps, long head" : "femur",
-                    muscle ? std::vector<std::string>{"muscle"} : std::vector<std::string>{});
+                    muscle ? "muscle" : "bone");
     const auto made = project.run("NewStudy", {{"name", "first"}, {"part", project.part}});
     CHECK(made.value["file"] == "studies/first.yaml");
 

@@ -59,7 +59,7 @@ Surroundings project_with_items() {
               .state = "ok",
               .note = "",
               .tags = {}};
-    part.settings = {{"units", "mm"}, {"credit", "BodyParts3D"}};
+    part.settings = {{"units", "mm"}, {"source", "BodyParts3D"}, {"licence", "CC BY 4.0"}};
     auto mesh = part;
     mesh.id = "mesh-1";
     mesh.kind = "mesh";
@@ -130,7 +130,7 @@ TEST_CASE("a study names its part and mesh by item", "[study]") {
     CHECK(reading.study.part == "right femur");
     CHECK(reading.study.shape == project.folder / "FJ3365.obj");
     CHECK(reading.study.units == "mm");
-    CHECK(reading.study.credit == "BodyParts3D");
+    CHECK(reading.study.credit == "BodyParts3D, CC BY 4.0");
     CHECK(File("femur-stance", kPart, "part: {item: part-1}\n").read(project).problems.empty());
     CHECK(File("femur-stance", kMesh, "mesh: {item: mesh-2}\n").read(project).study.mesh_file ==
           project.folder / "FJ3365.obj");

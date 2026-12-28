@@ -86,7 +86,10 @@ void read_part(Block& top, Study& study, const fs::path& folder, const Surroundi
             study.part = item->name;
             study.shape = file_of(*part, *item, project);
             study.units = item->settings.value("units", "");
-            study.credit = item->settings.value("credit", "");
+            for (const char* fact : {"source", "licence"}) {
+                const auto text = item->settings.value(fact, "");
+                if (!text.empty()) study.credit += (study.credit.empty() ? "" : ", ") + text;
+            }
             if (study.units.empty()) {
                 part->note("item", std::format("The unit of \"{}\" is not known", item->name),
                            "Set it for the part", "E-UNIT");
