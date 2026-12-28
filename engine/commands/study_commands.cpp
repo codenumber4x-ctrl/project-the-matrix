@@ -71,9 +71,8 @@ Outcome<std::string> flow_solver() {
         return solver ? Outcome<std::string>(solver.value()->name()) : solver.problem();
     }
     for (const auto& solver : adapters::list_solvers()) {
-        if (std::ranges::find(solver->abilities().physics, "flow") != solver->abilities().physics.end()) {
-            return solver->name();
-        }
+        const auto physics = solver->abilities().physics;
+        if (std::ranges::find(physics, "flow") != physics.end()) return solver->name();
     }
     return Problem{"E-MISSING", "No solver here can calculate a flow", "Install The Matrix again"};
 }

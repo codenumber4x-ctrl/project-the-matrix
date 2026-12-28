@@ -23,4 +23,19 @@ std::vector<validation::Mistake> shape_warnings(const std::vector<Problem>& prob
     return warnings;
 }
 
+std::vector<std::filesystem::path> shapes_of(const validation::Study& study) {
+    std::vector<std::filesystem::path> all;
+    const auto add = [&](const std::filesystem::path& path) {
+        if (!path.empty()) all.push_back(path);
+    };
+    add(study.shape);
+    add(study.mesh_file);
+    if (!study.setup) return all;
+    for (const auto& part : study.setup->parts) {
+        add(part.shape);
+        add(part.mesh_file);
+    }
+    return all;
+}
+
 }  // namespace matrix::engine

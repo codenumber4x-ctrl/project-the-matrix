@@ -11,6 +11,7 @@
 #include "adapters/openfoam/read_case.hpp"
 #include "adapters/openfoam/run.hpp"
 #include "core/files/atomic_write.hpp"
+#include "core/geometry/repair/find.hpp"
 
 namespace fs = std::filesystem;
 
@@ -43,6 +44,16 @@ class FlowSolver : public adapters::Solver {
         if (!found.empty()) return found;
         const auto flow = flow_case_of(study);
         if (!flow) return {as_mistake(flow.problem(), "parts")};
+        for (const auto& skin : flow.value().skins) {
+            const auto holes = geometry::find_problems(skin.surface).open_edges;
+            if (holes == 0 || study.allow_holes) continue;
+            found.push_back(as_mistake({"E-SHAPE",
+                                        std::format("\"{}\" has holes, with {} open edges, so the fluid "
+                                                    "would run into it",
+                                                    skin.name, holes),
+                                        "Repair the shape, or allow holes for this run"},
+                                       "parts"));
+        }
         if (auto room = check_room(flow.value(), folder)) found.push_back(as_mistake(*room, "space.cells"));
         for (auto& problem : check_words(study)) found.push_back(as_mistake(std::move(problem), "steps"));
         return found;
