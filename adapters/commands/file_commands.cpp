@@ -5,8 +5,10 @@
 #include "adapters/commands/inputs.hpp"
 #include "adapters/commands/mesh_commands.hpp"
 #include "adapters/commands/part_commands.hpp"
+#include "adapters/febio/raw.hpp"
 #include "adapters/ftetwild/run.hpp"
 #include "adapters/opencascade/client.hpp"
+#include "engine/study/check.hpp"
 
 namespace matrix {
 namespace commands {
@@ -30,6 +32,7 @@ void add_file_tools() {
     std::call_once(done, [] {
         geometry::set_cad_tool(opencascade::cad_tool());
         geometry::add_mesher(ftetwild::info());  // another mesher needs one more line here
+        engine::add_raw_check("febio", febio::check_raw);
     });
 }
 

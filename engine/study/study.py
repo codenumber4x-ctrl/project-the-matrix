@@ -91,6 +91,10 @@ def prepare(study_file: str | Path, folder: str | Path | None = None, cores: int
         study.allow_holes = True
         from_command.append("mesh.allow_holes")
     refuse_holes(study)
+    if study.raw is not None:
+        _core.febio.check_raw(json.dumps(study.raw))
+    if project.folder:
+        study.changed_settings = json.loads(_core.febio.settings_of(project.folder))
     versions = {name: registry.tool_version(name) for name in registry.TOOLS if name != "ftetwild" or not study.mesh_file}
     text = study_file.read_bytes()
     return Prepared(study_file.absolute(), text, reading, project, make_folder(folder, study), from_command, versions)
@@ -240,7 +244,9 @@ def do_solve(prepared: Prepared, tell: Tell) -> Run:
     found = numbers(run, study, regions)
     balanced = balance(run, study, regions)
     notes = [str(p) for p in (*reading.problems, *mesh_problems) if p.level == "warn"] + [str(NOT_VALIDATED)]
-    if balanced["force_left_over"] is None:
+    if balanced["passed"] is None:
+        notes.append("The study holds or loads the part in the words of the solver, so the balance of forces was not judged")
+    elif balanced["force_left_over"] is None:
         notes.append("No force acts on the part. What is left is rounding")
     if (share := found["share_of_volume_changed_by_over_10_percent"]) > 0:
         notes.append(f"{100 * share:.2g} % of the volume grew or shrank by more than a tenth, which bone and muscle do not do. "
@@ -264,7 +270,7 @@ def do_solve(prepared: Prepared, tell: Tell) -> Run:
         "warnings": notes,
     }))  # fmt: skip
     _core.write_safely(folder / "summary.json", json.dumps(run.summary, indent=2, ensure_ascii=False) + "\n")
-    if not run.summary["balance"]["passed"]:
+    if run.summary["balance"]["passed"] is False:
         raise MatrixError("E-RESULT", "The forces do not balance", f"Do not use the result. See {folder / 'summary.json'}")
     tell("save", 1.0, "Done")
     return run
@@ -281,7 +287,8 @@ def solve_with_febio(study: Study, solid, regions, fibres, folder: Path, limit_s
         material.activation = study.activation
     moves = [(regions[c.where], c.value) for c in study.conditions if c.kind in ("hold", "move")]
     loads = [(regions[c.where], c.value) for c in study.conditions if c.kind == "load"]
-    return _core.febio.solve(solid, material, fibres, moves, loads, study.steps, folder, limit_s, study.cores)
+    return _core.febio.solve(solid, material, fibres, moves, loads, study.steps, folder, limit_s, study.cores,
+                              json.dumps(study.raw), json.dumps(study.changed_settings))  # fmt: skip
 
 
 # Another solver is added here, with its adapter.
@@ -325,6 +332,8 @@ def balance(run: Run, study: Study, regions: dict) -> dict:
     force = np.linalg.norm(outer.sum(axis=0))
     moment = np.linalg.norm(np.cross(places, outer).sum(axis=0))
     allowed = BALANCE_LIMIT * scale + run.rounding_N
+    # Forces that the solver was given in its own words are not among those added up here.
+    known = not (study.raw or {}).keys() - {"Control", "Material", "Output"}
     acts = scale > run.rounding_N  # else a share of it would compare rounding with rounding
     return {
         "force_through_the_part_N": scale,
@@ -332,5 +341,5 @@ def balance(run: Run, study: Study, regions: dict) -> dict:
         "moment_left_over": moment / (scale * length) if acts else None,
         "limit": BALANCE_LIMIT,
         "rounding_N": run.rounding_N,
-        "passed": bool(force <= allowed and moment <= allowed * length),
+        "passed": bool(force <= allowed and moment <= allowed * length) if known else None,
     }

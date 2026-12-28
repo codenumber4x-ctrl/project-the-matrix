@@ -77,7 +77,7 @@ runs:
           .pixi/envs/tools/lib/libz.so*
           .pixi/envs/tools/lib/libstdc++.so*
           .pixi/envs/tools/lib/libgcc_s.so*
-        key: tools-${{ hashFiles('packaging/ftetwild/build.sh', 'packaging/febio/build.sh', 'pixi.lock') }}
+        key: tools-${{ hashFiles('packaging/ftetwild/build.sh', 'packaging/febio/*', 'pixi.lock') }}
     - name: Build the tools
       if: steps.tools.outputs.cache-hit != 'true'
       shell: bash

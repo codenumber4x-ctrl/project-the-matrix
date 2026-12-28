@@ -15,7 +15,9 @@
 #include <memory>
 
 #include "adapters/commands/file_commands.hpp"
+#include "adapters/contract/tools.hpp"
 #include "adapters/febio/febio.hpp"
+#include "adapters/febio/raw.hpp"
 #include "core/geometry/import/surface.hpp"
 #include "core/geometry/mesh/fibres.hpp"
 #include "core/geometry/mesh/select.hpp"
@@ -358,9 +360,11 @@ void bind_febio(nb::module_ m) {
         [](const Mesh& mesh, const Material& material, const std::optional<Rows<double, 3>>& fibres,
            const std::vector<std::pair<Numbers, std::array<double, 3>>>& moves,
            const std::vector<std::pair<Numbers, std::array<double, 3>>>& loads, int steps, const Path& folder,
-           double limit_s, int threads) {
+           double limit_s, int threads, const std::string& raw, const std::string& settings) {
             febio::Model model{.mesh = mesh, .fibres = {}, .material = material, .moves = {}, .loads = {}};
             model.steps = steps;
+            model.raw = Json::parse(raw);
+            model.settings = Json::parse(settings);
             if (fibres) model.fibres = rows_from<Point>(*fibres);
             for (const auto& [points, distance] : moves) {
                 model.moves.push_back(
@@ -373,7 +377,23 @@ void bind_febio(nb::module_ m) {
                 wait_for([&] { return febio::solve(model, folder, engine::Seconds(limit_s), threads); }));
         },
         "mesh"_a, "material"_a, "fibres"_a.none(), "moves"_a, "loads"_a, "steps"_a, "folder"_a, "limit_s"_a,
-        "threads"_a, "Moves are (points, distance in m), loads are (points, force in N shared by them)");
+        "threads"_a, "raw"_a = "null", "settings"_a = "null",
+        "Moves are (points, distance in m), loads are (points, force in N shared by them). raw and settings "
+        "are "
+        "JSON: parts in FEBio's own words, and changed settings of the project");
+    m.def(
+        "settings_of",
+        [](const Path& project) {
+            const auto all = value_or_raise(adapters::read_tool_settings(project));
+            return all.value("febio", Json::object()).dump();
+        },
+        "project"_a, "Settings of FEBio that this project changed, as JSON");
+    m.def(
+        "check_raw",
+        [](const std::string& raw) {
+            if (const auto wrong = febio::check_raw(Json::parse(raw))) raise_error(*wrong);
+        },
+        "raw"_a, "Refuses names that FEBio does not know");
 }
 
 }  // namespace

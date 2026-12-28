@@ -57,6 +57,7 @@ struct Study {
     std::vector<Condition> conditions;
     double activation = 0.0;
     int steps = 10;
+    Json raw = nullptr;  ///< parts in the words of the solver, for its adapter
     int cores = 1;
     double time_s = 3600.0;
 

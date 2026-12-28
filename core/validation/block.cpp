@@ -5,6 +5,8 @@
 #include <cmath>
 #include <format>
 
+#include "core/files/yaml_node.hpp"
+
 namespace matrix::validation {
 namespace {
 
@@ -271,6 +273,17 @@ bool Block::flag(const std::string& name) {
         note(name, std::format("\"{}\" is not known here", shortened(node->Scalar())), "Use true or false");
     }
     return node->Scalar() == "true";
+}
+
+Json Block::table(const std::string& name) {
+    const auto node = get(*about(name), Type::Map);
+    if (!node) return nullptr;
+    auto fields = yaml::data_of(*node, name);
+    if (!fields) {
+        note(name, fields.problem().text, fields.problem().fix);
+        return nullptr;
+    }
+    return std::move(fields.value());
 }
 
 std::optional<std::vector<double>> Block::row(const std::string& name) {

@@ -198,6 +198,21 @@ TEST_CASE("items keep what a study needs on their way to the engine", "[study]")
     CHECK(back[0].settings == items[0].settings);
 }
 
+TEST_CASE("parts in the words of the solver are kept as they are", "[study]") {
+    const files::ScratchFolder place;
+    const auto path = place.path() / "lift.yaml";
+    const auto read = [&](const std::string& raw) {
+        REQUIRE(files::write_safely(path, "study: lift\nsteps:\n  - id: a\n    solver: febio\n" + raw).ok());
+        return read_study(path).value();
+    };
+    const auto kept = read("    raw: {Loads: {body_load: [{type: const, z: 9.8}, {type: \"7\"}]}}\n");
+    CHECK(kept.study.raw ==
+          Json{{"Loads", {{"body_load", {{{"type", "const"}, {"z", 9.8}}, {{"type", "7"}}}}}}});
+    CHECK(read("").study.raw.is_null());
+    const auto wrong = read("    raw: 5\n");
+    CHECK(std::ranges::any_of(wrong.problems, [](const auto& one) { return one.field == "steps[1].raw"; }));
+}
+
 TEST_CASE("the schema describes every field for the forms", "[study]") {
     for_each_field(study_fields(), [](const Field& field) {
         INFO(field.name);
@@ -211,7 +226,7 @@ TEST_CASE("the schema describes every field for the forms", "[study]") {
             dimension != nullptr && !field.standard.empty()) {
             CHECK(units::parse_quantity(field.standard, *dimension).ok());
         }
-        const auto kinds = {"text", "path", "item", "choice", "whole", "flag", "block", "list"};
+        const auto kinds = {"text", "path", "item", "choice", "whole", "flag", "table", "block", "list"};
         CHECK((find_dimension(field.kind) != nullptr || std::ranges::find(kinds, field.kind) != kinds.end()));
     });
 

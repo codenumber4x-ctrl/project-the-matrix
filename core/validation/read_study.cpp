@@ -237,6 +237,7 @@ void read_step(Block& top, Study& study) {
         study.steps = settings->whole("steps");
         settings->finish();
     }
+    study.raw = step.table("raw");
     int activations = 0;
     bool all_known = true;
     for (auto& one : step.list("conditions")) all_known &= read_condition(one, study, activations);

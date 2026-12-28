@@ -200,7 +200,11 @@ Field steps() {
                          .high = 1e6,
                          .with_limits = true}},
              .required = false},
-            std::move(conditions)}};
+            std::move(conditions),
+            {.name = "raw",
+             .kind = "table",
+             .help = "Anything else the solver can do, in its own words, by section of its own file",
+             .required = false}}};
 }
 
 Field resources() {

@@ -11,7 +11,8 @@ void validate_study(const Study& study, Block& step, bool has_activation) {
         step.note_at_name("conditions", std::move(text), std::move(fix), stops);
     };
     if (std::ranges::all_of(conditions, [](const auto& one) { return one.kind == "load"; })) {
-        note("Nothing holds the part", "Add a hold");
+        // The study may hold it in the words of the solver.
+        note("Nothing holds the part", "Add a hold", !study.raw.contains("Boundary"));
     }
     const bool pushed = std::ranges::any_of(conditions, [](const auto& one) {
         return std::ranges::any_of(one.value, [](double x) { return x != 0.0; });
@@ -89,6 +90,7 @@ Json as_json(const Reading& reading) {
               {"conditions", conditions},
               {"activation", study.activation},
               {"steps", study.steps},
+              {"raw", study.raw},
               {"cores", study.cores},
               {"time_s", study.time_s}}},
             {"problems", problems},

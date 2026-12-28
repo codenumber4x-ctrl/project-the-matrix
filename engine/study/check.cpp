@@ -1,6 +1,7 @@
 #include "engine/study/check.hpp"
 
 #include <format>
+#include <map>
 
 #include "core/files/scratch.hpp"
 #include "core/geometry/import/surface.hpp"
@@ -11,6 +12,11 @@ namespace matrix::engine {
 namespace {
 
 using validation::Mistake;
+
+std::map<std::string, RawCheck>& raw_checks() {
+    static std::map<std::string, RawCheck> all;
+    return all;
+}
 
 /// A program whose libraries are gone ends with 127 before it does anything.
 bool starts(const std::filesystem::path& program) {
@@ -45,6 +51,8 @@ void check_shape(const validation::Study& study, std::vector<Mistake>& problems)
 
 }  // namespace
 
+void add_raw_check(const std::string& solver, RawCheck check) { raw_checks()[solver] = check; }
+
 std::vector<Mistake> check_tools() {
     std::vector<Mistake> problems;
     for (const auto& [tool, program] :
@@ -67,6 +75,10 @@ Outcome<std::vector<Mistake>> check_study(const std::filesystem::path& file,
     auto problems = std::move(reading.value().problems);
     const auto& study = reading.value().study;
     if (!study.shape.empty() && !study.units.empty()) check_shape(study, problems);
+    if (const auto check = raw_checks().find(study.solver);
+        !study.raw.is_null() && check != raw_checks().end()) {
+        if (const auto wrong = check->second(study.raw)) problems.push_back({*wrong, 0, "steps[1].raw", true});
+    }
     for (auto& missing : check_tools()) problems.push_back(std::move(missing));
     return problems;
 }

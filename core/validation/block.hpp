@@ -30,6 +30,8 @@ class Block {
     /// One word or a list of words, together one of the choices.
     [[nodiscard]] std::vector<std::string> words(const std::string& name);
     [[nodiscard]] bool flag(const std::string& name);
+    /// Fields that somebody else checks, as they are. Null when they are left out.
+    [[nodiscard]] Json table(const std::string& name);
     [[nodiscard]] std::optional<std::vector<double>> row(const std::string& name);
     [[nodiscard]] std::optional<Block> block(const std::string& name);
     [[nodiscard]] std::vector<Block> list(const std::string& name);

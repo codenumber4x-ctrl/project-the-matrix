@@ -8,7 +8,7 @@ import matrix as mx
 import numpy as np
 import pytest
 from conftest import body_part
-from matrix import _core
+from matrix import _core, study
 
 ACTIVE = "      - {kind: activation, value: 1}\n"
 
@@ -113,3 +113,29 @@ def test_the_mesher_and_the_solver_share_one_time_limit(example, femur_mesh, sta
     assert 3.5 < time.monotonic() - start < 6
     assert error.value.code == "E-TOOL" and "febio4" in error.value.text
     assert json.loads((tmp_path / "out/error.json").read_text())["code"] == "E-TOOL"
+
+
+RAW = "    raw:\n      Control: {time_steps: 4, step_size: 0.25}\n      Loads: {body_load: {type: body force, force: {lc: 1, value: [0, 0, 9.81]}}}\n"
+
+
+def test_a_study_may_use_the_words_of_the_solver(example, femur_mesh, tmp_path):
+    """The bone carries its own weight, which our own words cannot say yet."""
+    path = example("femur-stance", ("-684 N", "0 N"), ("    settings: {steps: 5}\n", "    settings: {steps: 5}\n" + RAW))
+    assert all(one.level == "warn" for one in study.check(path))
+    run = mx.run(path, tmp_path / "out", mesh=femur_mesh.file)
+    model = (run.folder / "model.feb").read_text()
+    assert number(model, "time_steps") == 4 and "body force" in model
+    weight = _core.volumes_of(run.mesh).sum() * 1900 * 9.81
+    # FEBio subtracts a body force, so a positive one pulls down here, and the knee pushes up.
+    assert run.reaction_N.sum(axis=0) == pytest.approx([0, 0, weight], abs=1e-6 * weight)
+    assert run.summary["balance"]["passed"] is None
+    assert any("was not judged" in warning for warning in run.summary["warnings"])
+
+
+def test_wrong_words_of_the_solver_stop_a_run_before_it_begins(example, femur_mesh, tmp_path):
+    path = example("femur-stance", ("    settings: {steps: 5}\n", "    settings: {steps: 5}\n" + RAW.replace("body force", "body forse")))
+    (problem,) = study.check(path)
+    assert problem.field == "steps[1].raw" and problem.level == "stop" and "body force" in problem.text + problem.fix
+    with pytest.raises(mx.MatrixError) as error:
+        mx.run(path, tmp_path / "out", mesh=femur_mesh.file)
+    assert error.value.code == problem.code and not (tmp_path / "out").exists()

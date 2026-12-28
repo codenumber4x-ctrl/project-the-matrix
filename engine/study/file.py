@@ -1,6 +1,6 @@
 """A study file as Python sees it. It is read and checked in C++, in core/validation."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from matrix import _core
@@ -51,8 +51,10 @@ class Study:
     conditions: list[Condition]
     activation: float
     steps: int
+    raw: dict | None  # parts in the words of the solver
     cores: int
     time_s: float
+    changed_settings: dict = field(default_factory=dict)  # of the solver, by the project
 
 
 @dataclass(frozen=True)

@@ -218,6 +218,19 @@ TEST_CASE("a check reads what is in the project, and not an old file", "[engine]
           "E-NOTFOUND");
 }
 
+TEST_CASE("a run uses the settings of the solver that the project changed", "[engine][febio][ftetwild]") {
+    const tests::EngineFolder engine;
+    Project project("FJ3365", "femur");
+    project.run("NewStudy", {{"name", "press"}, {"part", project.part}});
+    project.make_quick("press", "20 mm");
+    project.run("SetSolverOption", {{"tool", "febio"}, {"name", "solver/solid.dtol"}, {"value", "2e-7"}});
+    const auto done = project.run("RunStudy", {{"study", "press"}});
+    REQUIRE(done.value["state"] == "ok");
+    const auto folder = fs::path(done.value["folder"].get<std::string>());
+    CHECK_THAT(files::read_all(folder / "model.feb").value(), ContainsSubstring("<dtol>2e-07</dtol>"));
+    CHECK_THAT(files::read_all(folder / "settings.yaml").value(), ContainsSubstring("solver/solid.dtol"));
+}
+
 TEST_CASE("Cancel of a run that is waited for stops it", "[engine][febio][ftetwild]") {
     const tests::EngineFolder engine;
     Project project("FJ3365", "femur");

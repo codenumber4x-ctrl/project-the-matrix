@@ -1,7 +1,5 @@
 #include "core/files/yaml.hpp"
 
-#include <yaml-cpp/yaml.h>
-
 #include <algorithm>
 #include <charconv>
 #include <cmath>
@@ -9,6 +7,7 @@
 #include <set>
 
 #include "core/files/contains.hpp"
+#include "core/files/yaml_node.hpp"
 
 namespace matrix::yaml {
 namespace {
@@ -138,17 +137,30 @@ Json meaning_of(const std::string& word) {
     return word;
 }
 
+namespace {
+
+Problem mistake(const std::string& name, const std::string& what, int line) {
+    return {"E-CONFIG", std::format("{}, line {}: {}", name, line + 1, what), "Correct this line"};
+}
+
+}  // namespace
+
 Outcome<Json> read(const std::string& text, const std::string& name) {
-    const auto mistake = [&](const std::string& what, int line) {
-        return Problem{"E-CONFIG", std::format("{}, line {}: {}", name, line + 1, what), "Correct this line"};
-    };
+    try {
+        return data_of(YAML::Load(text), name);
+    } catch (const YAML::Exception& found) {
+        return mistake(name, first_letter_small(found.msg), found.mark.line);
+    }
+}
+
+Outcome<Json> data_of(const YAML::Node& node, const std::string& name) {
     try {
         long left = kMostValues;
-        return to_json(YAML::Load(text), left);
+        return to_json(node, left);
     } catch (const Mistake& found) {
-        return mistake(found.text, found.line);
+        return mistake(name, found.text, found.line);
     } catch (const YAML::Exception& found) {
-        return mistake(first_letter_small(found.msg), found.mark.line);
+        return mistake(name, first_letter_small(found.msg), found.mark.line);
     }
 }
 
