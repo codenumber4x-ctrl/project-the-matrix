@@ -14,7 +14,7 @@ namespace matrix::results {
 /// Numbers of the points in each region of a study.
 using Regions = std::map<std::string, std::vector<std::int32_t>>;
 
-inline constexpr double kBalanceLimit = 1e-6;  ///< of the largest force. FEBio itself is told to reach 1e-9
+inline constexpr double kBalanceLimit = 1e-6;  ///< of the largest force
 
 struct Balance {
     double through_N = 0.0;  ///< the largest force through the part
