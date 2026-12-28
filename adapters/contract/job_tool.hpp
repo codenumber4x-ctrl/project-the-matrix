@@ -42,7 +42,9 @@ class JobTool {
 
 /// Says what is wrong if the program of a tool is missing or does not start.
 std::optional<Problem> check_program(const JobTool& tool);
-/// The exact source that it was built from. "unknown" for a user's own copy.
+/// The exact source that a tool of ours was built from, or empty.
+std::string commit_of(const std::filesystem::path& program);
+/// The same. "unknown" for a user's own copy.
 Outcome<std::string> version_of(const JobTool& tool);
 
 }  // namespace matrix::adapters

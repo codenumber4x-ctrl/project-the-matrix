@@ -14,6 +14,13 @@ using Catch::Matchers::ContainsSubstring;
 
 namespace {
 
+/// Adapters offer their tools when the program starts. A unit test has no adapters.
+const bool offered = [] {
+    offer_tool(ToolJob::kMesher, "ftetwild");
+    offer_tool(ToolJob::kSolver, "febio");
+    return true;
+}();
+
 /// An example study with one piece of its text replaced, in a folder of its own.
 struct File {
     files::ScratchFolder folder;

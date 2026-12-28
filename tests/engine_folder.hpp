@@ -17,10 +17,6 @@ class EngineFolder {
     explicit EngineFolder(const char* idle_s = "60") {
         ::setenv("MATRIX_ENGINE_FOLDER", folder_.path().c_str(), 1);
         ::setenv("MATRIX_ENGINE_IDLE_S", idle_s, 1);
-#ifdef MATRIX_PRELOAD  // the same as for the Python tests, see tests/CMakeLists.txt
-        ::setenv("LD_PRELOAD", MATRIX_PRELOAD, 1);
-        ::setenv("ASAN_OPTIONS", "detect_leaks=0", 1);
-#endif
     }
     ~EngineFolder() {
         // The engine holds its lock until it is gone. Then its folder can be removed.
@@ -42,7 +38,7 @@ class EngineFolder {
             const auto name = entry.path().filename().string();
             if (name.find_first_not_of("0123456789") != std::string::npos) continue;
             const auto words = files::read_all(entry.path() / "cmdline");
-            if (words && words.value().find("matrix.engine.service") != std::string::npos &&
+            if (words && words.value().find("matrix-engine") != std::string::npos &&
                 words.value().find(path().string()) != std::string::npos) {
                 return std::stoi(name);
             }
