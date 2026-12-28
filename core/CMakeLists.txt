@@ -3,6 +3,9 @@ find_package(nlohmann_json 3 REQUIRED)
 find_package(yaml-cpp REQUIRED)
 find_package(Eigen3 REQUIRED)
 
+find_package(Python 3.13 REQUIRED COMPONENTS Interpreter)
+
+add_subdirectory(links)
 file(GLOB_RECURSE files CONFIGURE_DEPENDS *.cpp)
 set(geometry_files ${files})
 list(FILTER files EXCLUDE REGEX "/core/geometry/")
@@ -10,7 +13,9 @@ list(FILTER geometry_files INCLUDE REGEX "/core/geometry/")
 
 add_library(matrix_core SHARED ${files})
 target_include_directories(matrix_core PUBLIC ${PROJECT_SOURCE_DIR})
-target_link_libraries(matrix_core PUBLIC nlohmann_json::nlohmann_json PRIVATE yaml-cpp::yaml-cpp)
+target_link_libraries(matrix_core PUBLIC nlohmann_json::nlohmann_json PRIVATE yaml-cpp::yaml-cpp matrix_wire)
+target_compile_definitions(matrix_core PRIVATE MATRIX_PYTHON="${Python_EXECUTABLE}"
+  MATRIX_PYTHON_FOLDER="${PROJECT_BINARY_DIR}/python")
 
 add_library(matrix_geometry_lib SHARED ${geometry_files})
 target_link_libraries(matrix_geometry_lib PUBLIC matrix_core PRIVATE Threads::Threads Eigen3::Eigen)
