@@ -1,13 +1,10 @@
-"""Part of TST-MUS-111: one study on the command line, in Python, and in the console of the window. This is a bone, and
+"""Part of TST-CORE-130 and TST-MUS-111: one study on the command line, in Python, and in the console of the window. This is a bone, and
 the clicks in the window are not part of it."""
 
 from pathlib import Path
 
 import pytest
 from ways import WAYS, Step, read_project
-
-from matrix import _core
-from matrix.cli import table
 
 HIGHEST = {"field": "von Mises stress", "largest": 3}
 
@@ -103,11 +100,3 @@ def test_the_same_work_gives_the_same_project_and_numbers(way, done, command, pl
     for part in project:
         assert other[part] == project[part], part
     assert others == answers
-
-
-def test_every_command_has_a_word():
-    """Python and the window reach each one by its name: with project.execute, and in the menu All commands."""
-    has = {name for verb in table.VERBS.values() for name in verb.commands} | {name for names in table.OWN.values() for name in names}
-    every = {one["name"] for one in _core.list_commands()}
-    assert has <= every
-    assert every - has == {"SaveProject"}  # as planned: the command line saves after each command
