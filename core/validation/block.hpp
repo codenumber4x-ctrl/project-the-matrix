@@ -32,6 +32,16 @@ class Block {
     [[nodiscard]] bool flag(const std::string& name);
     /// Fields that somebody else checks, as they are. Null when they are left out.
     [[nodiscard]] Json table(const std::string& name);
+    /// Fields under a name that only "*" covers: sections of tools, by the name of the tool.
+    [[nodiscard]] Json tool_sections();
+    /// Whether a field that the schema knows holds a number with a unit.
+    [[nodiscard]] bool is_quantity(const std::string& name) const;
+    /// One word or any list of words.
+    [[nodiscard]] std::vector<std::string> free_words(const std::string& name);
+    /// A list of quantities of any length.
+    [[nodiscard]] std::vector<double> free_row(const std::string& name);
+    /// A list of pairs of a time and a number.
+    [[nodiscard]] std::vector<std::array<double, 2>> pairs(const std::string& name);
     [[nodiscard]] std::optional<std::vector<double>> row(const std::string& name);
     [[nodiscard]] std::optional<Block> block(const std::string& name);
     [[nodiscard]] std::vector<Block> list(const std::string& name);
@@ -69,6 +79,15 @@ class Block {
     int line_;
     std::vector<Entry> entries_;
 };
+
+/// Reads a study with a list of parts into study.setup.
+void read_setup(Block& top, Study& study, const std::filesystem::path& folder, const Surroundings& project);
+/// The item that a field names, by its ID, or by its name if only one has it. A fault is noted.
+const Item* item_in(Block& block, const std::string& field, const std::string& kind,
+                    const Surroundings& project);
+/// Its file, which must exist.
+std::filesystem::path file_of(Block& block, const std::string& field, const Item& item,
+                              const Surroundings& project);
 
 /// Checks that need more than one field, such as two holds that touch. The faults are noted in `step`.
 void validate_study(const Study& study, Block& step, bool has_activation);

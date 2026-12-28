@@ -6,6 +6,7 @@
 #include <string_view>
 #include <vector>
 
+#include "adapters/contract/job_tool.hpp"
 #include "core/commands/command.hpp"
 #include "core/geometry/shapes.hpp"
 #include "core/validation/study.hpp"
@@ -70,6 +71,9 @@ struct Model {
     /// from none at the start to all at the end.
     Curve activation_curve{};
     Curve movement_curve{};
+    /// Results are written at exactly these times, and a point from which the run can go on. The last one is
+    /// the end. Empty: results only at the end.
+    std::vector<double> save_at_s{};
 };
 
 /// At one time, for solve() the end of the run.
@@ -104,8 +108,26 @@ std::optional<Problem> check_room(const validation::Study& study, const std::fil
 /// What FEBio says in its last box that is headed ERROR, or else its last line.
 std::string message_of(std::string_view log);
 
-/// What can be found in a study before it runs: words that FEBio does not know, and too little room here.
-std::vector<validation::Mistake> check_study(const validation::Study& study);
+/// What can be found in a study before it runs in `folder`: words that FEBio does not know, and too
+/// little room here.
+std::vector<validation::Mistake> check_study(const validation::Study& study,
+                                             const std::filesystem::path& folder);
+
+inline constexpr const char* kModelFile = "model.feb";
+
+/// The three parts of solve(). Writes the model, and removes the results of an earlier run.
+std::optional<Problem> write_model(const Model& model, const std::filesystem::path& folder,
+                                   bool every_step = false);
+/// Runs it, and gives the seconds it took. With `go_on`, from the last moment that was saved in `folder`:
+/// E-CHECKPOINT if there is none.
+Outcome<double> run_model(const Model& model, const std::filesystem::path& folder,
+                          const adapters::Limits& limits, bool go_on);
+/// All moments of a run that reached its end.
+Outcome<std::vector<Results>> read_moments(const Model& model, const std::filesystem::path& folder);
+
+/// The last time in these messages at which FEBio found an answer. A study lasts 1 s, so it is also the
+/// share.
+std::optional<double> share_reached(std::string_view messages);
 
 /// Writes, runs, and reads back. Files stay in `folder`, which must exist. Too little memory or disk is
 /// found before anything is written.
