@@ -224,6 +224,13 @@ def test_every_function_of_a_tool(leg, command, tmp_path):
     assert leg("tool", "get", "febio", name, "--json").json["value"] == 1e-6 != standard
     leg("tool", "set", "febio", name)
     assert leg("tool", "get", "febio", name, "--json").json["value"] == standard
+    mx.mesh(leg.folder / "geometry/fj3365.obj", tmp_path / "bone.vtu", unit="mm", size="20 mm", max_change="2 mm")
+    call = ("tool", "call", "paraview", "Elevation", "--source", "bone.vtu", "--output", "points.csv")
+    assert command(*call, "--LowPoint", "0, 0, 0", "--HighPoint=0, 0, 1").code == 0
+    assert "Elevation" in (tmp_path / "points.csv").read_text().splitlines()[0]
+    assert command(*call).code == 2  # it is there already
+    wrong = command(*call, "--yes", "--LowPont", "0, 0, 0")
+    assert wrong.code == 2 and "LowPoint" in wrong.err
     assert "--epsr" in command("exec", "ftetwild", "--", "--help").out
     assert command("exec", "febio", "--", "-i", "none.feb").code == 4
 
