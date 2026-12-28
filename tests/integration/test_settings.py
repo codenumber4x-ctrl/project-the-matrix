@@ -114,7 +114,7 @@ def computing_cores(tmp_path, femur):
 
 
 def cores_of(study: Path) -> int:
-    return _core.read_study(study, None, "[]")["study"]["cores"]
+    return _core.cores_of_study(study)
 
 
 def privacy_trusted_folders(tmp_path, femur):

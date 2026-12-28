@@ -24,7 +24,7 @@ regions:
 constexpr const char* kOwnMesh =
     R"(# Without a size, elements are 1/20 of the diagonal of the shape. Smaller ones are more exact, and slower.
 mesh:
-  mesher: ftetwild
+  mesher: {mesher}
   # size: 5 mm           # length of element edges
   # max_change: 0.3 mm   # how far the skin may move
   allow_holes: false     # true runs a shape with holes too. The mesher then closes them as it can
@@ -51,7 +51,7 @@ material:
 
 steps:
   - id: press
-    solver: febio
+    solver: {solver}
     physics: [structure]
     # hold: stays where it is. move: value is a distance. load: value is a force, shared by the region.
     # Values are along x, y, and z.
@@ -89,7 +89,7 @@ fibres: {start: low_end, end: high_end}
 
 steps:
   - id: contract
-    solver: febio
+    solver: {solver}
     physics: [structure]
     conditions:
       - {kind: hold, where: low_end}
@@ -104,18 +104,22 @@ resources:
   time: 20 min   # for the mesher and the solver together
 )";
 
+std::string with(std::string text, const std::string& place, const std::string& name) {
+    return text.replace(text.find(place), place.size(), name);
+}
+
 }  // namespace
 
 std::string text_of(const NewStudy& study) {
     const auto* what = study.is_muscle ? "Held at both ends and fully active"
                                        : "Held at the low end, pressed at the high end";
-    const auto mesh =
-        study.mesh.empty() ? std::string(kOwnMesh) : std::format("mesh: {{item: {}}}\n", study.mesh);
+    const auto mesh = study.mesh.empty() ? with(kOwnMesh, "{mesher}", study.mesher)
+                                         : std::format("mesh: {{item: {}}}\n", study.mesh);
     auto name = study.part.name;
     std::ranges::replace_if(
         name, [](char c) { return c == '\n' || c == '\r'; }, ' ');  // it stands in a comment
     return std::format(kStart, study.name, what, study.part.id, name, mesh) +
-           (study.is_muscle ? kMuscle : kBone) + kEnd;
+           with(study.is_muscle ? kMuscle : kBone, "{solver}", study.solver) + kEnd;
 }
 
 bool is_muscle(const Item& part) {

@@ -62,7 +62,7 @@ flowchart TD
 | 6 | Human-like body and muscles only for now. First deliverable defined. Whole program flow in charts and a stepped map. C++20 and compiler tried on a real window. Every FEBio and ParaView feature listed. First GUI mockup | `e6e2c28` |
 | 7 | [291 planned tests](testing/cases/index.md) with limits, and the first 68 to agree on. Small runs of every tool, in [tool checks](tool-checks/index.md). Touch and motor nerves added. [Complete mockup](interfaces/mockup-map.md): every page in every state, solver settings, settings files, clusters, errors, settings, and help. [Command line](interfaces/cli-python-config.md) extended with recorded scripts and a command for each task. Mockup results replaced with [small real 3D runs](tool-checks/small-3d-runs.md). [World view](components/world-view.md) added: the robot steps through a room or street and reacts to what it senses. [Starter library](components/starter-library.md) and a [realism test](components/light-and-rendering.md) against photographs added. [System map](architecture/system-map.md) redrawn down to single functions, [arc42](architecture/arc42.md) overview, [whole environments](components/importing.md) from common formats, and [every function of every tool](components/tool-control.md) in window, command line, and Python. [Code design](modules/index.md) down to each function, and [no lock-in](components/importing.md): any step alone, back at any time, every item exported. [Menus and settings compared](interfaces/compared-menus.md) with other programs, and 31 missing items added | `1f5a7e0` to `937258f` |
 | 8 | Plan approved as a starting point. [Whole body first](decisions/0020-whole-body-first.md), [dependencies used as they are](decisions/0022-dependencies-unchanged.md). First C++ for units, files, reading and checking surfaces, mesh quality, and starting programs, with adapters for fTetWild and FEBio. A study file goes from a real shape to a result with one command, in the command line or Python, with two examples in `examples/`. Scripts build both tools and fetch real shapes | `fcf83a9` to `051430b` |
-| 9 | The first parts joined into one program. Projects with 59 commands, history, undo, and safe saving. A first window for shapes, meshes, studies, and results, with ParaView inside. An engine that goes on when the window closes, and queues runs. Files: STEP, IGES, BREP, STL, OBJ, PLY, VTK, Gmsh, Abaqus, and Nastran, with repair. Every function of FEBio, fTetWild, and ParaView can be searched, and most can be used. Better elements, muscle that keeps its volume, and results over time. Tests for full disks, damaged files, and stopped runs | This update |
+| 9 | The first parts joined into one program. Projects with 59 commands, history, undo, and safe saving. A first window for shapes, meshes, studies, and results, with ParaView inside. An engine in C++, which needs no Python, goes on when the window closes, and queues runs. Results are saved at chosen times. Files: STEP, IGES, BREP, STL, OBJ, PLY, VTK, Gmsh, Abaqus, and Nastran, with repair. Every function of FEBio, fTetWild, and ParaView can be searched, and most can be used. Better elements, muscle that keeps its volume, and results over time. Tests for full disks, damaged files, and stopped runs | This update |
 
 ## What each part has
 
@@ -86,7 +86,7 @@ flowchart TD
 | Starter library | Written | Written | Yes | None planned | No | Planned |
 | World view | Written | Detailed | Yes | T12 | No | Planned |
 | Results | Written | Written | Yes | T1 | Begun: values, pictures, tables, plots, comparison | Begun |
-| Adapters and plugins | Written | Written | Yes | T2 | Begun: fTetWild, FEBio, ParaView, Open CASCADE. No plugins | Begun |
+| Adapters and plugins | Written | Written | Yes | T2 | Begun: fTetWild, FEBio, ParaView, Open CASCADE. One interface each for solvers and meshers. No plugins | Begun |
 | Slurm and GPU | Written | Detailed | Yes | T10 | No | Planned |
 | Coupling | Written | Written | Yes | T6, T7 | No | Planned |
 | Security | Written | Written | Yes | None planned | Begun: limits for files, no network use | Begun |
@@ -105,7 +105,9 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 - A mesh that is too far from its shape is refused: more than 5 % of the volume, or a skin that moved more than ten
   times the allowed distance and more than one element. Of the 899 stored meshes, 22 are beyond the limits: all 20
   damaged ones, and 2 of the 163 that changed somewhat. All 716 good ones are kept.
-- A stopped run cannot be continued. Its finished steps stay in its folder.
+- A stopped run can go on with the command `ResumeRun`, only when its study has `save:` under the step.
+- A new solver needs a class in `adapters/` and one line in `adapters/register.cpp`. The interfaces for
+  renderers, sound methods, and equations are not written yet.
 - A study file reaches one part with one material: no contact, joints, or ten-point elements. The newer muscle
   settings and results over time are in the code of the FEBio adapter only.
 - Regions are shares of the length of a part. Faces cannot be picked or named for a study.

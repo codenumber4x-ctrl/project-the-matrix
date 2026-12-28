@@ -20,6 +20,7 @@ class Mesher : public JobTool {
 
 /// The first one added is the standard.
 void add_mesher(std::shared_ptr<const Mesher> mesher);
+std::vector<std::shared_ptr<const Mesher>> list_meshers();
 /// The standard one if the name is empty. E-INPUT names the ones there are.
 Outcome<std::shared_ptr<const Mesher>> find_mesher(const std::string& name);
 

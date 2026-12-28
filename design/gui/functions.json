@@ -4525,7 +4525,7 @@
    "Listens only on this computer",
    [],
    [],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "service.check_study": [
    "check_study(study: StudyId) -> list[Problem]",
@@ -4534,7 +4534,7 @@
     "preflight.check_all"
    ],
    [],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "service.start_run": [
    "start_run(study: StudyId, options: RunOptions) -> RunId",
@@ -4545,7 +4545,7 @@
    [
     "E-CHECK"
    ],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "service.watch_run": [
    "watch_run(run: RunId) -> stream[Progress]",
@@ -4554,7 +4554,7 @@
     "jobs.watch"
    ],
    [],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "service.stop_run": [
    "stop_run(run: RunId, how: after_step|now) -> None",
@@ -4563,7 +4563,7 @@
     "jobs.stop"
    ],
    [],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "service.resume_run": [
    "resume_run(run: RunId) -> RunId",
@@ -4572,7 +4572,7 @@
     "jobs.resume"
    ],
    [],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "service.world_step": [
    "world_step(run: RunId, dt: s, until: Condition) -> WorldMoment",
@@ -4581,7 +4581,7 @@
     "world.step_world"
    ],
    [],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "service.world_branch": [
    "world_branch(run: RunId, time: s) -> RunId",
@@ -4590,7 +4590,7 @@
     "world.branch_from"
    ],
    [],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "service.send_input": [
    "send_input(run: RunId, command: MuscleCommand) -> None",
@@ -4599,7 +4599,7 @@
     "rule.queue_input"
    ],
    [],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "service.watch_values": [
    "watch_values(run: RunId, probes: list[Probe]) -> stream[Signal]",
@@ -4608,7 +4608,7 @@
     "jobs.live_values"
    ],
    [],
-   "engine/service.py"
+   "engine/service/service.cpp"
   ],
   "study.run_study": [
    "run_study(study: StudyId, options: RunOptions) -> RunId",
@@ -4617,12 +4617,13 @@
     "study.make_plan",
     "preflight.check_all",
     "origin.record_origin",
-    "jobs.start_plan"
+    "jobs.start_plan",
+    "contract.saved_moments"
    ],
    [
     "E-CHECK"
    ],
-   "engine/study.py"
+   "engine/study/study.cpp"
   ],
   "study.make_plan": [
    "make_plan(study: StudyId) -> RunPlan",
@@ -4634,7 +4635,7 @@
     "study.list_outputs"
    ],
    [],
-   "engine/study.py"
+   "engine/study/study.cpp"
   ],
   "study.sweep": [
    "sweep(study: StudyId, ranges: dict) -> list[RunId]",
@@ -4643,7 +4644,7 @@
     "jobs.start_plan"
    ],
    [],
-   "engine/study.py"
+   "engine/study/study.cpp"
   ],
   "study.refine_study": [
    "refine_study(study: StudyId, sizes: list[m]) -> Convergence",
@@ -4654,7 +4655,7 @@
     "balance.estimate_error"
    ],
    [],
-   "engine/study.py"
+   "engine/study/study.cpp"
   ],
   "study.test_material": [
    "test_material(material: Material, test: pull|shear|twitch) -> Curve",
@@ -4664,7 +4665,7 @@
     "materials.find_material"
    ],
    [],
-   "engine/study.py"
+   "engine/study/study.cpp"
   ],
   "study.find_reusable": [
    "find_reusable(step: Step) -> RunId",
@@ -4673,7 +4674,7 @@
     "files.fingerprint"
    ],
    [],
-   "engine/study.py"
+   "engine/study/study.cpp"
   ],
   "study.list_outputs": [
    "list_outputs(study: StudyId) -> list[Output]",
@@ -4683,7 +4684,7 @@
     "preflight.estimate"
    ],
    [],
-   "engine/study.py"
+   "engine/study/study.cpp"
   ],
   "preflight.check_all": [
    "check_all(study: StudyId, place: ClusterId) -> list[Problem]",
@@ -4691,13 +4692,14 @@
    [
     "validation.validate_study",
     "preflight.check_tools",
+    "contract.does_not_fit",
     "contract.check",
     "febio.check_raw",
     "febio.check_room",
     "preflight.estimate"
    ],
    [],
-   "engine/preflight.py"
+   "engine/study/check.cpp"
   ],
   "preflight.check_tools": [
    "check_tools(study: StudyId) -> list[Problem]",
@@ -4709,7 +4711,7 @@
    [
     "E-MISSING"
    ],
-   "engine/preflight.py"
+   "engine/study/check.cpp"
   ],
   "preflight.estimate": [
    "estimate(study: StudyId, place: ClusterId) -> Estimate",
@@ -4719,7 +4721,7 @@
     "preflight.read_computer"
    ],
    [],
-   "engine/preflight.py"
+   "engine/study/check.cpp"
   ],
   "preflight.read_computer": [
    "read_computer(place: ClusterId) -> Computer",
@@ -4728,7 +4730,7 @@
     "ssh.run_command"
    ],
    [],
-   "engine/preflight.py"
+   "engine/study/check.cpp"
   ],
   "jobs.start_plan": [
    "start_plan(plan: RunPlan, place: ClusterId) -> RunId",
@@ -4739,7 +4741,7 @@
     "writer.create_run"
    ],
    [],
-   "engine/jobs.py"
+   "engine/jobs/jobs.cpp"
   ],
   "jobs.start_local": [
    "start_local(step: Step) -> JobId",
@@ -4753,7 +4755,7 @@
    [
     "E-TOOL"
    ],
-   "engine/jobs.py"
+   "engine/jobs/jobs.cpp"
   ],
   "jobs.watch": [
    "watch(run: RunId) -> stream[Progress]",
@@ -4766,7 +4768,7 @@
     "notify.send"
    ],
    [],
-   "engine/jobs.py"
+   "engine/jobs/jobs.cpp"
   ],
   "jobs.stop": [
    "stop(run: RunId, how: after_step|now) -> None",
@@ -4777,7 +4779,7 @@
     "slurm.cancel"
    ],
    [],
-   "engine/jobs.py"
+   "engine/jobs/jobs.cpp"
   ],
   "jobs.resume": [
    "resume(run: RunId) -> RunId",
@@ -4789,7 +4791,7 @@
    [
     "E-CHECKPOINT"
    ],
-   "engine/jobs.py"
+   "engine/jobs/jobs.cpp"
   ],
   "jobs.live_values": [
    "live_values(run: RunId, probes: list[Probe]) -> stream[Signal]",
@@ -4800,7 +4802,7 @@
     "jobs.stop"
    ],
    [],
-   "engine/jobs.py"
+   "engine/jobs/jobs.cpp"
   ],
   "process.start_process": [
    "start_process(command: list[str], environment: ToolEnv, limits: Limits) -> ProcessId",
@@ -5099,7 +5101,7 @@
    "Every function, setting, unit, and limit",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.call": [
    "call(tool: ToolName, function: str, values: dict) -> CallResult",
@@ -5111,14 +5113,14 @@
     "E-TOOL",
     "E-MISSING"
    ],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.get_option": [
    "get_option(tool: ToolName, name: str) -> Any",
    "Value, default, and who changed it",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.set_option": [
    "set_option(tool: ToolName, name: str, value: Any) -> None",
@@ -5127,21 +5129,21 @@
     "settings.write_setting"
    ],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.check": [
    "check(step: Step) -> list[Problem]",
    "What this tool cannot do, or still needs",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.estimate": [
    "estimate(step: Step) -> Estimate",
    "Time and memory from the mesh size or one short step",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.write_input": [
    "write_input(step: Step, folder: Path) -> list[Path]",
@@ -5152,21 +5154,44 @@
    [
     "E-INPUT"
    ],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.render_input": [
    "render_input(step: Step) -> str",
    "The same files as text, to read or edit",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.read_raw": [
    "read_raw(file: Path) -> list[Change]",
    "Finds lines changed by hand, and keeps them",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
+  ],
+  "contract.abilities": [
+   "abilities() -> Abilities",
+   "Physics, models, and conditions it knows, and whether it can go on or makes its own mesh",
+   [],
+   [],
+   "adapters/contract/job_tool.hpp"
+  ],
+  "contract.does_not_fit": [
+   "does_not_fit(study: StudyId) -> list[Problem]",
+   "What the study asks for and this solver cannot do",
+   [
+    "contract.abilities"
+   ],
+   [],
+   "adapters/contract/job_tool.hpp"
+  ],
+  "contract.saved_moments": [
+   "saved_moments(folder: Path) -> Fields",
+   "All finished moments, also of a run that failed or was stopped",
+   [],
+   [],
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.start": [
    "start(step: Step, limits: Limits) -> ProcessId",
@@ -5178,7 +5203,7 @@
     "E-MISSING",
     "E-TOOL"
    ],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.stop": [
    "stop(process: ProcessId) -> None",
@@ -5187,7 +5212,7 @@
     "process.end_process"
    ],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.progress": [
    "progress(process: ProcessId) -> stream[Progress]",
@@ -5196,14 +5221,14 @@
     "process.read_output"
    ],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.read_error": [
    "read_error(log: Path) -> MatrixError",
    "The tool's message in our form",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.read_results": [
    "read_results(folder: Path) -> Fields",
@@ -5214,7 +5239,7 @@
    [
     "E-RESULT"
    ],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.advance": [
    "advance(dt: s) -> StepResult",
@@ -5223,28 +5248,28 @@
    [
     "E-CONVERGE"
    ],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.get_values": [
    "get_values(field: FieldName, region: RegionId) -> Field",
    "Values at a shared surface",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.set_values": [
    "set_values(field: FieldName, region: RegionId, values: Field) -> None",
    "Values from another solver",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.save": [
    "save() -> bytes",
    "State at this moment",
    [],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.restore": [
    "restore(state: bytes) -> None",
@@ -5253,7 +5278,7 @@
    [
     "E-CHECKPOINT"
    ],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "contract.open_window": [
    "open_window(tool: ToolName, file: Path) -> None",
@@ -5262,7 +5287,7 @@
     "process.start_process"
    ],
    [],
-   "adapters/contract/adapter.hpp"
+   "adapters/contract/job_tool.hpp"
   ],
   "catalogue.build": [
    "build(tool: ToolName) -> Catalogue",

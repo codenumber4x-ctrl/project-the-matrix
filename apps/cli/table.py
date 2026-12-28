@@ -137,6 +137,7 @@ VERBS: dict[str, Verb] = {
     "status": verb("ListRuns"),
     "watch": verb("WatchRun", "run"),
     "stop": verb("StopRun", "run"),
+    "continue": verb("ResumeRun", "run"),
     "results": Verb(("ReadResult", "FindValues", "CheckResult", "SavePicture"), ("run",), choose=choose_results, names=OUTPUT,
                     extra={"find": ("FIELD", "Finds the places with its largest values, or those beyond a limit"),
                            "checks": ("flag", "Checks the balance of forces, the volume, the numbers, and the files"),

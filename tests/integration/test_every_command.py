@@ -150,6 +150,7 @@ def good_inputs(leg: Project, folder: Path) -> dict[str, dict]:
         "RunStudy": {"study": "study-1"},
         "StopRun": run,
         "WatchRun": run,
+        "ResumeRun": run,
         "DescribeTool": {"tool": "febio"},
         "SearchTools": {"words": "bone"},
         "GetOption": {"tool": "febio"},
@@ -203,6 +204,7 @@ def test_TST_CORE_132_every_command_refuses_bad_input(name, leg, tmp_path):
 
 NOT_AN_ACTION = {
     "RevertProject": "takes back all actions, and has its own test",
+    "ResumeRun": "needs a run without an end, and has its own test in tests/swap",
     "StopRun": "only notes what a run did", "WatchRun": "only notes what a run did", "ListRuns": "only notes what a run did",
 }  # fmt: skip
 

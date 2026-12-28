@@ -68,6 +68,10 @@ class Run(Commands):
         """Ends the run and all its programs. What it wrote so far stays."""
         self._act("StopRun")
 
+    def resume(self, say: Say | None = None, wait: bool = True) -> dict:
+        """Goes on with a run that did not reach its end. Without waiting, it goes on by itself."""
+        return finished(self._act("ResumeRun", wait=wait, _say=say))
+
     def log(self) -> str:
         """All that the run and its solver have said so far."""
         file = self._folder / "progress.jsonl"
