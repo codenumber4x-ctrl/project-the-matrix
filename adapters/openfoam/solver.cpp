@@ -1,3 +1,5 @@
+#include <unistd.h>
+
 #include <algorithm>
 #include <cmath>
 #include <format>
@@ -85,9 +87,10 @@ class FlowSolver : public adapters::Solver {
     [[nodiscard]] adapters::SolverProgress progress(std::string_view messages) const override {
         const auto printed = read_messages(messages);
         adapters::SolverProgress progress;
+        if (printed.goal) goal_ = *printed.goal;
         if (printed.rows.empty()) return progress;
         const auto& last = printed.rows.back();
-        if (printed.goal && *printed.goal > 0.0) progress.share = std::min(1.0, last.time / *printed.goal);
+        if (goal_ > 0.0) progress.share = std::min(1.0, last.time / goal_);
         progress.values.emplace_back("time", last.time);
         progress.values.insert(progress.values.end(), last.values.begin(), last.values.end());
         return progress;
@@ -99,7 +102,15 @@ class FlowSolver : public adapters::Solver {
         return flow ? read_flow(flow.value(), folder) : flow.problem();
     }
 
+    [[nodiscard]] adapters::SolverResults saved_moments(const SolverStep& step,
+                                                        const fs::path& folder) const override {
+        auto results = read_results(step, folder);
+        return results ? std::move(results.value()) : adapters::SolverResults{};
+    }
+
   private:
+    mutable std::atomic<double> goal_ = 0.0;  ///< of the run it reads now. Messages come in pieces
+
     static validation::Mistake as_mistake(Problem problem, const std::string& field) {
         validation::Mistake mistake;
         static_cast<Problem&>(mistake) = std::move(problem);
@@ -185,7 +196,16 @@ class FlowSolver : public adapters::Solver {
 }  // namespace
 
 std::shared_ptr<const adapters::Solver> make_solver() {
-    static const auto one = std::make_shared<const FlowSolver>();
+    static const auto one = [] {
+        for (const auto& kind : std::vector<validation::ConditionKind>{
+                 {"flow_rate", "flow_rate", 1, "Volume for each time that passes this side, along the flow"},
+                 {"still", "", 1, "A wall that the fluid sticks to"},
+                 {"slip", "", 1, "A wall that the fluid slides along without friction"},
+                 {"heat_flux", "heat_flux", 1, "Heat that goes into the fluid here, for each area"}}) {
+            static_cast<void>(validation::add_condition_kind(kind));
+        }
+        return std::make_shared<const FlowSolver>();
+    }();
     return one;
 }
 

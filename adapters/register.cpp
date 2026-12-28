@@ -10,13 +10,14 @@
 #include "adapters/febio/study.hpp"
 #include "adapters/ftetwild/adapter.hpp"
 #include "adapters/opencascade/client.hpp"
+#include "adapters/openfoam/adapter.hpp"
 #include "adapters/paraview/filters.hpp"
 
 namespace matrix::adapters {
 
 const std::vector<Tool>& bundled_tools() {
     static const std::vector<Tool> tools{febio::make_adapter(), ftetwild::make_adapter(),
-                                         paraview::make_adapter()};
+                                         openfoam::make_adapter(), paraview::make_adapter()};
     return tools;
 }
 
@@ -26,6 +27,7 @@ void register_jobs() {
         geometry::set_cad_tool(opencascade::cad_tool());
         add_mesher(ftetwild::make_mesher());
         add_solver(febio::make_solver());
+        add_solver(openfoam::make_solver());
     });
 }
 

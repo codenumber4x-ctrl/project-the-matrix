@@ -63,12 +63,92 @@ Field materials() {
          .help = "Heat that warms one kilogram by one kelvin",
          .required = false,
          .low = 0},
+        {.name = "thermal_expansion",
+         .kind = "expansion",
+         .help = "Share by which it grows for each kelvin",
+         .required = false,
+         .low = 0},
         {.name = "source", .kind = "text", .help = "Where the values come from", .required = false},
         tool_section("A material of this tool, with all its settings")};
     return {.name = "materials",
             .kind = "block",
             .help = "What the parts are made of",
             .fields = {std::move(one)},
+            .required = false};
+}
+
+/// Sides are y_low, y_high, z_low, and z_high for a flow along x.
+Field space() {
+    Field sides{.name = "sides", .kind = "block", .help = "The four sides beside the flow, such as y_low"};
+    sides.required = false;
+    sides.fields = {{.name = "*",
+                     .kind = "choice",
+                     .help = "A wall, a mirror, or open to the fluid outside",
+                     .required = false,
+                     .choices = {"wall", "symmetry", "open"}}};
+    Field cells{.name = "cells", .kind = "block", .help = "The cells that fill the space"};
+    cells.fields = {{.name = "size", .kind = "length", .help = "Of a cell far from the parts", .low = 0},
+                    {.name = "finer_at_parts",
+                     .kind = "whole",
+                     .help = "How many times cells are cut in half at the parts",
+                     .required = false,
+                     .standard = "2",
+                     .low = 0,
+                     .high = 8,
+                     .with_limits = true},
+                    {.name = "layers",
+                     .kind = "whole",
+                     .help = "Thin layers of cells on the parts",
+                     .required = false,
+                     .standard = "0",
+                     .low = 0,
+                     .high = 50,
+                     .with_limits = true}};
+    const auto room = [](const char* name, const char* help) {
+        return Field{.name = name, .kind = "length", .help = help, .low = 0, .with_limits = true};
+    };
+    auto beside = room("beside", "From the parts to the other four sides");
+    beside.when = {"flow", {"around"}};
+    return {.name = "space",
+            .kind = "block",
+            .help =
+                "A box around or inside the parts that a fluid flows through. Its sides are inlet, outlet, "
+                "and those beside the flow",
+            .fields = {{.name = "fluid", .kind = "text", .help = "A material of this study"},
+                       {.name = "flow",
+                        .kind = "choice",
+                        .help = "Around the parts, or inside one that the box cuts open at both ends",
+                        .required = false,
+                        .standard = "around",
+                        .choices = {"around", "inside"}},
+                       {.name = "direction",
+                        .kind = "choice",
+                        .help = "From the inlet to the outlet",
+                        .required = false,
+                        .standard = "x",
+                        .choices = {"x", "y", "z", "-x", "-y", "-z"}},
+                       room("before", "From the inlet to the parts. Inside: what is cut off there"),
+                       room("behind", "From the parts to the outlet. Inside: what is cut off there"),
+                       std::move(beside),
+                       std::move(sides),
+                       std::move(cells),
+                       {.name = "turbulence",
+                        .kind = "choice",
+                        .help = "Averaged adds a model of the whirls that are smaller than a cell",
+                        .required = false,
+                        .standard = "none",
+                        .choices = {"none", "averaged"}},
+                       {.name = "temperature",
+                        .kind = "temperature",
+                        .help = "Of the fluid at the start, and where it comes in",
+                        .required = false,
+                        .standard = "20 degC",
+                        .low = 0},
+                       {.name = "gravity",
+                        .kind = "acceleration",
+                        .help = "Along x, y, and z. Warm fluid rises against it",
+                        .required = false,
+                        .count = 3}},
             .required = false};
 }
 
@@ -238,6 +318,7 @@ Field make_setup_fields() {
                         .help = "A file of the solver, for its mesh and its named regions, in place of parts",
                         .required = false},
                        materials(),
+                       space(),
                        curves(),
                        conditions("What acts in every step"),
                        steps(),

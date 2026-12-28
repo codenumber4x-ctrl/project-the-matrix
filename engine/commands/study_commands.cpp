@@ -6,8 +6,10 @@
 
 #include "adapters/contract/mesher.hpp"
 #include "adapters/contract/solver.hpp"
+#include "core/geometry/import/surface.hpp"
 #include "core/settings/settings.hpp"
 #include "engine/commands/inputs.hpp"
+#include "engine/commands/new_flow.hpp"
 #include "engine/commands/new_study.hpp"
 #include "engine/study/check.hpp"
 
@@ -60,6 +62,39 @@ Outcome<std::string> tool_from(const std::string& setting,
     return tool.value()->name();
 }
 
+/// The first one that can do it, or the one that the setting of the program names.
+Outcome<std::string> flow_solver() {
+    const auto wanted = settings::value_of("solver.flow");
+    const auto name = wanted.is_string() ? wanted.get<std::string>() : "";
+    if (!name.empty() && name != "automatic") {
+        const auto solver = adapters::find_solver(name);
+        return solver ? Outcome<std::string>(solver.value()->name()) : solver.problem();
+    }
+    for (const auto& solver : adapters::list_solvers()) {
+        if (std::ranges::find(solver->abilities().physics, "flow") != solver->abilities().physics.end()) {
+            return solver->name();
+        }
+    }
+    return Problem{"E-MISSING", "No solver here can calculate a flow", "Install The Matrix again"};
+}
+
+Outcome<std::string> text_of_flow(const Session& session, const std::string& name, const Item& part,
+                                  bool is_water) {
+    const auto solver = flow_solver();
+    if (!solver) return solver.problem();
+    const auto shape = geometry::read_surface(session.folder() / part.file, std::nullopt);
+    if (!shape) return shape.problem();
+    NewFlow flow{name, part.id, part.name, is_water, solver.value()};
+    flow.box = {.low = shape.value().points.front(), .high = shape.value().points.front()};
+    for (const auto& point : shape.value().points) {
+        for (std::size_t axis = 0; axis < 3; ++axis) {
+            flow.box.low[axis] = std::min(flow.box.low[axis], point[axis]);
+            flow.box.high[axis] = std::max(flow.box.high[axis], point[axis]);
+        }
+    }
+    return text_of(flow);
+}
+
 Outcome<Result> do_new(Session& session, const Json& inputs, Progress&) {
     const auto name = text_in(inputs, "name");
     const auto part = session.find(text_in(inputs, "part"));
@@ -74,7 +109,9 @@ Outcome<Result> do_new(Session& session, const Json& inputs, Progress&) {
     const auto solver = tool_from<adapters::Solver>("solver.tissue", adapters::find_solver);
     if (!solver) return solver.problem();
     NewStudy study{name, part.value(), "", is_muscle(part.value()), mesher.value(), solver.value()};
-    if (const auto kind = text_in(inputs, "kind"); !kind.empty()) study.is_muscle = kind == "muscle";
+    const auto kind = text_in(inputs, "kind");
+    const bool is_flow = kind == "air" || kind == "water";
+    if (!kind.empty()) study.is_muscle = kind == "muscle";
     if (const auto wanted = text_in(inputs, "mesh"); !wanted.empty()) {
         const auto mesh = session.find(wanted);
         if (!mesh) return mesh.problem();
@@ -93,8 +130,11 @@ Outcome<Result> do_new(Session& session, const Json& inputs, Progress&) {
         fs::exists(session.folder() / item.file)) {
         return Problem{"E-INPUT", std::format("There is a study \"{}\" already", name), "Give another name"};
     }
+    const auto text = is_flow ? text_of_flow(session, name, part.value(), kind == "water")
+                              : Outcome<std::string>(text_of(study));
+    if (!text) return text.problem();
     item.id = session.new_id("study");
-    if (const auto written = session.write_text(item.file, text_of(study)); !written) return written;
+    if (const auto written = session.write_text(item.file, text.value()); !written) return written;
     if (const auto added = session.put(item); !added) return added;
     return Result{{{"item", item.id}, {"file", item.file}}, {}};
 }
@@ -122,9 +162,11 @@ namespace matrix {
 void add_study_commands() {
     using namespace engine;
     const InputInfo study{"study", "item", "A study of the project, or a study file", true, nullptr, {}};
-    auto kind = optional("kind", "choice",
-                         "What the example values are for. Else the tag \"muscle\" of the part decides");
-    kind.choices = {"bone", "muscle"};
+    auto kind =
+        optional("kind", "choice",
+                 "What the example values are for: the part itself, or air or water that flows past it. "
+                 "Else the tag \"muscle\" of the part decides");
+    kind.choices = {"bone", "muscle", "air", "water"};
 
     add_command({.name = "NewStudy",
                  .group = kGroup,

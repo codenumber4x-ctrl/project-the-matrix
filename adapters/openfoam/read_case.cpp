@@ -115,7 +115,7 @@ Outcome<CaseField> read_field(const fs::path& path, const std::string& kind, std
                               const std::vector<PatchFaces>& patches) {
     const auto body = body_of(path);
     if (!body) return body.problem();
-    CaseField field{.name = path.filename().string(), .width = width_of(kind)};
+    CaseField field{.name = path.filename().string(), .width = width_of(kind), .inner = {}, .sides = {}};
     const std::string_view text = body.value();
     Numbers numbers(text);
     if (!numbers.find("dimensions") || !numbers.find("[")) return unreadable(path);
@@ -319,11 +319,21 @@ SolverTable force_on(const Patch& patch, const FlowCase& flow, const fs::path& c
     return table;
 }
 
-SolverTable residuals_of(const FlowCase& flow, const fs::path& messages) {
+/// Of all parts of a run that was stopped and went on.
+std::string all_messages(const fs::path& run_folder) {
+    std::string all;
+    for (int part = 1;; ++part) {
+        const auto text = files::read_all(run_folder / std::format("messages-{}.txt", part));
+        if (!text) break;
+        all += text.value() + "\n";
+    }
+    const auto last = files::read_all(run_folder / adapters::Solver::kMessages);
+    return last ? all + last.value() : all;
+}
+
+SolverTable residuals_of(const FlowCase& flow, const fs::path& run_folder) {
     SolverTable table{"residuals", {flow.steady ? "round" : "time (s)"}, {}};
-    const auto text = files::read_all(messages);
-    if (!text) return table;
-    const auto printed = read_messages(text.value());
+    const auto printed = read_messages(all_messages(run_folder));
     for (const auto& row : printed.rows) {
         for (const auto& [name, value] : row.values) {
             if (std::ranges::find(table.columns, name) == table.columns.end()) table.columns.push_back(name);
@@ -524,7 +534,7 @@ Outcome<adapters::SolverResults> read_flow(const FlowCase& flow, const fs::path&
     for (const auto& patch : flow.patches) {
         if (patch.kind == "part") results.tables.push_back(force_on(patch, flow, case_folder));
     }
-    results.tables.push_back(residuals_of(flow, run_folder / adapters::Solver::kMessages));
+    results.tables.push_back(residuals_of(flow, run_folder));
     results.cells = std::move(cells);
     return results;
 }

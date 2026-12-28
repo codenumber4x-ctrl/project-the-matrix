@@ -34,7 +34,7 @@ const Item* mesh_of(const Item& part, const Surroundings& project) {
 
 void check_material(Block& one, const SetupPart& part, const Setup& setup) {
     const auto known = names_of(setup.materials);
-    if (part.material.empty() && !part.rigid) {
+    if (part.material.empty() && !part.rigid && !setup.space) {
         one.note("material", std::format("\"{}\" has no material", part.name), "Name one of materials");
     } else if (!part.material.empty() && !holds(known, part.material)) {
         one.note(
@@ -56,7 +56,7 @@ void read_parts(Block& top, Setup& setup, const Surroundings& project) {
             part.item = item->id;
             part.shape = project.folder / item->file;
             if (!named) mesh = mesh_of(*item, project);
-            if (!named && mesh == nullptr) {
+            if (!named && mesh == nullptr && !setup.space) {  // a flow gets cells around the part
                 one.note("item", std::format("\"{}\" has no mesh that fits its shape", item->name),
                          "Mesh it first", "E-MESH");
             }
@@ -93,6 +93,72 @@ void read_materials(Block& top, Setup& setup) {
         one->finish();
         setup.materials.push_back(std::move(material));
     }
+}
+
+std::vector<std::string> sides_beside(const FlowSpace& space) {
+    std::vector<std::string> names;
+    for (std::size_t axis = 0; axis < 3 && !space.inside; ++axis) {
+        if (axis == space.axis) continue;
+        for (const char* end : {"low", "high"}) names.push_back(std::format("{}_{}", "xyz"[axis], end));
+    }
+    return names;
+}
+
+void read_sides(Block& block, FlowSpace& space) {
+    space.sides = {{kInlet, kInlet}, {kOutlet, kOutlet}};
+    const auto known = sides_beside(space);
+    for (const auto& name : known) space.sides.push_back({name, "wall"});
+    auto sides = block.has("sides") ? block.block("sides") : std::nullopt;
+    if (!sides) return;
+    for (const auto& name : sides->names()) {
+        const auto kind = sides->text(name);
+        const auto side = std::ranges::find(space.sides, name, &SpaceSide::name);
+        if (!holds(known, name)) {
+            sides->note(name, std::format("The space has no side \"{}\"{}", name, did_you_mean(name, known)),
+                        space.inside ? "Inside a part there are only the inlet and the outlet"
+                                     : "Name one beside the flow, such as " + known.front());
+        } else if (!kind.empty()) {
+            side->kind = kind;
+        }
+    }
+    sides->finish();
+}
+
+void read_space(Block& top, Setup& setup) {
+    if (!top.has("space")) return;
+    auto block = top.block("space");
+    if (!block) return;
+    auto& space = setup.space.emplace();
+    space.fluid = block->text("fluid");
+    const auto known = names_of(setup.materials);
+    if (!space.fluid.empty() && !holds(known, space.fluid)) {
+        block->note(
+            "fluid",
+            std::format("There is no material \"{}\"{}", space.fluid, did_you_mean(space.fluid, known)),
+            "Add it under materials", "E-NOTFOUND");
+    }
+    space.inside = block->text("flow") == "inside";
+    const auto direction = block->text("direction");
+    space.backwards = direction.starts_with('-');
+    if (!direction.empty()) space.axis = static_cast<std::size_t>(direction.back() - 'x');
+    space.before_m = block->quantity("before");
+    space.behind_m = block->quantity("behind");
+    if (!space.inside) space.beside_m = block->quantity("beside");
+    read_sides(*block, space);
+    if (auto cells = block->block("cells")) {
+        space.size_m = cells->quantity("size");
+        space.finer_at_parts = cells->whole("finer_at_parts");
+        space.layers = cells->whole("layers");
+        cells->finish();
+    }
+    space.averaged = block->text("turbulence") == "averaged";
+    space.start_K = block->quantity("temperature");
+    if (block->has("gravity")) {
+        const auto gravity = block->row("gravity").value_or(std::vector<double>(3));
+        std::ranges::copy(gravity, space.gravity.begin());
+    }
+    block->finish();
+    for (const auto& side : space.sides) setup.sides.push_back(side.name);
 }
 
 void read_curves(Block& top, Setup& setup) {
@@ -273,6 +339,7 @@ void read_setup(Block& top, Study& study, const fs::path& folder, const Surround
         }
     }
     read_materials(top, setup);
+    read_space(top, setup);
     read_curves(top, setup);
     if (!top.has("model_file")) read_parts(top, setup, project);
     std::set<std::string> names;
@@ -282,7 +349,9 @@ void read_setup(Block& top, Study& study, const fs::path& folder, const Surround
     if (!setup.steps.empty()) {
         study.step = setup.steps.front().id;
         study.solver = setup.steps.front().solver;
+        study.physics = {setup.steps.front().physics};
     }
+    study.save = {setup.outputs.every_steps, setup.outputs.every_s, setup.outputs.at_s};
     for (const auto& part : setup.parts) study.part += (study.part.empty() ? "" : ", ") + part.name;
 }
 
