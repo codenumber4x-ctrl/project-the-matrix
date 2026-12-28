@@ -173,7 +173,11 @@ Outcome<Result> add_contact(Session& session, const Json& inputs, Progress&) {
     const auto list = conditions_of(change.value(), inputs);
     if (!list) return list.problem();
     auto one = condition_base(change.value(), inputs, "contact", "");
-    one["where"] = {text_in(inputs, "a"), text_in(inputs, "b")};
+    one["where"] = Json::array();
+    for (const char* side : {"a", "b"}) {
+        const auto item = session.find(text_in(inputs, side));
+        one["where"].push_back(item ? item.value().name : text_in(inputs, side));
+    }
     one["how"] = text_in(inputs, "kind");
     if (const auto* friction = given(inputs, "friction")) one["friction"] = *friction;
     if (const auto* own = given(inputs, "own")) one.update(as_typed(*own));

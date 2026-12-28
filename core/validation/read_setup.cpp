@@ -164,21 +164,24 @@ void read_curves(Block& top, Setup& setup) {
     }
 }
 
-/// Each name must be a region or part of this study.
-void check_where(Block& one, const SetupCondition& condition, Setup& setup, const Surroundings& project) {
+/// Each must be a region or part of this study, by its name or ID. Afterwards it is the name.
+void find_where(Block& one, SetupCondition& condition, Setup& setup, const Surroundings& project) {
     if (!setup.model_file.empty()) return;  // its solver knows them
     auto known = names_of(setup.parts);
     known.insert(known.end(), setup.sides.begin(), setup.sides.end());
     for (const auto& item : project.items) {
         if (item.kind == "region") known.push_back(item.name);
     }
-    for (const auto& name : condition.where) {
+    for (auto& name : condition.where) {
         if (holds(setup.sides, name)) continue;
+        const auto part = std::ranges::find(setup.parts, name, &SetupPart::item);
+        if (part != setup.parts.end()) name = part->name;
         const auto region = std::ranges::find_if(project.items, [&](const Item& item) {
             return item.kind == "region" && (item.name == name || item.id == name);
         });
         if (region != project.items.end()) {
             if (std::ranges::find(setup.parts, region->parent, &SetupPart::item) != setup.parts.end()) {
+                name = region->name;
                 if (std::ranges::find(setup.regions, region->id, &SetupRegion::item) == setup.regions.end()) {
                     setup.regions.push_back(
                         {region->name, region->id, region->parent, project.folder / region->file});
@@ -236,7 +239,7 @@ SetupCondition read_condition(Block& one, Setup& setup, const Surroundings& proj
     if (!names.insert(condition.name).second) {
         one.note("name", std::format("There are two conditions \"{}\"", condition.name), "Rename one");
     }
-    check_where(one, condition, setup, project);
+    find_where(one, condition, setup, project);
     one.finish();
     return condition;
 }

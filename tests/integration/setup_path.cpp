@@ -2,6 +2,7 @@
 // share.
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <catch2/matchers/catch_matchers_vector.hpp>
 #include <fstream>
 #include <sstream>
@@ -27,17 +28,19 @@ struct Bone {
     fs::path folder = scratch.path() / "project";
     Session session{"python"};
 
-    Bone() {
+    explicit Bone(const std::string& shape = "FJ3365", const std::string& part = "femur",
+                  const std::string& size = "20 mm") {
         add_all_commands();
         ::setenv("XDG_CONFIG_HOME", (scratch.path() / "config").c_str(), 1);  // not those of the user
         ::setenv("XDG_STATE_HOME", (scratch.path() / "state").c_str(), 1);
         run("NewProject", {{"path", folder.string()}});
-        run("ImportFile",
-            {{"path", tests::body_part_file("FJ3365").string()}, {"units", "mm"}, {"name", "femur"}});
-        run("GenerateMesh", {{"parts", {"femur"}}, {"size", "20 mm"}, {"max_change", "2 mm"}});
+        run("ImportFile", {{"path", tests::body_part_file(shape).string()}, {"units", "mm"}, {"name", part}});
+        run("GenerateMesh",
+            {{"parts", {part}}, {"size", size}, {"max_change", part == "femur" ? "2 mm" : "0.5 mm"}});
+        run("NewStudy", {{"name", "press"}, {"part", part}, {"kind", "parts"}});
+        if (part != "femur") return;
         run("SetMaterial", {{"region", "femur"}, {"material", "compact bone"}});
         name_ends();
-        run("NewStudy", {{"name", "press"}, {"part", "femur"}, {"kind", "parts"}});
     }
     void name_ends() {
         run("NameRegion",
@@ -197,4 +200,60 @@ TEST_CASE("the same study with one part and with a list of parts gives the same 
         }
         CHECK(apart <= 1e-5 * most);  // the plot file of the solver holds seven digits
     }
+}
+
+namespace {
+
+/// The third lumbar vertebra on its disk, with the faces where they touch.
+struct Spine : Bone {
+    Spine() : Bone("FJ3215", "disk", "6 mm") {
+        run("ImportFile",
+            {{"path", tests::body_part_file("FJ3162").string()}, {"units", "mm"}, {"name", "vertebra"}});
+        run("GenerateMesh", {{"parts", {"vertebra"}}, {"size", "8 mm"}, {"max_change", "1 mm"}});
+        run("EditMaterial", {{"material", "soft"},
+                             {"values",
+                              {{"density", "1100 kg/m^3"},
+                               {"mechanical.parameters.youngs_modulus", "10 MPa"},
+                               {"mechanical.parameters.poisson_ratio", 0.4}}}});
+        run("SetMaterial", {{"region", "disk"}, {"material", "soft"}});
+        run("SetMaterial", {{"region", "vertebra"}, {"material", "compact bone"}});
+        side("disk", "under", "[0, 0, -1]");
+        side("disk", "over", "[0, 0, 1]");
+        run("NameRegion",
+            {{"part", "vertebra"},
+             {"name", "plate"},
+             {"faces", "[{by: box, low: [-30 mm, -120 mm, 960 mm], high: [30 mm, -70 mm, 985 mm]}]"}});
+        run("NameRegion", {{"part", "vertebra"},
+                           {"name", "back"},
+                           {"faces",
+                            {{"by", "box"},
+                             {"low", {"-50 mm", "-60 mm", "960 mm"}},
+                             {"high", {"50 mm", "-20 mm", "1020 mm"}}}}});
+    }
+    void side(const char* part, const char* name, const char* direction) {
+        run("NameRegion",
+            {{"part", part},
+             {"name", name},
+             {"faces", std::string("{by: side, angle: 50 deg, direction: ") + direction + "}"}});
+    }
+};
+
+}  // namespace
+
+// covers TST-ADP-133
+TEST_CASE("two parts of different materials, tied and sliding", "[engine][febio][ftetwild][setup]") {
+    Spine spine;
+    spine.run("AddPart", {{"study", "press"}, {"part", "vertebra"}});
+    spine.run("AddCondition", {{"study", "press"}, {"kind", "hold"}, {"region", "under"}});
+    spine.run("AddCondition",
+              {{"study", "press"}, {"kind", "move"}, {"region", "back"}, {"value", "[0 mm, 0 mm, -0.2 mm]"}});
+    const auto how = GENERATE("tied", "sliding");
+    CAPTURE(how);
+    spine.run("AddContact", {{"study", "press"}, {"a", "over"}, {"b", "plate"}, {"kind", how}});
+    const auto run = spine.run("RunStudy", {{"study", "press"}});
+    INFO(run.dump(1));
+    times_in(run);
+    const auto last = forces_in(run).back();
+    CHECK(last[3] > 1.0);
+    CHECK(last[3] == Catch::Approx(-last[6]).epsilon(0.01));
 }
