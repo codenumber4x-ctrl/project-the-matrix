@@ -26,7 +26,7 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `SetValue` | item, name, value | yes | `matrix set ITEM.NAME=VALUE` | `item.name = value` | project.yaml, studies/lift.yaml, materials/muscle.yaml | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project) |
 | `RenameItem` | item, name | yes | `matrix rename ITEM NAME` | `item.rename(name)` | Main window | [`project.apply_change`](core.md#project) |
 | `DeleteItem` | item | yes | `matrix delete ITEM` | `item.delete()` | Main window | [`project.apply_change`](core.md#project) |
-| `Undo, Redo` | steps | yes | `matrix undo 3` | `project.undo(3)` | History | [`commands.undo`](core.md#commands), [`commands.redo`](core.md#commands) |
+| `Undo, Redo` | steps | yes | `matrix undo 3, matrix redo 3` | `project.undo(3)` | History | [`commands.undo`](core.md#commands), [`commands.redo`](core.md#commands) |
 | `RepeatAction` | item, or other values | yes | `matrix history --repeat` | `project.repeat(...)` | Main window | [`history.repeat`](core.md#history) |
 | `ShowHistory` | first, last, as_python, compare | not needed | `matrix history --as-python` | `project.history()` | History | [`history.as_python`](core.md#history), [`history.compare`](core.md#history) |
 | `PackageProject` | target, what to include | delete file | `matrix package` | `project.package()` | Package project | [`report.make_package`](analysis.md#report), [`report.test_package`](analysis.md#report) |
@@ -151,6 +151,6 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `FindFaultyPlugin` | answer each round | turns all on again | `matrix --no-plugins` | `mx.plugins.find_faulty()` | Find a faulty plugin | [`app.start_without_plugins`](desktop.md#app), [`plugins.find_faulty`](manager.md#plugins) |
 | `TurnOffPlugin` | name | yes | `matrix plugin off NAME` | `mx.plugins[name].off()` | Plugins | [`plugins.turn_off`](manager.md#plugins) |
 | `ConvertUnit` | value, unit | not needed | `matrix unit 30N/cm2 MPa` | `mx.Q("30 N/cm²").to("MPa")` | Unit converter | [`units.parse_quantity`](core.md#units), [`units.convert`](core.md#units) |
-| `UserSettings` | name, value, reset, search, changed, export, import | yes | `matrix settings export FILE` | `mx.settings.export(path)` | Appearance | [`layout.search_settings`](desktop.md#layout), [`settings.changed_settings`](core.md#settings), [`settings.reset_setting`](core.md#settings), [`settings.export_settings`](core.md#settings), [`settings.import_settings`](core.md#settings) |
+| `UserSettings` | name, value, reset, search, changed, export, import | yes | `matrix settings list, get, set, reset, export, import` | `mx.settings.export(path)` | Appearance | [`layout.search_settings`](desktop.md#layout), [`settings.changed_settings`](core.md#settings), [`settings.reset_setting`](core.md#settings), [`settings.export_settings`](core.md#settings), [`settings.import_settings`](core.md#settings) |
 | `TestNetwork` | none | not needed | `matrix doctor --network` | `mx.doctor(network=True)` | Network | [`network.test_connection`](manager.md#network) |
 | `CheckComputer` | none | not needed | `matrix doctor` | `mx.doctor()` | System check | [`registry.check_computer`](manager.md#registry) |

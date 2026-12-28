@@ -305,6 +305,7 @@ void MainWindow::make_actions() {
         }
     };
 
+    make_picture_actions();
     own_["@reference"] = [this] { show_reference(this); };
     own_["@keys"] = [this] {
         QList<QStringList> rows;
