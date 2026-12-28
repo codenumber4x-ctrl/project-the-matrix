@@ -83,7 +83,7 @@ def test_a_wrong_setting_of_mitsuba_is_named_before_the_work(front):
 def test_the_command_line_does_the_same(front, command):
     folder = front._project.folder
     front._project.close()
-    done = command("render", "front", "--rays", 4, "--json", folder=folder)
+    done = command("render", "--camera", "front", "--rays", 4, "--json", folder=folder)
     assert done.code == 0, done.out + done.err
     assert png(folder / done.json["picture"]["file"])[0] == SIZE
 

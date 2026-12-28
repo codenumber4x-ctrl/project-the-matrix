@@ -97,6 +97,8 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 
 ## What does not work yet
 
+- **Pictures:** one picture of the parts of a project works in the window, on the command line, and in Python, with
+  Mitsuba 3. Pictures of a run, films, less noise, and the list of all its settings in forms are still to come.
 - **Flow:** only a plain channel was run, with one condition of each kind. Real parts in the flow, heat, whirls,
   several cores, and import of cases have code or a plan, but no test
 - On the command line, `matrix revert` finds nothing to take back, because each command saves. Use `matrix undo`.

@@ -1,4 +1,4 @@
-"""Makes a picture from an order of the platform. Runs in Mitsuba's own Python:
+"""Makes a picture from an order of the platform. Runs inside Mitsuba's own Python:
 python render.py order.json answer.json
 
 It prints one line of JSON for each step, so that others can follow. The picture appears only when it is whole. One

@@ -848,6 +848,10 @@
   },
   "cfg_mitsuba": {
    "commands": [
+    "NewCamera",
+    "AddLight",
+    "CheckCamera",
+    "ListLooks",
     "RenderImage"
    ],
    "functions": [
@@ -2024,9 +2028,25 @@
    "matrix render STUDY --sound",
    "run.sound(ear)"
   ],
+  "NewCamera": [
+   "matrix camera new NAME",
+   "project.add_camera(name)"
+  ],
+  "AddLight": [
+   "matrix camera light KIND",
+   "camera.add_light(kind)"
+  ],
+  "CheckCamera": [
+   "matrix camera check --camera front",
+   "camera.check()"
+  ],
+  "ListLooks": [
+   "matrix camera looks",
+   "mx.looks()"
+  ],
   "RenderImage": [
-   "matrix render STUDY --camera front",
-   "run.render(camera)"
+   "matrix render --camera front, matrix render STUDY --camera front",
+   "camera.render(), run.render(camera)"
   ],
   "RenderAnimation": [
    "matrix render STUDY --film",

@@ -51,7 +51,7 @@ because they do not change the project.
 | Shapes and mesh | `add`, `combine`, `move`, `joint`, `axes`, `region`, `repair`, `mesh`, `fibres` |
 | Physics and devices | `material`, `physics`, `device` |
 | Run | `study`, `check`, `run`, `world`, `sweep`, `status`, `watch`, `logs`, `stop`, `continue` |
-| Results | `results`, `plot`, `compare`, `fit`, `render`, `realism`, `report`, `views` |
+| Results | `results`, `plot`, `compare`, `fit`, `camera`, `render`, `realism`, `report`, `views` |
 | Clusters | `cluster add`, `cluster test`, `fetch` |
 | Library | `library list`, `library add` |
 | Tools | `tool list`, `tool describe`, `tool search`, `tool get`, `tool set`, `tool call`, `tool open`, `tool link`, `install`, `update`, `remove`, `plugin` |

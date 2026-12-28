@@ -1,4 +1,4 @@
-"""Lists every part that Mitsuba has, with its settings, as JSON. Runs in Mitsuba's own Python:
+"""Lists every part that Mitsuba has, with its settings, as JSON. Runs inside Mitsuba's own Python:
 python list_features.py SOURCE catalogue.json
 
 The parts are the files in Mitsuba's own folder of plugins. Their settings stand in the notes of its source, in one

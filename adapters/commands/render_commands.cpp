@@ -220,7 +220,7 @@ void add_render_commands() {
                  .inputs = {camera, rays, cores},
                  .changes_project = true,
                  .is_long = true,
-                 .command_line = "matrix render CAMERA",
+                 .command_line = "matrix render --camera front",
                  .python = "camera.render()"},
                 render_image);
     add_command({.name = "CheckCamera",

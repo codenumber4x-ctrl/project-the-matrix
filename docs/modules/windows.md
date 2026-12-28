@@ -88,7 +88,7 @@ All 149 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | MOOSE: input.i | SolveFile | [`file_api.solve`](python.md#file-api) |
 | PETSc options | ShowInputFiles | [`contract.render_input`](adapters.md#contract), [`slurm.make_script`](engine.md#slurm), [`coupling.make_precice_config`](engine.md#coupling) |
 | PFFDTD: room.json | ShowInputFiles | [`contract.render_input`](adapters.md#contract), [`slurm.make_script`](engine.md#slurm), [`coupling.make_precice_config`](engine.md#coupling) |
-| Mitsuba: scene.xml | RenderImage | [`mitsuba.convert_scene`](adapters.md#mitsuba), [`mitsuba.render`](adapters.md#mitsuba) |
+| Mitsuba: scene.xml | NewCamera, AddLight, CheckCamera, ListLooks, RenderImage | [`mitsuba.convert_scene`](adapters.md#mitsuba), [`mitsuba.render`](adapters.md#mitsuba) |
 | The file could not be read completely | none, it opens on error E-READ | [`problems.show_error`](desktop.md#problems) |
 | The mesh cannot be used | none, it opens on error E-SHAPE, none, it opens on error E-MESH | [`problems.show_error`](desktop.md#problems) |
 | The solver stopped at 0.22 s | none, it opens on error E-CONVERGE | [`problems.show_error`](desktop.md#problems) |

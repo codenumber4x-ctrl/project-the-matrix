@@ -62,6 +62,10 @@ pixi run matrix new water.matrix && cd water.matrix
 pixi run matrix study new channel --kind channel && pixi run matrix run channel
 ```
 
+For a picture with true light, get [Mitsuba 3](docs/tools/mitsuba.md) with `pixi run -e render mitsuba` (BSD, about
+700 MB, optional). Then, in a project with a part, `pixi run matrix camera new front && pixi run matrix render`
+writes `picture.png` into `runs/picture-1/`, with its settings and versions beside it.
+
 For a copy of the files, see the [commands below](#four-ways-to-look-at-the-plan). After a `git pull`, run
 `pixi run build` again, and the two builds of tools only if a script in `packaging/` has changed.
 

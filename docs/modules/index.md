@@ -22,7 +22,7 @@ outputs, what each one calls, and what can go wrong. Names are proposals until t
 
 | Also | Holds |
 |---|---|
-| [Commands](commands.md) | 109 actions, each from the window, command line, and Python |
+| [Commands](commands.md) | 113 actions, each from the window, command line, and Python |
 | [Data records](data.md) | 95 records with every field, and where they are kept |
 | [Errors](errors.md) | 35 codes, who raises them, and what to do |
 | [Windows](windows.md) | 149 mockup windows, and the functions behind each |
