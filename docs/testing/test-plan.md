@@ -111,7 +111,7 @@ every file.
 |---|---|---|
 | good | 716 | Skin moved up to 1 mm, volume changed up to 1 % |
 | changed | 163 | Up to 10 mm, or up to 5 % |
-| damaged | 20 | More than that. Kept, to test that such a mesh is noticed |
+| damaged | 20 | More than that. Kept, to test that such a mesh is noticed. The program now refuses to make one |
 | failed | 58 | No mesh, with the reason. Nearly all are thin sheets |
 | group | 2 | Holds other parts |
 
