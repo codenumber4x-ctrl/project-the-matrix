@@ -8,11 +8,14 @@
 #include <QTimer>
 #include <algorithm>
 
+#include "apps/desktop/forms/schema_form.hpp"
 #include "apps/desktop/icons.hpp"
 #include "apps/desktop/layout.hpp"
 #include "apps/desktop/text.hpp"
 #include "apps/desktop/view/load_shapes.hpp"
 #include "core/files/yaml.hpp"
+#include "core/pictures/picture.hpp"
+#include "core/project/model.hpp"
 
 namespace matrix::desktop {
 
@@ -54,6 +57,11 @@ Json from_text(const QString& text, const Json& before) {
     if (before.is_string()) return text.toStdString();
     const Json value = Json::parse(text.toStdString(), nullptr, false);
     return value.is_discarded() ? Json(text.toStdString()) : value;
+}
+
+/// Kinds of files that have a form with all their fields.
+const validation::Field* schema_of(const std::string& kind) {
+    return kind == "camera" ? &pictures::setup_fields() : nullptr;
 }
 
 /// Keys that say where something is or was, not how it is set.
@@ -206,7 +214,7 @@ void Details::add_setting(const Item& item, const std::string& path, const Json&
     field->setToolTip(qs(path));
     field->setCursorPosition(0);
     // What the program, a mesher, or a solver found out is not for typing.
-    const bool found_out = item.kind == "mesh" || item.kind == "run" ||
+    const bool found_out = item.kind == "mesh" || project::is_result(item.kind) ||
                            (item.kind == "part" && path != "kind" && path != "source" && path != "licence");
     field->setReadOnly(found_out || !find_command("SetValue") || is_technical(key));
     connect(field, &QLineEdit::editingFinished, this, [this, field, id = item.id, path, value] {
@@ -273,6 +281,18 @@ void Details::add_file_values(const Item& item) {
     const auto text = link_.session().text(item.file);
     const auto values = text ? yaml::read(text.value(), item.file) : Outcome<Json>(text.problem());
     if (!values || !values.value().is_object()) return;
+    if (const auto* schema = schema_of(item.kind)) {
+        column_->addWidget(
+            new SchemaForm(*schema, values.value(), all_settings_,
+                           [this, id = item.id](const std::string& path, const Json& value) {
+                               if (value.is_null()) {
+                                   link_.run({"DeleteItem", {{"item", id + "." + path}}});
+                               } else {
+                                   link_.run({"SetValue", {{"item", id}, {"name", path}, {"value", value}}});
+                               }
+                           }));
+        return;
+    }
     for (const auto& [key, value] : values.value().items()) {
         if (value.is_structured()) {
             add_heading(plain(key));

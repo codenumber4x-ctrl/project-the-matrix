@@ -10,23 +10,25 @@ import matrix as mx. The same functions in scripts, Jupyter, the console, and on
 | Folder | `python/matrix/` |
 | Written in | Python 3.13, nanobind |
 | Modules | 7 |
-| Functions | 38 |
+| Functions | 41 |
 
 (project-api)=
 ## Project objects: `project_api`
 
 The project as Python objects with units.
 
-**Files:** `project.py`  
+**Files:** `project.py`, `commands.py`  
 **For:** {need}`REQ-START-001`, {need}`REQ-EDIT-004`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
 | `open(path: Path) -> Project` | mx.open("arm.matrix") | [`project.open_project`](core.md#project) | E-FORMAT, E-VERSION |
-| `do(command: Command) -> Result` | Sends any command by name | [`commands.execute`](core.md#commands) |  |
+| `new(path: Path, name: str) -> Project` | mx.new("arm") | [`commands.execute`](core.md#commands) | E-INPUT |
+| `current() -> Project` | The project of the window, or the one opened last |  |  |
+| `do(command: Command) -> Result` | Sends any command by name. project.execute in Python, as the history of the window shows it | [`commands.execute`](core.md#commands) |  |
 | `import_file(path: Path, kind: ImportKind) -> ImportReport` | Same importers as the window | [`commands.execute`](core.md#commands) |  |
 | `export_file(item: ItemId, path: Path) -> ExportReport` | Any shape, environment, mesh, result, or solver case | [`commands.execute`](core.md#commands) | E-EXPORT |
-| `part(name: str) -> Part` | arm["biceps"] | [`project.find_item`](core.md#project) |  |
+| `part(name: str) -> Item` | arm["biceps"], and by kind arm.parts, arm.meshes, arm.studies, arm.runs. item.NAME = VALUE changes one value | [`project.find_item`](core.md#project), [`commands.execute`](core.md#commands) |  |
 | `undo(steps: int) -> None` | Goes back | [`commands.undo`](core.md#commands) |  |
 | `save() -> None` | Only needed when automatic saving is off | [`project.save_project`](core.md#project) |  |
 | `parameters() -> dict[str, Parameter]` | project.parameters["hand_load"] = "20 N" | [`parameters.set_parameter`](core.md#parameters) |  |
@@ -57,7 +59,7 @@ One step on one file, with no project.
 
 Checks, runs, and follows studies.
 
-**Files:** `study.py`  
+**Files:** `study.py`, `project.py`, `results.py`  
 **For:** {need}`REQ-RUN-001`
 
 | Function | Does | Calls | Errors |
@@ -65,6 +67,7 @@ Checks, runs, and follows studies.
 | `check(study: StudyId) -> list[Problem]` | Finds problems, starts nothing | [`service.check_study`](engine.md#service) |  |
 | `run(study: StudyId, cores: int, on: ClusterId) -> Run` | Starts, and returns at once or waits | [`service.start_run`](engine.md#service) | E-CHECK |
 | `watch(run: RunId) -> Iterator[Progress]` | Progress as it happens | [`service.watch_run`](engine.md#service) |  |
+| `log(run: RunId) -> str` | All that a run and its solver have said so far |  |  |
 | `stop(run: RunId) -> None` | Stops after the present step, and saves | [`service.stop_run`](engine.md#service) |  |
 | `resume(run: RunId) -> Run` | Goes on from the last saved point | [`service.resume_run`](engine.md#service) |  |
 | `sweep(study: StudyId, ranges: dict) -> list[Run]` | Repeats with other values | [`service.start_run`](engine.md#service) |  |

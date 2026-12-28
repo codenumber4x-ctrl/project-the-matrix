@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <catch2/generators/catch_generators.hpp>
+#include <catch2/matchers/catch_matchers_string.hpp>
 
 #include "core/files/scratch.hpp"
 #include "tests/mesh_of.hpp"
@@ -68,4 +69,40 @@ TEST_CASE("a mesh that fell into pieces is made again, up to three times", "[fte
         CHECK(calls == 3);
         CHECK_FALSE(std::filesystem::exists(target));
     }
+}
+
+TEST_CASE("a mesh that is another body than the shape is refused, and nothing is written",
+          "[mesh][single-file]") {
+    const auto femur = tests::body_part("FJ3365");
+    const auto good = tests::mesh_of(femur, 20.0, 2.0);
+    const files::ScratchFolder folder;
+    const auto target = folder.path() / "part.msh";
+    const auto mesh_with = [&](auto change) {
+        return geometry::mesh_file(tests::body_part_file("FJ3365"), target, units::parse_unit("mm").value(),
+                                   {.max_change_m = 2e-3},
+                                   [&](const Surface&, const MeshOptions&) -> Outcome<Mesh> {
+                                       auto mesh = good;
+                                       for (auto& point : mesh.points) change(point);
+                                       return mesh;
+                                   });
+    };
+    const auto refused_for = [&](const std::string& reason, auto change) {
+        const auto made = mesh_with(change);
+        REQUIRE_FALSE(made);
+        CHECK(made.problem().code == "E-MESH");
+        CHECK_THAT(made.problem().text, Catch::Matchers::ContainsSubstring(reason));
+        CHECK_FALSE(made.problem().fix.empty());
+        CHECK_FALSE(std::filesystem::exists(target));
+    };
+    refused_for("less volume", [](auto& point) { point[0] *= 0.9; });
+    refused_for("more volume", [](auto& point) { point[0] *= 1.2; });
+    refused_for("allowed 2 mm", [](auto& point) { point[0] += 0.04; });
+    CHECK(mesh_with([](auto& point) { point[0] += 0.015; }));
+}
+
+TEST_CASE("the limits for a mesh are 5 % of the volume and ten times the allowed distance", "[mesh]") {
+    CHECK_FALSE(geometry::find_strays({.largest_move_m = 0.0099, .volume_change = -0.049}, 1e-3));
+    CHECK(geometry::find_strays({.largest_move_m = 0.0, .volume_change = -0.051}, 1e-3));
+    CHECK(geometry::find_strays({.largest_move_m = 0.0, .volume_change = 0.051}, 1e-3));
+    CHECK(geometry::find_strays({.largest_move_m = 0.0101, .volume_change = 0.0}, 1e-3));
 }

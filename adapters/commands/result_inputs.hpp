@@ -29,7 +29,8 @@ inline InputInfo maybe(std::string name, std::string kind, std::string help, Jso
             false,           std::move(standard), std::move(choices)};
 }
 
-inline const InputInfo kRun = needed("run", "item", "A run of the project, or the folder of a run");
+inline const InputInfo kRun =
+    needed("run", "item", "A run of the project, a study for its last run, or the folder of a run");
 inline const InputInfo kField = needed("field", "text", "Such as stress, with or without its unit");
 inline const InputInfo kPart =
     maybe("part", "text", "x, y, z, or size of a movement or force. xx, yy, zz, xy, yz, or xz of a stress");
