@@ -48,6 +48,7 @@ Then open a new terminal, and in this folder:
 pixi install                                      # compiler, libraries, Python
 pixi run -e tools ftetwild                        # builds the mesher, once
 pixi run -e tools febio                           # builds the solver, once, takes long
+pixi run -e openfoam openfoam                    # gets the solver for flow, only if you need it
 bash packaging/anatomy/fetch_bodyparts3d.sh       # real bones and muscles for the tests, 137 MB
 bash packaging/anatomy/fetch_body_cases.sh        # optional: stored cases of the whole body, private, 540 MB
 pixi run test

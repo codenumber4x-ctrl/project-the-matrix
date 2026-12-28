@@ -97,6 +97,8 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 
 ## What does not work yet
 
+- **Flow:** only a plain channel was run, with one condition of each kind. Real parts in the flow, heat, whirls,
+  several cores, going on after a stop, and import of cases have code or a plan, but no test
 - The command line has no commands for projects. Use the window, or Python.
 - A stopped run can go on with the command `ResumeRun`, only when its study has `save:` under the step. The
   command line has no word for it yet.

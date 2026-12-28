@@ -649,10 +649,14 @@ model {
       }
       openfoam = component 'OpenFOAM adapter' {
         description 'Air, heat in air, wind, and dust.'
-        metadata { files 'openfoam/write_case.py, openfoam/run.py, openfoam/read_case.py' requirements 'REQ-PHY-001, REQ-MESH-001' }
+        metadata { files 'openfoam/solver.cpp, openfoam/flow_case.cpp, openfoam/write_case.cpp, openfoam/run.cpp, openfoam/read_case.cpp, openfoam/dictionary.cpp, openfoam/features.cpp, openfoam/adapter.cpp' requirements 'REQ-PHY-001, REQ-MESH-001' }
         write_case_folder = func 'write_case_folder()' { description 'Air values, walls, wind, dust, turbulence model' metadata { signature 'write_case_folder(step: Step) gives Path' } }
-        make_air_mesh = func 'make_air_mesh()' { description 'With layers at walls, then checkMesh' metadata { signature 'make_air_mesh(space: PartId, layers: Layers) gives MeshId' errors 'E-MESH' } }
-        run_case = func 'run_case()' { description 'Splits, solves, joins' metadata { signature 'run_case(folder: Path, cores: int) gives Fields' errors 'E-CONVERGE' } }
+        solve_case = func 'solve_case()' { description 'Cells, then each stage up to the end' metadata { signature 'solve_case(folder: Path, limits: Limits) gives float' errors 'E-TOOL' } }
+        make_cells = func 'make_cells()' { description 'A plain box with blockMesh. Around a part with snappyHexMesh, not tested yet' metadata { signature 'make_cells(folder: Path) gives float' errors 'E-MESH' } }
+        run_task = func 'run_task()' { description 'One program of OpenFOAM, without code from the case' metadata { signature 'run_task(folder: Path, program: str) gives float' errors 'E-TOOL' } }
+        run_shared = func 'run_shared()' { description 'Splits, solves, joins. Not tested yet' metadata { signature 'run_shared(folder: Path, cores: int) gives float' errors 'E-CONVERGE' } }
+        read_flow = func 'read_flow()' { description 'Finished moments, and tables of flow and residuals' metadata { signature 'read_flow(folder: Path) gives Fields' errors 'E-RESULT' } }
+        ask_features = func 'ask_features()' { description 'OpenFOAM lists its own conditions, models, schemes, and solvers' metadata { signature 'ask_features(tool: Path) gives list[Feature]' errors 'E-TOOL' } }
         wall_heat = func 'wall_heat()' { description 'Heat and force at the skin, for the other solvers' metadata { signature 'wall_heat(folder: Path) gives Field' } }
       }
       fenicsx = component 'FEniCSx adapter' {
@@ -1340,11 +1344,13 @@ model {
   matrix.adapters.chrono.build_system -[calls]-> matrix.adapters.chrono.add_line_muscle
   matrix.adapters.chrono.add_line_muscle -[rpc]-> matrix.devices.actuators.line_force
   matrix.adapters.openfoam.write_case_folder -[calls]-> matrix.core.materials.find_material
-  matrix.adapters.openfoam.write_case_folder -[calls]-> matrix.adapters.openfoam.make_air_mesh
-  matrix.adapters.openfoam.make_air_mesh -[rpc]-> matrix.engine.process.start_process
-  matrix.adapters.openfoam.make_air_mesh -[rpc]-> matrix.geometry.parts.make_fluid_space
-  matrix.adapters.openfoam.run_case -[rpc]-> matrix.engine.process.start_process
-  matrix.adapters.openfoam.run_case -[calls]-> matrix.adapters.openfoam.wall_heat
+  matrix.adapters.openfoam.solve_case -[calls]-> matrix.adapters.openfoam.make_cells
+  matrix.adapters.openfoam.solve_case -[calls]-> matrix.adapters.openfoam.run_task
+  matrix.adapters.openfoam.solve_case -[calls]-> matrix.adapters.openfoam.run_shared
+  matrix.adapters.openfoam.make_cells -[calls]-> matrix.adapters.openfoam.run_task
+  matrix.adapters.openfoam.run_task -[rpc]-> matrix.engine.process.start_process
+  matrix.adapters.openfoam.run_shared -[calls]-> matrix.adapters.openfoam.run_task
+  matrix.adapters.openfoam.ask_features -[calls]-> matrix.adapters.openfoam.run_task
   matrix.adapters.fenicsx.build_problem -[rpc]-> matrix.analysis.equations.check_equation
   matrix.adapters.fenicsx.heat_step -[rpc]-> matrix.devices.actuators.heat_made
   matrix.adapters.fenicsx.heat_step -[calls]-> matrix.adapters.fenicsx.build_problem
@@ -1503,7 +1509,9 @@ model {
   matrix.adapters.contract.read_results -[calls]-> matrix.adapters.moose.read_exodus 'for moose'
   matrix.adapters.moose -[files]-> t_solve.moose 'input.i, block format'
   matrix.adapters.contract.write_input -[calls]-> matrix.adapters.openfoam.write_case_folder 'for openfoam'
-  matrix.adapters.contract.start -[calls]-> matrix.adapters.openfoam.run_case 'for openfoam'
+  matrix.adapters.contract.start -[calls]-> matrix.adapters.openfoam.solve_case 'for openfoam'
+  matrix.adapters.contract.read_results -[calls]-> matrix.adapters.openfoam.read_flow 'for openfoam'
+  matrix.adapters.contract.describe -[calls]-> matrix.adapters.openfoam.ask_features 'for openfoam'
   matrix.adapters.contract.get_values -[calls]-> matrix.adapters.openfoam.wall_heat 'for openfoam'
   matrix.adapters.openfoam -[files]-> t_solve.openfoam 'system/controlDict, fvSchemes, fvSolution'
   matrix.adapters.contract.write_input -[calls]-> matrix.adapters.fenicsx.build_problem 'for fenicsx'

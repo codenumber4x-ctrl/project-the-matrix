@@ -10,6 +10,7 @@
 
 #include "core/project/project.hpp"
 #include "core/validation/save.hpp"
+#include "core/validation/setup.hpp"
 
 namespace matrix::validation {
 
@@ -66,6 +67,7 @@ struct Study {
     std::string raw_name = "raw";  ///< the field of the step that holds them
     int cores = 1;
     double time_s = 3600.0;
+    std::optional<Setup> setup;  ///< of a study with a list of parts. Then the fields above are empty
 
     [[nodiscard]] bool is_active() const;  ///< the material pulls along its fibres
 };

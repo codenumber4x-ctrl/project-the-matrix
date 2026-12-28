@@ -352,7 +352,8 @@ const Field& study_fields() {
 
 Outcome<Json> make_schema(const std::string& kind) {
     if (kind == "study") return as_json(study_fields());
-    return Problem{"E-INPUT", std::format("There is no kind of file \"{}\"", kind), "Use study"};
+    if (kind == "setup") return as_json(setup_fields());
+    return Problem{"E-INPUT", std::format("There is no kind of file \"{}\"", kind), "Use study or setup"};
 }
 
 const units::Dimension* find_dimension(std::string_view kind) {
@@ -364,7 +365,15 @@ const units::Dimension* find_dimension(std::string_view kind) {
         {"force", units::kForce},
         {"pressure", units::kPressure},
         {"temperature", units::kTemperature},
-        {"density", units::kDensity}};
+        {"density", units::kDensity},
+        {"speed", {{1, 0, -1, 0, 0, 0, 0}}},
+        {"viscosity", {{-1, 1, -1, 0, 0, 0, 0}}},
+        {"conductivity", {{1, 1, -3, -1, 0, 0, 0}}},
+        {"heat_capacity", {{2, 0, -2, -1, 0, 0, 0}}},
+        {"heat_flux", {{0, 1, -3, 0, 0, 0, 0}}},
+        {"flow_rate", {{3, 0, -1, 0, 0, 0, 0}}},
+        {"acceleration", {{1, 0, -2, 0, 0, 0, 0}}},
+        {"expansion", {{0, 0, 0, -1, 0, 0, 0}}}};
     const auto* found = std::ranges::find(known, kind, &std::pair<std::string_view, units::Dimension>::first);
     return found == std::end(known) ? nullptr : &found->second;
 }

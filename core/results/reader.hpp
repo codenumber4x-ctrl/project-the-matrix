@@ -41,7 +41,11 @@ class Run {
     [[nodiscard]] std::string id() const;                           ///< the name of its folder
     [[nodiscard]] const Json& summary() const { return summary_; }  ///< empty for a single file
     [[nodiscard]] const std::vector<Point>& points() const { return points_; }
+    /// Four-sided elements. Cells with eight corners are cut into six of them.
     [[nodiscard]] const std::vector<geometry::Tet>& elements() const { return elements_; }
+    /// As the solver used them. Values belong to these.
+    [[nodiscard]] std::size_t cells() const { return elements_.size() / pieces_; }
+    [[nodiscard]] std::size_t cell_of(std::size_t element) const { return element / pieces_; }
     [[nodiscard]] const std::vector<FieldInfo>& fields() const { return infos_; }
 
     /// With or without the unit in its name. E-NOTFOUND says which name was probably meant.
@@ -55,6 +59,7 @@ class Run {
     std::string data_;  ///< the file
     std::vector<Point> points_;
     std::vector<geometry::Tet> elements_;
+    std::size_t pieces_ = 1;  ///< elements for each cell
     std::vector<FieldInfo> infos_;
     std::vector<std::size_t> starts_;  ///< of the numbers of each field, in data_
 };
