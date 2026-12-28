@@ -1,6 +1,6 @@
 #pragma once
 
-#include "core/geometry/shapes.hpp"
+#include "core/geometry/mesh/make.hpp"
 #include "engine/process/process.hpp"
 
 namespace matrix::ftetwild {
@@ -13,9 +13,14 @@ struct Options {
     double max_move_m = 0.0;
     engine::Seconds limit{600};
     int threads = 1;
+    std::map<std::string, std::string> own{};  ///< its other settings, by its own names, see info()
+    const std::atomic<bool>* stop = nullptr;
 };
 
 /// Fills a surface with four-sided elements. Holes and crossings are allowed.
 Outcome<geometry::Mesh> mesh(const geometry::Surface& surface, const Options& options);
+
+/// Its entry in the table of meshers, with every setting that it has.
+geometry::MesherInfo info();
 
 }  // namespace matrix::ftetwild
