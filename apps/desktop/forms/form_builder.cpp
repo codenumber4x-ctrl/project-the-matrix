@@ -35,7 +35,7 @@ Json from_text(const QString& text) {
 }  // namespace
 
 std::string kind_wanted(const InputInfo& input) {
-    for (const char* kind : {"part", "mesh", "material", "study", "run", "view"}) {
+    for (const char* kind : {"part", "mesh", "material", "study", "run", "view", "camera", "room"}) {
         if (input.name.starts_with(kind)) return kind;
     }
     return input.name == "muscle" ? "part" : "";
