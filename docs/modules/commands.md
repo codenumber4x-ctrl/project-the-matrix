@@ -89,7 +89,7 @@ Every action, and how to reach it in all three ways. The names of commands are p
 
 | Command | Inputs | Way back | Command line | Python | Windows | Functions |
 |---|---|---|---|---|---|---|
-| `AddSensor` | kind, region, density | yes | `matrix device add KIND REGION` | `part.add_sensor(...)` | Sensor, Nerve input | [`sensors.place_sensors`](devices.md#sensors), [`touchsim.make_fibres`](adapters.md#touchsim) |
+| `AddSensor` | kind, region, density | yes | `matrix device add KIND REGION` | `part.add_sensor(...)` | Sensor, Nerve input | [`sensors.place_sensors`](devices.md#sensors), [`touchsim.make_fibres`](adapters.md#touchsim), [`hearing.read_ear`](devices.md#hearing) |
 | `AddMuscleCommand` | muscle, source | yes | `matrix device muscle biceps` | `muscle.command = ...` | Nerve output | [`nerves.motor_pool`](devices.md#nerves), [`actuators.activate`](devices.md#actuators) |
 | `SetRule` | file or function | yes | `matrix device rule FILE` | `world.set_rule(rule)` | Computation and commands | [`rule.load_rule`](devices.md#rule) |
 | `EditCircuit` | device, parts, wires | yes | `matrix device circuit FILE` | `device.circuit = ...` | Circuit editor | [`circuits.build_equations`](devices.md#circuits), [`circuits.solve_circuit`](devices.md#circuits) |
@@ -121,9 +121,9 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `SavePicture` | run, target, field, part, view, size, background, colours, smallest, largest, moved, time, state, display, camera, yes | delete file | `matrix results RUN --picture FILE` | `run.picture(view, path)` | Save picture | [`view3d.save_picture`](desktop.md#view3d), [`plots.export_table`](desktop.md#plots) |
 | `Plot` | run, field, part, from, to, count, target, yes | not needed | `matrix plot STUDY --value force` | `run.plot(...)` | Plot | [`plots.plot`](desktop.md#plots) |
 | `CheckResult` | run | not needed | `matrix results STUDY --checks` | `run.checks()` | Result checks | [`balance.force_balance`](results.md#balance), [`balance.energy_balance`](results.md#balance), [`balance.mass_balance`](results.md#balance) |
-| `CompareRuns` | run, other | not needed | `matrix compare RUN DATA` | `run.compare(data)` | Compare runs | [`compare.compare_run`](analysis.md#compare), [`compare.compare_runs`](analysis.md#compare) |
+| `CompareRuns` | run, other | not needed | `matrix compare RUN DATA` | `run.compare(data)` | Compare runs | [`compare.compare_run`](analysis.md#compare), [`compare.compare_runs`](analysis.md#compare), [`hearing.compare_with_people`](devices.md#hearing) |
 | `FitParameters` | study, parameters, data | delete runs | `matrix fit STUDY` | `study.fit(...)` | Fit to measurement | [`fit.screen`](analysis.md#fit), [`fit.fit`](analysis.md#fit), [`fit.judge`](analysis.md#fit) |
-| `HearSound` | run, ear | not needed | `matrix render STUDY --sound` | `run.sound(ear)` | Sound at the ears | [`pyroom.join_low_and_high`](adapters.md#pyroom), [`sensors.ear_signal`](devices.md#sensors), [`plots.play_sound`](desktop.md#plots) |
+| `HearSound` | run, ear | not needed | `matrix render STUDY --sound` | `run.sound(ear)` | Sound at the ears | [`pyroom.join_low_and_high`](adapters.md#pyroom), [`hearing.ear_signal`](devices.md#hearing), [`plots.play_sound`](desktop.md#plots) |
 | `RenderImage` | run, camera, time, rays | delete file | `matrix render STUDY --camera front` | `run.render(camera)` | Mitsuba: scene.xml | [`mitsuba.convert_scene`](adapters.md#mitsuba), [`mitsuba.render`](adapters.md#mitsuba) |
 | `RenderAnimation` | run, camera, range | delete files | `matrix render STUDY --film` | `run.film(camera)` | Render animation | [`mitsuba.render_film`](adapters.md#mitsuba) |
 | `ComparePhotograph` | picture, photograph | not needed | `matrix realism PICTURE PHOTO` | `mx.realism(a, b)` | Compare with a photograph | [`compare.compare_picture`](analysis.md#compare) |

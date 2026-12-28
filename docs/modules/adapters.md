@@ -10,7 +10,7 @@ One for each tool. No adapter knows another.
 | Folder | `adapters/` |
 | Written in | C++20, with scripts inside a tool in Python |
 | Modules | 23 |
-| Functions | 75 |
+| Functions | 76 |
 
 (contract)=
 ## Adapter contract: `contract`
@@ -86,7 +86,7 @@ Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision
 
 **Carries out these calls of the [contract](adapters.md#contract):** `write_input` with `write_feb`, `read_results` with `read_xplt`, `advance` with `step_library`
 
-**Used by:** [contract](adapters.md#contract), [preflight](engine.md#preflight), [study](engine.md#study)
+**Used by:** [contract](adapters.md#contract), [hearing_shapes](devices.md#hearing-shapes), [preflight](engine.md#preflight), [study](engine.md#study)
 
 (chrono)=
 ## Project Chrono adapter: `chrono`
@@ -176,11 +176,12 @@ Heat in the body, and the user's own PDEs.
 |---|---|---|---|
 | `build_problem(equation: Equation, mesh: MeshId) -> PdeProblem` | Unknowns, conditions, materials | [`equations.check_equation`](analysis.md#equations) | E-EQUATION |
 | `solve(problem: PdeProblem, dt: s) -> StepResult` | One step or a steady answer |  | E-CONVERGE |
+| `solve_vibration(problem: PdeProblem, frequencies: list[float]) -> list[Fields]` | One frequency at a time, with complex numbers: solids, shells, and fluid in one solve. Trial T14 | [`fenicsx.build_problem`](adapters.md#fenicsx) | E-CONVERGE, E-MEMORY |
 | `heat_step(heat: Field, dt: s) -> Field` | Body temperature from muscle and friction heat | [`actuators.heat_made`](devices.md#actuators), [`fenicsx.build_problem`](adapters.md#fenicsx), [`fenicsx.solve`](adapters.md#fenicsx) |  |
 
 **Carries out these calls of the [contract](adapters.md#contract):** `write_input` with `build_problem`, `advance` with `heat_step`
 
-**Used by:** [contract](adapters.md#contract), [equations](analysis.md#equations), [fibres](geometry.md#fibres)
+**Used by:** [contract](adapters.md#contract), [equations](analysis.md#equations), [fibres](geometry.md#fibres), [hearing_shapes](devices.md#hearing-shapes)
 
 (mfem)=
 ## MFEM adapter: `mfem`
