@@ -8,6 +8,7 @@
 #include <regex>
 #include <sstream>
 
+#include "adapters/contract/job_tool.hpp"
 #include "core/files/atomic_write.hpp"
 #include "core/files/scratch.hpp"
 #include "core/files/yaml.hpp"
@@ -58,11 +59,6 @@ std::string type_of(std::string word) {
 }
 
 }  // namespace
-
-std::string commit_of(const fs::path& program) {
-    const auto note = files::read_all(program.parent_path().parent_path() / "commit");
-    return note ? trimmed(note.value()) : "";
-}
 
 Outcome<Description> read_description(const fs::path& folder) {
     const auto file = folder / "plugin.yaml";
