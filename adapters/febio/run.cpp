@@ -41,15 +41,11 @@ Problem incomplete(const fs::path& path, std::string_view why) {
     return {"E-RESULT", std::format("{} is not complete: {}", path.string(), why), "Run it again"};
 }
 
-Outcome<Table> read_table(const fs::path& path, std::size_t rows, std::size_t columns) {
-    const auto file = files::read_all(path);
-    if (!file) return incomplete(path, "it cannot be read");
-    std::string_view text = file.value();
-    constexpr std::string_view mark = "*Time  =";
-    const auto start = text.rfind(mark);
-    if (start == std::string_view::npos) return incomplete(path, "it holds no results");
-    text.remove_prefix(start + mark.size());
+constexpr std::string_view time_mark = "*Time  =";
 
+/// `text` starts after its time mark.
+Outcome<Table> parse_table(const fs::path& path, std::string_view text, std::size_t rows,
+                           std::size_t columns) {
     Table table;
     auto line = next_line(text);
     if (!take_number(line, table.time)) return incomplete(path, "its time is not a number");
@@ -73,6 +69,39 @@ Outcome<Table> read_table(const fs::path& path, std::size_t rows, std::size_t co
     }
     if (row != rows) return incomplete(path, std::format("it has {} lines, not {}", row, rows));
     return table;
+}
+
+Outcome<Table> read_table(const fs::path& path, std::size_t rows, std::size_t columns) {
+    const auto file = files::read_all(path);
+    if (!file) return incomplete(path, "it cannot be read");
+    const std::string_view text = file.value();
+    const auto start = text.rfind(time_mark);
+    if (start == std::string_view::npos) return incomplete(path, "it holds no results");
+    return parse_table(path, text.substr(start + time_mark.size()), rows, columns);
+}
+
+/// Every whole block of numbers. A stopped run may leave a last one that is cut.
+std::vector<Table> read_tables(const fs::path& path, std::size_t rows, std::size_t columns) {
+    std::vector<Table> tables;
+    const auto file = files::read_all(path);
+    std::string_view text = file ? std::string_view(file.value()) : std::string_view();
+    for (auto start = text.find(time_mark); start != std::string_view::npos; start = text.find(time_mark)) {
+        text.remove_prefix(start + time_mark.size());
+        const auto end = text.find(time_mark);
+        const auto block = text.substr(0, end);
+        // Without its last line end, a number may have lost digits.
+        auto table = parse_table(path, block, rows, columns);
+        if (table && block.ends_with('\n')) tables.push_back(std::move(table.value()));
+    }
+    return tables;
+}
+
+/// FEBio does not say that the disk is full.
+Problem or_full_disk(const fs::path& folder, const Problem& problem) {
+    std::error_code error;
+    if (const auto disk = fs::space(folder, error); error || disk.available >= 65536) return problem;
+    return {"E-DISK", std::format("The disk of {} is full: {}", folder.string(), problem.text),
+            "Free space and run it again, or choose another folder"};
 }
 
 /// The text inside FEBio's last box of asterisks that is headed ERROR, or else its last line.
@@ -117,8 +146,31 @@ Progress progress_of(std::string_view log) {
 
 }  // namespace
 
+std::vector<Moment> saved_moments(const fs::path& folder, const geometry::Mesh& mesh) {
+    const auto at_points = read_tables(folder / "points.txt", mesh.points.size(), 6);
+    const auto at_elements = read_tables(folder / "elements.txt", mesh.tets.size(), 7);
+    std::vector<Moment> moments;
+    for (std::size_t n = 0; n < std::min(at_points.size(), at_elements.size()); ++n) {
+        Moment moment{.time = at_points[n].time, .move_m = {}, .stress_Pa = {}};
+        for (std::size_t i = 0; i < mesh.points.size(); ++i) {
+            const double* row = &at_points[n].values[6 * i];
+            moment.move_m.push_back({row[0], row[1], row[2]});
+        }
+        for (std::size_t i = 0; i < mesh.tets.size(); ++i) {
+            std::copy_n(&at_elements[n].values[7 * i], 6, moment.stress_Pa.emplace_back().begin());
+        }
+        moments.push_back(std::move(moment));
+    }
+    return moments;
+}
+
 Outcome<Results> solve(const Model& model, const fs::path& folder, engine::Seconds limit, int threads) {
     if (threads < 1) return Problem{"E-INPUT", std::format("Threads is {}", threads), "Give 1 or more"};
+    if (auto problem = check_room(
+            static_cast<double>(model.mesh.points.size()),
+            static_cast<double>(model.mesh.tets.size()) * (model.save_steps ? model.steps : 1), folder)) {
+        return *problem;
+    }
     const auto input = write_feb(model);
     if (!input) return input.problem();
     const auto program = engine::find_tool("febio", "febio4");
@@ -157,17 +209,22 @@ Outcome<Results> solve(const Model& model, const fs::path& folder, engine::Secon
                                : std::format("Look at the holds and the size of the load, then read {}",
                                              (folder / "messages.txt").string())};
         }
-        return Problem{"E-TOOL",
-                       std::format("FEBio ended with code {}: {}", run.value().exit_code, message_of(log)),
-                       std::format("Read {}", (folder / "messages.txt").string())};
+        return or_full_disk(
+            folder,
+            {"E-TOOL", std::format("FEBio ended with code {}: {}", run.value().exit_code, message_of(log)),
+             std::format("Read {}", (folder / "messages.txt").string())});
     }
 
     const std::size_t points = model.mesh.points.size();
     const std::size_t elements = model.mesh.tets.size();
     const auto at_points = read_table(folder / "points.txt", points, 6);
-    if (!at_points) return at_points.problem();
     const auto at_elements = read_table(folder / "elements.txt", elements, 7);
-    if (!at_elements) return at_elements.problem();
+    if (!at_points || !at_elements) {
+        const auto problem = or_full_disk(folder, at_points ? at_elements.problem() : at_points.problem());
+        std::error_code ignored;  // tables that end anywhere must not be taken for a result
+        for (const char* name : {"points.txt", "elements.txt"}) fs::remove(folder / name, ignored);
+        return problem;
+    }
     if (const double time = std::min(at_points.value().time, at_elements.value().time);
         std::abs(time - end_time) > 1e-6) {
         return Problem{"E-CONVERGE", std::format("FEBio stopped at {:.0f} % of the run", 100.0 * time),
