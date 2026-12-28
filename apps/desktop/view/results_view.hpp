@@ -83,6 +83,7 @@ class ResultsView : public QWidget {
     void filter_added();  ///< by the user, so its settings are wanted
 
   private:
+    static double shown_time();
     void read_fields();
     void update_legend(const QString& title);
 

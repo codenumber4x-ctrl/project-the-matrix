@@ -214,7 +214,7 @@ mockup's pictures page, follow "Change it" in the [mockup guide](design/gui/READ
 | `docs/` | The plan |
 | `design/` | The mockup |
 | `core/` | C++: units, files, projects and their commands, shapes, meshes, results |
-| `engine/` | The program that runs studies, in Python, and the starting of tools, in C++ |
+| `engine/` | C++: the program that runs studies, and the starting of tools |
 | `adapters/` | C++: connects fTetWild, FEBio, Open CASCADE, and ParaView |
 | `devices/` | Python: activation and fatigue of a muscle over time |
 | `packaging/` | Scripts that build the tools and fetch the shapes |

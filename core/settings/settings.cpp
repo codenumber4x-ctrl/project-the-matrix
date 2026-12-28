@@ -124,6 +124,12 @@ const std::vector<SettingInfo>& list_settings() {
         {"logs.keep", "Logs", "Days for which logs are kept", "number", 30, {}},
         {"logs.size", "Logs", "Largest size of all logs, in MB", "number", 500, {}},
         {"solver.tissue", "Mesh and physics", "Solver for tissue in new projects", "text", "febio", {}},
+        {"solver.flow",
+         "Mesh and physics",
+         "Solver for air and water in new projects",
+         "text",
+         "automatic",
+         {}},
         {"mesh.mesher", "Mesh and physics", "Mesher for new projects", "text", "automatic", {}},
     };
     return all;

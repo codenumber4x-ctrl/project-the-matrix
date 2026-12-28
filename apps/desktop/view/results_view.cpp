@@ -189,6 +189,12 @@ void ResultsView::close_file() {
     if (view_) view_->render();
 }
 
+/// The moment that the view shows. Without it, ParaView would take the first one.
+double ResultsView::shown_time() {
+    auto* scene = pqPVApplicationCore::instance()->animationManager()->getActiveScene();
+    return scene ? scene->getAnimationTime() : 0.0;
+}
+
 void ResultsView::read_fields() {
     fields_.clear();
     movement_.clear();
@@ -209,6 +215,7 @@ void ResultsView::draw_field(int number, int part) {
     if (!shown_ || !drawing_ || number < 0 || number >= static_cast<int>(fields_.size())) return;
     const ResultField& field = fields_[static_cast<std::size_t>(number)];
     const int kind = field.on_points ? vtkDataObject::POINT : vtkDataObject::CELL;
+    vtkSMSourceProxy::SafeDownCast(source_->getProxy())->UpdatePipeline(shown_time());
     auto* facts = source_->getOutputPort(0)->getDataInformation();
     const auto* array = facts->GetArrayInformation(field.array.c_str(), kind);
     if (!array) return;
@@ -232,7 +239,7 @@ void ResultsView::draw_field(int number, int part) {
     set_text(calculator, "Function", value + "*" + QString::number(unit.factor, 'g', 12).toStdString());
     set_text(calculator, "ResultArrayName", title.toStdString());
     calculator->UpdateVTKObjects();
-    shown_->updatePipeline();
+    vtkSMSourceProxy::SafeDownCast(calculator)->UpdatePipeline(shown_time());
 
     auto* look = drawing_->getProxy();
     vtkSMColorMapEditorHelper::SetScalarColoring(look, title.toUtf8().constData(), kind);
@@ -398,7 +405,7 @@ std::optional<Problem> ResultsView::export_table(const QString& file) {
     auto* writer = vtkSMSourceProxy::SafeDownCast(made);
     if (writer) {
         writer->UpdateVTKObjects();
-        writer->UpdatePipeline();
+        writer->UpdatePipeline(shown_time());
     }
     if (!QFileInfo::exists(file)) {
         return Problem{
