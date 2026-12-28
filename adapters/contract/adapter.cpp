@@ -56,12 +56,11 @@ Outcome<engine::ProcessResult> run_and_tell(const std::vector<std::string>& comm
     fs::remove(log, ignored);
     std::jthread watcher([&](const std::stop_token& done) {
         while (!done.stop_requested()) {
-            if (progress.stop) engine::end_programs();
             follower.tell(progress, false);
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
     });
-    auto run = engine::run_program(command, folder, log, limit, environment);
+    auto run = engine::run_program(command, folder, log, limit, environment, &progress.stop);
     watcher.request_stop();
     watcher.join();
     follower.tell(progress, true);
