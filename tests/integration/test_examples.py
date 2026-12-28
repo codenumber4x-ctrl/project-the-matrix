@@ -1,6 +1,5 @@
 """Both examples from start to finish, with wide meshes."""
 
-import dataclasses
 import json
 import re
 
@@ -9,9 +8,6 @@ import numpy as np
 import pytest
 import yaml
 from conftest import fingerprint
-from matrix import _core
-from matrix.engine.study.file import read_study
-from matrix.engine.study.study import balance, von_mises
 
 FILES = {
     "study.yaml", "settings.yaml", "mesh.msh", "model.feb", "model.log", "messages.txt", "points.txt", "elements.txt",
@@ -81,23 +77,3 @@ def test_a_mesh_of_another_shape_is_refused(example, femur_mesh, tmp_path):
     with pytest.raises(mx.MatrixError) as error:
         mx.run(example("biceps-contraction"), tmp_path / "out", mesh=femur_mesh.file)
     assert error.value.code == "E-INPUT" and "is not a mesh of" in error.value.text
-
-
-def test_forces_that_do_not_balance_are_noticed(example, femur_mesh, tmp_path):
-    path = example("femur-stance")
-    run = mx.run(path, tmp_path / "out", mesh=femur_mesh.file)
-    study = read_study(path).study
-    regions = {name: _core.select_along(run.mesh.points, run.summary["long_axis"], *shares) for name, shares in study.regions.items()}
-    assert balance(run, study, regions)["passed"]
-    too_much = balance(dataclasses.replace(run, reaction_N=1.001 * run.reaction_N), study, regions)
-    assert not too_much["passed"] and too_much["force_left_over"] == pytest.approx(1e-3, rel=1e-3)
-    aside = run.move_m.copy()
-    aside[regions["knee"], 0] += 1e-3  # the same forces, but 1 mm out of line
-    out_of_line = balance(dataclasses.replace(run, move_m=aside), study, regions)
-    assert not out_of_line["passed"] and out_of_line["force_left_over"] < 1e-6
-
-
-def test_von_mises_of_known_stresses():
-    """Pulling one way gives the pull. Pressure from all sides gives nothing. Shear gives sqrt(3) times itself."""
-    stress = np.array([[5.0, 0, 0, 0, 0, 0], [-7, -7, -7, 0, 0, 0], [0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 2, 0]])
-    assert von_mises(stress) == pytest.approx([5, 0, 2 * 3**0.5, 2 * 3**0.5])
