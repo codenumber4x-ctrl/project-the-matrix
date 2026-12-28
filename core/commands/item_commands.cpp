@@ -84,7 +84,7 @@ Outcome<Result> rename(Session& session, const Json& inputs, Progress&) {
 Outcome<Result> duplicate(Session& session, const Json& inputs, Progress&) {
     auto& change = *Inside::of(session).transaction();
     Item item = session.find(inputs.at("item")).value();
-    if (item.kind == "run") {
+    if (project::is_result(item.kind)) {
         return Problem{"E-INPUT", "Results are not copied", "Duplicate the study, and run the copy"};
     }
     std::string name = inputs.value("name", "");
