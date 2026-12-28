@@ -284,13 +284,14 @@ Outcome<std::string> write_feb(const Model& model) {
     const double smallest_N = rounding_N(model);
     text.add(
         "<Control><analysis>STATIC</analysis><time_steps>{}</time_steps><step_size>{}</step_size>\n"
-        "<plot_level>PLOT_NEVER</plot_level><output_level>OUTPUT_FINAL</output_level>\n"
+        "<plot_level>PLOT_NEVER</plot_level><output_level>{}</output_level>\n"
         "<time_stepper type=\"default\"><max_retries>10</max_retries><opt_iter>12</opt_iter><dtmin>{}</dtmin>"
         "<dtmax>{}</dtmax><aggressiveness>1</aggressiveness><cutback>0.5</cutback></time_stepper>\n"
         "<solver type=\"solid\"><symmetric_stiffness>symmetric</symmetric_stiffness><dtol>1e-9</dtol>"
         "<etol>0</etol><rtol>1e-9</rtol><min_residual>{}</min_residual><max_refs>25</max_refs>"
         "<qn_method type=\"BFGS\"><max_ups>0</max_ups></qn_method></solver></Control>\n",
-        model.steps, step, step / 2048.0, step, smallest_N * smallest_N);
+        model.steps, step, model.save_steps ? "OUTPUT_MAJOR_ITRS" : "OUTPUT_FINAL", step / 2048.0, step,
+        smallest_N * smallest_N);
     add_material(text, model.material);
     add_mesh(text, model);
     add_mesh_data(text, model);
