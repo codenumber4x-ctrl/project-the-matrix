@@ -56,6 +56,8 @@ class Project {
 };
 
 const Json kCoarse{{"size", "20 mm"}, {"max_change", "2 mm"}};
+const Json kForMuscle{{"size", "12 mm"},
+                      {"max_change", "0.8 mm"}};  // coarser ones lose too much of its volume
 
 Json with(Json a, const Json& b) {
     a.update(b);
@@ -101,6 +103,14 @@ TEST_CASE("one bone is imported, meshed, and exported", "[commands][ftetwild]") 
     std::ofstream(project.session.folder() / mesh.file, std::ios::app) << "changed by hand";
     const auto third = project.run("GenerateMesh", with(kCoarse, {{"parts", "femur"}}));
     CHECK(third["meshes"][0]["from_cache"] == false);
+    // A stored mesh from before such meshes were refused is not used either.
+    auto facts_file = project.session.folder() / mesh.file;
+    facts_file.replace_extension(".json");
+    auto facts = Json::parse(files::read_all(facts_file).value());
+    facts["facts"]["volume_change"] = -0.999;
+    REQUIRE(files::write_safely(facts_file, facts.dump()));
+    CHECK(project.run("GenerateMesh", with(kCoarse, {{"parts", "femur"}}))["meshes"][0]["from_cache"] ==
+          false);
     const auto finer =
         project.run("GenerateMesh", {{"parts", "femur"}, {"size", "15 mm"}, {"max_change", "2 mm"}});
     CHECK(finer["meshes"][0]["from_cache"] == false);
@@ -235,7 +245,7 @@ TEST_CASE("one part that fails does not stop the others, and a stop keeps the pr
     CHECK(project.item("biceps").settings["units"] == "m");
     CHECK(project.item("femur mesh").state == "ok");
     CHECK(project.run("RepairGeometry", {{"parts", "femur"}})["parts"][0]["changed"] == false);
-    CHECK(project.run("GenerateMesh", with(kCoarse, {{"mesher", "picky"}}))["failed"].empty());
+    CHECK(project.run("GenerateMesh", with(kForMuscle, {{"mesher", "picky"}}))["failed"].empty());
 
     project.progress.tell = [&](double, const std::string&) { project.progress.stop = true; };
     const auto count = project.session.items().size();
@@ -301,7 +311,7 @@ TEST_CASE("a mesh from elsewhere, meshed again, with fibres", "[commands][ftetwi
     CHECK(project.refuse("MakeFibres", {{"muscle", "biceps"}, {"start", "nowhere"}, {"end", "0.8:1"}}).code ==
           "E-INPUT");
 
-    project.run("MeshAgain", with(kCoarse, {{"mesh", "biceps mesh"}}));
+    project.run("MeshAgain", with(kForMuscle, {{"mesh", "biceps mesh"}}));
     CHECK(project.item("biceps mesh").settings["elements"].get<std::size_t>() != muscle.tets.size());
     CHECK(std::ranges::any_of(project.warnings,
                               [](const Problem& p) { return p.text.find("regions") != std::string::npos; }));
