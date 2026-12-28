@@ -3,6 +3,7 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <string>
 #include <vector>
 
 namespace matrix::geometry {
@@ -27,10 +28,20 @@ struct Surface {
     std::vector<Triangle> triangles;
 };
 
+/// A named group of a mesh. Loads and materials refer to its name, so they survive a new file.
+struct Region {
+    std::string name;
+    std::vector<std::int32_t> tets;    ///< numbers of elements, from 0
+    std::vector<Triangle> faces;       ///< by their points
+    std::vector<std::int32_t> points;  ///< numbers of points, from 0
+    bool operator==(const Region&) const = default;
+};
+
 /// A solid cut into four-sided elements. Points 1, 2, 3 run counter-clockwise seen from point 4.
 struct Mesh {
     std::vector<Point> points;
     std::vector<Tet> tets;
+    std::vector<Region> regions{};
 };
 
 }  // namespace matrix::geometry
