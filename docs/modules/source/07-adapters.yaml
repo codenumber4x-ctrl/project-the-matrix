@@ -104,17 +104,21 @@ modules:
       - "read_exodus(path: Path) -> Fields | Through VTK | | E-RESULT"
   openfoam:
     title: OpenFOAM adapter
-    files: [openfoam/write_case.py, openfoam/run.py, openfoam/read_case.py]
+    files: [openfoam/solver.cpp, openfoam/flow_case.cpp, openfoam/write_case.cpp, openfoam/run.cpp, openfoam/read_case.cpp, openfoam/dictionary.cpp, openfoam/features.cpp, openfoam/adapter.cpp]
     does: Air, heat in air, wind, and dust.
     req: [REQ-PHY-001, REQ-MESH-001]
     uses: [openfoam]
     separate: true
     native: ["system/controlDict, fvSchemes, fvSolution", "blockMesh, snappyHexMesh, decomposePar, reconstructPar", "constant/, 0/"]
-    fills: {write_input: write_case_folder, start: run_case, get_values: wall_heat}
+    fills: {write_input: write_case_folder, start: solve_case, read_results: read_flow, describe: ask_features, get_values: wall_heat}
     functions:
-      - "write_case_folder(step: Step) -> Path | Air values, walls, wind, dust, turbulence model | materials.find_material, openfoam.make_air_mesh"
-      - "make_air_mesh(space: PartId, layers: Layers) -> MeshId | With layers at walls, then checkMesh | process.start_process, parts.make_fluid_space | E-MESH"
-      - "run_case(folder: Path, cores: int) -> Fields | Splits, solves, joins | process.start_process, openfoam.wall_heat | E-CONVERGE"
+      - "write_case_folder(step: Step) -> Path | Air values, walls, wind, dust, turbulence model | materials.find_material"
+      - "solve_case(folder: Path, limits: Limits) -> float | Cells, then each stage up to the end | openfoam.make_cells, openfoam.run_task, openfoam.run_shared | E-TOOL"
+      - "make_cells(folder: Path) -> float | A plain box with blockMesh. Around a part with snappyHexMesh, not tested yet | openfoam.run_task | E-MESH"
+      - "run_task(folder: Path, program: str) -> float | One program of OpenFOAM, without code from the case | process.start_process | E-TOOL"
+      - "run_shared(folder: Path, cores: int) -> float | Splits, solves, joins. Not tested yet | openfoam.run_task | E-CONVERGE"
+      - "read_flow(folder: Path) -> Fields | Finished moments, and tables of flow and residuals | | E-RESULT"
+      - "ask_features(tool: Path) -> list[Feature] | OpenFOAM lists its own conditions, models, schemes, and solvers | openfoam.run_task | E-TOOL"
       - "wall_heat(folder: Path) -> Field | Heat and force at the skin, for the other solvers"
   fenicsx:
     title: FEniCSx adapter

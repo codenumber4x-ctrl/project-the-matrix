@@ -162,11 +162,17 @@ std::vector<std::string> hints_for(const std::string& kind) {
     return found == all.end() ? std::vector<std::string>{} : found->second;
 }
 
+/// The folder with the programs may be a link into the package.
+fs::path include_of(const fs::path& bin) {
+    std::error_code failed;
+    return fs::canonical(bin, failed).parent_path() / "include";
+}
+
 class Asking {
   public:
     Asking(fs::path bin, fs::path scratch)
         : task_{std::move(bin), scratch / kCaseFolder, scratch / "printed.txt"},
-          heads_(task_.bin.parent_path() / "include"),
+          heads_(include_of(task_.bin)),
           scratch_(std::move(scratch)) {}
 
     Outcome<std::vector<Json>> all() {

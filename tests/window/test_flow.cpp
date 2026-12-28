@@ -48,7 +48,7 @@ class FlowTest : public QObject {
         const tests::EngineFolder engine;
         const QTemporaryDir folder;
         const auto project = folder.filePath("water.matrix").toStdString();
-        set_theme(true, 1.0);
+        set_theme(false, 1.0);
         add_all_commands();
         Session session("window");
         MainWindow window(session);
