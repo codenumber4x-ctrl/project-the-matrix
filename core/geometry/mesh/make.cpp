@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <format>
 
 namespace matrix::geometry {
@@ -80,6 +81,14 @@ std::vector<Problem> warnings_of(const MeshedShape& made) {
              std::format("The skin moved by {:.3g} mm at one place, and {:.3g} mm is allowed",
                          1e3 * made.change.largest_move_m, 1e3 * made.used.max_change_m),
              "This happens at thin tips and closed holes. Look there, or use smaller elements"});
+    }
+    constexpr double most_apart = 0.1;  // a thin part can lose much, although its skin hardly moves
+    if (std::abs(made.change.volume_change) > most_apart) {
+        warnings.push_back({"E-MESH",
+                            std::format("The mesh holds {:.0f} % {} volume than the shape",
+                                        100.0 * std::abs(made.change.volume_change),
+                                        made.change.volume_change < 0.0 ? "less" : "more"),
+                            "Allow a smaller change"});
     }
     return warnings;
 }

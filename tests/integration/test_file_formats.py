@@ -19,14 +19,22 @@ def test_a_mesh_goes_to_each_format_and_back(femur_mesh, tmp_path, ending):
 
 @pytest.mark.parametrize("ending", ["step", "iges", "brep"])
 def test_a_bone_goes_to_cad_and_is_meshed_from_there(tmp_path, ending):
-    rib = body_part("FJ1310")
-    report = mx.convert(rib, tmp_path / f"rib.{ending}", unit="mm")
+    tibia = body_part("FJ3387")
+    report = mx.convert(tibia, tmp_path / f"tibia.{ending}", unit="mm")
     assert [p.code for p in report.lost] == ["E-EXPORT"]
     unit = "mm" if ending == "brep" else None  # the only one that does not say it
-    assert mx.check(tmp_path / f"rib.{ending}", unit=unit).volume_m3 == pytest.approx(mx.check(rib, unit="mm").volume_m3)
+    assert mx.check(tmp_path / f"tibia.{ending}", unit=unit).volume_m3 == pytest.approx(mx.check(tibia, unit="mm").volume_m3)
     if ending == "step":  # part of TST-OPEN-102
-        made = mx.mesh(tmp_path / "rib.step", tmp_path / "rib.msh", size="4 mm", max_change="0.3 mm")
+        made = mx.mesh(tmp_path / "tibia.step", tmp_path / "tibia.msh", size="15 mm", max_change="1 mm")
         assert made.inverted == 0 and abs(made.volume_change) < 0.05
+        assert not made.problems
+
+
+def test_a_thin_part_that_lost_much_volume_is_named(tmp_path):
+    nerve = body_part("FJ1310")  # 0.03 cm3, and thinner than 1 mm
+    made = mx.mesh(nerve, tmp_path / "nerve.msh", unit="mm", size="4 mm", max_change="0.3 mm")
+    assert made.volume_change < -0.1
+    assert [p.code for p in made.problems] == ["E-MESH"] and "less volume" in made.problems[0].text
 
 
 def test_repair_tells_every_change(femur, damaged, tmp_path):

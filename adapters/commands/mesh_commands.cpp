@@ -20,6 +20,7 @@ struct Job {
     Item mesh;  ///< filled in when it is done. Without an ID if it is new
     std::vector<Problem> warnings;
     std::optional<Problem> problem;
+    bool from_cache = false;
 };
 
 /// Settings in a fixed order, so that the same wishes find the same stored mesh.
@@ -46,28 +47,29 @@ void run_job(Job& job, const fs::path& folder, const geometry::MesherInfo& meshe
     }
     job.mesh.file = file.generic_string();
     job.mesh.settings = {{"mesher", mesher.name}, {"units", "m"}, {"shape_fingerprint", shape.value()}};
-    if (!again && stored.is_object() && stored.contains("facts") && stored.contains("warnings")) {
+    // A stored mesh that somebody changed is made again.
+    const auto known = files::fingerprint(folder / file);
+    if (!again && known && stored.is_object() && stored.contains("warnings") &&
+        text_of(stored.value("facts", Json::object()), "fingerprint") == known.value()) {
         for (const auto& w : stored["warnings"]) {
             job.warnings.push_back({text_of(w, "code"), text_of(w, "text"), text_of(w, "fix")});
         }
         describe_mesh(job.mesh, stored["facts"], job.warnings);
-        job.mesh.settings["from_cache"] = true;
+        job.from_cache = true;
         return;
     }
     const auto imported = read_item(folder, job.shape);
     if (!imported) return void(job.problem = imported.problem());
-    const auto start = std::chrono::steady_clock::now();
     const auto made = geometry::make_mesh(geometry::joined(imported.value()), options, mesher.mesh);
     if (!made) return void(job.problem = made.problem());
     std::error_code error;
     fs::create_directories((folder / file).parent_path(), error);
     job.warnings = geometry::warnings_of(made.value());
     auto facts = facts_of(made.value());
-    facts["seconds"] = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
     if (const auto written = geometry::write_vtu(folder / file, made.value().mesh, {}); !written) {
         return void(job.problem = written.problem());
     }
-    if (const auto known = files::fingerprint(folder / file)) facts["fingerprint"] = known.value();
+    if (const auto now = files::fingerprint(folder / file)) facts["fingerprint"] = now.value();
     const Json beside{{"facts", facts}, {"warnings", rows(job.warnings)}};
     if (const auto written = files::write_safely(facts_file, beside.dump(1)); !written) {
         return void(job.problem = written.problem());
@@ -124,7 +126,7 @@ Outcome<Result> run_jobs(Session& session, std::vector<Job> jobs, const Json& in
         result.value["meshes"].push_back({{"item", job.mesh.id},
                                           {"part", job.mesh.parent},
                                           {"elements", job.mesh.settings["elements"]},
-                                          {"from_cache", job.mesh.settings.contains("from_cache")}});
+                                          {"from_cache", job.from_cache}});
     }
     if (result.value["meshes"].empty()) return result.warnings.front();
     return result;
@@ -149,7 +151,11 @@ Outcome<Result> generate_mesh(Session& session, const Json& inputs, Progress& pr
     const auto items = session.items();
     std::vector<Job> jobs;
     for (const auto& part : parts.value())
-        jobs.push_back({.shape = part, .mesh = mesh_for(items, part), .warnings = {}, .problem = {}});
+        jobs.push_back({.shape = part,
+                        .mesh = mesh_for(items, part),
+                        .warnings = {},
+                        .problem = {},
+                        .from_cache = false});
     return run_jobs(session, std::move(jobs), inputs, progress);
 }
 
@@ -170,7 +176,7 @@ Outcome<Result> mesh_again(Session& session, const Json& inputs, Progress& progr
     if (!mesh) return mesh.problem();
     const auto lost = mesh.value().settings.find("regions");
     const bool had_regions = lost != mesh.value().settings.end() && !lost->empty();
-    Job job{.shape = mesh.value(), .mesh = mesh.value(), .warnings = {}, .problem = {}};
+    Job job{.shape = mesh.value(), .mesh = mesh.value(), .warnings = {}, .problem = {}, .from_cache = false};
     auto result = run_jobs(session, {std::move(job)}, inputs, progress);
     if (result && had_regions) {
         result.value().warnings.push_back(

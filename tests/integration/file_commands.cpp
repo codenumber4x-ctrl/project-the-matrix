@@ -99,6 +99,10 @@ TEST_CASE("one bone is imported, meshed, and exported", "[commands][ftetwild]") 
     CHECK(second["meshes"][0]["from_cache"] == true);
     CHECK(second["meshes"][0]["item"] == mesh.id);
     CHECK(project.item("femur mesh").file == mesh.file);
+    CHECK(project.item("femur mesh").settings == mesh.settings);  // the project file stays the same
+    std::ofstream(project.session.folder() / mesh.file, std::ios::app) << "changed by hand";
+    const auto third = project.run("GenerateMesh", with(kCoarse, {{"parts", "femur"}}));
+    CHECK(third["meshes"][0]["from_cache"] == false);
     const auto finer =
         project.run("GenerateMesh", {{"parts", "femur"}, {"size", "15 mm"}, {"max_change", "2 mm"}});
     CHECK(finer["meshes"][0]["from_cache"] == false);
@@ -305,19 +309,19 @@ TEST_CASE("a mesh from elsewhere, meshed again, with fibres", "[commands][ftetwi
 
 TEST_CASE("a CAD file keeps its original beside the triangles", "[commands][opencascade]") {
     Project project;
-    const auto file = project.outside("rib.step");
-    REQUIRE(geometry::export_shape(tests::body_part("FJ1310"), file, {}));
+    const auto file = project.outside("tibia.step");
+    REQUIRE(geometry::export_shape(tests::body_part("FJ3387"), file, {}));
     project.run("ImportFile",
-                {{"path", file.string()}, {"units", "mm"}, {"name", "rib"}});  // the unit is not needed
-    const auto part = project.item("rib");
+                {{"path", file.string()}, {"units", "mm"}, {"name", "tibia"}});  // the unit is not needed
+    const auto part = project.item("tibia");
     CHECK(part.settings["format"] == "STEP");
     CHECK(
         files::fingerprint(project.session.folder() / part.settings["cad_file"].get<std::string>()).value() ==
         files::fingerprint(file).value());
     const auto surface = geometry::read_surface(project.session.folder() / part.file, std::nullopt);
     REQUIRE(surface);
-    CHECK(surface.value().triangles.size() == tests::body_part("FJ1310").triangles.size());
-    CHECK(project.run("RefreshFile", {{"item", "rib"}})["changed"] == false);
+    CHECK(surface.value().triangles.size() == tests::body_part("FJ3387").triangles.size());
+    CHECK(project.run("RefreshFile", {{"item", "tibia"}})["changed"] == false);
 }
 
 TEST_CASE("single files need no project", "[commands][ftetwild]") {

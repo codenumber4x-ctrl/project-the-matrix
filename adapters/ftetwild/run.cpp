@@ -95,7 +95,15 @@ std::string last_words(const std::filesystem::path& log) {
     const auto text = files::read_all(log);
     if (!text) return {};
     std::string_view all = text.value();
-    while (!all.empty() && std::isspace(static_cast<unsigned char>(all.back())) != 0) all.remove_suffix(1);
+    const auto trim = [&] {
+        while (!all.empty() && std::isspace(static_cast<unsigned char>(all.back())) != 0)
+            all.remove_suffix(1);
+    };
+    trim();
+    // After a wrong setting, the reason is the line before this one.
+    constexpr std::string_view hint = "Run with --help for more information.";
+    if (all.ends_with(hint)) all.remove_suffix(hint.size());
+    trim();
     const auto line = all.substr(all.find_last_of('\n') + 1);
     return line.empty() ? "" : std::format(": {}", line.substr(0, 200));
 }

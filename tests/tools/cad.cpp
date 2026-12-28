@@ -20,13 +20,13 @@ units::Unit unit(std::string_view name) { return units::parse_unit(name).value()
 // Part of TST-GEO-101 and TST-OPEN-103. Its named faces need a CAD part, and we make no models of our own.
 TEST_CASE("a bone is the same after a CAD file", "[TST-GEO-101][opencascade]") {
     commands::add_file_tools();
-    const auto bone = tests::body_part("FJ1310");
+    const auto bone = tests::body_part("FJ3387");
     const auto before = geometry::find_problems(bone);
     REQUIRE(before.closed());
     const files::ScratchFolder folder;
     const std::string ending = GENERATE(".step", ".stp", ".brep", ".iges");
     CAPTURE(ending);
-    const auto path = folder.path() / ("rib" + ending);
+    const auto path = folder.path() / ("tibia" + ending);
     const auto report = geometry::export_shape(bone, path, {});
     if (!report) FAIL(report.problem().text);
     REQUIRE(report.value().lost.size() == 1);
@@ -48,7 +48,7 @@ TEST_CASE("a bone is the same after a CAD file", "[TST-GEO-101][opencascade]") {
     CHECK(geometry::length(after.high - before.high) < 1e-9);
     if (ending == ".step") {
         CHECK(read.value().unit == "millimetre");
-        CHECK_THAT(read.value().parts.at(0).name, ContainsSubstring("rib"));
+        CHECK_THAT(read.value().parts.at(0).name, ContainsSubstring("tibia"));
     }
 }
 
@@ -57,8 +57,8 @@ TEST_CASE("damaged CAD files never end the program", "[opencascade]") {
     const files::ScratchFolder folder;
     const std::string ending = GENERATE(".step", ".brep", ".iges");
     CAPTURE(ending);
-    const auto path = folder.path() / ("rib" + ending);
-    REQUIRE(geometry::export_shape(tests::body_part("FJ1310"), path, {}));
+    const auto path = folder.path() / ("tibia" + ending);
+    REQUIRE(geometry::export_shape(tests::body_part("FJ3387"), path, {}));
     const auto data = files::read_all(path).value();
     const auto mm = ending == ".brep" ? std::optional(unit("mm")) : std::nullopt;
     std::mt19937 random(9);
@@ -83,7 +83,7 @@ TEST_CASE("damaged CAD files never end the program", "[opencascade]") {
 TEST_CASE("shapes that CAD files cannot hold are refused", "[opencascade]") {
     commands::add_file_tools();
     const files::ScratchFolder folder;
-    auto bone = tests::body_part("FJ1310");
+    auto bone = tests::body_part("FJ3387");
     bone.triangles[5][1] = bone.triangles[5][0];
     CHECK(geometry::export_shape(bone, folder.path() / "a.step", {}).problem().code == "E-SHAPE");
     CHECK(std::filesystem::is_empty(folder.path()));
