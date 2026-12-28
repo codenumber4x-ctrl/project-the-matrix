@@ -11,7 +11,7 @@ import pytest
 import matrix as mx
 from matrix import _core
 from matrix.cli import table
-from matrix.project import Item, Mesh, Part, Project, ProjectRun, ProjectSettings, Region, Study
+from matrix.project import Camera, Item, Mesh, Part, Project, ProjectRun, ProjectSettings, Region, Study
 from matrix.tools import Tool
 
 COMMANDS = {one["name"]: one for one in _core.list_commands()}
@@ -75,7 +75,7 @@ def test_TST_CORE_131_every_command_has_a_word_on_the_command_line():
     assert COMMANDS["SaveProject"]["command_line"] == "automatic after each command"
 
 
-OBJECTS = {"project": Project, "item": Item, "part": Part, "muscle": Part, "mesh": Mesh, "region": Region, "study": Study, "run": ProjectRun}
+OBJECTS = {"project": Project, "camera": Camera, "item": Item, "part": Part, "muscle": Part, "mesh": Mesh, "region": Region, "study": Study, "run": ProjectRun}
 OWN_VALUES = {("project", "settings"): ProjectSettings, ("item", "name"): None}
 
 

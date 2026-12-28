@@ -2,6 +2,7 @@
 
 import json
 import re
+import signal
 import struct
 import time
 import zlib
@@ -42,11 +43,10 @@ def facts(picture) -> dict:
 
 def test_a_picture_is_made_saved_opened_and_made_again(front):
     steps = []
-    first = front.render(say=lambda share, text: steps.append(share))
+    first = front.render(say=steps.append)
     assert png(first.path)[0] == SIZE
     assert png(first.path)[1] > 20  # neither empty nor of one colour
-    assert steps == sorted(steps)
-    assert len(steps) > 2
+    assert "8 of 8 rays" in steps
     assert sorted(one.name for one in first.file.iterdir()) == ["camera.yaml", "picture.exr", "picture.json", "picture.png"]
     record = facts(first)
     assert record["renderer"] == "mitsuba"
@@ -64,7 +64,7 @@ def test_a_picture_is_made_saved_opened_and_made_again(front):
 
 def test_more_light_gives_a_brighter_picture(front):
     before = facts(front.render())["picture"]["mean_light"]
-    front["lights[1].strength"] = 0.8  # was 0.4, the sky
+    front["lights[0].strength"] = 0.8  # was 0.4, the sky
     assert facts(front.render())["picture"]["mean_light"] > 1.3 * before
 
 
@@ -92,9 +92,9 @@ def test_stop_leaves_nothing_half_written(front):
     front["quality.rays"] = 200000  # would take many minutes
     folder = front._project.folder
 
-    def say(share, text):
-        if share > 0:
-            raise KeyboardInterrupt
+    def say(text):
+        if "rays" in text:
+            signal.raise_signal(signal.SIGINT)  # as Ctrl+C does
 
     begin = time.monotonic()
     with pytest.raises(KeyboardInterrupt):

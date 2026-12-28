@@ -15,8 +15,16 @@ using Catch::Matchers::ContainsSubstring;
 
 namespace {
 
+/// All commands and the renderer for tests must be there before the project is made.
+struct First {
+    First() {
+        add_all_commands();
+        tests::add_paper_renderer();
+    }
+};
+
 /// A project with a thigh bone and a camera that uses the renderer for tests.
-struct Studio : tests::ProjectOfTest {
+struct Studio : First, tests::ProjectOfTest {
     Studio() {
         run("ImportFile", {{"path", tests::body_part_file("FJ3365").string()},
                            {"units", "mm"},
@@ -25,28 +33,16 @@ struct Studio : tests::ProjectOfTest {
         run("NewCamera", {{"name", "front"}});
         run("SetValue", {{"item", "front"}, {"name", "renderer"}, {"value", "paper"}});
     }
-    static bool prepare() {
-        add_all_commands();
-        tests::add_paper_renderer();
-        return true;
-    }
-    bool ready = prepare();
-
     /// What the renderer for tests was asked for.
     [[nodiscard]] Json asked(const Json& answer) const {
         return Json::parse(file(answer["picture"]["file"]));
     }
 };
 
-struct First {
-    First() { Studio::prepare(); }
-};
-struct Ready : First, Studio {};
-
 }  // namespace
 
 TEST_CASE("A picture is made, kept with its settings, undone, and found again") {
-    Ready studio;
+    Studio studio;
     CHECK(studio.item("front").kind == "camera");
     const auto made = studio.run("RenderImage", {{"rays", 5}});
     const auto asked = studio.asked(made);
@@ -74,7 +70,7 @@ TEST_CASE("A picture is made, kept with its settings, undone, and found again") 
 }
 
 TEST_CASE("A picture is out of date when its camera, part, or look changes") {
-    Ready studio;
+    Studio studio;
     studio.run("RenderImage");
     studio.run("SetValue", {{"item", "front"}, {"name", "camera.focal_length"}, {"value", "85 mm"}});
     CHECK(studio.item("picture-1").state == "out_of_date");
@@ -85,7 +81,7 @@ TEST_CASE("A picture is out of date when its camera, part, or look changes") {
 }
 
 TEST_CASE("The look of a part comes from the camera, else from its material") {
-    Ready studio;
+    Studio studio;
     const auto plain = studio.asked(studio.run("RenderImage"))["parts"][0]["colour"];
     studio.run("EditMaterial",
                {{"material", "clay"}, {"values", {{"optical", {{"colour", {0.5, 0.25, 0.125}}}}}}});
@@ -102,7 +98,7 @@ TEST_CASE("The look of a part comes from the camera, else from its material") {
 }
 
 TEST_CASE("Lights are added, and wrong ones are refused before anything is written") {
-    Ready studio;
+    Studio studio;
     studio.run("AddLight", {{"kind", "area"}, {"place", {"1 m", "-1 m", "1 m"}}, {"strength", 3}});
     CHECK_THAT(studio.file("cameras/front.yaml"), ContainsSubstring("area"));
     const auto before = studio.file("cameras/front.yaml");
@@ -112,7 +108,7 @@ TEST_CASE("Lights are added, and wrong ones are refused before anything is writt
 }
 
 TEST_CASE("What stops a picture is said before the work begins") {
-    Ready studio;
+    Studio studio;
     CHECK(studio.refused("RenderImage", {{"camera", "back"}}).code == "E-NOTFOUND");
     CHECK(studio.refused("RenderImage", {{"rays", 0}}).code == "E-INPUT");
     CHECK(studio.refused("NewCamera", {{"name", "front"}}).code == "E-INPUT");
@@ -131,7 +127,7 @@ TEST_CASE("What stops a picture is said before the work begins") {
 }
 
 TEST_CASE("Another renderer takes the place of the first without a change of the rest") {
-    Ready studio;
+    Studio studio;
     studio.run("SetValue",
                {{"item", "front"}, {"name", "own.mitsuba.integrator"}, {"value", {{"type", "volpath"}}}});
     studio.run("RenderImage");  // settings of the other tool do not disturb
@@ -148,7 +144,7 @@ TEST_CASE("Another renderer takes the place of the first without a change of the
 }
 
 TEST_CASE("A stopped picture leaves nothing behind") {
-    Ready studio;
+    Studio studio;
     Progress progress;
     progress.tell = [&](double share, const std::string&) { progress.stop = progress.stop || share > 0.3; };
     const auto stopped = studio.session.execute({"RenderImage", Json::object()}, &progress);
@@ -159,7 +155,7 @@ TEST_CASE("A stopped picture leaves nothing behind") {
 }
 
 TEST_CASE("Without Mitsuba, a picture is refused with the way to get it") {
-    Ready studio;
+    Studio studio;
     const auto nothing = files::ScratchFolder::make();
     REQUIRE(nothing.ok());
     const char* before = std::getenv("MATRIX_TOOLS");
