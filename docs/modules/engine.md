@@ -17,7 +17,7 @@ Runs studies. Keeps going when the window closes.
 
 What the window and Python may ask of the engine, over gRPC on the same computer.
 
-**Files:** `service.py`, `proto/engine.proto`  
+**Files:** `service/service.cpp`, `service/serve.cpp`, `main.cpp`, `proto/engine.proto`  
 **For:** {need}`REQ-START-001`, {need}`REQ-RUN-004`
 
 | Function | Does | Calls | Errors |
@@ -40,12 +40,12 @@ What the window and Python may ask of the engine, over gRPC on the same computer
 
 Which physics, in which order.
 
-**Files:** `study.py`, `plan.py`  
+**Files:** `study/study.cpp`, `study/prepare.cpp`, `study/mesh.cpp`, `study/shape.cpp`, `study/answer.cpp`, `study/summary.cpp`  
 **For:** {need}`REQ-RUN-001`, {need}`REQ-PHY-001`, {need}`REQ-RUN-006`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
-| `run_study(study: StudyId, options: RunOptions) -> RunId` | Runs all steps | [`study.make_plan`](engine.md#study), [`preflight.check_all`](engine.md#preflight), [`origin.record_origin`](results.md#origin), [`jobs.start_plan`](engine.md#jobs) | E-CHECK |
+| `run_study(study: StudyId, options: RunOptions) -> RunId` | Runs all steps | [`study.make_plan`](engine.md#study), [`preflight.check_all`](engine.md#preflight), [`origin.record_origin`](results.md#origin), [`jobs.start_plan`](engine.md#jobs), [`contract.saved_moments`](adapters.md#contract) | E-CHECK |
 | `make_plan(study: StudyId) -> RunPlan` | Steps, order, and which results can be used again | [`coupling.group_coupled`](engine.md#coupling), [`contract.describe`](adapters.md#contract), [`study.find_reusable`](engine.md#study), [`study.list_outputs`](engine.md#study) |  |
 | `sweep(study: StudyId, ranges: dict) -> list[RunId]` | One run for each set of values | [`jobs.start_plan`](engine.md#jobs) |  |
 | `refine_study(study: StudyId, sizes: list[m]) -> Convergence` | Same study on three or more meshes | [`meshing.make_mesh`](geometry.md#meshing), [`study.run_study`](engine.md#study), [`balance.estimate_error`](results.md#balance) |  |
@@ -60,12 +60,12 @@ Which physics, in which order.
 
 Stops a bad run in seconds, not hours.
 
-**Files:** `preflight.py`, `estimate.py`  
+**Files:** `study/check.cpp`  
 **For:** {need}`REQ-RUN-002`, {need}`REQ-RUN-005`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
-| `check_all(study: StudyId, place: ClusterId) -> list[Problem]` | Everything below, in order | [`validation.validate_study`](core.md#validation), [`preflight.check_tools`](engine.md#preflight), [`contract.check`](adapters.md#contract), [`febio.check_raw`](adapters.md#febio), [`febio.check_room`](adapters.md#febio), [`preflight.estimate`](engine.md#preflight) |  |
+| `check_all(study: StudyId, place: ClusterId) -> list[Problem]` | Everything below, in order | [`validation.validate_study`](core.md#validation), [`preflight.check_tools`](engine.md#preflight), [`contract.does_not_fit`](adapters.md#contract), [`contract.check`](adapters.md#contract), [`febio.check_raw`](adapters.md#febio), [`febio.check_room`](adapters.md#febio), [`preflight.estimate`](engine.md#preflight) |  |
 | `check_tools(study: StudyId) -> list[Problem]` | Installed, right version, fits the others | [`registry.list_tools`](manager.md#registry), [`registry.compare_lock`](manager.md#registry) | E-MISSING |
 | `estimate(study: StudyId, place: ClusterId) -> Estimate` | Time, memory, disk, graphics memory. Measures one short step where it can | [`contract.estimate`](adapters.md#contract), [`preflight.read_computer`](engine.md#preflight) |  |
 | `read_computer(place: ClusterId) -> Computer` | Cores, memory, disk, graphics cards | [`ssh.run_command`](engine.md#ssh) |  |
@@ -77,7 +77,7 @@ Stops a bad run in seconds, not hours.
 
 Runs work here or on a cluster.
 
-**Files:** `jobs.py`, `local.py`  
+**Files:** `jobs/jobs.cpp`, `jobs/job.cpp`, `jobs/worker_process.cpp`, `jobs/worker.cpp`, `jobs/lines.cpp`, `jobs/solver_messages.cpp`  
 **For:** {need}`REQ-RUN-003`, {need}`REQ-RUN-004`, {need}`REQ-RUN-006`
 
 | Function | Does | Calls | Errors |
@@ -96,7 +96,7 @@ Runs work here or on a cluster.
 
 Starts, limits, and ends other programs safely. Written in C++, decision 0023.
 
-**Files:** `process/process.cpp`  
+**Files:** `process/process.cpp`, `process/end_signal.cpp`  
 **For:** {need}`REQ-RUN-002`, {need}`REQ-RUN-005`
 
 | Function | Does | Calls | Errors |

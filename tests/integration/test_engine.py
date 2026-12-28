@@ -121,11 +121,11 @@ def test_a_killed_solver_fails_only_its_run(place, example, stand_in, femur_mesh
 
 
 def test_an_engine_that_cannot_start_says_why(place, example, tmp_path, monkeypatch):
-    monkeypatch.setenv("MATRIX_PYTHON", "/bin/false")
+    monkeypatch.setenv("MATRIX_ENGINE_PROGRAM", "/bin/false")
     with pytest.raises(mx.MatrixError) as error:
         engine.start_run(example("femur-stance"), tmp_path / "out")
     assert error.value.code == "E-ENGINE" and "engine.log" in error.value.fix
-    monkeypatch.setenv("MATRIX_PYTHON", "/no/such/program")
+    monkeypatch.setenv("MATRIX_ENGINE_PROGRAM", "/no/such/program")
     with pytest.raises(mx.MatrixError) as error:
         engine.start_run(example("femur-stance"), tmp_path / "out")
     assert error.value.code == "E-ENGINE" and "/no/such/program" in error.value.text

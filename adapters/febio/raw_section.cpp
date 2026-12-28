@@ -30,10 +30,10 @@ const Names kSections{"Module",      "Globals",  "Control", "Material", "Mesh", 
                       "MeshAdaptor", "LoadData", "Step",    "Scripts",  "Output"};
 /// Sections without features, which FEBio checks by itself
 const Names kFree{"Module", "Globals", "Mesh", "MeshDomains", "MeshData", "Discrete", "Scripts"};
-const Names kAttributes{"type",      "id",           "name",     "lc",    "mat",    "node_set",
-                        "surface",   "surface_pair", "elem_set", "edge",  "lid",    "elem_type",
-                        "data_type", "data",         "file",     "delim", "format", "datatype",
-                        "generator", "nodes",        "elements"};
+const Names kAttributes{"type",      "id",           "name",     "lc",    "mat",         "node_set",
+                        "surface",   "surface_pair", "elem_set", "edge",  "lid",         "elem_type",
+                        "data_type", "data",         "file",     "delim", "format",      "datatype",
+                        "generator", "nodes",        "elements", "dmat",  "discrete_set"};
 
 /// Which kind of feature an element holds. Several features have the same name in different kinds.
 const std::map<std::string, std::string> kKinds{{"material", "material"},
