@@ -1,14 +1,10 @@
 #include "adapters/commands/file_commands.hpp"
 
-#include <mutex>
-
 #include "adapters/commands/inputs.hpp"
 #include "adapters/commands/mesh_commands.hpp"
+#include "adapters/commands/region_commands.hpp"
 #include "adapters/commands/part_commands.hpp"
-#include "adapters/febio/febio.hpp"
-#include "adapters/ftetwild/run.hpp"
-#include "adapters/opencascade/client.hpp"
-#include "engine/study/check.hpp"
+#include "adapters/register.hpp"
 
 namespace matrix {
 namespace commands {
@@ -27,14 +23,7 @@ std::vector<InputInfo> joined(std::vector<InputInfo> first, const std::vector<In
 
 }  // namespace
 
-void add_file_tools() {
-    static std::once_flag done;
-    std::call_once(done, [] {
-        geometry::set_cad_tool(opencascade::cad_tool());
-        geometry::add_mesher(ftetwild::info());  // another mesher needs one more line here
-        engine::add_solver_check("febio", febio::check_study);
-    });
-}
+void add_file_tools() { adapters::register_jobs(); }
 
 Outcome<Result> check_file(const Json& inputs) {
     const auto unit = unit_in(inputs, "units");
@@ -155,6 +144,7 @@ void add_file_commands() {
 
     add_part_commands();
     add_mesh_commands();
+    add_region_commands();
 }
 
 }  // namespace matrix

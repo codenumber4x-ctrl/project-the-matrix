@@ -6,6 +6,7 @@
 
 #include "adapters/commands/fibre_file.hpp"
 #include "adapters/commands/part_files.hpp"
+#include "adapters/commands/region_commands.hpp"
 #include "core/files/fingerprint.hpp"
 
 namespace matrix {
@@ -123,6 +124,7 @@ Outcome<Result> run_jobs(Session& session, std::vector<Job> jobs, const Json& in
         if (const auto put = session.put(job.mesh); !put) return put.problem();
         for (const auto& w : job.warnings)
             result.warnings.push_back({w.code, job.shape.name + ": " + w.text, w.fix});
+        for (auto& lost : lost_regions(session, job.mesh)) result.warnings.push_back(std::move(lost));
         result.value["meshes"].push_back({{"item", job.mesh.id},
                                           {"part", job.mesh.parent},
                                           {"elements", job.mesh.settings["elements"]},
