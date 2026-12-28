@@ -39,3 +39,7 @@ foreach(file ${files})
   set_tests_properties("integration: python ${name}" PROPERTIES TIMEOUT 900 LABELS "python;ftetwild;febio"
     ENVIRONMENT "${environment}")
 endforeach()
+
+if(MATRIX_WINDOW)
+  add_subdirectory(window)
+endif()
