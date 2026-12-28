@@ -39,7 +39,7 @@ QString as_text(const Json& value) {
 /// Keys that say where something is or was, not how it is set.
 bool is_technical(const std::string& key) {
     return key.find("sha") != std::string::npos || key == "file" || key == "surface" || key == "source" ||
-           key == "format" || key == "original";
+           key == "format" || key == "original" || key.starts_with("original_") || key.ends_with("fingerprint");
 }
 
 }  // namespace
@@ -88,7 +88,7 @@ void Details::add_row(const QString& name, QWidget* field) {
     row->setSpacing(scaled(8));
     auto* text = new QLabel(name);
     text->setBuddy(field);
-    text->setFixedWidth(text_scale() > 1.5 ? scaled(220) : scaled(108));
+    text->setFixedWidth(text_scale() > 1.5 ? scaled(220) : scaled(88));
     text->setWordWrap(true);
     field->setAccessibleName(name);
     row->addWidget(text);
@@ -192,6 +192,7 @@ void Details::add_item(const Item& item) {
     add_heading(plain(item.kind));
     auto* name = new QLineEdit(qs(item.name));
     name->setObjectName("item_name");
+    name->setCursorPosition(0);
     connect(name, &QLineEdit::editingFinished, this, [this, name, item] {
         const std::string now = name->text().trimmed().toStdString();
         if (now.empty() || now == item.name) return;

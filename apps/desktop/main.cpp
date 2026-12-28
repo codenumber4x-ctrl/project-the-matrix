@@ -33,14 +33,15 @@ bool choose_screen() {
 }
 
 /// Waits until nothing loads any more, saves the picture, and ends.
-void take_picture(matrix::desktop::MainWindow& window, const QString& file) {
+void take_picture(matrix::desktop::MainWindow& window, const QString& file, bool zoom) {
     constexpr int kLongest = 120'000;  // ms
     auto* clock = new QElapsedTimer;
     clock->start();
     auto* timer = new QTimer(&window);
-    QObject::connect(timer, &QTimer::timeout, &window, [&window, timer, clock, file] {
+    QObject::connect(timer, &QTimer::timeout, &window, [&window, timer, clock, file, zoom] {
         if (!window.settled() && clock->elapsed() < kLongest) return;
         timer->stop();
+        if (zoom) window.run_action({{}, "@fit"});
         QTimer::singleShot(400, &window, [&window, file] {
             const bool good = window.save_window_picture(file);
             if (!good) std::fprintf(stderr, "%s cannot be written. Choose another folder\n", qPrintable(file));
@@ -80,6 +81,8 @@ int main(int argc, char** argv) {
                        {"theme", "dark or light, for this start.", "NAME"},
                        {"text", "Size of the text in percent, from 100 to 200, for this start.", "PERCENT"},
                        {"select", "Selects items by ID or name.", "ITEM"},
+                       {"zoom", "Moves the view to the selected items."},
+                       {"panel", "Shows the lower panel NAME: problems, jobs, plots, python, log, or history.", "NAME"},
                        {"result", "Opens a file with results.", "FILE"}});
     parser.process(program);
 
@@ -123,7 +126,8 @@ int main(int argc, char** argv) {
             }
             if (!ids.isEmpty()) window.selection().set(ids);
             if (parser.isSet("result")) window.open_result(parser.value("result"));
-            if (parser.isSet("picture")) take_picture(window, parser.value("picture"));
+            if (parser.isSet("panel")) window.run_action({{}, "@panel:" + parser.value("panel")});
+            if (parser.isSet("picture")) take_picture(window, parser.value("picture"), parser.isSet("zoom"));
         });
         answer = QApplication::exec();
     }

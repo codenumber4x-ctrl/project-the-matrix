@@ -54,7 +54,7 @@ class PartsTest : public QObject {
 
     void curves_are_found_in_answers() {
         const Json full = {{"x", {{"name", "time"}, {"unit", "s"}, {"values", {0, 1, 2}}}},
-                           {"curves", {{{"name", "force"}, {"unit", "N"}, {"values", {0, 5, 9}}},
+                           {"y", {{{"name", "force"}, {"unit", "N"}, {"values", {0, 5, 9}}},
                                        {{"name", "too short"}, {"unit", "N"}, {"values", {0, 5}}}}}};
         const auto one = read_curves(full, "Force");
         QVERIFY(one.has_value());
@@ -65,6 +65,13 @@ class PartsTest : public QObject {
         QVERIFY(two.has_value());
         QCOMPARE(two->x_name, "Time");
         QCOMPARE(two->curves[0].unit, "N");
+        // A line can leave the part and come back. There is no value between, and no zero either.
+        const Json holes = {{"x", {{"name", "distance"}, {"unit", "m"}, {"values", {0, 1, 2}}}},
+                            {"y", {{{"name", "stress"}, {"unit", "Pa"}, {"values", {7, nullptr, 9}}}}}};
+        const auto three = read_curves(holes, "Line");
+        QVERIFY(three.has_value());
+        QCOMPARE(three->curves[0].x, (std::vector<double>{0, 2}));
+        QCOMPARE(three->curves[0].y, (std::vector<double>{7, 9}));
         QVERIFY(!read_curves({{"points", 12}}, "Check").has_value());
     }
 

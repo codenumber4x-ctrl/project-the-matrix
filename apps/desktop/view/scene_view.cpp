@@ -64,6 +64,8 @@ SceneView::SceneView(QWidget* parent) : QWidget(parent), widget_(new QVTKOpenGLN
     actor_->GetProperty()->SetDiffuse(0.88);
     actor_->GetProperty()->SetSpecular(0.18);
     actor_->GetProperty()->SetSpecularPower(22);
+    actor_->GetProperty()->SetEdgeColor(0.12, 0.14, 0.16);
+    actor_->GetProperty()->SetEdgeOpacity(0.4);  // small elements must not turn a part black
     renderer_->AddActor(actor_);
     floor_->PickableOff();
     ruler_->PickableOff();
@@ -309,7 +311,6 @@ void SceneView::set_style(ViewStyle style, const QStringList& ids) {
     look->SetRepresentation(style == ViewStyle::kWireframe ? VTK_WIREFRAME : VTK_SURFACE);
     solid_ = style == ViewStyle::kSolid;
     look->SetEdgeVisibility(style == ViewStyle::kWithMesh || (solid_ && meshes_));
-    look->SetEdgeColor(0.12, 0.14, 0.16);
     recolour();
     render();
 }

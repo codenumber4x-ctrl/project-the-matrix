@@ -127,16 +127,21 @@ void StartScreen::show_tools(const Json& tools) {
         delete item;
     }
     for (const auto& tool : tools) {
-        const bool ready = tool.value("state", "") == "installed";
+        const std::string state = tool.value("state", "");
+        const bool ready = state == "installed" || state == "own";
+        const bool broken = state == "broken";
         auto* one = new QToolButton;
         one->setProperty("plain", true);
         one->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
-        one->setIcon(state_icon(ready ? "ok" : "missing"));
+        one->setIcon(state_icon(ready ? "ok" : broken ? "failed" : "missing"));
         const QString version = tool.contains("version") && tool["version"].is_string()
                                     ? qs(tool["version"].get<std::string>()).left(12)
                                     : QString();
         const QString name = qs(tool.value("name", ""));
-        one->setText(ready ? (name + " " + version).trimmed() : tr("%1 not installed").arg(name));
+        one->setText(ready    ? (name + " " + version).trimmed()
+                     : broken ? tr("%1 does not start").arg(name)
+                              : tr("%1 not installed").arg(name));
+        one->setToolTip(qs(tool.value("does", "")) + "\n" + qs(tool.value("fix", "")));
         connect(one, &QToolButton::clicked, this, [this] { emit wanted({tr("Tool manager"), "@tools"}); });
         row->addWidget(one);
     }

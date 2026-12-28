@@ -29,7 +29,16 @@ QColor curve_colour(std::size_t i) { return (is_light() ? kLight : kDark)[i]; }
 
 bool is_numbers(const Json& value) {
     return value.is_array() && value.size() > 1 &&
-           std::all_of(value.begin(), value.end(), [](const Json& one) { return one.is_number(); });
+           std::all_of(value.begin(), value.end(), [](const Json& one) { return one.is_number() || one.is_null(); });
+}
+
+/// Without the places that have no value, such as those of a line outside the part.
+void add_points(Curve& curve, const Json& x, const Json& y) {
+    for (std::size_t i = 0; i < x.size(); ++i) {
+        if (x[i].is_null() || y[i].is_null()) continue;
+        curve.x.push_back(x[i].get<double>());
+        curve.y.push_back(y[i].get<double>());
+    }
 }
 
 QString with_unit(const QString& name, const QString& unit) { return unit.isEmpty() ? name : name + " (" + unit + ")"; }
@@ -57,29 +66,31 @@ std::optional<PlotData> read_curves(const Json& answer, const QString& title) {
     PlotData data;
     data.title = title;
     if (!answer.is_object()) return std::nullopt;
-    if (answer.contains("x") && answer["x"].is_object() && answer.contains("curves") && answer["curves"].is_array()) {
+    if (answer.contains("x") && answer["x"].is_object() && answer.contains("y") && answer["y"].is_array()) {
         const auto& axis = answer["x"];
         if (!axis.contains("values") || !is_numbers(axis["values"])) return std::nullopt;
-        const auto x = axis["values"].get<std::vector<double>>();
-        data.x_name = qs(axis.value("name", "x"));
+        const Json& x = axis["values"];
+        data.x_name = plain(axis.value("name", "x"));
         data.x_unit = qs(axis.value("unit", ""));
-        for (const auto& one : answer["curves"]) {
+        for (const auto& one : answer["y"]) {
             if (!one.contains("values") || !is_numbers(one["values"]) || one["values"].size() != x.size()) continue;
-            data.curves.push_back({qs(one.value("name", "")), qs(one.value("unit", "")), x,
-                                   one["values"].get<std::vector<double>>()});
+            Curve curve;
+            curve.name = plain(one.value("name", ""));
+            curve.unit = qs(one.value("unit", ""));
+            add_points(curve, x, one["values"]);
+            data.curves.push_back(std::move(curve));
         }
     } else {
-        std::vector<double> x;
+        Json x;
         for (const auto& [key, value] : answer.items()) {
             if (!is_numbers(value)) continue;
             Curve curve = named(key);
             if (x.empty()) {
-                x = value.get<std::vector<double>>();
+                x = value;
                 data.x_name = curve.name;
                 data.x_unit = curve.unit;
             } else if (value.size() == x.size()) {
-                curve.x = x;
-                curve.y = value.get<std::vector<double>>();
+                add_points(curve, x, value);
                 data.curves.push_back(std::move(curve));
             }
         }
