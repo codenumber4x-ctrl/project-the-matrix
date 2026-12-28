@@ -291,7 +291,7 @@ std::optional<std::vector<double>> Block::row(const std::string& name) {
     if (field == nullptr) return std::nullopt;
     const auto node = get(*field, Type::Sequence);
     if (!node) return std::nullopt;
-    if (node->size() != field->count) {
+    if (field->count > 0 && node->size() != field->count) {
         note(name, std::format("This has {} values, not {}", node->size(), field->count), kLikeExamples);
         return std::nullopt;
     }

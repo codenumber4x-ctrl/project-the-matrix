@@ -24,7 +24,7 @@ Outcome<MesherInfo> find_mesher(const std::string& name) {
         if (name.empty() || info.name == name) return info;
         names += (names.empty() ? "" : ", ") + info.name;
     }
-    if (table().empty()) return Problem{"E-MISSING", "There is no mesher", "Run: pixi run -e tools ftetwild"};
+    if (table().empty()) return Problem{"E-MISSING", "There is no mesher", "Install The Matrix again"};
     return Problem{"E-INPUT", std::format("There is no mesher called {}", name), "Use one of: " + names};
 }
 

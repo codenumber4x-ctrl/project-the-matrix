@@ -9,7 +9,7 @@ foreach(name parts window runs speed)
   target_link_libraries(${program} PRIVATE matrix_desktop matrix_adapters Qt6::Test)
   target_compile_definitions(${program} PRIVATE MATRIX_SOURCE_FOLDER="${PROJECT_SOURCE_DIR}"
     MATRIX_WINDOW_PROGRAM="$<TARGET_FILE:matrix-window>")
-  add_dependencies(${program} matrix-window _core)
+  add_dependencies(${program} matrix-window matrix-engine _core)
   add_test(NAME "window: ${name}"
     COMMAND ${XVFB_RUN} -a -s "-screen 0 2600x1500x24" $<TARGET_FILE:${program}>
     WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
