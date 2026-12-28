@@ -120,6 +120,13 @@ program gives the same answer as before. They do not show that a mesh is right. 
 studies of `examples/` are stored in the same way, in the
 [results dataset](https://huggingface.co/datasets/Numberfour/matrix-simulation-results).
 
+## Stored cases of the ear
+
+The 74 ear shapes are stored in the same way, but on this computer only. They are for
+[non-commercial use](../decisions/0026-inner-ear-as-a-test-case.md), so nothing downloads them. `fetch_ear.sh` takes the
+shapes out of Z-Anatomy, and `examples/mesh_ear.py` makes the cases. Two tests use them, and show as
+"Disabled" without them. Grades and results are in [ear shapes](../references/ear-shapes.md).
+
 ## Failure tests
 
 Full disk, too little memory, lost cluster connection, stopped job, missing tool, damaged

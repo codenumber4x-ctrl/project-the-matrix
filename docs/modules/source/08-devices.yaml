@@ -17,7 +17,7 @@ modules:
       - "save_state() -> bytes | For saved points, with the random seed"
   sensors:
     title: Sensors
-    files: [sensors/touch.py, sensors/camera.py, sensors/ear.py, sensors/body.py]
+    files: [sensors/touch.py, sensors/camera.py, sensors/ear.py, sensors/outer_ear.py, sensors/middle_ear.py, sensors/cochlea.py, sensors/hair_cell.py, sensors/body.py]
     does: Physics to signal.
     req: [REQ-DEV-002, REQ-DEV-003, REQ-VIEW-002, REQ-VIEW-003]
     functions:
@@ -25,10 +25,13 @@ modules:
       - "sample(sensor: SensorId, time: s) -> Quantity | Reads the physics where the sensor sits | reader.value_at"
       - "to_signal(value: Quantity, sensor: SensorId) -> Signal | Response, noise, limits, digitiser | circuits.solve_circuit, nerves.touch_spikes, nerves.spindle_rate, nerves.tendon_rate, sensors.ear_signal"
       - "camera_image(light: Image, camera: CameraId) -> Image | Photons to electrons to numbers, with noise and exposure"
-      - "ear_signal(pressure: Signal, ear: SensorId) -> Signal | Direction, membrane, voltage"
+      - "ear_signal(pressure: Signal, ear: SensorId) -> Signal | Sound in the open to the hearing nerve, one model for each link | sensors.to_eardrum, sensors.move, sensors.voltage, nerves.pulse_rate"
+      - "to_eardrum(pressure: Signal) -> Signal | Gain of head, outer ear, and ear canal"
+      - "move(eardrum: Signal) -> Signal | Small bones, fluid, and partition of the cochlea, together"
+      - "voltage(movement: Signal) -> Signal | Of an inner hair cell"
   nerves:
     title: Nerves
-    files: [nerves/touch.py, nerves/muscle_senses.py, nerves/motor.py]
+    files: [nerves/touch.py, nerves/muscle_senses.py, nerves/motor.py, nerves/hearing.py]
     does: Signals as real nerves carry them.
     req: [REQ-DEV-003, REQ-DEV-004]
     functions:
@@ -36,6 +39,7 @@ modules:
       - "spindle_rate(length: Signal, speed: Signal) -> Signal | Muscle length and speed"
       - "tendon_rate(force: Signal) -> Signal | Muscle force"
       - "motor_pool(drive: Signal, pool: MotorPool) -> Signal | Drive to motor neurons to muscle command"
+      - "pulse_rate(voltage: Signal) -> Signal | Synapse and hearing nerve, as a mean rate"
       - "nerve_delay(signal: Signal, length: m, speed: m/s) -> Signal | When it arrives"
   rule:
     title: Controller
