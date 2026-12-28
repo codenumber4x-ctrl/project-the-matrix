@@ -100,7 +100,7 @@ Outline::Outline(SessionLink& link, Selection& selection, QWidget* parent)
     connect(&link_, &SessionLink::changed, this, &Outline::refresh_outline);
 }
 
-QSize Outline::sizeHint() const { return {scaled(290), scaled(400)}; }
+QSize Outline::sizeHint() const { return {scaled(300), scaled(400)}; }
 
 void Outline::refresh_outline() {
     std::set<QString> closed;

@@ -35,9 +35,8 @@ QString as_python(const Json& value) {
 }  // namespace
 
 QString show_as_python(const Command& command) {
-    QStringList inputs{as_python(command.name)};
-    for (const auto& [name, value] : command.inputs.items()) inputs << qs(name) + "=" + as_python(value);
-    return "project.execute(" + inputs.join(", ") + ")";
+    const QString inputs = command.inputs.empty() ? QString() : ", " + as_python(command.inputs);
+    return "project.execute(" + as_python(command.name) + inputs + ")";
 }
 
 ConsolePanel::ConsolePanel(SessionLink& link, QMainWindow* window, QWidget* parent)
@@ -88,7 +87,7 @@ import sys as _sys
 if r'%1' not in _sys.path: _sys.path.insert(0, r'%1')
 try:
     import matrix as mx
-    project = mx.current()
+    project = getattr(mx, 'current', mx._core.shared_session)()
 except Exception as _error:
     print('The matrix package is not ready here:', _error)
 )")

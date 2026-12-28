@@ -112,8 +112,7 @@ void StartScreen::refresh() {
         auto* cell = new QTableWidgetItem(name);
         cell->setData(Qt::UserRole, folder);
         recent_->setItem(i, 0, cell);
-        const auto time = window_settings().value("opened/" + QString::fromUtf8(folder.toUtf8().toHex())).toDateTime();
-        recent_->setItem(i, 1, new QTableWidgetItem(when(time)));
+        recent_->setItem(i, 1, new QTableWidgetItem(when(last_opened(folder))));
         QString shown = folder;
         if (shown.startsWith(QDir::homePath())) shown.replace(0, QDir::homePath().size(), "~");
         recent_->setItem(i, 2, new QTableWidgetItem(shown));

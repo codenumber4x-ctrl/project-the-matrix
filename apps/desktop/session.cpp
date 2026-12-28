@@ -101,8 +101,8 @@ void SessionLink::finish(const Command& command, const Outcome<Result>& outcome,
     const CommandInfo* info = find_command(command.name);
     if (outcome) {
         clear_failure();
-        for (const auto& warning : outcome.value().warnings) emit warned(qs(info->label), warning);
         emit acted(show_as_python(command), qs(info->label));
+        for (const auto& warning : outcome.value().warnings) emit warned(qs(info->label), warning);
         if (!info->changes_project) emit reported(qs(info->label), outcome.value().value);
     } else {
         fail(command, outcome.problem());
@@ -139,7 +139,12 @@ void SessionLink::redo(int steps) { tell(session_.redo(steps), QT_TR_NOOP("Redo"
 
 void SessionLink::open(const QString& folder) {
     const auto outcome = session_.open(folder.toStdString());
-    if (!outcome) emit failed(tr("Open project"), outcome.problem());
+    if (!outcome) {
+        emit failed(tr("Open project"), outcome.problem());
+        return;
+    }
+    emit acted(show_as_python({"OpenProject", {{"path", folder.toStdString()}}}), tr("Open project"));
+    for (const auto& warning : outcome.value().warnings) emit warned(tr("Open project"), warning);
 }
 
 void SessionLink::close() { session_.close(); }

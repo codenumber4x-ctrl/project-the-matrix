@@ -225,7 +225,7 @@ void MainWindow::make_actions() {
         for (auto* dock : {left_dock_, lower_dock_}) dock->setFloating(false), dock->show();
         addDockWidget(Qt::LeftDockWidgetArea, left_dock_);
         addDockWidget(Qt::BottomDockWidgetArea, lower_dock_);
-        restore_layout();
+        place_panels();
     };
     own_["@settings"] = [this] {
         auto* window = new SettingsWindow(this);

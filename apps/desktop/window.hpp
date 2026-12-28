@@ -80,7 +80,7 @@ class MainWindow : public QMainWindow {
     void say(const QString& text);
     void use_unit(int number);
     void save_layout();
-    void restore_layout();
+    void place_panels();
 
     // actions.cpp: menus, keys, and what each entry does
     void make_menus();

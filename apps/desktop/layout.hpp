@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QColor>
+#include <QDateTime>
 #include <QLayout>
 #include <QSettings>
 #include <QStringList>
@@ -25,8 +26,11 @@ void set_theme(bool light, double text_scale);
 /// Settings of this window for this user: theme, sizes, and places of panels.
 QSettings& window_settings();
 
+/// The newest first. Every way to open a project adds to this list, not only the window.
 [[nodiscard]] QStringList recent_projects();
-void remember_project(const QString& folder);
+/// When this window opened it last. Not valid if it never did.
+[[nodiscard]] QDateTime last_opened(const QString& folder);
+void remember_opening(const QString& folder);
 
 /// Puts widgets beside each other, and starts a new row when there is no room.
 class FlowLayout : public QLayout {

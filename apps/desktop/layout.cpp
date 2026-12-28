@@ -1,7 +1,6 @@
 #include "apps/desktop/layout.hpp"
 
 #include <QApplication>
-#include <QDateTime>
 #include <QFile>
 #include <QFont>
 #include <QPalette>
@@ -9,6 +8,9 @@
 #include <QStandardPaths>
 #include <QStyle>
 #include <algorithm>
+
+#include "apps/desktop/text.hpp"
+#include "core/project/project_io.hpp"
 
 // The files of a static library are left out unless something asks for them. Qt wants this outside a namespace.
 static void add_style_files() { Q_INIT_RESOURCE(window); }
@@ -89,18 +91,18 @@ QSettings& window_settings() {
 
 QStringList recent_projects() {
     QStringList found;
-    for (const auto& folder : window_settings().value("recent").toStringList()) {
-        if (QFile::exists(folder)) found << folder;
-    }
+    for (const auto& folder : project::recent_projects()) found << qs(folder);
     return found;
 }
 
-void remember_project(const QString& folder) {
-    QStringList all = window_settings().value("recent").toStringList();
-    all.removeAll(folder);
-    all.prepend(folder);
-    window_settings().setValue("recent", all.mid(0, 10));
-    window_settings().setValue("opened/" + QString::fromUtf8(folder.toUtf8().toHex()), QDateTime::currentDateTime());
+namespace {
+QString key_of(const QString& folder) { return "opened/" + QString::fromLatin1(folder.toUtf8().toHex()); }
+}  // namespace
+
+QDateTime last_opened(const QString& folder) { return window_settings().value(key_of(folder)).toDateTime(); }
+
+void remember_opening(const QString& folder) {
+    window_settings().setValue(key_of(folder), QDateTime::currentDateTime());
 }
 
 FlowLayout::FlowLayout(QWidget* parent, int gap) : QLayout(parent), gap_(gap) { setContentsMargins(0, 0, 0, 0); }

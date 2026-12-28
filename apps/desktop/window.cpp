@@ -83,8 +83,8 @@ MainWindow::MainWindow(Session& session, QWidget* parent)
     make_menus();
     connect_parts();
     use_unit(window_settings().value("length_unit", 0).toInt());
+    if (!restoreGeometry(window_settings().value("place").toByteArray())) resize(1440, 900);
     refresh_project();
-    restore_layout();
     open_page("build");
 }
 
@@ -273,7 +273,10 @@ void MainWindow::connect_parts() {
         selection_.set({});
         shown_run_.clear();
         if (results_) results_->close_file();
+        if (link_.session().is_open()) remember_opening(qs(link_.session().folder()));
         refresh_project();
+        // Hidden panels take no size, so they get their place when a project shows them.
+        if (link_.session().is_open()) place_panels();
         open_page("build");
     });
     connect(&link_, &SessionLink::changed, this, [this] {
@@ -402,7 +405,6 @@ void MainWindow::refresh_project() {
     const auto parts = count("part");
     project_note_->setText(parts == 1 ? tr("1 part") : tr("%1 parts").arg(parts));
     setWindowTitle(name + " - " + tr("The Matrix"));
-    if (recent_projects().value(0) != folder) remember_project(folder);
 }
 
 void MainWindow::draw_page() {
@@ -526,10 +528,9 @@ void MainWindow::save_layout() {
     if (link_.session().is_open()) window_settings().setValue("panels", saveState(kLayoutVersion));
 }
 
-void MainWindow::restore_layout() {
-    if (!restoreGeometry(window_settings().value("place").toByteArray())) resize(1440, 900);
+void MainWindow::place_panels() {
     if (restoreState(window_settings().value("panels").toByteArray(), kLayoutVersion)) return;
-    resizeDocks({left_dock_}, {scaled(290)}, Qt::Horizontal);
+    resizeDocks({left_dock_}, {scaled(300)}, Qt::Horizontal);
     resizeDocks({lower_dock_}, {scaled(250)}, Qt::Vertical);
     sides_->setSizes({scaled(840), scaled(320)});
 }

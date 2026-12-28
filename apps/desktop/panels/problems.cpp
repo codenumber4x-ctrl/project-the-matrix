@@ -45,7 +45,9 @@ ProblemsPanel::ProblemsPanel(SessionLink& link, Selection& selection, QWidget* p
     };
     connect(table_, &QTableWidget::cellClicked, this, choose);
     connect(table_, &QTableWidget::cellActivated, this, choose);
-    connect(&link_, &SessionLink::changed, this, [this] {
+    connect(&link_, &SessionLink::changed, this, &ProblemsPanel::show_problems);
+    // What an action said stays until another action works.
+    connect(&link_, &SessionLink::acted, this, [this] {
         notes_.clear();
         show_problems();
     });
@@ -74,7 +76,8 @@ void ProblemsPanel::show_problems() {
     for (const auto& problem : link_.session().problems()) {
         // The project names the item in its text. Its own line then gets the advice as well.
         const auto same = std::find_if(rows_.begin(), rows_.end(), [&](const Row& row) {
-            return !row.item.isEmpty() && problem.text.find(row.problem.text) != std::string::npos;
+            return !row.item.isEmpty() && problem.text.starts_with(row.place.toStdString()) &&
+                   problem.text.find(row.problem.text) != std::string::npos;
         });
         if (same != rows_.end()) {
             same->problem.code = problem.code;

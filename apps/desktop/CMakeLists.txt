@@ -17,11 +17,3 @@ target_link_libraries(matrix_desktop PUBLIC matrix_core matrix_geometry_lib Qt6:
 
 add_executable(matrix-window main.cpp)
 target_link_libraries(matrix-window PRIVATE matrix_desktop matrix_adapters Qt6::Svg)
-
-if(NOT EXISTS ${PROJECT_SOURCE_DIR}/core/commands/session.cpp)
-  # Until core has its session, the window works on the one in memory of the tests.
-  file(GLOB stand_in ${PROJECT_SOURCE_DIR}/tests/window/stand_in_*.cpp)
-  add_library(matrix_stand_in SHARED ${stand_in})
-  target_link_libraries(matrix_stand_in PUBLIC matrix_core)
-  target_link_libraries(matrix_desktop PUBLIC matrix_stand_in)
-endif()

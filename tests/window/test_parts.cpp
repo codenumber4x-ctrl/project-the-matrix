@@ -3,7 +3,9 @@
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
+#include <algorithm>
 #include <cmath>
+#include <map>
 
 #include "apps/desktop/forms/unit_field.hpp"
 #include "apps/desktop/icons.hpp"
@@ -81,9 +83,9 @@ class PartsTest : public QObject {
 
     void actions_have_a_python_line() {
         QCOMPARE(show_as_python({"SuppressItem", {{"item", "part-1"}, {"on", true}}}),
-                 "project.execute(\"SuppressItem\", item=\"part-1\", on=True)");
+                 "project.execute(\"SuppressItem\", {\"item\": \"part-1\", \"on\": True})");
         QCOMPARE(show_as_python({"X", {{"a", {1, nullptr}}, {"b", {{"c", false}}}}}),
-                 "project.execute(\"X\", a=[1, None], b={\"c\": False})");
+                 "project.execute(\"X\", {\"a\": [1, None], \"b\": {\"c\": False}})");
     }
 
     void states_differ_in_word_and_shape() {
@@ -153,8 +155,16 @@ class PartsTest : public QObject {
         QVERIFY(geometry::write_msh(file, mesh).ok());
         const auto drawn = read_shape(file, "m");
         QVERIFY2(drawn.ok(), drawn.ok() ? "" : drawn.problem().text.c_str());
-        // Sides between two elements are inside. Only the skin is left.
-        QCOMPARE(drawn.value()->GetNumberOfPolys(), static_cast<vtkIdType>(skin.value().triangles.size()));
+        // Sides between two elements are inside, so only the skin is left. This muscle has one triangle twice, and
+        // the two elements on it touch there.
+        std::map<geometry::Triangle, int> times;
+        for (auto t : skin.value().triangles) {
+            std::sort(t.begin(), t.end());
+            ++times[t];
+        }
+        const auto single = std::count_if(times.begin(), times.end(), [](const auto& one) { return one.second == 1; });
+        QCOMPARE(static_cast<int>(skin.value().triangles.size() - static_cast<std::size_t>(single)), 2);
+        QCOMPARE(drawn.value()->GetNumberOfPolys(), static_cast<vtkIdType>(single));
     }
 
     void colours_stay_the_same_for_a_name() {

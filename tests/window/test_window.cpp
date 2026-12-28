@@ -13,7 +13,6 @@
 #include <QMenuBar>
 #include <QProcess>
 #include <QSignalSpy>
-#include <QStandardPaths>
 #include <QSurfaceFormat>
 #include <QTabWidget>
 #include <QTableWidget>
@@ -35,6 +34,7 @@
 #include "apps/desktop/window.hpp"
 #include "apps/desktop/windows/command_window.hpp"
 #include "apps/desktop/windows/search.hpp"
+#include "tests/config_folder.hpp"
 #include "tests/window/helpers.hpp"
 
 using namespace matrix;
@@ -64,6 +64,7 @@ int colours_in(const QImage& picture) {
 class WindowTest : public QObject {
     Q_OBJECT
 
+    std::unique_ptr<tests::ConfigFolder> config_;
     std::unique_ptr<QTemporaryDir> folder_;
     std::unique_ptr<Session> session_;
     std::unique_ptr<MainWindow> window_;
@@ -76,10 +77,14 @@ class WindowTest : public QObject {
     /// A project with an arm bone, a muscle, a study, and a run with known values.
     void fill() {
         std::filesystem::create_directories(session_->folder() / "runs" / "run-1");
+        std::filesystem::create_directories(session_->folder() / "geometry");
+        for (const std::string shape : {"FJ3368", "FJ1478"}) {
+            std::filesystem::copy_file(tests::body_part_file(shape), session_->folder() / "geometry" / (shape + ".obj"));
+        }
         tests::write_result(session_->folder() / "runs" / "run-1" / "result.vtu");
-        add({{"kind", "part"}, {"name", "Humerus"}, {"file", tests::body_part_file("FJ3368").string()},
+        add({{"kind", "part"}, {"name", "Humerus"}, {"file", "geometry/FJ3368.obj"},
              {"tags", {"bone"}}, {"settings", {{"units", "mm"}}}});
-        add({{"kind", "part"}, {"name", "Biceps"}, {"file", tests::body_part_file("FJ1478").string()},
+        add({{"kind", "part"}, {"name", "Biceps"}, {"file", "geometry/FJ1478.obj"},
              {"tags", {"muscle"}}, {"settings", {{"units", "mm"}}}, {"state", "warning"},
              {"note", "Two edges are open"}});
         add({{"kind", "study"}, {"name", "Lift"}});
@@ -101,8 +106,7 @@ class WindowTest : public QObject {
 
   private slots:
     void initTestCase() {
-        QStandardPaths::setTestModeEnabled(true);
-        window_settings().clear();
+        config_ = std::make_unique<tests::ConfigFolder>();
         add_all_commands();
         tests::add_test_commands();
         set_theme(false, 1.0);
@@ -126,7 +130,6 @@ class WindowTest : public QObject {
         const auto made = session_->execute(
             {"NewProject", {{"path", folder_->filePath("arm.matrix").toStdString()}, {"name", "Arm"}}});
         QVERIFY2(made.ok(), made.ok() ? "" : made.problem().text.c_str());
-        if (!session_->is_open()) QVERIFY(session_->open(folder_->filePath("arm.matrix").toStdString()).ok());
         QTRY_VERIFY(window_->outline()->isVisible());
     }
 
@@ -469,6 +472,12 @@ class WindowTest : public QObject {
         window_->run_action({{}, "@panel:python"});
         window_->console()->run("print(6 * 7)");
         QTRY_VERIFY(window_->console()->text().contains("42"));
+        // `project` is the one in the window, and the line shown for an action does the same as the action.
+        add({{"kind", "study"}, {"name", "Lift"}});
+        const Command rename{"RenameItem", {{"item", id_of("Lift").toStdString()}, {"name", "Zoë's lift"}}};
+        window_->console()->run(show_as_python(rename));
+        QTRY_VERIFY(session_->find("Zoë's lift").ok());
+        QTRY_VERIFY(!window_->outline()->tree()->findItems("Zoë's lift", Qt::MatchRecursive).isEmpty());
         nothing_blocks();
     }
 
