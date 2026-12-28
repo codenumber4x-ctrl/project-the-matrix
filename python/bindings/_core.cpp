@@ -3,6 +3,7 @@
 #include <nanobind/ndarray.h>
 #include <nanobind/stl/array.h>
 #include <nanobind/stl/filesystem.h>
+#include <nanobind/stl/map.h>
 #include <nanobind/stl/optional.h>
 #include <nanobind/stl/pair.h>
 #include <nanobind/stl/string.h>
@@ -13,8 +14,8 @@
 #include <future>
 #include <memory>
 
+#include "adapters/commands/file_commands.hpp"
 #include "adapters/febio/febio.hpp"
-#include "adapters/ftetwild/run.hpp"
 #include "core/geometry/import/surface.hpp"
 #include "core/geometry/mesh/fibres.hpp"
 #include "core/geometry/mesh/select.hpp"
@@ -273,6 +274,11 @@ void bind_single_files(nb::module_& m) {
         .def_ro("points", &geometry::FileCheck::points)
         .def_ro("triangles", &geometry::FileCheck::triangles)
         .def_ro("elements", &geometry::FileCheck::elements)
+        .def_ro("format", &geometry::FileCheck::format)
+        .def_ro("bodies", &geometry::FileCheck::bodies)
+        .def_ro("regions", &geometry::FileCheck::regions)
+        .def_prop_ro("warnings",
+                     [](const geometry::FileCheck& check) { return problems_from(check.warnings); })
         .def_ro("surface", &geometry::FileCheck::surface)
         .def_ro("quality", &geometry::FileCheck::quality)
         .def_prop_ro("problems",
@@ -286,6 +292,8 @@ void bind_single_files(nb::module_& m) {
         .def_prop_ro("before_problems",
                      [](const geometry::MeshedFile& f) { return problems_from(f.before_problems); })
         .def_ro("change", &geometry::MeshedFile::change)
+        .def_prop_ro("warnings",
+                     [](const geometry::MeshedFile& f) { return problems_from(geometry::warnings_of(f)); })
         .def_ro("tries", &geometry::MeshedFile::tries);
     m.def(
         "check_file",
@@ -296,24 +304,33 @@ void bind_single_files(nb::module_& m) {
     m.def(
         "mesh_file",
         [](const Path& source, const Path& target, const std::optional<std::string>& unit, double size_m,
-           double max_change_m, int threads, double limit_s) {
+           double max_change_m, int threads, double limit_s, const std::string& mesher,
+           const std::map<std::string, std::string>& own) {
             const auto known_unit = unit_from(unit);
-            // One limit for all tries together.
-            const auto start = std::chrono::steady_clock::now();
-            const auto mesher = [&](const Surface& surface, const geometry::MeshOptions& options) {
-                const engine::Seconds used = std::chrono::steady_clock::now() - start;
-                return ftetwild::mesh(
-                    surface, {.size_m = options.size_m,
-                              .max_move_m = options.max_change_m,
-                              .limit = std::max(engine::Seconds(limit_s) - used, engine::Seconds(0.0)),
-                              .threads = threads});
-            };
-            return value_or_raise(wait_for([&] {
-                return geometry::mesh_file(source, target, known_unit, {size_m, max_change_m}, mesher);
-            }));
+            const auto tool = value_or_raise(geometry::find_mesher(mesher));
+            const geometry::MeshOptions options{.size_m = size_m,
+                                                .max_change_m = max_change_m,
+                                                .cores = threads,
+                                                .limit_s = limit_s,
+                                                .own = own};
+            return value_or_raise(wait_for(
+                [&] { return geometry::mesh_file(source, target, known_unit, options, tool.mesh); }));
         },
         "source"_a, "target"_a, "unit"_a, "size_m"_a = 0.0, "max_change_m"_a = 0.0, "threads"_a = 1,
-        "limit_s"_a = 600.0, "Meshes with fTetWild. A size of 0 is chosen from the shape");
+        "limit_s"_a = 600.0, "mesher"_a = "", "options"_a = std::map<std::string, std::string>(),
+        "A size of 0 is chosen from the shape, and an empty mesher is the first one");
+    m.def(
+        "file_command",
+        [](const std::string& name, const std::string& inputs) {
+            const auto values = Json::parse(inputs);
+            const auto result = value_or_raise(wait_for([&] {
+                return name == "RepairFile" ? commands::repair_file(values) : commands::convert_file(values);
+            }));
+            Json warnings = Json::array();
+            for (const auto& w : result.warnings) warnings.push_back({w.code, w.text, w.fix});
+            return Json{{"value", result.value}, {"warnings", warnings}}.dump();
+        },
+        "name"_a, "inputs"_a, "RepairFile or ConvertFile, as JSON in and out");
 }
 
 void bind_febio(nb::module_ m) {
@@ -364,6 +381,7 @@ void bind_febio(nb::module_ m) {
 NB_MODULE(_core, m) {
     m.doc() = "C++ parts of The Matrix. All values are in SI units. Use the functions of matrix instead";
     m.attr("__version__") = MATRIX_VERSION;
+    commands::add_file_tools();
     bind_files(m);
     bind_shapes(m);
     bind_reports(m);
