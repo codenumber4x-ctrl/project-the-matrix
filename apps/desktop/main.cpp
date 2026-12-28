@@ -91,7 +91,6 @@ int main(int argc, char** argv) {
          {"result", "Opens a file with results.", "FILE"}});
     parser.process(program);
 
-    using matrix::desktop::window_settings;
     const QString theme = parser.value("theme");
     const QString page = parser.value("page");
     if (!theme.isEmpty() && theme != "light" && theme != "dark") return refuse("--theme is dark or light");
@@ -104,9 +103,9 @@ int main(int argc, char** argv) {
         size = QSize(sides.value(0).toInt(), sides.value(1).toInt());
         if (size.width() < 1 || size.height() < 1) return refuse("--size is written like 1440x900");
     }
-    const bool light = theme.isEmpty() ? window_settings().value("light", false).toBool() : theme == "light";
-    const double text = parser.isSet("text") ? parser.value("text").toDouble() / 100
-                                             : window_settings().value("text_scale", 1.0).toDouble();
+    const bool light = theme.isEmpty() ? matrix::desktop::light_wanted() : theme == "light";
+    const double text =
+        parser.isSet("text") ? parser.value("text").toDouble() / 100 : matrix::desktop::text_scale_wanted();
     matrix::desktop::set_theme(light, text);
 
     matrix::add_all_commands();

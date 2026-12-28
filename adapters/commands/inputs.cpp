@@ -4,6 +4,8 @@
 #include <format>
 #include <thread>
 
+#include "core/settings/settings.hpp"
+
 namespace matrix::commands {
 
 std::string text_of(const Json& inputs, const std::string& name) {
@@ -69,14 +71,19 @@ std::vector<InputInfo> mesh_inputs() {
     std::vector<InputInfo> list{
         input("size", "length", "Wanted length of element edges. Standard: 1/20 of the shape's diagonal"),
         input("max_change", "length", "How far the skin may move. Standard: 1/1000 of the diagonal"),
-        input("mesher", "choice", "The program that makes the mesh"),
+        input("mesher", "choice", "The program that makes the mesh. Standard: as in your settings"),
         input("options", "table", "Settings of the mesher itself, by its own names"),
         input("cores", "whole", "Processor cores to use. Several parts are meshed side by side"),
         input("limit", "time", "Longest time for one part", "10 min"),
     };
     for (const auto& mesher : geometry::meshers()) list[2].choices.push_back(mesher.name);
-    if (!list[2].choices.empty()) list[2].standard = list[2].choices.front();
     return list;
+}
+
+Outcome<geometry::MesherInfo> wanted_mesher(const Json& inputs) {
+    const auto given = text_of(inputs, "mesher");
+    const std::string usual = settings::value_of("mesh.mesher");
+    return geometry::find_mesher(given.empty() && usual != "automatic" ? usual : given);
 }
 
 Outcome<geometry::MeshOptions> mesh_options(const Json& inputs, const Progress& progress) {

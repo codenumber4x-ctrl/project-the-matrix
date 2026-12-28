@@ -539,8 +539,7 @@ void MainWindow::use_unit(int number) {
 
 void MainWindow::apply_theme(bool light, double scale) {
     set_theme(light, scale);
-    window_settings().setValue("light", light);
-    window_settings().setValue("text_scale", text_scale());
+    keep_theme(light, text_scale());
     right_->setMinimumWidth(scaled(230));
     scene_->restyle();
     if (results_) results_->restyle();

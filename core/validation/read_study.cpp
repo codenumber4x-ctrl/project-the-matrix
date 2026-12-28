@@ -6,6 +6,7 @@
 #include <format>
 
 #include "core/files/atomic_write.hpp"
+#include "core/settings/settings.hpp"
 #include "core/validation/block.hpp"
 
 namespace fs = std::filesystem;
@@ -265,10 +266,19 @@ int cores_here() {
     return ::sched_getaffinity(0, sizeof usable, &usable) == 0 ? CPU_COUNT(&usable) : 1;
 }
 
+/// For a study that does not say it: as the user has set it, or else one, so that runs can be repeated.
+int usual_cores(int standard) {
+    const auto wanted = settings::read_setting("computing.cores");
+    if (!wanted || wanted.value().level == "default") return standard;
+    const int cores = static_cast<int>(wanted.value().value.get<double>());
+    return std::clamp(cores > 0 ? cores : cores_here() - 1, 1, std::max(1, cores_here()));
+}
+
 void read_resources(Block& top, Study& study) {
     auto limits = top.block("resources");
+    if (!limits || !limits->has("cores")) study.cores = usual_cores(study.cores);
     if (!limits) return;
-    study.cores = limits->whole("cores");
+    if (limits->has("cores")) study.cores = limits->whole("cores");
     if (const int here = cores_here(); study.cores > here) {
         limits->note_at_name("cores", std::format("This computer has only {}", here), "They are all used",
                              false);
@@ -356,7 +366,8 @@ Outcome<Reading> read_study(const fs::path& file, const Surroundings& project) {
         static_cast<void>(top.text("format"));
     }
     study.name = top.text("study");
-    if (!study.name.empty() && !is_file_name(study.name)) {
+    // In a project, runs have folders with names of their own.
+    if (project == nullptr && !study.name.empty() && !is_file_name(study.name)) {
         top.note("study", "This name is also used for a folder", "Use letters, digits, - and _");
     }
     study.description = top.text("description");
