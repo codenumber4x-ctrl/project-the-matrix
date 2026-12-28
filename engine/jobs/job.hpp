@@ -2,6 +2,7 @@
 
 #include <condition_variable>
 
+#include "core/files/atomic_write.hpp"
 #include "engine/jobs/worker_process.hpp"
 
 namespace matrix::engine {

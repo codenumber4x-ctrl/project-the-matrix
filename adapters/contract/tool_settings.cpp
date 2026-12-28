@@ -1,5 +1,7 @@
 #include "adapters/contract/tool_settings.hpp"
 
+#include <format>
+
 #include "core/files/atomic_write.hpp"
 #include "core/files/yaml.hpp"
 
