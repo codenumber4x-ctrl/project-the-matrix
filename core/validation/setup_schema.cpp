@@ -141,7 +141,7 @@ Field conditions(std::string help) {
         all.fields.push_back({.name = "value",
                               .kind = kind.quantity,
                               .help = kind.help,
-                              .count = kind.count,
+                              .count = static_cast<std::size_t>(kind.count),
                               .when = of(kind.name)});
     }
     return all;

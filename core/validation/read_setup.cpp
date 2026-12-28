@@ -83,11 +83,12 @@ void read_materials(Block& top, Setup& setup) {
     for (const auto& name : materials->names()) {
         auto one = materials->block(name);
         if (!one) continue;
-        SetupMaterial material{.name = name};
+        SetupMaterial material;
+        material.name = name;
         for (const auto& field : one->names()) {
             if (one->is_quantity(field)) material.values[field] = one->quantity(field);
         }
-        one->text("source");
+        static_cast<void>(one->text("source"));  // only checked
         material.tools = one->tool_sections();
         one->finish();
         setup.materials.push_back(std::move(material));
