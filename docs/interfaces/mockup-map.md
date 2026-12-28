@@ -42,6 +42,10 @@ will look. It does not prove that it works, which is the job of the [tests](../t
 | REQ-DEV-002 Devices can be spread over the body | Devices page: Touch skin, Touch nerves in the hand. Windows: Sensor |
 | REQ-DEV-003 The full signal path is modelled | Devices page. Windows: Nerve input, Circuit editor |
 | REQ-DEV-004 Motion can be recorded or driven | Devices page. Windows: Computation and commands |
+| REQ-HEAR-001 A sound can be followed to the nerve | Not drawn on its own yet. Windows: Sound at the ears, Nerve input |
+| REQ-HEAR-002 Each link of hearing can be simple or exact | Not drawn on its own yet. Windows: Sensor, studies/lift.yaml |
+| REQ-HEAR-003 Hearing results say what they rest on | Not drawn on its own yet. Windows: Compare runs |
+| REQ-HEAR-004 Ear shapes stay apart | Windows: Export, Privacy and safety |
 | REQ-ENV-001 Any environment can be used | Build page. Windows: Environment |
 | REQ-ENV-002 Scenes are physical, not only visual | Build page: Room and imported objects. Windows: Environment, Material library, materials/muscle.yaml, PFFDTD: room.json |
 | REQ-ENV-003 Sound sources can be loaded | Windows: Environment, Sound at the ears |

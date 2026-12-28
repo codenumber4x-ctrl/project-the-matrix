@@ -37,6 +37,8 @@ Nothing leaves this list without the project owner's decision.
 15. Case studies and references
 16. World view: the robot steps through a realistic room or street, sees, hears, feels, and
     reacts
+17. Human hearing as a full test case, from sound at the outer ear to nerve signals, on true anatomy, as in
+    [decision 0026](decisions/0026-inner-ear-as-a-test-case.md)
 
 **Current focus:** a human-like body with human-like muscles, so results can be compared
 with the many published human measurements. Motors, batteries, and ROS come later. See
@@ -105,6 +107,7 @@ are](decisions/0022-dependencies-unchanged.md), and never change their source.
 | Slurm and GPUs | [Slurm and GPU support](architecture/slurm-and-gpu.md) |
 | Scenes and OpenUSD | [Scenes](components/scene-openusd.md) |
 | Room acoustics and robot hearing | [Sound](components/acoustics.md) |
+| Human hearing, from sound to nerve signals | [Hearing](components/hearing.md), [ear shapes](references/ear-shapes.md) |
 | Robot in a room or street, seeing and reacting | [World view](components/world-view.md) |
 | Ready-made rooms, streets, and materials | [Starter library](components/starter-library.md) |
 | Realistic images and robot cameras | [Light and rendering](components/light-and-rendering.md) |
@@ -141,6 +144,7 @@ are](decisions/0022-dependencies-unchanged.md), and never change their source.
 | 14 | Test plan; build and release |
 | 15 | Case studies; references |
 | 16 | World view |
+| 17 | Hearing. First chain: outer ear to nerve, without shapes. Later: each link in 3D, the path to the brain, and balance |
 
 ## Decisions that need the owner
 
@@ -150,6 +154,7 @@ are](decisions/0022-dependencies-unchanged.md), and never change their source.
 4. Settle the [licence](decisions/0001-open-source-licence.md) before any release.
 5. Provide a Linux GPU computer and access to a Slurm cluster for trials T5 and T10.
 6. Offer a room that we may photograph, with a camera that saves raw pictures, for trial T13.
+7. Answer the seven questions about [hearing](components/hearing.md), and [decision 0028](decisions/0028-solving-hearing.md).
 
 ## Folder architecture
 
