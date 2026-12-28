@@ -80,12 +80,13 @@ modules:
       - "export_table(plot: PlotId, path: Path) -> None | Saves curves as CSV, with units | origin.stamp"
   console:
     title: Python console and recorder
-    files: [panels/console.cpp]
+    files: [panels/console.cpp, panels/python_watch.cpp]
     does: Shows each action as a Python line and runs scripts.
     req: [REQ-START-001]
     functions:
       - "show_as_python(command: Command) -> str | Writes the Python line for an action | history.as_python"
       - "run_script(path: Path) -> int | Runs a script against the open project, after a trust check | trust.is_trusted, project_api.open"
+      - "stop() -> None | Ends the lines that run now. The window stays usable meanwhile"
   tool_window:
     title: Tool windows
     files: [windows/tool_functions.cpp, windows/raw_editor.cpp]

@@ -1,31 +1,10 @@
-"""Every function and setting of the outside tools: mx.tools.febio.describe("neo-Hookean")."""
+"""Every function and setting of the outside tools: mx.tools["NAME"].describe("FEATURE")."""
 
-import warnings
 from collections.abc import Iterator, MutableMapping
-from functools import cache
 from pathlib import Path
 from typing import Any
 
-from matrix import _core
-
-
-@cache
-def _own_session() -> Any:
-    return _core.Session("python")
-
-
-class Commands:
-    """Sends commands to a session: the given one, or that of the window, or else one without a project."""
-
-    def __init__(self, session: Any = None):
-        self._session = session
-
-    def _do(self, command: str, **inputs: Any) -> dict:
-        session = self._session or _core.shared_session() or _own_session()
-        value, notes = session.execute(command, {name: one for name, one in inputs.items() if one is not None})
-        for note in notes:
-            warnings.warn(f"{note.text}. {note.fix}", stacklevel=3)
-        return value
+from matrix.commands import Commands
 
 
 class Options(MutableMapping):
@@ -92,7 +71,7 @@ class Tool(Commands):
 
 
 class Tools(Commands):
-    """All tools: tools.febio, or tools["clang-format"]."""
+    """All tools: tools.NAME, or tools["NAME"] where the name has other signs."""
 
     def search(self, words: str, **search: Any) -> list[dict]:
         """Finds features in all tools by words."""

@@ -34,9 +34,11 @@ ViewBar::ViewBar(QWidget* parent) : QWidget(parent), corner_(new QWidget) {
         row->addWidget(one);
         return one;
     };
-    list(tr("What a click selects"), tr("What a click selects. Faces, edges, and points come later."),
+    list(tr("What a click selects"), tr("What a click selects. Edges and points come later."),
          {{tr("Pick: part"), "@pick:part"},
-          {tr("Face (later)"), ""},
+          {tr("Pick: face"), "@pick:face"},
+          {tr("Pick: faces up to an edge"), "@pick:patch"},
+          {tr("Pick: side"), "@pick:side"},
           {tr("Edge (later)"), ""},
           {tr("Point (later)"), ""}});
     list(tr("How to select"), tr("One item, or all inside a drawn box."),

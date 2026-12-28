@@ -39,6 +39,9 @@ Outcome<std::vector<validation::Mistake>> check_study(const StudyOrder& order);
 /// Checks, then starts, or lets the run wait for others. E-CHECK when the study has mistakes.
 Outcome<RunState> start_run(const StudyOrder& order);
 
+/// Goes on from the last moment that a run saved, with the study as it was. E-CHECKPOINT when there is none.
+Outcome<RunState> resume_run(const std::filesystem::path& folder);
+
 /// Tells everything so far, then what is new, and answers when the run is over or `leave` becomes true. Also
 /// for runs that ended long ago. The run itself goes on.
 Outcome<RunState> watch_run(const std::filesystem::path& folder,

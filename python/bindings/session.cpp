@@ -16,11 +16,14 @@
 
 #include "adapters/commands/all_commands.hpp"
 #include "core/project/project_io.hpp"
+#include "core/security/trust.hpp"
 #include "python/bindings/bindings.hpp"
+#include "python/bindings/convert.hpp"
 
 namespace nb = nanobind;
 using namespace nb::literals;
 using namespace matrix;
+using python::value_or_raise;
 
 namespace {
 
@@ -32,15 +35,6 @@ nb::list python_problems(const std::vector<Problem>& problems) {
     nb::list list;
     for (const auto& problem : problems) list.append(python_problem(problem));
     return list;
-}
-
-template <class T>
-T value_or_raise(Outcome<T> outcome) {
-    if (outcome) return std::move(outcome.value());
-    const auto& [code, text, fix] = outcome.problem();
-    const nb::object kind = nb::module_::import_("matrix.errors").attr("MatrixError");
-    PyErr_SetObject(kind.ptr(), kind(code, text, fix).ptr());
-    throw nb::python_error();
 }
 
 nb::object to_python(const Json& value) {
@@ -161,7 +155,8 @@ auto wait_for(Progress& progress, Work work) {
             const nb::gil_scoped_release others_may_run;
             if (answer.wait_for(std::chrono::milliseconds(100)) == std::future_status::ready) break;
         }
-        if (!interrupted && PyErr_CheckSignals() != 0) {
+        // In the window, the calls that wait give it its turn, and tell of its Stop button.
+        if (!interrupted && (PyErr_CheckSignals() != 0 || Py_MakePendingCalls() != 0)) {
             interrupted = true;
             PyErr_Clear();
             progress.stop = true;
@@ -268,6 +263,12 @@ void bind_session(nb::module_& m) {
             [](const Session& s, const std::string& name) { return to_python(value_or_raise(s.find(name))); },
             "id_or_name"_a)
         .def(
+            "find_run",
+            [](const Session& s, const std::string& name) {
+                return to_python(value_or_raise(find_run(s, name)));
+            },
+            "name"_a, "A run by its ID or name, or the last run of a study")
+        .def(
             "text", [](const Session& s, const std::string& file) { return value_or_raise(s.text(file)); },
             "file"_a, "A text file of the project, with changes that are not saved yet")
         .def("problems", [](const Session& s) { return python_problems(s.problems()); })
@@ -290,6 +291,8 @@ void bind_session(nb::module_& m) {
     m.def("list_commands", &commands, "Every command, with its inputs and help");
     m.def("shared_session", &shared_session, nb::rv_policy::reference,
           "The project that is open in the window, or None outside of it");
+    m.def("is_trusted", &is_trusted, "project"_a,
+          "False for a project from someone else: nothing in it may run");
     m.def("recent_projects", &project::recent_projects);
     m.def(
         "list_autosaves",

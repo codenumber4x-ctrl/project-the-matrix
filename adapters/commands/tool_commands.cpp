@@ -191,8 +191,11 @@ Outcome<Result> call_tool(Session& session, const Json& inputs, Progress& progre
     if (!known) return known.problem();
     const auto feature = adapters::find_feature(*known.value().catalogue, text(inputs, "function"));
     if (!feature) return feature.problem();
-    const Json given = inputs.value("values", Json::object());
-    if (const auto wrong = adapters::check_values(feature.value(), given)) return *wrong;
+    const Json named = inputs.value("values", Json::object());
+    if (const auto wrong = adapters::check_values(feature.value(), named)) return *wrong;
+    const auto read = adapters::read_values(feature.value(), named);
+    if (!read) return read.problem();
+    const Json& given = read.value();
     const auto changed = settings_of_project(session, text(inputs, "tool"));
     if (!changed) return changed.problem();
     adapters::Call call{.function = feature.value()["name"],
@@ -263,7 +266,7 @@ Outcome<Result> check_computer(Session& session, const Json& inputs, Progress& p
     return result;
 }
 
-const InputInfo kTool = needed("tool", "text", "Its name, such as febio");
+const InputInfo kTool = needed("tool", "text", "Its name, as in the list of tools");
 
 std::vector<InputInfo> page(std::vector<InputInfo> first) {
     first.push_back(maybe("kind", "text", "Only this kind, such as material or filter"));

@@ -37,7 +37,7 @@ All 149 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Fibre directions | MakeFibres | [`fibres.make_fibres`](geometry.md#fibres), [`fibres.measure_fibres`](geometry.md#fibres) |
 | Mesh quality | CheckFile, GenerateMesh | [`single_file.check_file`](geometry.md#single-file), [`meshing.make_mesh`](geometry.md#meshing), [`meshing.check_quality`](geometry.md#meshing) |
 | Refinement study | MeshConvergence | [`study.refine_study`](engine.md#study), [`balance.estimate_error`](results.md#balance) |
-| Select by rule | NameRegion | [`selection.select_by_rule`](geometry.md#selection), [`selection.grow`](geometry.md#selection), [`parts.name_region`](geometry.md#parts) |
+| Select by rule | NameRegion, MeasureRegion | [`selection.select_by_rule`](geometry.md#selection), [`selection.grow`](geometry.md#selection), [`parts.name_region`](geometry.md#parts), [`importers.match_regions`](geometry.md#importers) |
 | Move and rotate | MoveItem | [`view_tools.show_handles`](desktop.md#view-tools), [`scene.place`](core.md#scene), [`scene.snap`](core.md#scene) |
 | Local axes | AddAxes | [`parts.make_axes`](geometry.md#parts) |
 | Add physics | AddPhysics | [`catalogue.list_features`](adapters.md#catalogue), [`project.apply_change`](core.md#project) |
@@ -77,7 +77,7 @@ All 149 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Live values | FollowValues | [`service.watch_values`](engine.md#service), [`jobs.live_values`](engine.md#jobs) |
 | Notifications | none, it only shows or changes the user's own settings | [`notices.show_notice`](desktop.md#notices), [`notices.open_notice`](desktop.md#notices) |
 | project.yaml | SetValue | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project) |
-| studies/lift.yaml | SetValue, NewStudy | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project), [`study.make_plan`](engine.md#study), [`coupling.group_coupled`](engine.md#coupling) |
+| studies/lift.yaml | SetValue, AddPart, AddStep, SetCurve, NewStudy | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project), [`study.make_plan`](engine.md#study), [`coupling.group_coupled`](engine.md#coupling) |
 | materials/muscle.yaml | SetValue | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project) |
 | lab-cluster.yaml | AddCluster, TestCluster | [`slurm.test_cluster`](engine.md#slurm) |
 | Job script, Slurm | ShowInputFiles | [`contract.render_input`](adapters.md#contract), [`slurm.make_script`](engine.md#slurm), [`coupling.make_precice_config`](engine.md#coupling) |

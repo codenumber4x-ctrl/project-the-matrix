@@ -1,6 +1,8 @@
 # Command line, Python, and configuration
 
-All names here are proposals.
+This page is the plan. **What works now:** every command of the core that has code also has its command here, and
+its word in Python. `matrix --help` lists them, and a command without code is not listed. `examples/README.md` shows the
+most common ones.
 
 ## Command line
 
@@ -21,6 +23,11 @@ There are two ways to work without the window, and both reach every function:
 On a computer without a screen, the first two explain this, list the commands, and end with
 code 2. They never fail silently.
 
+All other commands use the project of the current folder, or of one above it. `matrix check`, `mesh -o`, `repair -o`,
+`convert`, and `view` work on single files and need no project.
+
+To go back to an automatic save of a damaged project: `matrix arm.matrix --autosave latest`.
+
 ### Scripts
 
 | Command | Does |
@@ -38,7 +45,7 @@ because they do not change the project.
 
 | Group | Commands |
 |---|---|
-| Project | `new`, `info`, `trust`, `set`, `history`, `undo`, `revert`, `package` |
+| Project | `new`, `info`, `trust`, `set`, `history`, `undo`, `redo`, `revert`, `package` |
 | Items | `rename`, `duplicate`, `delete`, `suppress`, `tag`, `comment`, `take`, `find-files` |
 | Files alone or in a project | `import`, `refresh`, `convert`, `export`, `view`, `check` |
 | Shapes and mesh | `add`, `combine`, `move`, `joint`, `axes`, `region`, `repair`, `mesh`, `fibres` |
@@ -80,8 +87,10 @@ are binary, and open in the window, in ParaView, or in Python.
 
 ### Rules for every command
 
-- `--help` explains it, and `--json` gives output for other programs.
-- A command that deletes something asks first, unless `--yes` is given.
+- `--help` explains it, and `--json` gives output for other programs: the answer, and its warnings under `notes`.
+  Numbers are in SI units.
+- Results go to the output, and progress and warnings to the error stream.
+- A command that deletes or replaces something asks first, unless `--yes` is given.
 - A file without units makes the command ask, or needs `--units mm`.
 
 | Exit code | Meaning |
@@ -100,7 +109,11 @@ have names, such as `biceps.origin`.
 
 ### How it is built
 
-The commands are a thin Python layer made with Typer. Each one sends a named command to the
+Every change is saved at once and can be undone with `matrix undo`, also in another terminal and in the window. A
+study stands for its last run, so `matrix results lift` works.
+
+The commands are a thin Python layer made with Typer. A table says which words stand for which command of the core.
+Options, help, and checks come from the core. Each one sends a named command to the
 core, exactly as a button does. No rule or calculation lives in the command line itself.
 
 ## Python
@@ -115,8 +128,22 @@ run = arm.studies["flex"].run(cores=16)
 print(run["biceps"].stress.max())
 ```
 
-Values carry units. The same functions work in the console inside the desktop application,
-in a script, and on a cluster.
+Values carry units. So far, results come as plain numbers in SI units. The same functions work in the console inside
+the desktop application, in a script, and on a cluster.
+
+| Word | Gives |
+|---|---|
+| `mx.new("arm")`, `mx.open("arm.matrix")`, `mx.current()` | A project |
+| `arm["biceps"]`, `arm.parts`, `arm.meshes`, `arm.materials`, `arm.studies`, `arm.runs` | Its items, by name or ID |
+| `item.name`, `item.tags`, `item.density = "1060 kg/m^3"`, `lift["steps[0].solver"]` | Any value of an item, to read and to change |
+| `arm.import_file(...)`, `part.mesh(...)`, `arm.add_study(...)`, `study.check()`, `study.run()` | The work, step by step |
+| `run["biceps"].stress`, `run.find(...)`, `run.picture(...)`, `run.plot(...)`, `run.checks()` | Results |
+| `arm.undo()`, `arm.redo()`, `arm.history()` | Earlier states |
+| `mx.tools.febio`, `mx.results.open_run(...)`, `mx.settings`, `mx.doctor()` | Tools, a run in any folder, your settings, and this computer |
+| `arm.execute("RenameItem", {...})` | Any command by its name. The history of the window shows this form |
+
+`matrix python` opens a console with `mx` and the project of the current folder as `project`. `matrix python study.py`
+runs a script with the same two. A script inside a project that you do not trust is refused.
 
 ## Configuration
 
@@ -134,6 +161,42 @@ container: apptainer
 ```
 
 It holds no passwords. Login uses the user's existing SSH set-up.
+
+### A study with several parts
+
+A study file with `parts` holds everything in our own words. What only one tool has stands under the name of that
+tool, so nothing of ours is lost when the solver is changed.
+
+```yaml
+format: 1
+study: press
+parts:
+  - {item: part-1}                       # with the material that it has in the project
+  - {item: part-2, rigid: true}
+curves:
+  ramp: {points: [[0 s, 0], [1 s, 1]]}   # times of the whole study
+conditions: []                           # what acts in every step
+steps:
+  - id: press
+    solver: febio
+    physics: structure
+    end_time: 1 s
+    settings: {steps: 10}
+    conditions:
+      - {kind: hold, name: foot, where: knee}
+      - {kind: load, name: weight, where: hip, value: [0 N, 0 N, -100 N], over_time: ramp}
+      - {kind: contact, name: joint, where: [knee, plate], how: tied}
+      - {kind: feature, name: own, where: hip, febio: {feature: load/pressure, pressure: 1 kPa}}
+outputs:
+  values: [movement, stress]
+  every: 0.1 s                           # or every_steps: 2, or at: [0.2 s, 1 s]
+  febio: [strain energy density]
+```
+
+`where` names regions or whole parts. A region is a file in `regions/` with its rules. It holds no numbers of a mesh,
+so it is found again after a new mesh, and a warning says what was lost. Kinds of conditions are hold, move, load,
+pressure, contact, spring, gravity, temperature, and speed, and a solver may add its own. The check names those that the
+chosen solver does not know. The end is always saved.
 
 ## Compared with other tools
 

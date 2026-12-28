@@ -68,14 +68,14 @@ flowchart TD
 
 | Part | Requirements | Design | Mockup | Trial | Code | Tests |
 |---|---|---|---|---|---|---|
-| Project files and commands | Written | Written | Not needed | None planned | Begun: 59 of 105 commands | Begun |
+| Project files and commands | Written | Written | Not needed | None planned | Begun: 68 of 109 commands | Begun |
 | Desktop GUI | Written | Written | Yes | T1, T9 | Begun: Build, Mesh, Physics, Study, Results | Begun |
-| Command line and Python | Written | Written | Not needed | None planned | Begun: command line `check`, `mesh`, `run`, `doctor`; Python has every command | Begun |
+| Command line and Python | Written | Written | Not needed | None planned | Begun: every command that has code, also as Python objects | Begun |
 | Geometry and meshing | Written | Written | Yes | T3 | Begun: repair, fTetWild, fibres | Begun |
 | Importing | Written | Written | Yes | T11 | Begun: shapes and meshes. No scenes or robots | Begun |
 | Tool functions | Written | Written | Yes | T2 | Begun: search, settings, call, raw files | Begun |
 | Scenes | Written | Detailed | Yes | T11 | No | Planned |
-| Mechanics, muscle, contact | Written | Written | Yes | T3, T4, T5 | Begun: FEBio, one part, no contact | Begun |
+| Mechanics, muscle, contact | Written | Written | Yes | T3, T4, T5 | Begun: FEBio, several parts, steps, curves, contact | Begun |
 | Flow, heat, particles | Written | Written | Yes | T7 | No | Planned |
 | Sound | Written | Detailed | Yes | T8 | No | Planned |
 | Light and rendering | Written | Detailed | Yes | T11, T13 | No | Planned |
@@ -97,11 +97,24 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 
 ## What does not work yet
 
-- The command line has no commands for projects. Use the window, or Python.
+- On the command line, `matrix revert` finds nothing to take back, because each command saves. Use `matrix undo`.
+- Stop in the Python panel ends loops and waiting commands, but not a single long call, such as `time.sleep(1000)`.
+- `computing.cores` counts only for a study that says no number, and only when the user has set it. Else such a study
+  runs on one core, so that it can be repeated.
+- A parameter of the project, such as `hand_load`, cannot be used in a study file yet. Only commands understand it.
+- A mesh that is too far from its shape is refused. Of the 899 stored meshes, 57 are beyond the limits: all 20 damaged
+  ones, but also 31 changed ones and 6 good ones, whose skin moved a little more than ten times an allowed 0.02 to
+  0.08 mm. A larger allowed change lets them pass.
+  The volume of a shape with holes is not exact, so as much is allowed on top as its holes leave open.
 - A stopped run cannot be continued. Its finished steps stay in its folder.
-- A study file reaches one part with one material: no contact, joints, or ten-point elements. The newer muscle
-  settings and results over time are in the code of the FEBio adapter only.
-- Regions are shares of the length of a part. Faces cannot be picked or named for a study.
+- A study with a list of parts takes no fibres or activation, no joints, and no ten-point elements yet. Studies with
+  one part still do the muscles.
+- Its run cannot go on after a stop. Finished moments stay in its folder.
+- Its forms offer every feature of the solver only by name, with its settings typed as a table. A list to choose from,
+  with a field for each setting, comes next. Only solids were run so far, not fluid or biphasic models.
+- Model files of FEBio cannot be imported into a study or exported from one yet.
+- In the 3D view, faces are picked one by one, up to an edge, or as a side. A brush, points, and volumes are only
+  reached with rules.
 - The pages Devices, World, and Render only say what comes later.
 - The window was tried without a graphics card only, and not on WSL2.
 - Volume muscles do not react to speed. FEBio's own setting for it does nothing, see the
@@ -115,7 +128,7 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 |---|---|
 | Requirements | 62 approved |
 | Designs | 97 approved, 1 proposed: the new wording of `DES-PLAN-001` |
-| Planned tests | 291 in 39 groups. The first 68 are approved: 27 have code, and 17 more have code for a part. `python3 tests/check_ids.py` lists them |
+| Planned tests | 291 in 39 groups. The first 68 are approved: 27 have code, and 20 more have code for a part. `python3 tests/check_ids.py` lists them |
 | Decisions | 26 accepted, 1 tentative, 1 rejected |
 | Tools documented | 31 |
 | File formats documented | 43 |
@@ -123,7 +136,7 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 | ParaView features listed | 242 sources, 277 filters |
 | Gmsh features listed | 370 functions, 719 settings |
 | Mitsuba features listed | 104 parts |
-| Code design | 11 programs and libraries, 101 modules, 459 functions, 93 data records, 105 commands, 35 errors |
+| Code design | 11 programs and libraries, 101 modules, 467 functions, 93 data records, 105 commands, 35 errors |
 | System map | 137 views, with every module, function, and call; 36 tools; 14 flows |
 | Mockup | 61 page views and 149 windows, in two themes, with the functions behind each |
 
@@ -134,7 +147,7 @@ Every requirement has a design, and every design has a planned test. The
 
 **The work,** as [issues in four steps](https://github.com/codenumber4x-ctrl/project-the-matrix/milestones):
 
-1. Any part of the body from file to mesh to FEBio, with its tests. Works in window and Python; 24 approved tests still
+1. Any part of the body from file to mesh to FEBio, with its tests. Works in window, command line, and Python; 21 approved tests still
    have no code.
 2. The whole body loaded and meshed. First run: 879 of 957 parts have a mesh close to the shape. The thin sheets
    fail. All are [stored as test cases](testing/test-plan.md).
