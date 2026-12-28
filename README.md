@@ -34,7 +34,14 @@ finished, and there is no window yet. To try the code, see [build and test](#bui
 
 ## Build and test
 
-On Linux, with Git and [Pixi](https://pixi.prefix.dev/) installed, in this folder:
+On Linux, with Git and [Pixi](https://pixi.prefix.dev/) 0.87.0 or newer. An older Pixi is refused. To
+get the version we use:
+
+```bash
+curl -fsSL https://pixi.sh/install.sh | PIXI_VERSION=v0.87.0 bash
+```
+
+Then open a new terminal, and in this folder:
 
 ```bash
 pixi install                                      # compiler, libraries, Python

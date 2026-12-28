@@ -9,7 +9,8 @@ Studies only. The shapes are real human anatomy, downloaded on your computer and
 
 ## Before the first run
 
-In the folder of the project, once:
+With Pixi 0.87.0 or newer, as the [main page](../README.md#build-and-test) says. In the folder of the
+project, once:
 
 ```bash
 pixi install
