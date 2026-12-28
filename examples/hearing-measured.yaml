@@ -1,0 +1,67 @@
+# What was measured in people, and the limits for examples/hearing.yaml. Written before the first run.
+# A limit never changes to make a run pass. "Spread" means the mean minus and plus 1.96 standard deviations.
+
+stapes_velocity:            # dB, 0 dB is 1 um/s for 1 Pa at the eardrum
+  source: Koch 2022, table 2, 366 ears of the dead, https://pmc.ncbi.nlm.nih.gov/articles/PMC9568555/
+  note: Limits are the printed range for 95 % of ears. The delay of the eardrum was fitted to the means
+  mean: {125: 26.3, 250: 29.7, 500: 36.8, 1000: 41.6, 2000: 36.3, 3000: 32.3, 4000: 30.2, 6000: 24.4}
+  limits:
+    {125: [14.7, 38.0], 250: [17.8, 41.6], 500: [24.1, 49.4], 1000: [31.3, 52.0], 2000: [24.0, 48.7],
+     3000: [17.4, 47.1], 4000: [12.0, 48.4], 6000: [6.0, 42.9]}
+
+partition_pressure:         # dB, largest near 1 kHz, pressure across the partition for the pressure at the eardrum
+  source: Nakajima 2009, https://pmc.ncbi.nlm.nih.gov/articles/PMC2644388/
+  note: Lowest and highest ear
+  limits: [10, 28]
+
+cochlea_impedance:
+  source: Frear 2018, table 2, https://pmc.ncbi.nlm.nih.gov/articles/PMC6923800/
+  note: A resistor beside a mass, fitted by the authors. Their standard deviation is about 5 dB
+  resistance: 3.04e+10      # Pa s/m^3
+  mass: 6.46e+7             # Pa s^2/m^3
+  spread_dB: 9.8
+  frequencies: [125, 250, 500, 1000, 2000]
+
+place_map:                  # mm from the base, for the model that was built to follow this map
+  source: Greenwood 1990, 165.4 (10^(2.1 (1 - x / L)) - 0.88) Hz. The paper was not opened by us
+  note: Checks the program only
+  limit_mm: 0.5             # our choice
+
+tuning:                     # centre frequency over width of an equal rectangle
+  source: Shera 2002, table 1, https://pmc.ncbi.nlm.nih.gov/articles/PMC122516/
+  note: Limits from the printed 95 % confidence of both numbers of the fit, 12.7 (1.0) f^0.30 (6)
+  limits: {1000: [11.7, 13.7], 2000: [13.8, 17.6], 4000: [16.3, 22.6], 8000: [19.3, 29.0]}
+
+delay:                      # ms, of a quiet tone inside the cochlea
+  source: Shera 2002, table 1, 5.5 (6) f^0.37 (7) periods
+  note: From sounds that the ear sends back, and disputed. 95 % confidence of the fit, not a spread between people
+  level_dB: 40
+  limits: {1000: [4.9, 6.1], 2000: [3.0, 4.1], 4000: [1.9, 2.8], 8000: [1.1, 1.9]}
+
+onset:                      # ms, until a loud tone pip reaches 10 % of its largest movement
+  source: Polak 2022, table 1, up to 16 people with hearing loss, https://pmc.ncbi.nlm.nih.gov/articles/PMC8946056/
+  note: Spread. The levels were 101 to 115 dB above normal hearing. The run uses 110 dB SPL at the eardrum
+  level_dB: 110
+  whole_cycles: {250: 1, 500: 2, 1000: 3, 2000: 3, 4000: 3}   # between a rise and a fall of one cycle
+  limits: {250: [3.79, 5.91], 500: [2.32, 4.00], 1000: [1.37, 3.01], 2000: [0.89, 1.75], 4000: [0.84, 1.34]}
+
+rate_at_rest:               # pulses each second, mean of all fibres near 4 kHz
+  source: Huet 2022, 8 patients, https://pmc.ncbi.nlm.nih.gov/articles/PMC8936603/
+  note: Worked out by the authors with a model of the gerbil. Spread, from a standard error of 3
+  limits: [5, 39]
+
+fast_adaptation:            # ms, the faster of two time constants after the start of a sound near 4 kHz
+  source: Huet 2022
+  note: Spread, from a standard error of 0.07. They used noise at 70 dB SPL. The run uses tones at the eardrum
+  levels_dB: [40, 60, 70]
+  limits: [2.3, 3.1]
+
+threshold:                  # dB SPL in the open, sound from the front
+  source: >-
+    Medians: ISO 389-7:2005, table 1. Standard deviations: ISO 28961:2012, table 1. Free previews:
+    https://cdn.standards.iteh.ai/samples/38976/a4433cb387fd4dcfa10bedde21963364/ISO-389-7-2005.pdf and
+    https://cdn.standards.iteh.ai/samples/45104/98d077d0f9b9447990c23ee218de6080/ISO-28961-2012.pdf
+  note: Heard with both ears, and the run has one. The gain of the hair bundle was fitted at 1000 Hz, which is no test
+  fitted_at: 1000
+  median: {125: 22.1, 250: 11.4, 500: 4.4, 1000: 2.4, 2000: -1.3, 3150: -6.0, 4000: -5.4, 6300: 6.0, 8000: 12.6}
+  deviation: {125: 3.79, 250: 3.84, 500: 3.54, 1000: 4.29, 2000: 5.09, 3150: 4.89, 4000: 4.86, 6300: 5.38, 8000: 5.75}

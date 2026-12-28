@@ -61,7 +61,7 @@ groups:
     - "WriteEquation | text, unknowns, conditions | yes | matrix physics equation FILE | study.add_equation(...) | equation | equations.parse_equation, equations.check_equation, equations.make_exact_test"
     - "SetSolverOption | tool, name, value | yes | matrix tool set TOOL NAME=VALUE | mx.tools.TOOL.options[name] = value | sv_febio, sv_kratos, sv_moose, sv_chrono, sv_fenics, sv_mfem, sv_sundials, sv_foam, sv_pffdtd, sv_pra, sv_mitsuba, sv_touch, sv_pymc | contract.set_option"
   "Devices and nerves":
-    - "AddSensor | kind, region, density | yes | matrix device add KIND REGION | part.add_sensor(...) | sensor, nerve_in | sensors.place_sensors, touchsim.make_fibres"
+    - "AddSensor | kind, region, density | yes | matrix device add KIND REGION | part.add_sensor(...) | sensor, nerve_in | sensors.place_sensors, touchsim.make_fibres, hearing.read_ear"
     - "AddMuscleCommand | muscle, source | yes | matrix device muscle biceps | muscle.command = ... | nerve_out | nerves.motor_pool, actuators.activate"
     - "SetRule | file or function | yes | matrix device rule FILE | world.set_rule(rule) | controller | rule.load_rule"
     - "EditCircuit | device, parts, wires | yes | matrix device circuit FILE | device.circuit = ... | circuit | circuits.build_equations, circuits.solve_circuit"
@@ -85,9 +85,9 @@ groups:
     - "SavePicture | run, target, field, part, view, size, background, colours, smallest, largest, moved, time, state, display, camera, yes | delete file | matrix results RUN --picture FILE | run.picture(view, path) | savepic | view3d.save_picture, plots.export_table"
     - "Plot | run, field, part, from, to, count, target, yes | not needed | matrix plot STUDY --value force | run.plot(...) | plot | plots.plot"
     - "CheckResult | run | not needed | matrix results STUDY --checks | run.checks() | balance | balance.force_balance, balance.energy_balance, balance.mass_balance"
-    - "CompareRuns | run, other | not needed | matrix compare RUN DATA | run.compare(data) | compare | compare.compare_run, compare.compare_runs"
+    - "CompareRuns | run, other | not needed | matrix compare RUN DATA | run.compare(data) | compare | compare.compare_run, compare.compare_runs, hearing.compare_with_people"
     - "FitParameters | study, parameters, data | delete runs | matrix fit STUDY | study.fit(...) | fitting | fit.screen, fit.fit, fit.judge"
-    - "HearSound | run, ear | not needed | matrix render STUDY --sound | run.sound(ear) | sound | pyroom.join_low_and_high, sensors.ear_signal, plots.play_sound"
+    - "HearSound | run, ear | not needed | matrix render STUDY --sound | run.sound(ear) | sound | pyroom.join_low_and_high, hearing.ear_signal, plots.play_sound"
     - "RenderImage | run, camera, time, rays | delete file | matrix render STUDY --camera front | run.render(camera) | cfg_mitsuba | mitsuba.convert_scene, mitsuba.render"
     - "RenderAnimation | run, camera, range | delete files | matrix render STUDY --film | run.film(camera) | film | mitsuba.render_film"
     - "ComparePhotograph | picture, photograph | not needed | matrix realism PICTURE PHOTO | mx.realism(a, b) | realism | compare.compare_picture"
@@ -175,7 +175,7 @@ controls:
   "Fibres": [touchsim.make_fibres]
   "FEBio pressure on skin": [sensors.sample]
   "Hold grip steady": [rule.call_rule]
-  "Ear": [sensors.ear_signal]
+  "Ear": [hearing.ear_signal]
   "Every 10 ms, one way": [coupling.group_coupled]
   "At the pointer": [reader.value_at]
   "Total": [reader.extreme]
