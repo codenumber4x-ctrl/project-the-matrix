@@ -161,6 +161,9 @@
   "cfg_study": {
    "commands": [
     "SetValue",
+    "AddPart",
+    "AddStep",
+    "SetCurve",
     "NewStudy"
    ],
    "functions": [
@@ -426,12 +429,14 @@
   },
   "select_rule": {
    "commands": [
-    "NameRegion"
+    "NameRegion",
+    "MeasureRegion"
    ],
    "functions": [
     "selection.select_by_rule",
     "selection.grow",
-    "parts.name_region"
+    "parts.name_region",
+    "importers.match_regions"
    ]
   },
   "fibres": {
@@ -1752,7 +1757,7 @@
    "item.delete()"
   ],
   "Undo, Redo": [
-   "matrix undo 3",
+   "matrix undo 3, matrix redo 3",
    "project.undo(3)"
   ],
   "RepeatAction": [
@@ -1836,8 +1841,12 @@
    "project.add_air(...)"
   ],
   "NameRegion": [
-   "matrix region NAME ...",
-   "part.region(name, faces)"
+   "matrix region add PART NAME RULES",
+   "part.name_region(name, rules)"
+  ],
+  "MeasureRegion": [
+   "matrix region show REGION",
+   "region.measure()"
   ],
   "SetAir": [
    "matrix set room.air.wind=1m/s",
@@ -1872,16 +1881,28 @@
    "study.refine(...)"
   ],
   "AddPhysics": [
-   "matrix physics add REGION FEATURE",
-   "part.add_physics(name)"
+   "matrix study feature STUDY FEATURE NAME=VALUE --region REGION",
+   "study.add_physics(feature, region)"
   ],
   "AddCondition": [
-   "matrix physics load REGION 20N",
-   "study.add_load(...)"
+   "matrix study condition STUDY KIND REGION --value VALUE",
+   "study.add_condition(kind, region, value)"
   ],
   "AddContact": [
-   "matrix physics contact A B",
-   "study.add_contact(...)"
+   "matrix study contact STUDY A B --kind tied",
+   "study.add_contact(a, b, kind)"
+  ],
+  "AddPart": [
+   "matrix study part STUDY PART",
+   "study.add_part(part)"
+  ],
+  "AddStep": [
+   "matrix study step STUDY NAME --end-time TIME",
+   "study.add_step(name)"
+  ],
+  "SetCurve": [
+   "matrix study curve STUDY NAME POINTS",
+   "study.set_curve(name, points)"
   ],
   "FindContacts": [
    "matrix physics contact --find 1mm",
@@ -1928,8 +1949,8 @@
    "project.add_study(name)"
   ],
   "ChooseOutputs": [
-   "matrix study outputs STUDY stress",
-   "study.outputs = [...]"
+   "matrix study outputs STUDY --values movement,stress --every 0.1s",
+   "study.choose_outputs(values)"
   ],
   "CheckStudy": [
    "matrix check STUDY",
@@ -2092,7 +2113,7 @@
    "mx.Q(\"30 N/cm²\").to(\"MPa\")"
   ],
   "UserSettings": [
-   "matrix settings export FILE",
+   "matrix settings list, get, set, reset, export, import",
    "mx.settings.export(path)"
   ],
   "TestNetwork": [
@@ -2458,6 +2479,13 @@
    [],
    "apps/desktop/panels/console.cpp"
   ],
+  "console.stop": [
+   "stop() -> None",
+   "Ends the lines that run now. The window stays usable meanwhile",
+   [],
+   [],
+   "apps/desktop/panels/console.cpp"
+  ],
   "tool_window.list_functions": [
    "list_functions(tool: ToolName) -> list[Feature]",
    "All functions and settings, grouped as the tool groups them",
@@ -2728,6 +2756,15 @@
    [],
    "apps/cli/main.py"
   ],
+  "cli_main.show": [
+   "show(command: str, value: dict, notes: list[Problem], json: bool) -> None",
+   "Any answer as text or JSON. A run that failed and a check that was not passed end with their exit code",
+   [
+    "cli_main.print_result"
+   ],
+   [],
+   "apps/cli/main.py"
+  ],
   "cli_main.exit_code": [
    "exit_code(error: MatrixError) -> int",
    "0 good, 1 fault, 2 wrong command, 3 check failed, 4 solver failed, 5 tool missing",
@@ -2753,7 +2790,29 @@
     "study_api.run"
    ],
    [],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
+  ],
+  "verbs.add_commands": [
+   "add_commands() -> None",
+   "Makes a command from each line of the table",
+   [
+    "commands.list_commands",
+    "verbs.do_command"
+   ],
+   [],
+   "apps/cli/table.py"
+  ],
+  "verbs.open_session": [
+   "open_session(command: str) -> Project",
+   "With the project of the current folder, or one above it",
+   [
+    "project_api.open"
+   ],
+   [
+    "E-NOTFOUND",
+    "E-LOCKED"
+   ],
+   "apps/cli/table.py"
   ],
   "verbs.do_import": [
    "do_import(file: Path, kind: ImportKind, units: str) -> ImportReport",
@@ -2762,7 +2821,7 @@
     "project_api.import_file"
    ],
    [],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
   ],
   "verbs.do_mesh": [
    "do_mesh(source: Path, target: Path, options: dict) -> Quality",
@@ -2775,7 +2834,7 @@
     "E-READ",
     "E-MESH"
    ],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
   ],
   "verbs.do_convert": [
    "do_convert(source: Path, target: Path) -> ExportReport",
@@ -2786,7 +2845,7 @@
    [
     "E-EXPORT"
    ],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
   ],
   "verbs.do_export": [
    "do_export(item: str, target: Path) -> ExportReport",
@@ -2797,7 +2856,7 @@
    [
     "E-EXPORT"
    ],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
   ],
   "verbs.do_run": [
    "do_run(study: str, on: ClusterId) -> RunId",
@@ -2807,7 +2866,7 @@
     "study_api.run"
    ],
    [],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
   ],
   "verbs.do_world": [
    "do_world(action: walk, step: s, until: Condition, start: s) -> RunId",
@@ -2818,7 +2877,7 @@
     "world_api.branch"
    ],
    [],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
   ],
   "verbs.do_render": [
    "do_render(study: str, camera: CameraId) -> Path",
@@ -2827,16 +2886,17 @@
     "results_api.render"
    ],
    [],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
   ],
   "verbs.do_logs": [
    "do_logs(run: RunId, follow: bool) -> None",
    "Prints progress and solver messages",
    [
+    "study_api.log",
     "study_api.watch"
    ],
    [],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
   ],
   "verbs.do_doctor": [
    "do_doctor() -> list[Problem]",
@@ -2845,7 +2905,7 @@
     "registry.check_computer"
    ],
    [],
-   "apps/cli/verbs.py"
+   "apps/cli/table.py"
   ],
   "tool_cmd.do_tool": [
    "do_tool(action: list|describe|search|get|set|call|open|link, tool: ToolName, rest: list[str]) -> Any",
@@ -2856,7 +2916,7 @@
     "tools_api.call_function"
    ],
    [],
-   "apps/cli/tool.py"
+   "apps/cli/table.py"
   ],
   "tool_cmd.do_exec": [
    "do_exec(tool: ToolName, args: list[str]) -> int",
@@ -2865,15 +2925,22 @@
     "tools_api.run_native"
    ],
    [],
-   "apps/cli/tool.py"
+   "apps/cli/table.py"
   ],
   "script_cmd.do_python": [
    "do_python(file: Path, window: bool) -> int",
-   "Runs a script, or opens a console",
+   "Runs a script, or opens a console, with the project of the current folder as project",
    [
     "trust.is_trusted",
     "project_api.open"
    ],
+   [],
+   "apps/cli/script.py"
+  ],
+  "script_cmd.open_window": [
+   "open_window(project: Path) -> None",
+   "matrix FILE. Without a screen it says so, and lists the commands",
+   [],
    [],
    "apps/cli/script.py"
   ],
@@ -2898,9 +2965,27 @@
    ],
    "python/matrix/project.py"
   ],
+  "project_api.new": [
+   "new(path: Path, name: str) -> Project",
+   "mx.new(\"arm\")",
+   [
+    "commands.execute"
+   ],
+   [
+    "E-INPUT"
+   ],
+   "python/matrix/project.py"
+  ],
+  "project_api.current": [
+   "current() -> Project",
+   "The project of the window, or the one opened last",
+   [],
+   [],
+   "python/matrix/project.py"
+  ],
   "project_api.do": [
    "do(command: Command) -> Result",
-   "Sends any command by name",
+   "Sends any command by name. project.execute in Python, as the history of the window shows it",
    [
     "commands.execute"
    ],
@@ -2928,10 +3013,11 @@
    "python/matrix/project.py"
   ],
   "project_api.part": [
-   "part(name: str) -> Part",
-   "arm[\"biceps\"]",
+   "part(name: str) -> Item",
+   "arm[\"biceps\"], and by kind arm.parts, arm.meshes, arm.studies, arm.runs. item.NAME = VALUE changes one value",
    [
-    "project.find_item"
+    "project.find_item",
+    "commands.execute"
    ],
    [],
    "python/matrix/project.py"
@@ -3055,6 +3141,13 @@
    [
     "service.watch_run"
    ],
+   [],
+   "python/matrix/study.py"
+  ],
+  "study_api.log": [
+   "log(run: RunId) -> str",
+   "All that a run and its solver have said so far",
+   [],
    [],
    "python/matrix/study.py"
   ],

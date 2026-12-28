@@ -94,12 +94,14 @@ def example(tmp_path):
 
 @pytest.fixture
 def command(tmp_path):
-    """Runs `matrix ...` as its own program, in a folder outside the repository."""
+    """Runs `matrix ...` as its own program, in a folder outside the repository, and without a screen."""
+    own = {"DISPLAY": "", "WAYLAND_DISPLAY": ""}
+    own |= {f"XDG_{name}_HOME": str(tmp_path / f"own-{name.lower()}") for name in ("CONFIG", "STATE")}
 
-    def run(*words, **environment) -> SimpleNamespace:
+    def run(*words, folder=tmp_path, typed="", **environment) -> SimpleNamespace:
         done = subprocess.run(
             [sys.executable, "-m", "matrix", *map(str, words)],
-            cwd=tmp_path, env=os.environ | environment, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300,
+            cwd=folder, env=os.environ | own | environment, input=typed, capture_output=True, text=True, timeout=300,
         )  # fmt: skip
         answer = json.loads(done.stdout, parse_constant=pytest.fail) if "--json" in words and done.stdout else None
         return SimpleNamespace(code=done.returncode, out=done.stdout, err=done.stderr, json=answer)
@@ -114,7 +116,7 @@ def engines(folder: Path) -> list[int]:
             words = (process / "cmdline").read_text().split("\0")
         except OSError:
             continue  # ended meanwhile
-        if "matrix.engine.service" in words and any(word.startswith(str(folder)) for word in words):
+        if words[0].endswith("matrix-engine") and any(word.startswith(str(folder)) for word in words):
             found.append(int(process.name))
     return found
 

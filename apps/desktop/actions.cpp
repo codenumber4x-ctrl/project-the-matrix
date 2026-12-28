@@ -16,6 +16,7 @@
 #include "apps/desktop/pages/outline.hpp"
 #include "apps/desktop/panels/plot.hpp"
 #include "apps/desktop/text.hpp"
+#include "apps/desktop/view/region_pick.hpp"
 #include "apps/desktop/view/results_view.hpp"
 #include "apps/desktop/view/view_bar.hpp"
 #include "apps/desktop/window.hpp"
@@ -104,6 +105,7 @@ void MainWindow::run_action(const Action& action) {
                                         : scene_->set_style(kStyles.at(value), selection_.ids());
     }
     if (kind == "@area") scene_->set_box_pick(value == "box");
+    if (kind == "@pick") region_pick_->set_level(value);
 }
 
 void MainWindow::open_command(const Action& action) {
@@ -113,7 +115,15 @@ void MainWindow::open_command(const Action& action) {
         link_.run({info->name, Json::object()});
         return;
     }
-    (new CommandWindow(*info, link_, selection_, action.preset, this))->show();
+    Json preset = action.preset;
+    if (info->name == "NameRegion") preset.update(region_pick_->chosen());
+    for (const auto& input : info->inputs) {  // a region of the outline fills the form
+        const auto items = selected_items();
+        const auto region = std::ranges::find(items, "region", &Item::kind);
+        if (input.name == "region" && input.kind == "any" && region != items.end())
+            preset["region"] = region->name;
+    }
+    (new CommandWindow(*info, link_, selection_, preset, this))->show();
 }
 
 void MainWindow::for_selected(const std::string& command, const std::function<Json(const Item&)>& inputs) {

@@ -26,7 +26,7 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `SetValue` | item, name, value | yes | `matrix set ITEM.NAME=VALUE` | `item.name = value` | project.yaml, studies/lift.yaml, materials/muscle.yaml | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project) |
 | `RenameItem` | item, name | yes | `matrix rename ITEM NAME` | `item.rename(name)` | Main window | [`project.apply_change`](core.md#project) |
 | `DeleteItem` | item | yes | `matrix delete ITEM` | `item.delete()` | Main window | [`project.apply_change`](core.md#project) |
-| `Undo, Redo` | steps | yes | `matrix undo 3` | `project.undo(3)` | History | [`commands.undo`](core.md#commands), [`commands.redo`](core.md#commands) |
+| `Undo, Redo` | steps | yes | `matrix undo 3, matrix redo 3` | `project.undo(3)` | History | [`commands.undo`](core.md#commands), [`commands.redo`](core.md#commands) |
 | `RepeatAction` | item, or other values | yes | `matrix history --repeat` | `project.repeat(...)` | Main window | [`history.repeat`](core.md#history) |
 | `ShowHistory` | first, last, as_python, compare | not needed | `matrix history --as-python` | `project.history()` | History | [`history.as_python`](core.md#history), [`history.compare`](core.md#history) |
 | `PackageProject` | target, what to include | delete file | `matrix package` | `project.package()` | Package project | [`report.make_package`](analysis.md#report), [`report.test_package`](analysis.md#report) |
@@ -57,7 +57,8 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `AddAxes` | item, how | yes | `matrix axes add NAME --on PART` | `part.add_axes(...)` | Local axes | [`parts.make_axes`](geometry.md#parts) |
 | `AddJoint` | a, b, kind, limits | yes | `matrix joint A B --kind hinge` | `project.add_joint(...)` | Joint | [`parts.add_joint`](geometry.md#parts) |
 | `MakeAirSpace` | parts, box | yes | `matrix add air ROOM` | `project.add_air(...)` | Add part | [`parts.make_fluid_space`](geometry.md#parts) |
-| `NameRegion` | faces, name | yes | `matrix region NAME ...` | `part.region(name, faces)` | Load or boundary condition, Select by rule | [`selection.select_by_rule`](geometry.md#selection), [`selection.grow`](geometry.md#selection), [`parts.name_region`](geometry.md#parts) |
+| `NameRegion` | part, name, faces, kind | yes | `matrix region add PART NAME RULES` | `part.name_region(name, rules)` | Load or boundary condition, Select by rule | [`selection.select_by_rule`](geometry.md#selection), [`selection.grow`](geometry.md#selection), [`parts.name_region`](geometry.md#parts) |
+| `MeasureRegion` | region, part, faces, kind, corners | not needed | `matrix region show REGION` | `region.measure()` | Select by rule | [`selection.select_by_rule`](geometry.md#selection), [`importers.match_regions`](geometry.md#importers) |
 | `SetAir` | temperature, humidity, wind, dust | yes | `matrix set room.air.wind=1m/s` | `project.air.wind = ...` | Environment | [`project.apply_change`](core.md#project) |
 | `ExportItem` | item, target, units, version | delete file | `matrix export ITEM FILE` | `project.export_file(item, path)` | Export | [`exporters.export_file`](geometry.md#exporters), [`exporters.export_scene`](geometry.md#exporters), [`exporters.export_mesh`](geometry.md#exporters), [`exporters.export_results`](geometry.md#exporters), [`exporters.export_solver_case`](geometry.md#exporters) |
 
@@ -76,9 +77,12 @@ Every action, and how to reach it in all three ways. The names of commands are p
 
 | Command | Inputs | Way back | Command line | Python | Windows | Functions |
 |---|---|---|---|---|---|---|
-| `AddPhysics` | region, feature | yes | `matrix physics add REGION FEATURE` | `part.add_physics(name)` | Add physics | [`catalogue.list_features`](adapters.md#catalogue), [`project.apply_change`](core.md#project) |
-| `AddCondition` | kind, region, value | yes | `matrix physics load REGION 20N` | `study.add_load(...)` | Load or boundary condition | [`project.apply_change`](core.md#project) |
-| `AddContact` | a, b, kind, friction | yes | `matrix physics contact A B` | `study.add_contact(...)` | Contact | [`project.apply_change`](core.md#project) |
+| `AddPhysics` | study, feature, region, values, name, step, always | yes | `matrix study feature STUDY FEATURE NAME=VALUE --region REGION` | `study.add_physics(feature, region)` | Add physics | [`catalogue.list_features`](adapters.md#catalogue), [`project.apply_change`](core.md#project) |
+| `AddCondition` | study, kind, region, value, axes, name, step, always, over_time, own | yes | `matrix study condition STUDY KIND REGION --value VALUE` | `study.add_condition(kind, region, value)` | Load or boundary condition | [`project.apply_change`](core.md#project) |
+| `AddContact` | study, a, b, kind, friction, name, step, always, own | yes | `matrix study contact STUDY A B --kind tied` | `study.add_contact(a, b, kind)` | Contact | [`project.apply_change`](core.md#project) |
+| `AddPart` | study, part, material, mesh, rigid | yes | `matrix study part STUDY PART` | `study.add_part(part)` | studies/lift.yaml | [`project.apply_change`](core.md#project) |
+| `AddStep` | study, name, end_time, steps, dynamic | yes | `matrix study step STUDY NAME --end-time TIME` | `study.add_step(name)` | studies/lift.yaml | [`project.apply_change`](core.md#project) |
+| `SetCurve` | study, name, points, shape | yes | `matrix study curve STUDY NAME POINTS` | `study.set_curve(name, points)` | studies/lift.yaml | [`project.apply_change`](core.md#project) |
 | `FindContacts` | gap, among | yes | `matrix physics contact --find 1mm` | `study.find_contacts(gap)` | Find contacts | [`parts.find_contacts`](geometry.md#parts), [`project.apply_change`](core.md#project) |
 | `SetMaterial` | region, material | yes | `matrix material set PART NAME` | `part.material = name` | Material library, Light | [`materials.find_material`](core.md#materials) |
 | `EditMaterial` | material, values | yes, a new version | `matrix material edit NAME` | `mx.Material(...)` | Material editor | [`validation.check_material`](core.md#validation), [`materials.save_material`](core.md#materials), [`study.test_material`](engine.md#study) |
@@ -100,7 +104,7 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | Command | Inputs | Way back | Command line | Python | Windows | Functions |
 |---|---|---|---|---|---|---|
 | `NewStudy` | name, part, kind, mesh | yes | `matrix study new NAME` | `project.add_study(name)` | studies/lift.yaml, Coupling | [`study.make_plan`](engine.md#study), [`coupling.group_coupled`](engine.md#coupling) |
-| `ChooseOutputs` | study, values, places, times | yes | `matrix study outputs STUDY stress` | `study.outputs = [...]` | Results to store | [`study.list_outputs`](engine.md#study), [`project.apply_change`](core.md#project) |
+| `ChooseOutputs` | study, values, every_steps, every, at, own | yes | `matrix study outputs STUDY --values movement,stress --every 0.1s` | `study.choose_outputs(values)` | Results to store | [`study.list_outputs`](engine.md#study), [`project.apply_change`](core.md#project) |
 | `CheckStudy` | study | not needed | `matrix check STUDY` | `study.check()` | Check before running | [`preflight.check_all`](engine.md#preflight), [`preflight.estimate`](engine.md#preflight) |
 | `RunStudy` | study, cores, allow_holes, wait, mesh, folder | delete run | `matrix run STUDY` | `study.run()` | Run monitor | [`study.run_study`](engine.md#study), [`jobs.start_plan`](engine.md#jobs), [`coupling.run_coupled`](engine.md#coupling) |
 | `Sweep` | study, ranges | delete runs | `matrix sweep STUDY ...` | `study.sweep(...)` | Parameter sweep | [`study.sweep`](engine.md#study) |
@@ -151,6 +155,6 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `FindFaultyPlugin` | answer each round | turns all on again | `matrix --no-plugins` | `mx.plugins.find_faulty()` | Find a faulty plugin | [`app.start_without_plugins`](desktop.md#app), [`plugins.find_faulty`](manager.md#plugins) |
 | `TurnOffPlugin` | name | yes | `matrix plugin off NAME` | `mx.plugins[name].off()` | Plugins | [`plugins.turn_off`](manager.md#plugins) |
 | `ConvertUnit` | value, unit | not needed | `matrix unit 30N/cm2 MPa` | `mx.Q("30 N/cm²").to("MPa")` | Unit converter | [`units.parse_quantity`](core.md#units), [`units.convert`](core.md#units) |
-| `UserSettings` | name, value, reset, search, changed, export, import | yes | `matrix settings export FILE` | `mx.settings.export(path)` | Appearance | [`layout.search_settings`](desktop.md#layout), [`settings.changed_settings`](core.md#settings), [`settings.reset_setting`](core.md#settings), [`settings.export_settings`](core.md#settings), [`settings.import_settings`](core.md#settings) |
+| `UserSettings` | name, value, reset, search, changed, export, import | yes | `matrix settings list, get, set, reset, export, import` | `mx.settings.export(path)` | Appearance | [`layout.search_settings`](desktop.md#layout), [`settings.changed_settings`](core.md#settings), [`settings.reset_setting`](core.md#settings), [`settings.export_settings`](core.md#settings), [`settings.import_settings`](core.md#settings) |
 | `TestNetwork` | none | not needed | `matrix doctor --network` | `mx.doctor(network=True)` | Network | [`network.test_connection`](manager.md#network) |
 | `CheckComputer` | none | not needed | `matrix doctor` | `mx.doctor()` | System check | [`registry.check_computer`](manager.md#registry) |
