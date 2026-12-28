@@ -148,6 +148,8 @@ Users can play the sound at the ear, the microphone signal, and the difference.
 Response at each ear, WAV sound, reverberation time (T60), clarity (C50, C80), level map
 over the room, delay and level difference between ears, and an animated pressure wave.
 
+What happens inside a human ear, from the ear canal to the nerve, is on the [hearing](hearing.md) page.
+
 ## Tools and their limits
 
 | Tool | Use | Limits found |

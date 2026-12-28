@@ -106,6 +106,8 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | MOOSE | Contact on clusters | Set in T5 | LGPL-2.1 | Candidate | Large pack |
 | OpenFOAM | Air, heat, dust | v2606 | GPL-3 | Planned | GPL pack |
 | Blender | Reads Z-Anatomy | 5.3 | GPL-3 | In use | GPL pack |
+| Code_Aster | Second answer for hearing: sound in fluid and solids, one frequency at a time | Not fixed | GPL, to be checked | Candidate, not tested | Not decided |
+| Elmer | Fluid with viscosity, one frequency at a time | Not fixed | GPL-2, parts LGPL-2.1 | Candidate, not tested | Not decided |
 | Steam Audio, IPC Toolkit | Sound rays, contact | 4.8.1, 1.6.2 | Apache-2.0, MIT | Candidate | Not decided |
 
 ## Testing
@@ -127,6 +129,10 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 |---|---|---|---|
 | Z-Anatomy | Reference body | CC BY-SA 4.0 | Credit it, and keep it and its copies outside our code. No kidney model. The inner ear is non-commercial, and [kept apart](../decisions/0026-inner-ear-as-a-test-case.md) |
 | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) | Shapes for tests, [accepted](../decisions/0021-bodyparts3d-for-tests.md) | CC BY 4.0 | Credit: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International". Keep it outside our code |
+| [OpenEar](https://doi.org/10.5281/zenodo.1473724), [Kersten 2024](https://doi.org/10.5281/zenodo.13897017), [IE-Map](https://zenodo.org/records/10625570), [Human bony labyrinth](https://doi.org/10.5281/zenodo.3355272) | Planned for the 3D links of [hearing](../components/hearing.md) | CC BY 4.0 | Credit each. Kept outside our code, with the other ear shapes |
+| [IHA heads](https://doi.org/10.5281/zenodo.16949997) | Planned: outer ear and canal | CC BY-NC-SA 4.0 | Not for sale. Kept private and apart |
+| [Middle ear, University of Antwerp](https://www.uantwerpen.be/en/research-groups/bimef/downloads/middle----inner--ear/human--homo-sapiens-/) | Possible: ligaments and muscles of the ear bones | Free for non-commercial science, with citation | Not used until the owner clears it |
+| Programs of Verhulst 2018 and Bruce 2018 | Not used. Hearing is written from the equations in the papers | One forbids passing on, one states no licence | Never copied |
 | Poly Haven, ambientCG | Starter library: shapes, textures, light | CC0 | Check each item. Record its source |
 | RGL materials, refractiveindex.info | Optical values | CC0, unless noted | Record the source with each value |
 | [Published muscle data](../references/muscle-data.md) | Judging the muscle model | Per paper | Record the source with each value |

@@ -624,7 +624,8 @@
    ],
    "functions": [
     "sensors.place_sensors",
-    "touchsim.make_fibres"
+    "touchsim.make_fibres",
+    "hearing.load_ear"
    ]
   },
   "nerve_in": {
@@ -633,7 +634,8 @@
    ],
    "functions": [
     "sensors.place_sensors",
-    "touchsim.make_fibres"
+    "touchsim.make_fibres",
+    "hearing.load_ear"
    ]
   },
   "nerve_out": {
@@ -818,7 +820,8 @@
    ],
    "functions": [
     "compare.compare_run",
-    "compare.compare_runs"
+    "compare.compare_runs",
+    "hearing.compare_with_people"
    ]
   },
   "fitting": {
@@ -5448,6 +5451,18 @@
    ],
    "adapters/fenicsx/problem.py"
   ],
+  "fenicsx.solve_vibration": [
+   "solve_vibration(problem: PdeProblem, frequencies: list[float]) -> list[Fields]",
+   "One frequency at a time, with complex numbers: solids, shells, and fluid in one solve. Trial T14",
+   [
+    "fenicsx.build_problem"
+   ],
+   [
+    "E-CONVERGE",
+    "E-MEMORY"
+   ],
+   "adapters/fenicsx/problem.py"
+  ],
   "fenicsx.heat_step": [
    "heat_step(heat: Field, dt: s) -> Field",
    "Body temperature from muscle and friction heat",
@@ -5767,7 +5782,8 @@
     "nerves.touch_spikes",
     "nerves.spindle_rate",
     "nerves.tendon_rate",
-    "sensors.ear_signal"
+    "sensors.ear_signal",
+    "hearing.canal_response"
    ],
    [],
    "devices/sensors/touch.py"
@@ -5781,8 +5797,10 @@
   ],
   "sensors.ear_signal": [
    "ear_signal(pressure: Signal, ear: SensorId) -> Signal",
-   "Direction, membrane, voltage",
-   [],
+   "Direction, membrane, voltage. A human ear goes through the hearing chain",
+   [
+    "hearing.hear"
+   ],
    [],
    "devices/sensors/touch.py"
   ],
@@ -5822,6 +5840,160 @@
    [],
    [],
    "devices/nerves/touch.py"
+  ],
+  "hearing.load_ear": [
+   "load_ear(name: str, changes: dict) -> EarModel",
+   "All values of all links, with source, species, and range",
+   [
+    "hearing.check_ear"
+   ],
+   [
+    "E-INPUT"
+   ],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.check_ear": [
+   "check_ear(ear: EarModel) -> list[Problem]",
+   "Units, ranges, and a load that is counted twice",
+   [],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.hear": [
+   "hear(sound: Signal, ear: EarModel) -> EarResult",
+   "Every link in order. Warns above the valid level",
+   [
+    "hearing.load_ear",
+    "hearing.outer_ear",
+    "hearing.middle_ear_and_cochlea",
+    "hearing.hair_cell",
+    "hearing.nerve_rate",
+    "hearing.nerve_spikes",
+    "hearing.brain_waves",
+    "hearing_shapes.solve_link"
+   ],
+   [
+    "E-INPUT",
+    "E-CONVERGE"
+   ],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.outer_ear": [
+   "outer_ear(sound: Signal, ear: EarModel) -> Signal",
+   "Free field to pressure at the eardrum, from a measured table",
+   [],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.ear_response": [
+   "ear_response(ear: EarModel, frequencies: list[float]) -> Curve",
+   "Middle ear and cochlea, one frequency at a time, at a fixed gain",
+   [],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.middle_ear_and_cochlea": [
+   "middle_ear_and_cochlea(pressure: Signal, ear: EarModel) -> Fields",
+   "The same two links together, in time. The gain falls with movement",
+   [],
+   [
+    "E-CONVERGE"
+   ],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.hair_cell": [
+   "hair_cell(shear: Signal, ear: EarModel) -> Signal",
+   "Movement of the bundle to voltage",
+   [],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.nerve_rate": [
+   "nerve_rate(voltage: Signal, ear: EarModel) -> Signal",
+   "Voltage to spikes for each second, three kinds of fibre",
+   [],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.nerve_spikes": [
+   "nerve_spikes(voltage: Signal, ear: EarModel, seed: int) -> SpikeTrains",
+   "The same as single spikes, random but repeatable",
+   [],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.brain_waves": [
+   "brain_waves(rate: Signal, ear: EarModel) -> Signal",
+   "Cochlear nucleus and inferior colliculus. Planned, after the first chain",
+   [],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.find_threshold": [
+   "find_threshold(ear: EarModel, frequencies: list[float]) -> Curve",
+   "Quietest level that the nerve notices",
+   [
+    "hearing.hear"
+   ],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.compare_with_people": [
+   "compare_with_people(ear: EarModel) -> list[Comparison]",
+   "Every link against measured ears, and the known failures",
+   [
+    "hearing.ear_response",
+    "hearing.find_threshold",
+    "compare.load_dataset"
+   ],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing.canal_response": [
+   "canal_response(turn: Signal, ear: EarModel) -> Signal",
+   "Balance: turning of the head to movement of the cupula. Planned, a later step",
+   [],
+   [],
+   "devices/hearing/chain.py"
+  ],
+  "hearing_shapes.find_missing": [
+   "find_missing(parts: list[PartId]) -> list[Gap]",
+   "Parts that hearing needs and the shapes lack. Nothing is drawn",
+   [],
+   [],
+   "devices/hearing/shapes.py"
+  ],
+  "hearing_shapes.fit_ears": [
+   "fit_ears(moving: PartId, fixed: PartId) -> Change",
+   "Joins shapes of two people. Gives move, scale, largest gap, and overlap",
+   [],
+   [
+    "E-SHAPE"
+   ],
+   "devices/hearing/shapes.py"
+  ],
+  "hearing_shapes.solve_link": [
+   "solve_link(link: str, ear: EarModel, frequencies: list[float]) -> Fields",
+   "Outer ear, middle ear, or cochlea, one frequency at a time. Each is a job of its own",
+   [
+    "hearing_shapes.find_missing",
+    "hearing_shapes.fit_ears",
+    "hearing_shapes.split_membrane",
+    "fenicsx.solve_vibration",
+    "febio.solve"
+   ],
+   [
+    "E-SHAPE",
+    "E-MEMORY"
+   ],
+   "devices/hearing/shapes.py"
+  ],
+  "hearing_shapes.split_membrane": [
+   "split_membrane(mesh: MeshId, places: Field) -> list[RegionId]",
+   "Shelf, bridge, and basilar membrane, from a place value on each point",
+   [],
+   [],
+   "devices/hearing/shapes.py"
   ],
   "rule.load_rule": [
    "load_rule(source: Path|Callable) -> Rule",
