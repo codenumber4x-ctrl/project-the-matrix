@@ -25,7 +25,7 @@ std::optional<Problem> check_program(const JobTool& tool) {
     const auto program = tool.program();
     if (program && (program.value().empty() || starts(program.value()))) return std::nullopt;
     return Problem{"E-MISSING", std::format("{} is {}", tool.name(), program ? "broken" : "missing"),
-                   "Run: " + tool.how_to_get()};
+                   tool.how_to_get().empty() ? "Install The Matrix again" : "Run: " + tool.how_to_get()};
 }
 
 std::string commit_of(const std::filesystem::path& program) {

@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "adapters/contract/job_tool.hpp"
+#include "core/geometry/mesh/cells.hpp"
 #include "core/geometry/mesh/store.hpp"
 #include "core/results/balance.hpp"
 #include "core/validation/study.hpp"
@@ -20,6 +21,7 @@ struct SolverAbilities {
     std::vector<std::string> models;      ///< of materials, such as neo-Hookean
     std::vector<std::string> conditions;  ///< kinds, such as hold, move, and load
     bool can_go_on = false;               ///< from the last moment it saved
+    bool makes_own_mesh = false;          ///< then SolverStep::mesh and regions are empty
 };
 
 /// One step of a study, in our own words and in SI units. Only `study.raw` and `settings` are in the words of
@@ -40,20 +42,32 @@ inline constexpr const char* kStress = "stress (Pa)";        ///< in elements, C
 inline constexpr const char* kVolumeRatio = "volume ratio";  ///< in elements
 }  // namespace field_names
 
+/// Numbers over time, such as the force on the part. The engine writes tables/NAME.csv in the folder of the
+/// run.
+struct SolverTable {
+    std::string name;
+    std::vector<std::string> columns;  ///< with units. The first one is the time, or the number of the round
+    std::vector<std::vector<double>> rows;
+};
+
 /// Results of any solver, in SI units. The name of a field holds its unit.
 struct SolverResults {
     struct Moment {
         double time_s = 0.0;
         std::vector<geometry::Field> fields;
     };
-    std::vector<Moment> moments;         ///< in the order of time. The last one is the end of the run
-    std::optional<geometry::Mesh> mesh;  ///< only if the solver used another one than it was given
-    double rounding_N = 0.0;             ///< forces below this are only rounding. 0: not known
+    std::vector<Moment> moments;              ///< in the order of time. The last one is the end of the run
+    std::optional<geometry::Mesh> mesh;       ///< only if the solver used another one than it was given
+    std::optional<geometry::CellMesh> cells;  ///< in place of a mesh of four-sided elements
+    std::vector<SolverTable> tables;
+    double rounding_N = 0.0;  ///< forces below this are only rounding. 0: not known
 };
 
 /// How far a solver is.
 struct SolverProgress {
     std::optional<double> share;  ///< of the step, from 0 to 1, if the messages say so
+    /// The newest numbers with their names, for plots while it runs. The first one is the time or the round.
+    std::vector<std::pair<std::string, double>> values;
 };
 
 /// A solver of one or more kinds of physics. All its files stay in the folder of the run, and everything that

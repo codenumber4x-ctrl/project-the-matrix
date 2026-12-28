@@ -108,7 +108,7 @@ Outcome<Result> link_tool(const std::string& name, const fs::path& path) {
     auto links = read_links();
     if (!links) return links.problem();
     const bool is_bundled =
-        std::ranges::any_of(bundled(), [&](const Tool& tool) { return tool->card().name == name; });
+        std::ranges::any_of(bundled_tools(), [&](const Tool& tool) { return tool->card().name == name; });
     const auto save = [&]() -> Outcome<files::Written> {
         std::error_code failed;
         fs::create_directories(user_folder(), failed);

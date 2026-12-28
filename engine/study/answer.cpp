@@ -7,14 +7,16 @@ namespace matrix::engine {
 namespace {
 
 using geometry::Field;
+using Stress = std::array<double, 6>;
 namespace names = adapters::field_names;
 
 /// The rows of one field, or none if it is not there.
-template <std::size_t width>
-std::vector<std::array<double, width>> rows_of(const std::vector<Field>& fields, const std::string& name) {
+template <class Row>
+std::vector<Row> rows_of(const std::vector<Field>& fields, const std::string& name) {
+    constexpr std::size_t width = sizeof(Row) / sizeof(double);
     const auto found = std::ranges::find(fields, name, &Field::name);
     if (found == fields.end() || found->width != width) return {};
-    std::vector<std::array<double, width>> rows(found->values.size() / width);
+    std::vector<Row> rows(found->values.size() / width);
     for (std::size_t i = 0; i < rows.size(); ++i) {
         std::copy_n(found->values.begin() + static_cast<std::ptrdiff_t>(width * i), width, rows[i].begin());
     }
@@ -34,9 +36,9 @@ Answer answer_of(const adapters::SolverResults& results) {
     answer.rounding_N = results.rounding_N;
     if (results.moments.empty()) return answer;
     const auto& fields = results.moments.back().fields;
-    answer.move_m = rows_of<3>(fields, names::kMovement);
-    answer.reaction_N = rows_of<3>(fields, names::kReaction);
-    answer.stress_Pa = rows_of<6>(fields, names::kStress);
+    answer.move_m = rows_of<geometry::Point>(fields, names::kMovement);
+    answer.reaction_N = rows_of<geometry::Point>(fields, names::kReaction);
+    answer.stress_Pa = rows_of<Stress>(fields, names::kStress);
     const auto ratio = std::ranges::find(fields, names::kVolumeRatio, &Field::name);
     if (ratio != fields.end()) answer.volume_ratio = ratio->values;
     return answer;
@@ -54,7 +56,7 @@ std::vector<double> von_mises(const std::vector<std::array<double, 6>>& stress_P
 
 std::vector<Field> with_our_own(std::vector<Field> fields, const std::vector<geometry::Point>& fibres) {
     if (const auto stress = std::ranges::find(fields, names::kStress, &Field::name); stress != fields.end()) {
-        Field ours{"von Mises stress (Pa)", false, 1, von_mises(rows_of<6>(fields, names::kStress))};
+        Field ours{"von Mises stress (Pa)", false, 1, von_mises(rows_of<Stress>(fields, names::kStress))};
         fields.insert(stress + 1, std::move(ours));
     }
     if (!fibres.empty()) fields.push_back(as_field("fibres", fibres));
