@@ -1,6 +1,6 @@
 # Planned tests in detail
 
-245 tests, each with its method, what it is compared with, and its limit. The 68
+277 tests, each with its method, what it is compared with, and its limit. The 68
 for deliverable 1 were approved by the project owner on 27 December 2026. The others are
 proposals. Which ones have code is shown by `python3 tests/check_ids.py`.
 
@@ -13,6 +13,7 @@ everyday-work
 geometry-and-mesh
 body-and-contact
 nerves-and-devices
+hearing
 flow-heat-equations
 sound-and-light
 runs-and-clusters
@@ -58,6 +59,7 @@ or ball are reworded the same way before their deliverable starts.
 | D4 Warm, tired arm | 21 |
 | D5 Arm in a room | 55 |
 | D6 Whole body, cluster | 18 |
+| None yet: [hearing](hearing.md), a test case beside the deliverables | 32 |
 
 ## Data still to choose
 
@@ -71,4 +73,5 @@ licence, and the part kept back for judging are recorded in
 | Fingertip contact size and force | TST-MECH-107 |
 | Nerve recordings from touch | TST-NRV-105 |
 | Muscle warming | TST-FLOW-104 |
+| Hearing: chosen in [hearing](../../components/hearing.md). The paper of O'Connor and Puria 2008 is still missing | TST-HEAR-102 |
 | Elbow movement and lever arms | TST-MECH-114, TST-STUDY-101 |
