@@ -3,12 +3,14 @@
 #include <array>
 #include <filesystem>
 #include <map>
+#include <memory>
 #include <optional>
 #include <string>
 #include <utility>
 #include <vector>
 
 #include "core/project/project.hpp"
+#include "core/validation/flow.hpp"
 
 namespace matrix::validation {
 
@@ -61,6 +63,7 @@ struct Study {
     Json raw = nullptr;  ///< parts in the words of the solver, for its adapter
     int cores = 1;
     double time_s = 3600.0;
+    std::shared_ptr<const FlowStudy> flow{};  ///< null when the study is about tissue
 
     [[nodiscard]] bool is_active() const;  ///< the material pulls along its fibres
 };

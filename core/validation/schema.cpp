@@ -10,7 +10,8 @@ namespace {
 
 const std::string kMuscle = std::format("[{}, {}]", kNeoHookean, kActive);
 
-/// A value of a material becomes a block of a value and its source. Without the source it is refused.
+}  // namespace
+
 Field with_source(Field about) {
     Field value{.name = "value", .kind = std::exchange(about.kind, "block"), .help = "Number and unit"};
     value.low = std::exchange(about.low, -kEndless);
@@ -24,7 +25,9 @@ Field with_source(Field about) {
     return about;
 }
 
-Field part() {
+}  // namespace
+
+Field part_fields() {
     return {.name = "part",
             .kind = "block",
             .help = "The part to calculate",
@@ -47,6 +50,8 @@ Field part() {
                  .unless = {"item"}},
             }};
 }
+
+namespace {
 
 Field mesh() {
     return {
@@ -215,7 +220,9 @@ Field steps() {
              .required = false}}};
 }
 
-Field resources() {
+}  // namespace
+
+Field resource_fields() {
     return {.name = "resources",
             .kind = "block",
             .help = "How much of the computer a run may use",
@@ -235,6 +242,8 @@ Field resources() {
                         .low = 0}},
             .required = false};
 }
+
+namespace {
 
 Json as_json(const When& when) { return {{"field", when.field}, {"values", when.values}}; }
 
@@ -265,7 +274,7 @@ const Field& study_fields() {
             {.name = "format", .kind = "choice", .help = "Version of this kind of file", .choices = {"1"}},
             {.name = "study", .kind = "text", .help = "Name of the study: letters, digits, - and _"},
             {.name = "description", .kind = "text", .help = "What it is for", .required = false},
-            part(),
+            part_fields(),
             mesh(),
             regions(),
             material(),
@@ -277,13 +286,15 @@ const Field& study_fields() {
              .required = false,
              .needed_when = {"material.mechanical.model", {kMuscle}}},
             steps(),
-            resources()}};
+            resource_fields()}};
     return all;
 }
 
 Outcome<Json> make_schema(const std::string& kind) {
     if (kind == "study") return as_json(study_fields());
-    return Problem{"E-INPUT", std::format("There is no kind of file \"{}\"", kind), "Use study"};
+    if (kind == "flow study") return as_json(flow_fields());
+    return Problem{"E-INPUT", std::format("There is no kind of file \"{}\"", kind),
+                   "Use study or flow study"};
 }
 
 const units::Dimension* find_dimension(std::string_view kind) {
@@ -295,7 +306,15 @@ const units::Dimension* find_dimension(std::string_view kind) {
         {"force", units::kForce},
         {"pressure", units::kPressure},
         {"temperature", units::kTemperature},
-        {"density", units::kDensity}};
+        {"density", units::kDensity},
+        {"speed", {{1, 0, -1}}},
+        {"flow rate", {{3, 0, -1}}},
+        {"acceleration", {{1, 0, -2}}},
+        {"viscosity", {{-1, 1, -1}}},
+        {"heat capacity", {{2, 0, -2, -1}}},
+        {"heat conductivity", {{1, 1, -3, -1}}},
+        {"heat flux", {{0, 1, -3}}},
+        {"expansion", {{0, 0, 0, -1}}}};
     const auto* found = std::ranges::find(known, kind, &std::pair<std::string_view, units::Dimension>::first);
     return found == std::end(known) ? nullptr : &found->second;
 }

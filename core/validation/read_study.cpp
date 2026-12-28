@@ -78,31 +78,37 @@ fs::path file_of(Block& block, const Item& item, const Surroundings& project) {
     return {};
 }
 
-void read_part(Block& top, Study& study, const fs::path& folder, const Surroundings& project) {
+}  // namespace
+
+ChosenPart read_part(Block& top, const fs::path& folder, const Surroundings& project) {
+    ChosenPart chosen;
     auto part = top.block("part");
-    if (!part) return;
+    if (!part) return chosen;
     if (part->has("item")) {
         if (const auto* item = item_of(*part, "part", project)) {
-            study.part = item->name;
-            study.shape = file_of(*part, *item, project);
-            study.units = item->settings.value("units", "");
+            chosen.name = item->name;
+            chosen.shape = file_of(*part, *item, project);
+            chosen.units = item->settings.value("units", "");
             for (const char* fact : {"source", "licence"}) {
                 const auto text = item->settings.value(fact, "");
-                if (!text.empty()) study.credit += (study.credit.empty() ? "" : ", ") + text;
+                if (!text.empty()) chosen.credit += (chosen.credit.empty() ? "" : ", ") + text;
             }
-            if (study.units.empty()) {
+            if (chosen.units.empty()) {
                 part->note("item", std::format("The unit of \"{}\" is not known", item->name),
                            "Set it for the part", "E-UNIT");
             }
         }
     } else {
-        study.part = part->text("name");
-        study.shape = path_of(*part, "file", folder);
-        study.units = part->text("units");
-        study.credit = part->text("credit");
+        chosen.name = part->text("name");
+        chosen.shape = path_of(*part, "file", folder);
+        chosen.units = part->text("units");
+        chosen.credit = part->text("credit");
     }
     part->finish();
+    return chosen;
 }
+
+namespace {
 
 void read_mesh(Block& top, Study& study, const fs::path& folder, const Surroundings& project) {
     auto mesh = top.block("mesh");
@@ -265,24 +271,24 @@ int cores_here() {
     return ::sched_getaffinity(0, sizeof usable, &usable) == 0 ? CPU_COUNT(&usable) : 1;
 }
 
-void read_resources(Block& top, Study& study) {
+}  // namespace
+
+Limits read_limits(Block& top) {
+    Limits chosen;
     auto limits = top.block("resources");
-    if (!limits) return;
-    study.cores = limits->whole("cores");
-    if (const int here = cores_here(); study.cores > here) {
+    if (!limits) return chosen;
+    chosen.cores = limits->whole("cores");
+    if (const int here = cores_here(); chosen.cores > here) {
         limits->note_at_name("cores", std::format("This computer has only {}", here), "They are all used",
                              false);
-        study.cores = here;
+        chosen.cores = here;
     }
-    study.time_s = limits->quantity("time");
+    chosen.time_s = limits->quantity("time");
     limits->finish();
+    return chosen;
 }
 
-Reading only_problem(int line, std::string text, std::string fix) {
-    Reading reading;
-    reading.problems.push_back({{"E-CONFIG", std::move(text), std::move(fix)}, line, "the file", true});
-    return reading;
-}
+namespace {
 
 bool is_utf8(const std::string& text) {
     try {
@@ -321,53 +327,78 @@ fs::path anatomy_folder() {
     }
 }
 
-Outcome<Reading> read_study(const fs::path& file, const Surroundings& project) {
-    const auto text = files::read_all(file);
-    if (!text) return text.problem();
-    if (!is_utf8(text.value())) {
+std::optional<YAML::Node> only_document(const std::string& text, std::vector<Mistake>& problems) {
+    const auto wrong = [&](int line, std::string what, std::string fix) {
+        problems.push_back({{"E-CONFIG", std::move(what), std::move(fix)}, line, "the file", true});
+        return std::nullopt;
+    };
+    std::vector<YAML::Node> documents;
+    try {
+        documents = YAML::LoadAll(text);
+    } catch (const YAML::DeepRecursion& error) {
+        return wrong(std::max(1, error.mark.line + 1), "Blocks lie in each other hundreds of times",
+                     "Start from examples/");
+    } catch (const YAML::Exception& error) {
+        return wrong(std::max(1, error.mark.line + 1),
+                     std::format("This is not correct YAML: {}", error.msg), "Correct it");
+    }
+    if (documents.empty() || !documents[0].IsMap()) {
+        return wrong(1, "This holds no fields", "Start from examples/");
+    }
+    if (documents.size() > 1) {
+        return wrong(1, "This holds more than one document", "Keep only one, and remove the line ---");
+    }
+    return documents[0];
+}
+
+Outcome<std::string> read_settings_file(const fs::path& file) {
+    auto text = files::read_all(file);
+    if (text && !is_utf8(text.value())) {
         return Problem{"E-READ", std::format("{} is not a text file in UTF-8", file.string()),
                        "Check its name, or save it as UTF-8"};
     }
-    std::vector<YAML::Node> documents;
-    try {
-        documents = YAML::LoadAll(text.value());
-    } catch (const YAML::DeepRecursion& error) {
-        return only_problem(std::max(1, error.mark.line + 1), "Blocks lie in each other hundreds of times",
-                            "Start from examples/");
-    } catch (const YAML::Exception& error) {
-        return only_problem(std::max(1, error.mark.line + 1),
-                            std::format("This is not correct YAML: {}", error.msg), "Correct it");
-    }
-    if (documents.empty() || !documents[0].IsMap()) {
-        return only_problem(1, "This holds no fields", "Start from examples/");
-    }
-    if (documents.size() > 1) {
-        return only_problem(1, "This holds more than one document", "Keep only one, and remove the line ---");
-    }
+    return text;
+}
 
-    Findings found;
-    Reading reading;
-    auto& study = reading.study;
-    Block top(found, documents[0], study_fields(), "");
+void read_head(Block& top, std::string& name, std::string& description) {
     if (const auto number = top.raw("format"); !number.empty() && number != "1") {
         top.note("format", std::format("Format \"{}\" is not known", number),
                  "Use 1, or a newer version of The Matrix", "E-VERSION");
     } else {
         static_cast<void>(top.text("format"));
     }
-    study.name = top.text("study");
-    if (!study.name.empty() && !is_file_name(study.name)) {
+    name = top.text("study");
+    if (!name.empty() && !is_file_name(name)) {
         top.note("study", "This name is also used for a folder", "Use letters, digits, - and _");
     }
-    study.description = top.text("description");
+    description = top.text("description");
+}
+
+Outcome<Reading> read_study(const fs::path& file, const Surroundings& project) {
+    const auto text = read_settings_file(file);
+    if (!text) return text.problem();
+    Reading reading;
+    const auto document = only_document(text.value(), reading.problems);
+    if (!document) return reading;
+
+    Findings found;
+    auto& study = reading.study;
+    Block top(found, *document, study_fields(), "");
+    read_head(top, study.name, study.description);
     const auto folder = fs::absolute(file).parent_path();
-    read_part(top, study, folder, project);
+    auto part = read_part(top, folder, project);
+    study.part = std::move(part.name);
+    study.shape = std::move(part.shape);
+    study.units = std::move(part.units);
+    study.credit = std::move(part.credit);
     read_mesh(top, study, folder, project);
     read_regions(top, study);
     read_material(top, study);
     read_fibres(top, study);
     read_step(top, study);
-    read_resources(top, study);
+    const auto limits = read_limits(top);
+    study.cores = limits.cores;
+    study.time_s = limits.time_s;
     top.finish();
     std::ranges::stable_sort(found.problems, {}, &Mistake::line);
     reading.problems = std::move(found.problems);

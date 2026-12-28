@@ -42,7 +42,16 @@ struct Field {
 /// All fields of a study file, as one block.
 const Field& study_fields();
 
-/// All fields of a kind of file, for forms and the reference. So far only "study".
+/// All fields of a study of air or water, see flow.hpp.
+const Field& flow_fields();
+
+/// Blocks that every kind of study has.
+Field part_fields();
+Field resource_fields();
+/// A value of a material becomes a block of a value and its source. Without the source it is refused.
+Field with_source(Field about);
+
+/// All fields of a kind of file, for forms and the reference: "study" or "flow study".
 Outcome<Json> make_schema(const std::string& kind);
 
 /// Finds "length" or "force". Nothing when the kind is not a quantity.

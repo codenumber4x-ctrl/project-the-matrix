@@ -70,6 +70,29 @@ class Block {
     std::vector<Entry> entries_;
 };
 
+/// The fields of a settings file. Nothing, and one more problem, when it is no YAML or holds no fields.
+std::optional<YAML::Node> only_document(const std::string& text, std::vector<Mistake>& problems);
+
+/// The text of a settings file. E-READ when it is no text in UTF-8.
+Outcome<std::string> read_settings_file(const std::filesystem::path& file);
+/// Its format, name, and description.
+void read_head(Block& top, std::string& name, std::string& description);
+
+/// The part that a study names, with its file.
+struct ChosenPart {
+    std::string name;
+    std::filesystem::path shape;
+    std::string units;
+    std::string credit;
+};
+ChosenPart read_part(Block& top, const std::filesystem::path& folder, const Surroundings& project);
+
+struct Limits {
+    int cores = 1;
+    double time_s = 3600.0;
+};
+Limits read_limits(Block& top);
+
 /// Checks that need more than one field, such as two holds that touch. The faults are noted in `step`.
 void validate_study(const Study& study, Block& step, bool has_activation);
 
