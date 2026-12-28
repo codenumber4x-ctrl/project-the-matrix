@@ -78,6 +78,12 @@ TEST_CASE("typed values become what the setting needs", "[catalogue]") {
     CHECK(read_value({{"name", "a"}, {"type", "flag"}}, "yes").value() == true);
     CHECK(read_value({{"name", "a"}, {"type", "3 numbers"}}, "0, 0, 1").value() == Json({0, 0, 1}));
     CHECK(read_value({{"name", "a"}, {"type", "text"}}, "12").value() == "12");
+    const Json feature{
+        {"settings", {{{"name", "Isosurfaces"}, {"type", "number"}}, {{"name", "Label"}, {"type", "text"}}}}};
+    const Json given{{"Isosurfaces", "1e6, 2e6"}, {"Label", "1, 2"}, {"Other", "3"}};
+    CHECK(read_values(feature, given).value() ==
+          Json({{"Isosurfaces", {1e6, 2e6}}, {"Label", "1, 2"}, {"Other", "3"}}));
+    CHECK(read_values(feature, {{"Isosurfaces", "much"}}).problem().code == "E-INPUT");
     const Json choice{{"name", "a"}, {"type", "whole"}, {"choices", {"one", "two"}}};
     CHECK(
         read_value({{"name", "a"}, {"type", "choice"}, {"choices", {"one", "two"}}}, "twoo").problem().code ==
