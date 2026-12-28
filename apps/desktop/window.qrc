@@ -1,0 +1,10 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="style.qss">icons/style.qss</file>
+    <file alias="down-dark.svg">icons/down-dark.svg</file>
+    <file alias="down-light.svg">icons/down-light.svg</file>
+    <file alias="right-dark.svg">icons/right-dark.svg</file>
+    <file alias="right-light.svg">icons/right-light.svg</file>
+    <file alias="tick.svg">icons/tick.svg</file>
+  </qresource>
+</RCC>
