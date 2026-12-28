@@ -5781,7 +5781,33 @@
   ],
   "sensors.ear_signal": [
    "ear_signal(pressure: Signal, ear: SensorId) -> Signal",
-   "Direction, membrane, voltage",
+   "Sound in the open to the hearing nerve, one model for each link",
+   [
+    "sensors.to_eardrum",
+    "sensors.move",
+    "sensors.voltage",
+    "nerves.pulse_rate"
+   ],
+   [],
+   "devices/sensors/touch.py"
+  ],
+  "sensors.to_eardrum": [
+   "to_eardrum(pressure: Signal) -> Signal",
+   "Gain of head, outer ear, and ear canal",
+   [],
+   [],
+   "devices/sensors/touch.py"
+  ],
+  "sensors.move": [
+   "move(eardrum: Signal) -> Signal",
+   "Small bones, fluid, and partition of the cochlea, together",
+   [],
+   [],
+   "devices/sensors/touch.py"
+  ],
+  "sensors.voltage": [
+   "voltage(movement: Signal) -> Signal",
+   "Of an inner hair cell",
    [],
    [],
    "devices/sensors/touch.py"
@@ -5812,6 +5838,13 @@
   "nerves.motor_pool": [
    "motor_pool(drive: Signal, pool: MotorPool) -> Signal",
    "Drive to motor neurons to muscle command",
+   [],
+   [],
+   "devices/nerves/touch.py"
+  ],
+  "nerves.pulse_rate": [
+   "pulse_rate(voltage: Signal) -> Signal",
+   "Synapse and hearing nerve, as a mean rate",
    [],
    [],
    "devices/nerves/touch.py"
