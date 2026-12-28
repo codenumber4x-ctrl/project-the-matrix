@@ -43,29 +43,75 @@ std::optional<Problem> check_material(const Material& material) {
         return wrong(std::format("Width of the force-length curve is {}", material.force_length_width),
                      "Give a value above 0");
     }
+    if (!(material.passive_stress_Pa >= 0.0) || !std::isfinite(material.passive_stress_Pa)) {
+        return wrong(std::format("Passive stress is {} Pa", material.passive_stress_Pa), "Give 0 or more");
+    }
+    if (!(material.passive_growth >= 0.0) || !std::isfinite(material.passive_growth)) {
+        return wrong(std::format("Growth of the passive stress is {}", material.passive_growth),
+                     "Give 0 or more");
+    }
+    if (!(material.viscosity_Pa_s >= 0.0) || !std::isfinite(material.viscosity_Pa_s)) {
+        return wrong(std::format("Viscosity is {} Pa s", material.viscosity_Pa_s), "Give 0 or more");
+    }
+    return std::nullopt;
+}
+
+bool has_fibres(const Material& material) {
+    return material.active_stress_Pa > 0.0 || material.passive_stress_Pa > 0.0;
+}
+
+std::optional<Problem> check_curve(const Curve& curve, std::string_view what) {
+    for (std::size_t i = 0; i < curve.size(); ++i) {
+        const auto [time, share] = curve[i];
+        if (!std::isfinite(time) || (i > 0 && !(time > curve[i - 1][0]))) {
+            return wrong(std::format("The times of the {} curve do not rise", what),
+                         "Give each point a later time than the one before");
+        }
+        if (!(share >= 0.0 && share <= 1.0)) {
+            return wrong(std::format("The {} curve has the share {}", what, share),
+                         "Give shares from 0 to 1");
+        }
+    }
     return std::nullopt;
 }
 
 /// Which points belong to at least one element.
 Outcome<std::vector<bool>> check_mesh(const geometry::Mesh& mesh) {
+    const auto place = [&](std::int32_t i) { return mesh.points[static_cast<std::size_t>(i)]; };
     if (mesh.points.empty() || mesh.tets.empty()) return wrong("The mesh is empty", "Make a mesh first");
     for (std::size_t i = 0; i < mesh.points.size(); ++i) {
         if (!finite(mesh.points[i])) {
             return wrong(std::format("Mesh point {} has no real place", i), "Mesh the shape again");
         }
     }
+    if (!mesh.middles.empty() && mesh.middles.size() != mesh.tets.size()) {
+        return wrong("Some elements have middle points and others do not", "Give them to all or to none");
+    }
     std::vector<bool> used(mesh.points.size(), false);
+    const auto use = [&](std::int32_t point) {
+        if (point < 0 || static_cast<std::size_t>(point) >= mesh.points.size()) return false;
+        used[static_cast<std::size_t>(point)] = true;
+        return true;
+    };
     for (std::size_t i = 0; i < mesh.tets.size(); ++i) {
-        for (const auto point : mesh.tets[i]) {
-            if (point < 0 || static_cast<std::size_t>(point) >= mesh.points.size()) {
-                return wrong(std::format("Element {} names point {}, which does not exist", i, point),
-                             "Mesh the shape again");
-            }
-            used[static_cast<std::size_t>(point)] = true;
+        if (!std::ranges::all_of(mesh.tets[i], use) ||
+            (!mesh.middles.empty() && !std::ranges::all_of(mesh.middles[i], use))) {
+            return wrong(std::format("Element {} names a point that does not exist", i),
+                         "Mesh the shape again");
         }
         if (!(geometry::volume_of(mesh, i) > 0.0)) {
             return Problem{"E-MESH", std::format("Element {} is flat or inside out", i),
                            "Mesh again, or use another mesher"};
+        }
+        for (std::size_t e = 0; !mesh.middles.empty() && e < geometry::tet_edges.size(); ++e) {
+            const Point a = place(mesh.tets[i][geometry::tet_edges[e][0]]);
+            const Point b = place(mesh.tets[i][geometry::tet_edges[e][1]]);
+            // Beyond a quarter of the edge, an element can fold over itself.
+            if (geometry::length(place(mesh.middles[i][e]) - 0.5 * (a + b)) >
+                0.25 * geometry::length(b - a)) {
+                return Problem{"E-MESH", std::format("A middle point of element {} is far from its edge", i),
+                               "Make the middle points again"};
+            }
         }
     }
     return used;
@@ -113,8 +159,17 @@ std::optional<Problem> check(const Model& model) {
     const auto used = check_mesh(model.mesh);
     if (!used) return used.problem();
     if (model.steps < 1) return wrong(std::format("Steps is {}", model.steps), "Give 1 or more");
+    if (!(model.seconds > 0.0) || !std::isfinite(model.seconds)) {
+        return wrong(std::format("The run lasts {} s", model.seconds), "Give a time above 0");
+    }
+    if (!(model.tolerance > 0.0 && model.tolerance <= 0.01)) {
+        return wrong(std::format("The tolerance is {}", model.tolerance),
+                     "Give a value above 0 and up to 0.01");
+    }
+    if (auto problem = check_curve(model.activation_curve, "activation")) return problem;
+    if (auto problem = check_curve(model.movement_curve, "movement")) return problem;
 
-    if (model.material.active_stress_Pa > 0.0) {
+    if (has_fibres(model.material)) {
         if (model.fibres.size() != model.mesh.tets.size()) {
             return wrong(std::format("There are {} fibre directions for {} elements", model.fibres.size(),
                                      model.mesh.tets.size()),
@@ -185,23 +240,54 @@ class Text {
 };
 
 void add_solid(Text& text, const Material& material, std::string_view tag) {
-    text.add("<{} type=\"neo-Hookean\">", tag);
+    const double E = material.youngs_modulus_Pa, v = material.poisson_ratio;
+    text.add("<{} type=\"{}\">", tag, material.keeps_volume ? "Mooney-Rivlin" : "neo-Hookean");
     if (material.density_kg_m3 > 0.0) text.add("<density>{}</density>", material.density_kg_m3);
-    text.add("<E>{}</E><v>{}</v></{}>\n", material.youngs_modulus_Pa, material.poisson_ratio,
-             tag.substr(0, tag.find(' ')));
+    if (material.keeps_volume) {
+        // FEBio takes k only from the outermost material.
+        text.add("<c1>{}</c1><c2>0</c2>", 0.25 * E / (1.0 + v));
+        if (tag != "solid") text.add("<k>{}</k>", E / (3.0 * (1.0 - 2.0 * v)));
+    } else {
+        text.add("<E>{}</E><v>{}</v>", E, v);
+    }
+    text.add("</{}>\n", tag.substr(0, tag.find(' ')));
 }
 
 void add_material(Text& text, const Material& material) {
     text.add("<Material>\n");
-    if (material.active_stress_Pa > 0.0) {
+    if (has_fibres(material) || material.viscosity_Pa_s > 0.0) {
         // The fibres come as element data. FEBio gives them to the mixture, and its parts inherit them.
-        text.add("<material id=\"1\" name=\"solid\" type=\"solid mixture\">\n");
+        const std::string_view kind = material.keeps_volume ? "uncoupled " : "";
+        text.add("<material id=\"1\" name=\"solid\" type=\"{}solid mixture\">\n", kind);
         if (material.density_kg_m3 > 0.0) text.add("<density>{}</density>\n", material.density_kg_m3);
+        if (material.keeps_volume) {
+            text.add("<k>{}</k>\n",
+                     material.youngs_modulus_Pa / (3.0 * (1.0 - 2.0 * material.poisson_ratio)));
+        }
         add_solid(text, material, "solid");
-        text.add(
-            "<solid type=\"active fiber stress\"><smax>{}</smax><activation lc=\"1\">{}</activation>"
-            "<stl type=\"math\"><math>exp(-((x-1)^2)/{})</math></stl></solid>\n</material>\n",
-            material.active_stress_Pa, material.activation, material.force_length_width);
+        if (material.active_stress_Pa > 0.0) {
+            // FEBio wants the true stress. A stretched fibre is thinner, so the force is multiplied by x.
+            text.add(
+                "<solid type=\"{}active fiber stress\"><smax>{}</smax><activation lc=\"2\">{}</activation>"
+                "<stl type=\"math\"><math>x*exp(-((x-1)^2)/{})</math></stl></solid>\n",
+                kind, material.active_stress_Pa, material.activation, material.force_length_width);
+        }
+        if (material.passive_stress_Pa > 0.0) {
+            // It becomes straight at lambda, which no fibre reaches. FEBio crashes when the fibre is left
+            // out.
+            text.add(
+                "<solid type=\"{}fiber-exp-linear\"><c3>{}</c3><c4>{}</c4><c5>0</c5><lambda>10</lambda>"
+                "<fiber type=\"vector\">1,0,0</fiber>"
+                "</solid>\n",
+                kind, material.passive_stress_Pa, material.passive_growth);
+        }
+        if (material.viscosity_Pa_s > 0.0) {
+            // FEBio gives twice the stress in the uncoupled kind.
+            text.add("<solid type=\"Newtonian viscous solid{}\"><kappa>0</kappa><mu>{}</mu></solid>\n",
+                     material.keeps_volume ? " uncoupled" : "",
+                     material.keeps_volume ? 0.5 * material.viscosity_Pa_s : material.viscosity_Pa_s);
+        }
+        text.add("</material>\n");
     } else {
         add_solid(text, material, "material id=\"1\" name=\"solid\"");
     }
@@ -214,10 +300,15 @@ void add_mesh(Text& text, const Model& model) {
         const auto& p = model.mesh.points[i];
         text.add("<node id=\"{}\">{},{},{}</node>\n", i + 1, p[0], p[1], p[2]);
     }
-    text.add("</Nodes>\n<Elements type=\"tet4\" name=\"part\">\n");
+    const bool curved = !model.mesh.middles.empty();
+    text.add("</Nodes>\n<Elements type=\"{}\" name=\"part\">\n", curved ? "tet10" : "tet4");
     for (std::size_t i = 0; i < model.mesh.tets.size(); ++i) {
         const auto& t = model.mesh.tets[i];
-        text.add("<elem id=\"{}\">{},{},{},{}</elem>\n", i + 1, t[0] + 1, t[1] + 1, t[2] + 1, t[3] + 1);
+        text.add("<elem id=\"{}\">{},{},{},{}", i + 1, t[0] + 1, t[1] + 1, t[2] + 1, t[3] + 1);
+        if (curved) {
+            for (const auto middle : model.mesh.middles[i]) text.add(",{}", middle + 1);
+        }
+        text.add("</elem>\n");
     }
     text.add("</Elements>\n");
     for (std::size_t i = 0; i < model.moves.size(); ++i) {
@@ -231,7 +322,7 @@ void add_mesh(Text& text, const Model& model) {
 
 void add_mesh_data(Text& text, const Model& model) {
     text.add("<MeshData>\n");
-    if (model.material.active_stress_Pa > 0.0) {
+    if (has_fibres(model.material)) {
         // Not <mat_axis type="map">: FEBio 4.13 accepts that, but then ignores the directions.
         text.add("<ElementData type=\"mat_axis\" elem_set=\"part\">\n");
         for (std::size_t i = 0; i < model.fibres.size(); ++i) {
@@ -254,6 +345,17 @@ void add_mesh_data(Text& text, const Model& model) {
     text.add("</MeshData>\n");
 }
 
+void add_curve(Text& text, int id, const Curve& curve, double seconds) {
+    text.add(
+        "<load_controller id=\"{}\" type=\"loadcurve\"><interpolate>LINEAR</interpolate>"
+        "<extend>CONSTANT</extend><points>",
+        id);
+    for (const auto& [time, share] : curve.empty() ? Curve{{0.0, 0.0}, {seconds, 1.0}} : curve) {
+        text.add("<pt>{},{}</pt>", time, share);
+    }
+    text.add("</points></load_controller>\n");
+}
+
 }  // namespace
 
 double rounding_N(const Model& model) {
@@ -269,7 +371,7 @@ double rounding_N(const Model& model) {
            std::numeric_limits<double>::epsilon() * stiffness_Pa * farthest_m * edge_m;
 }
 
-Outcome<std::string> write_feb(const Model& model) {
+Outcome<std::string> write_feb(const Model& model, bool every_step) {
     if (auto problem = check(model)) return *problem;
 
     Text text;
@@ -280,17 +382,18 @@ Outcome<std::string> write_feb(const Model& model) {
     // Each failed step is halved, up to 10 times.
     // No limit for the energy (etol): FEBio's product of force and movement cannot get below rounding when a
     // load is small. The limits for force and movement stay. min_residual is a squared force.
-    const double step = 1.0 / model.steps;
+    const double step = model.seconds / model.steps;
     const double smallest_N = rounding_N(model);
     text.add(
         "<Control><analysis>STATIC</analysis><time_steps>{}</time_steps><step_size>{}</step_size>\n"
-        "<plot_level>PLOT_NEVER</plot_level><output_level>OUTPUT_FINAL</output_level>\n"
+        "<plot_level>PLOT_NEVER</plot_level><output_level>{}</output_level>\n"
         "<time_stepper type=\"default\"><max_retries>10</max_retries><opt_iter>12</opt_iter><dtmin>{}</dtmin>"
         "<dtmax>{}</dtmax><aggressiveness>1</aggressiveness><cutback>0.5</cutback></time_stepper>\n"
-        "<solver type=\"solid\"><symmetric_stiffness>symmetric</symmetric_stiffness><dtol>1e-9</dtol>"
-        "<etol>0</etol><rtol>1e-9</rtol><min_residual>{}</min_residual><max_refs>25</max_refs>"
+        "<solver type=\"solid\"><symmetric_stiffness>symmetric</symmetric_stiffness><dtol>{}</dtol>"
+        "<etol>0</etol><rtol>{}</rtol><min_residual>{}</min_residual><max_refs>25</max_refs>"
         "<qn_method type=\"BFGS\"><max_ups>0</max_ups></qn_method></solver></Control>\n",
-        model.steps, step, step / 2048.0, step, smallest_N * smallest_N);
+        model.steps, step, every_step ? "OUTPUT_MAJOR_ITRS" : "OUTPUT_FINAL", step / 2048.0, step,
+        model.tolerance, model.tolerance, smallest_N * smallest_N);
     add_material(text, model.material);
     add_mesh(text, model);
     add_mesh_data(text, model);
@@ -318,11 +421,13 @@ Outcome<std::string> write_feb(const Model& model) {
         }
         text.add("</Loads>\n");
     }
+    text.add("<LoadData>\n");
+    add_curve(text, 1, model.movement_curve, model.seconds);
+    add_curve(text, 2, model.activation_curve, model.seconds);
     text.add(
-        "<LoadData><load_controller id=\"1\" type=\"loadcurve\"><interpolate>LINEAR</interpolate>"
-        "<extend>CONSTANT</extend><points><pt>0,0</pt><pt>1,1</pt></points></load_controller></LoadData>\n"
-        "<Output><logfile><node_data data=\"ux;uy;uz;Rx;Ry;Rz\" delim=\",\" file=\"points.txt\"/>"
-        "<element_data data=\"sx;sy;sz;sxy;syz;sxz;J\" delim=\",\" "
+        "</LoadData>\n<Output><logfile><node_data data=\"ux;uy;uz;Rx;Ry;Rz\" delim=\",\" "
+        "file=\"points.txt\"/>"
+        "<element_data data=\"sx;sy;sz;sxy;syz;sxz;J;V\" delim=\",\" "
         "file=\"elements.txt\"/></logfile></Output>\n"
         "</febio_spec>\n");
     return text.take();
