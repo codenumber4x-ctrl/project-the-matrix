@@ -16,6 +16,7 @@ void add_all_commands() {
         add_file_commands();
         add_study_commands();
         add_tool_commands();
+        add_render_commands();
     });
 }
 

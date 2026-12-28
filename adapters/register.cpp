@@ -5,10 +5,12 @@
 #include <mutex>
 
 #include "adapters/contract/mesher.hpp"
+#include "adapters/contract/renderer.hpp"
 #include "adapters/contract/solver.hpp"
 #include "adapters/febio/adapter.hpp"
 #include "adapters/febio/study.hpp"
 #include "adapters/ftetwild/adapter.hpp"
+#include "adapters/mitsuba/adapter.hpp"
 #include "adapters/opencascade/client.hpp"
 #include "adapters/openfoam/adapter.hpp"
 #include "adapters/paraview/filters.hpp"
@@ -17,7 +19,8 @@ namespace matrix::adapters {
 
 const std::vector<Tool>& bundled_tools() {
     static const std::vector<Tool> tools{febio::make_adapter(), ftetwild::make_adapter(),
-                                         openfoam::make_adapter(), paraview::make_adapter()};
+                                         openfoam::make_adapter(), paraview::make_adapter(),
+                                         mitsuba::make_adapter()};
     return tools;
 }
 
@@ -28,6 +31,7 @@ void register_jobs() {
         add_mesher(ftetwild::make_mesher());
         add_solver(febio::make_solver());
         add_solver(openfoam::make_solver());
+        add_renderer(mitsuba::make_renderer());
     });
 }
 

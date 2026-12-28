@@ -87,7 +87,21 @@ build-window = "cmake --preset window && cmake --build --preset window"
 test-window = "cmake --preset window && cmake --build --preset window && ctest --preset window -L window"
 window = "build/window/apps/desktop/matrix-window"
 
+# Mitsuba 3 makes pictures. It needs LLVM to use all cores well. Its settings are read from the notes in its own
+# source, which packaging/mitsuba/fetch.sh gets.
+[feature.render.dependencies]
+python = "3.13.*"
+numpy = "2.*"
+libllvm21 = "21.1.*"
+
+[feature.render.pypi-dependencies]
+mitsuba = "==3.10.0"
+
+[feature.render.tasks]
+mitsuba = "bash packaging/mitsuba/fetch.sh"
+
 [environments]
 window = { features = ["window"] }
+render = { features = ["render"], no-default-feature = true }
 tools = { features = ["tools"], no-default-feature = true }
 openfoam = { features = ["openfoam"], no-default-feature = true }

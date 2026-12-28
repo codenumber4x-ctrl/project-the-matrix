@@ -76,6 +76,14 @@ endif()
 set_tests_properties("integration: python test_flow" PROPERTIES
   LABELS "python;engine;openfoam" DISABLED ${without_openfoam})
 
+# Mitsuba has an environment of its own too.
+set(without_mitsuba FALSE)
+if(NOT EXISTS ${PROJECT_SOURCE_DIR}/.pixi/envs/render/bin/python)
+  message(STATUS "The test of real pictures is off. Run: pixi install -e render")
+  set(without_mitsuba TRUE)
+endif()
+set_tests_properties("integration: python test_render" PROPERTIES LABELS python DISABLED ${without_mitsuba})
+
 # What every program that knows the stand-ins loads first. The memory checks must be the very first.
 set(stand_in ${preload} $<TARGET_FILE:matrix_stand_in>)
 list(JOIN stand_in ":" stand_in)

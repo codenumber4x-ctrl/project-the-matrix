@@ -7,6 +7,8 @@
 #include <mutex>
 #include <utility>
 
+#include "core/pictures/picture.hpp"
+
 namespace matrix::validation {
 namespace {
 
@@ -352,8 +354,10 @@ const Field& study_fields() {
 
 Outcome<Json> make_schema(const std::string& kind) {
     if (kind == "study") return as_json(study_fields());
+    if (kind == "camera") return as_json(pictures::setup_fields());
     if (kind == "setup") return as_json(setup_fields());
-    return Problem{"E-INPUT", std::format("There is no kind of file \"{}\"", kind), "Use study or setup"};
+    return Problem{"E-INPUT", std::format("There is no kind of file \"{}\"", kind),
+                   "Use study, setup, or camera"};
 }
 
 const units::Dimension* find_dimension(std::string_view kind) {

@@ -27,7 +27,8 @@ inline Outcome<Result> put_item(Session& session, const Json& inputs, Progress&)
 inline void add_commands_once() {
     static std::once_flag done;
     std::call_once(done, [] {
-        add_project_commands();
+        // A test of a later layer may have added all commands before.
+        if (find_command("NewProject") == nullptr) add_project_commands();
         add_command(
             {.name = "PutItem", .inputs = {{"fields", "table", "Of the item"}}, .changes_project = true},
             put_item);

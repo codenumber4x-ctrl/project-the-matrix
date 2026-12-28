@@ -128,7 +128,11 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `CompareRuns` | run, other | not needed | `matrix compare RUN DATA` | `run.compare(data)` | Compare runs | [`compare.compare_run`](analysis.md#compare), [`compare.compare_runs`](analysis.md#compare) |
 | `FitParameters` | study, parameters, data | delete runs | `matrix fit STUDY` | `study.fit(...)` | Fit to measurement | [`fit.screen`](analysis.md#fit), [`fit.fit`](analysis.md#fit), [`fit.judge`](analysis.md#fit) |
 | `HearSound` | run, ear | not needed | `matrix render STUDY --sound` | `run.sound(ear)` | Sound at the ears | [`pyroom.join_low_and_high`](adapters.md#pyroom), [`sensors.ear_signal`](devices.md#sensors), [`plots.play_sound`](desktop.md#plots) |
-| `RenderImage` | run, camera, time, rays | delete file | `matrix render STUDY --camera front` | `run.render(camera)` | Mitsuba: scene.xml | [`mitsuba.convert_scene`](adapters.md#mitsuba), [`mitsuba.render`](adapters.md#mitsuba) |
+| `NewCamera` | name, view | yes | `matrix camera new NAME` | `project.add_camera(name)` | Mitsuba: scene.xml | [`mitsuba.convert_scene`](adapters.md#mitsuba) |
+| `AddLight` | camera, kind, strength, place, look_at, from, colour, size, file | yes | `matrix camera light KIND` | `camera.add_light(kind)` | Mitsuba: scene.xml | [`mitsuba.convert_scene`](adapters.md#mitsuba) |
+| `CheckCamera` | camera | not needed | `matrix camera check --camera front` | `camera.check()` | Mitsuba: scene.xml | [`mitsuba.convert_scene`](adapters.md#mitsuba) |
+| `ListLooks` | none | not needed | `matrix camera looks` | `mx.looks()` | Mitsuba: scene.xml | [`mitsuba.convert_scene`](adapters.md#mitsuba) |
+| `RenderImage` | run, camera, time, rays, cores | delete file | `matrix render --camera front, matrix render STUDY --camera front` | `camera.render(), run.render(camera)` | Mitsuba: scene.xml | [`mitsuba.convert_scene`](adapters.md#mitsuba), [`mitsuba.render`](adapters.md#mitsuba) |
 | `RenderAnimation` | run, camera, range | delete files | `matrix render STUDY --film` | `run.film(camera)` | Render animation | [`mitsuba.render_film`](adapters.md#mitsuba) |
 | `ComparePhotograph` | picture, photograph | not needed | `matrix realism PICTURE PHOTO` | `mx.realism(a, b)` | Compare with a photograph | [`compare.compare_picture`](analysis.md#compare) |
 | `MakeReport` | runs, parts | delete file | `matrix report STUDY` | `run.report()` | Report | [`report.make_report`](analysis.md#report) |

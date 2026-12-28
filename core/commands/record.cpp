@@ -93,6 +93,7 @@ void add_items_for_files(Model& model) {
         const std::string kind = file.starts_with("studies/")     ? "study"
                                  : file.starts_with("materials/") ? "material"
                                  : file.starts_with("devices/")   ? "device"
+                                 : file.starts_with("cameras/")   ? "camera"
                                  : file.starts_with("regions/")   ? "region"
                                                                   : "";
         if (kind.empty() || model.with_file(file) != nullptr) continue;

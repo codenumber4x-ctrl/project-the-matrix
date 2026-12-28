@@ -68,6 +68,9 @@ class Model {
     std::map<std::string, std::shared_ptr<const std::string>> texts_{};
 };
 
+/// Made by a run or a camera, so nothing is made from it.
+inline bool is_result(const std::string& kind) { return kind == "run" || kind == "picture"; }
+
 /// Marks meshes and runs that no longer fit, because something they were made from differs between the two.
 /// Items in `spared` are left alone.
 void mark_out_of_date(const Model& before, Model& after, const std::set<std::string>& spared);

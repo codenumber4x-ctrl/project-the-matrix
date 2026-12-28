@@ -35,7 +35,7 @@ Json from_text(const QString& text) {
 }  // namespace
 
 std::string kind_wanted(const InputInfo& input) {
-    for (const char* kind : {"part", "mesh", "material", "study", "run", "view"}) {
+    for (const char* kind : {"part", "mesh", "material", "study", "run", "view", "camera"}) {
         if (input.name.starts_with(kind)) return kind;
     }
     if (input.name == "a" || input.name == "b") return "region";  // of a contact

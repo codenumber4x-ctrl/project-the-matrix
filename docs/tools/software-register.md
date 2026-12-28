@@ -99,7 +99,8 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | TouchSim | Touch nerves | 0.1.2, fixed commit | MIT | Planned | Standard pack |
 | NEURON | Networks of model neurons | 9.0.2 | BSD-3 | Candidate | Optional |
 | Pyroomacoustics, PFFDTD | Sound | 0.11.1, fixed commit | MIT | Planned | Standard pack |
-| Mitsuba 3, Optiland | Images, lenses | 3.10.0, 0.7.1 | BSD-3, MIT | Planned | Standard pack |
+| Mitsuba 3 | Images | 3.10.0 | BSD-3 | In use | Standard pack |
+| Optiland | Lenses | 0.7.1 | MIT | Planned | Standard pack |
 | PyMC | Fitting | 6.5.1 | Apache-2.0 | Planned | Standard pack |
 | Kratos | Structures, flow with structures | 10.4.4 | BSD-4 | Planned | Large pack |
 | MFEM | Large PDEs | 4.8 | BSD-3 | Planned | Large pack |

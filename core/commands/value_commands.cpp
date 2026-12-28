@@ -6,6 +6,7 @@
 #include "core/commands/handlers.hpp"
 #include "core/commands/session_state.hpp"
 #include "core/files/contains.hpp"
+#include "core/pictures/picture.hpp"
 #include "core/project/parameters.hpp"
 #include "core/units/expression.hpp"
 
@@ -126,6 +127,14 @@ std::optional<Problem> check_parameters(const Json& settings) {
     return std::nullopt;
 }
 
+/// Kinds of files whose fields are all known here. The user may be in the middle of several changes, so what
+/// is wrong is said, but not refused.
+std::optional<std::vector<Problem>> check_known(const std::string& file, const std::string& text) {
+    if (!file.starts_with("cameras/")) return std::nullopt;
+    const auto read = pictures::read_setup(text, file);
+    return read ? std::vector<Problem>() : std::vector{read.problem()};
+}
+
 Outcome<Result> set_whole_text(Session& session, const std::string& file, const Json& value) {
     if (!value.is_string()) {
         return Problem{"E-INPUT", std::format("The whole text of {} must be text", file),
@@ -146,7 +155,7 @@ Outcome<Result> set_value(Session& session, const Json& inputs, Progress&) {
     const Json given = inputs.contains("value") ? inputs.at("value") : Json();
     const bool new_file = name.empty() && address.ends_with(".yaml") && !session.text(address) &&
                           (address.starts_with("studies/") || address.starts_with("materials/") ||
-                           address.starts_with("devices/"));
+                           address.starts_with("devices/") || address.starts_with("cameras/"));
     if (new_file) return set_whole_text(session, address, given);
     auto found = find_target(session, address, name);
     if (!found) return found.problem();
@@ -215,6 +224,7 @@ Outcome<Result> set_value(Session& session, const Json& inputs, Progress&) {
     if (target.file == kProjectFile) {
         if (const auto problem = check_parameters(session.settings())) return *problem;
     }
+    if (auto found = check_known(target.file, text)) result.warnings = std::move(*found);
     return result;
 }
 

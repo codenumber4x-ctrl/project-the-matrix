@@ -34,6 +34,8 @@ QString group_name(const std::string& kind) {
         {"material", QT_TRANSLATE_NOOP("Outline", "Materials")},
         {"study", QT_TRANSLATE_NOOP("Outline", "Studies")},
         {"run", QT_TRANSLATE_NOOP("Outline", "Results")},
+        {"camera", QT_TRANSLATE_NOOP("Outline", "Cameras")},
+        {"picture", QT_TRANSLATE_NOOP("Outline", "Pictures")},
         {"view", QT_TRANSLATE_NOOP("Outline", "Saved views")},
     };
     const auto found = names.find(kind);
