@@ -13,16 +13,15 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 ANATOMY = Path(os.environ.get("MATRIX_ANATOMY") or ROOT / ".anatomy")
 
-CHANGES = {"name: femur-stance": "name: femur-stance"}
 SCRIPT = """
 import json, sys
 from matrix import _core
 session = _core.Session("python")
-do = lambda name, **inputs: session.execute(name, inputs)[0]
+do = lambda command, /, **inputs: session.execute(command, inputs)[0]
 do("NewProject", path=sys.argv[1])
 do("ImportFile", path=sys.argv[2], units="mm", kind="bone", name="femur")
 do("NewStudy", name="stance", part="femur")
-for name, value in (("mesh.mesher", "stand-in-mesher"), ("mesh.size", "6 mm"), ("steps[1].solver", "stand-in-solver")):
+for name, value in (("mesh.mesher", "stand-in-mesher"), ("mesh.size", "6 mm"), ("steps[0].solver", "stand-in-solver")):
     do("SetValue", item="stance", name=name, value=value)
 checked = do("CheckStudy", study="stance")
 print(json.dumps(checked))
@@ -45,7 +44,7 @@ def environment(tmp_path):
 def study(tmp_path):
     """The example of a bone, for the other tools. The stand-in knows moves, but no loads."""
     text = (ROOT / "examples/femur-stance.yaml").read_text("utf-8")
-    for old, new in (("mesher: ftetwild", "mesher: stand-in-mesher"), ("solver: febio", "solver: stand-in-solver"),
+    for old, new in (("  size: 6 mm", "  mesher: stand-in-mesher\n  size: 6 mm"), ("solver: febio", "solver: stand-in-solver"),
                      ("kind: load", "kind: move"), ("[0 N, 0 N, -684 N]", "[0 mm, 0 mm, -1 mm]")):  # fmt: skip
         assert old in text, old
         text = text.replace(old, new)

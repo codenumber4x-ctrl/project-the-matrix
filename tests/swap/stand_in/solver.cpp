@@ -5,7 +5,6 @@
 
 #include <algorithm>
 #include <format>
-#include <fstream>
 #include <sstream>
 
 #include "core/files/atomic_write.hpp"
@@ -30,8 +29,11 @@ while read -r time; do
 done < stand-in.txt
 )";
 
+/// Only of whole lines, for the last one may be cut.
 std::vector<double> numbers_in(const fs::path& file) {
-    std::ifstream stream(file);
+    const auto text = files::read_all(file);
+    if (!text) return {};
+    std::istringstream stream(text.value().substr(0, text.value().rfind('\n') + 1));
     std::vector<double> numbers;
     for (double number = 0.0; stream >> number;) numbers.push_back(number);
     return numbers;
