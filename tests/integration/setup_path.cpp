@@ -1,5 +1,6 @@
 // The whole path of a study with several parts, through the commands that window, command line, and scripts
 // share.
+#include <algorithm>
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
@@ -275,18 +276,20 @@ TEST_CASE("TST-ADP-132: each kind of condition acts in the direction that is exp
                                  {"region", std::move(region)},
                                  {"values", std::move(values)}});
     };
-    /// How far the disk goes up where it moves most.
-    const auto rises = [&] {
+    /// How far each point of the disk goes up.
+    const auto movements = [&] {
         const auto run = spine.run("RunStudy", {{"study", "press"}});
         INFO(run.dump(1));
         times_in(run);
         const auto moved = field_in(run, "result.vtu", "movement");
         const auto points = spine.session.find("disk mesh").value().settings["points"].get<std::size_t>();
-        double most = 0.0;
-        for (std::size_t i = 2; i < 3 * points; i += 3) {  // the disk comes first
-            if (std::abs(moved[i]) > std::abs(most)) most = moved[i];
-        }
-        return most;
+        std::vector<double> up;
+        for (std::size_t i = 2; i < 3 * points; i += 3) up.push_back(moved[i]);  // the disk comes first
+        return up;
+    };
+    /// The same where it moves most.
+    const auto rises = [&] {
+        return std::ranges::max(movements(), {}, [](double one) { return std::abs(one); });
     };
     spine.run("ChooseOutputs", {{"study", "press"}, {"at", "[1 s]"}});
     spine.run("SetValue", {{"item", "press"}, {"name", "steps[0].settings.steps"}, {"value", 4}});
@@ -294,7 +297,12 @@ TEST_CASE("TST-ADP-132: each kind of condition acts in the direction that is exp
     SECTION("nothing acts") { CHECK(std::abs(rises()) < 1e-9); }
     SECTION("moved") {
         add("move", "over", "[0 mm, 0 mm, 0.2 mm]");
-        CHECK(rises() == Catch::Approx(2e-4).epsilon(0.05));
+        // The face moves as told, to the last digit. A free edge beside it may bulge a little further.
+        const auto up = movements();
+        const auto as_told =
+            std::ranges::count_if(up, [](double one) { return std::abs(one - 2e-4) < 1e-9; });
+        CHECK(as_told >= 3);
+        CHECK(std::ranges::max(up) < 3e-4);
     }
     SECTION("pulled") {
         add("load", "over", "[0 N, 0 N, 50 N]");
