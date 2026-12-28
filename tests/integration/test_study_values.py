@@ -93,8 +93,13 @@ def test_a_run_on_a_faulty_shape_says_so(example, damaged, femur, femur_mesh, tm
     path = example(
         "femur-stance", ("$MATRIX_ANATOMY/bodyparts3d/obj/FJ3365.obj", f"shapes/{shape.name}"), ("size: 6 mm", "size: 20 mm"), ("max_change: 0.5 mm", "max_change: 2 mm"),
     )  # fmt: skip
-    run = mx.run(path, tmp_path / "out", mesh=femur_mesh.file if finished_mesh else None)
+    mesh = femur_mesh.file if finished_mesh else None
+    with pytest.raises(mx.MatrixError) as error:  # decision 0025: a shape with holes stops a run
+        mx.run(path, tmp_path / "out", mesh=mesh)
+    assert error.value.code == "E-SHAPE" and "holes" in error.value.text and not (tmp_path / "out").exists()
+    run = mx.run(path, tmp_path / "out", mesh=mesh, allow_holes=True)
     assert any("open edges" in warning for warning in run.summary["warnings"])
+    assert "mesh.allow_holes" in (run.folder / "settings.yaml").read_text()
     assert f"shapes/{shape.name}" in run.summary["inputs_sha256"]
 
 
