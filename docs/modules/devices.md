@@ -9,8 +9,8 @@ Sensors, nerves, controllers, and muscle commands, at the rate of real electroni
 | Runs | As its own process, `matrix-devices` |
 | Folder | `devices/` |
 | Written in | Python |
-| Modules | 6 |
-| Functions | 24 |
+| Modules | 8 |
+| Functions | 41 |
 
 (runtime)=
 ## Runtime: `runtime`
@@ -40,9 +40,9 @@ Physics to signal.
 |---|---|---|---|
 | `place_sensors(region: RegionId, density: Density) -> list[SensorId]` | Even, from a picture, or painted | [`project.apply_change`](core.md#project) |  |
 | `sample(sensor: SensorId, time: s) -> Quantity` | Reads the physics where the sensor sits | [`reader.value_at`](results.md#reader) |  |
-| `to_signal(value: Quantity, sensor: SensorId) -> Signal` | Response, noise, limits, digitiser | [`circuits.solve_circuit`](devices.md#circuits), [`nerves.touch_spikes`](devices.md#nerves), [`nerves.spindle_rate`](devices.md#nerves), [`nerves.tendon_rate`](devices.md#nerves), [`sensors.ear_signal`](devices.md#sensors) |  |
+| `to_signal(value: Quantity, sensor: SensorId) -> Signal` | Response, noise, limits, digitiser | [`circuits.solve_circuit`](devices.md#circuits), [`nerves.touch_spikes`](devices.md#nerves), [`nerves.spindle_rate`](devices.md#nerves), [`nerves.tendon_rate`](devices.md#nerves), [`sensors.ear_signal`](devices.md#sensors), [`hearing.canal_response`](devices.md#hearing) |  |
 | `camera_image(light: Image, camera: CameraId) -> Image` | Photons to electrons to numbers, with noise and exposure |  |  |
-| `ear_signal(pressure: Signal, ear: SensorId) -> Signal` | Direction, membrane, voltage |  |  |
+| `ear_signal(pressure: Signal, ear: SensorId) -> Signal` | Direction, membrane, voltage. A human ear goes through the hearing chain | [`hearing.hear`](devices.md#hearing) |  |
 
 **Used by:** [runtime](devices.md#runtime), [world](engine.md#world)
 
@@ -63,6 +63,49 @@ Signals as real nerves carry them.
 | `nerve_delay(signal: Signal, length: m, speed: m/s) -> Signal` | When it arrives |  |  |
 
 **Used by:** [runtime](devices.md#runtime), [sensors](devices.md#sensors)
+
+(hearing)=
+## Hearing, first chain: `hearing`
+
+One human ear, from sound to nerve signals. Each link is a table, a circuit, or a line, and can be exchanged for a 3D study.
+
+**Files:** `hearing/chain.py`, `hearing/middle_ear.py`, `hearing/cochlea.py`, `hearing/hair_cell.py`, `hearing/nerve.py`, `hearing/brain.py`  
+**For:** {need}`REQ-HEAR-001`, {need}`REQ-HEAR-002`, {need}`REQ-HEAR-003`
+
+| Function | Does | Calls | Errors |
+|---|---|---|---|
+| `load_ear(name: str, changes: dict) -> EarModel` | All values of all links, with source, species, and range | [`hearing.check_ear`](devices.md#hearing) | E-INPUT |
+| `check_ear(ear: EarModel) -> list[Problem]` | Units, ranges, and a load that is counted twice |  |  |
+| `hear(sound: Signal, ear: EarModel) -> EarResult` | Every link in order. Warns above the valid level | [`hearing.load_ear`](devices.md#hearing), [`hearing.outer_ear`](devices.md#hearing), [`hearing.middle_ear_and_cochlea`](devices.md#hearing), [`hearing.hair_cell`](devices.md#hearing), [`hearing.nerve_rate`](devices.md#hearing), [`hearing.nerve_spikes`](devices.md#hearing), [`hearing.brain_waves`](devices.md#hearing), [`hearing_shapes.solve_link`](devices.md#hearing-shapes) | E-INPUT, E-CONVERGE |
+| `outer_ear(sound: Signal, ear: EarModel) -> Signal` | Free field to pressure at the eardrum, from a measured table |  |  |
+| `ear_response(ear: EarModel, frequencies: list[float]) -> Curve` | Middle ear and cochlea, one frequency at a time, at a fixed gain |  |  |
+| `middle_ear_and_cochlea(pressure: Signal, ear: EarModel) -> Fields` | The same two links together, in time. The gain falls with movement |  | E-CONVERGE |
+| `hair_cell(shear: Signal, ear: EarModel) -> Signal` | Movement of the bundle to voltage |  |  |
+| `nerve_rate(voltage: Signal, ear: EarModel) -> Signal` | Voltage to spikes for each second, three kinds of fibre |  |  |
+| `nerve_spikes(voltage: Signal, ear: EarModel, seed: int) -> SpikeTrains` | The same as single spikes, random but repeatable |  |  |
+| `brain_waves(rate: Signal, ear: EarModel) -> Signal` | Cochlear nucleus and inferior colliculus. Planned, after the first chain |  |  |
+| `find_threshold(ear: EarModel, frequencies: list[float]) -> Curve` | Quietest level that the nerve notices | [`hearing.hear`](devices.md#hearing) |  |
+| `compare_with_people(ear: EarModel) -> list[Comparison]` | Every link against measured ears, and the known failures | [`hearing.ear_response`](devices.md#hearing), [`hearing.find_threshold`](devices.md#hearing), [`compare.load_dataset`](analysis.md#compare) |  |
+| `canal_response(turn: Signal, ear: EarModel) -> Signal` | Balance: turning of the head to movement of the cupula. Planned, a later step |  |  |
+
+**Used by:** [sensors](devices.md#sensors)
+
+(hearing-shapes)=
+## Hearing on true shapes: `hearing_shapes`
+
+The same links in 3D, on published scans. Planned, after the first chain.
+
+**Files:** `hearing/shapes.py`, `hearing/solid.py`  
+**For:** {need}`REQ-HEAR-002`, {need}`REQ-HEAR-004`
+
+| Function | Does | Calls | Errors |
+|---|---|---|---|
+| `find_missing(parts: list[PartId]) -> list[Gap]` | Parts that hearing needs and the shapes lack. Nothing is drawn |  |  |
+| `fit_ears(moving: PartId, fixed: PartId) -> Change` | Joins shapes of two people. Gives move, scale, largest gap, and overlap |  | E-SHAPE |
+| `solve_link(link: str, ear: EarModel, frequencies: list[float]) -> Fields` | Outer ear, middle ear, or cochlea, one frequency at a time. Each is a job of its own | [`hearing_shapes.find_missing`](devices.md#hearing-shapes), [`hearing_shapes.fit_ears`](devices.md#hearing-shapes), [`hearing_shapes.split_membrane`](devices.md#hearing-shapes), [`fenicsx.solve_vibration`](adapters.md#fenicsx), [`febio.solve`](adapters.md#febio) | E-SHAPE, E-MEMORY |
+| `split_membrane(mesh: MeshId, places: Field) -> list[RegionId]` | Shelf, bridge, and basilar membrane, from a place value on each point |  |  |
+
+**Used by:** [hearing](devices.md#hearing)
 
 (rule)=
 ## Controller: `rule`

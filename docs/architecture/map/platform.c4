@@ -657,6 +657,7 @@ model {
         metadata { files 'fenicsx/problem.py, fenicsx/heat.py' requirements 'REQ-PHY-001, REQ-PHY-004' }
         build_problem = func 'build_problem()' { description 'Unknowns, conditions, materials' metadata { signature 'build_problem(equation: Equation, mesh: MeshId) gives PdeProblem' errors 'E-EQUATION' } }
         solve = func 'solve()' { description 'One step or a steady answer' metadata { signature 'solve(problem: PdeProblem, dt: s) gives StepResult' errors 'E-CONVERGE' } }
+        solve_vibration = func 'solve_vibration()' { description 'One frequency at a time, with complex numbers: solids, shells, and fluid in one solve. Trial T14' metadata { signature 'solve_vibration(problem: PdeProblem, frequencies: list[float]) gives list[Fields]' errors 'E-CONVERGE, E-MEMORY' } }
         heat_step = func 'heat_step()' { description 'Body temperature from muscle and friction heat' metadata { signature 'heat_step(heat: Field, dt: s) gives Field' } }
       }
       mfem = component 'MFEM adapter' {
@@ -765,7 +766,7 @@ model {
         sample = func 'sample()' { description 'Reads the physics where the sensor sits' metadata { signature 'sample(sensor: SensorId, time: s) gives Quantity' } }
         to_signal = func 'to_signal()' { description 'Response, noise, limits, digitiser' metadata { signature 'to_signal(value: Quantity, sensor: SensorId) gives Signal' } }
         camera_image = func 'camera_image()' { description 'Photons to electrons to numbers, with noise and exposure' metadata { signature 'camera_image(light: Image, camera: CameraId) gives Image' } }
-        ear_signal = func 'ear_signal()' { description 'Direction, membrane, voltage' metadata { signature 'ear_signal(pressure: Signal, ear: SensorId) gives Signal' } }
+        ear_signal = func 'ear_signal()' { description 'Direction, membrane, voltage. A human ear goes through the hearing chain' metadata { signature 'ear_signal(pressure: Signal, ear: SensorId) gives Signal' } }
       }
       nerves = component 'Nerves' {
         description 'Signals as real nerves carry them.'
@@ -775,6 +776,31 @@ model {
         tendon_rate = func 'tendon_rate()' { description 'Muscle force' metadata { signature 'tendon_rate(force: Signal) gives Signal' } }
         motor_pool = func 'motor_pool()' { description 'Drive to motor neurons to muscle command' metadata { signature 'motor_pool(drive: Signal, pool: MotorPool) gives Signal' } }
         nerve_delay = func 'nerve_delay()' { description 'When it arrives' metadata { signature 'nerve_delay(signal: Signal, length: m, speed: m/s) gives Signal' } }
+      }
+      hearing = component 'Hearing, first chain' {
+        description 'One human ear, from sound to nerve signals. Each link is a table, a circuit, or a line, and can be exchanged for a 3D study.'
+        metadata { files 'hearing/chain.py, hearing/middle_ear.py, hearing/cochlea.py, hearing/hair_cell.py, hearing/nerve.py, hearing/brain.py' requirements 'REQ-HEAR-001, REQ-HEAR-002, REQ-HEAR-003' }
+        load_ear = func 'load_ear()' { description 'All values of all links, with source, species, and range' metadata { signature 'load_ear(name: str, changes: dict) gives EarModel' errors 'E-INPUT' } }
+        check_ear = func 'check_ear()' { description 'Units, ranges, and a load that is counted twice' metadata { signature 'check_ear(ear: EarModel) gives list[Problem]' } }
+        hear = func 'hear()' { description 'Every link in order. Warns above the valid level' metadata { signature 'hear(sound: Signal, ear: EarModel) gives EarResult' errors 'E-INPUT, E-CONVERGE' } }
+        outer_ear = func 'outer_ear()' { description 'Free field to pressure at the eardrum, from a measured table' metadata { signature 'outer_ear(sound: Signal, ear: EarModel) gives Signal' } }
+        ear_response = func 'ear_response()' { description 'Middle ear and cochlea, one frequency at a time, at a fixed gain' metadata { signature 'ear_response(ear: EarModel, frequencies: list[float]) gives Curve' } }
+        middle_ear_and_cochlea = func 'middle_ear_and_cochlea()' { description 'The same two links together, in time. The gain falls with movement' metadata { signature 'middle_ear_and_cochlea(pressure: Signal, ear: EarModel) gives Fields' errors 'E-CONVERGE' } }
+        hair_cell = func 'hair_cell()' { description 'Movement of the bundle to voltage' metadata { signature 'hair_cell(shear: Signal, ear: EarModel) gives Signal' } }
+        nerve_rate = func 'nerve_rate()' { description 'Voltage to spikes for each second, three kinds of fibre' metadata { signature 'nerve_rate(voltage: Signal, ear: EarModel) gives Signal' } }
+        nerve_spikes = func 'nerve_spikes()' { description 'The same as single spikes, random but repeatable' metadata { signature 'nerve_spikes(voltage: Signal, ear: EarModel, seed: int) gives SpikeTrains' } }
+        brain_waves = func 'brain_waves()' { description 'Cochlear nucleus and inferior colliculus. Planned, after the first chain' metadata { signature 'brain_waves(rate: Signal, ear: EarModel) gives Signal' } }
+        find_threshold = func 'find_threshold()' { description 'Quietest level that the nerve notices' metadata { signature 'find_threshold(ear: EarModel, frequencies: list[float]) gives Curve' } }
+        compare_with_people = func 'compare_with_people()' { description 'Every link against measured ears, and the known failures' metadata { signature 'compare_with_people(ear: EarModel) gives list[Comparison]' } }
+        canal_response = func 'canal_response()' { description 'Balance: turning of the head to movement of the cupula. Planned, a later step' metadata { signature 'canal_response(turn: Signal, ear: EarModel) gives Signal' } }
+      }
+      hearing_shapes = component 'Hearing on true shapes' {
+        description 'The same links in 3D, on published scans. Planned, after the first chain.'
+        metadata { files 'hearing/shapes.py, hearing/solid.py' requirements 'REQ-HEAR-002, REQ-HEAR-004' }
+        find_missing = func 'find_missing()' { description 'Parts that hearing needs and the shapes lack. Nothing is drawn' metadata { signature 'find_missing(parts: list[PartId]) gives list[Gap]' } }
+        fit_ears = func 'fit_ears()' { description 'Joins shapes of two people. Gives move, scale, largest gap, and overlap' metadata { signature 'fit_ears(moving: PartId, fixed: PartId) gives Change' errors 'E-SHAPE' } }
+        solve_link = func 'solve_link()' { description 'Outer ear, middle ear, or cochlea, one frequency at a time. Each is a job of its own' metadata { signature 'solve_link(link: str, ear: EarModel, frequencies: list[float]) gives Fields' errors 'E-SHAPE, E-MEMORY' } }
+        split_membrane = func 'split_membrane()' { description 'Shelf, bridge, and basilar membrane, from a place value on each point' metadata { signature 'split_membrane(mesh: MeshId, places: Field) gives list[RegionId]' } }
       }
       rule = component 'Controller' {
         description 'The user\'s own rule, in its own process.'
@@ -1340,6 +1366,7 @@ model {
   matrix.adapters.openfoam.run_case -[rpc]-> matrix.engine.process.start_process
   matrix.adapters.openfoam.run_case -[calls]-> matrix.adapters.openfoam.wall_heat
   matrix.adapters.fenicsx.build_problem -[rpc]-> matrix.analysis.equations.check_equation
+  matrix.adapters.fenicsx.solve_vibration -[calls]-> matrix.adapters.fenicsx.build_problem
   matrix.adapters.fenicsx.heat_step -[rpc]-> matrix.devices.actuators.heat_made
   matrix.adapters.fenicsx.heat_step -[calls]-> matrix.adapters.fenicsx.build_problem
   matrix.adapters.fenicsx.heat_step -[calls]-> matrix.adapters.fenicsx.solve
@@ -1375,7 +1402,27 @@ model {
   matrix.devices.sensors.to_signal -[calls]-> matrix.devices.nerves.spindle_rate
   matrix.devices.sensors.to_signal -[calls]-> matrix.devices.nerves.tendon_rate
   matrix.devices.sensors.to_signal -[calls]-> matrix.devices.sensors.ear_signal
+  matrix.devices.sensors.to_signal -[calls]-> matrix.devices.hearing.canal_response
+  matrix.devices.sensors.ear_signal -[calls]-> matrix.devices.hearing.hear
   matrix.devices.nerves.touch_spikes -[calls]-> matrix.adapters.touchsim.spikes
+  matrix.devices.hearing.load_ear -[calls]-> matrix.devices.hearing.check_ear
+  matrix.devices.hearing.hear -[calls]-> matrix.devices.hearing.load_ear
+  matrix.devices.hearing.hear -[calls]-> matrix.devices.hearing.outer_ear
+  matrix.devices.hearing.hear -[calls]-> matrix.devices.hearing.middle_ear_and_cochlea
+  matrix.devices.hearing.hear -[calls]-> matrix.devices.hearing.hair_cell
+  matrix.devices.hearing.hear -[calls]-> matrix.devices.hearing.nerve_rate
+  matrix.devices.hearing.hear -[calls]-> matrix.devices.hearing.nerve_spikes
+  matrix.devices.hearing.hear -[calls]-> matrix.devices.hearing.brain_waves
+  matrix.devices.hearing.hear -[calls]-> matrix.devices.hearing_shapes.solve_link
+  matrix.devices.hearing.find_threshold -[calls]-> matrix.devices.hearing.hear
+  matrix.devices.hearing.compare_with_people -[calls]-> matrix.devices.hearing.ear_response
+  matrix.devices.hearing.compare_with_people -[calls]-> matrix.devices.hearing.find_threshold
+  matrix.devices.hearing.compare_with_people -[rpc]-> matrix.analysis.compare.load_dataset
+  matrix.devices.hearing_shapes.solve_link -[calls]-> matrix.devices.hearing_shapes.find_missing
+  matrix.devices.hearing_shapes.solve_link -[calls]-> matrix.devices.hearing_shapes.fit_ears
+  matrix.devices.hearing_shapes.solve_link -[calls]-> matrix.devices.hearing_shapes.split_membrane
+  matrix.devices.hearing_shapes.solve_link -[calls]-> matrix.adapters.fenicsx.solve_vibration
+  matrix.devices.hearing_shapes.solve_link -[calls]-> matrix.adapters.febio.solve
   matrix.devices.rule.load_rule -[calls]-> matrix.core.trust.is_trusted
   matrix.devices.rule.load_rule -[calls]-> matrix.manager.plugins.load_plugin
   matrix.devices.rule.call_rule -[calls]-> matrix.manager.plugins.call_plugin
