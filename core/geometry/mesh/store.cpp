@@ -46,8 +46,10 @@ Outcome<files::Written> write_vtu(const std::filesystem::path& path, const Mesh&
     for (const auto& p : mesh.points) points.insert(points.end(), p.begin(), p.end());
     std::vector<std::int32_t> corners;
     std::vector<std::int64_t> ends;
-    for (const auto& t : mesh.tets) {
-        corners.insert(corners.end(), t.begin(), t.end());
+    const bool curved = !mesh.middles.empty();
+    for (std::size_t n = 0; n < mesh.tets.size(); ++n) {
+        corners.insert(corners.end(), mesh.tets[n].begin(), mesh.tets[n].end());
+        if (curved) corners.insert(corners.end(), mesh.middles[n].begin(), mesh.middles[n].end());
         ends.push_back(static_cast<std::int64_t>(corners.size()));
     }
     std::string text =
@@ -58,9 +60,10 @@ Outcome<files::Written> write_vtu(const std::filesystem::path& path, const Mesh&
     text += "<Points>\n" + array_tag("Float64", "Points", 3, blocks.add(points)) + "</Points>\n<Cells>\n";
     text += array_tag("Int32", "connectivity", 1, blocks.add(corners));
     text += array_tag("Int64", "offsets", 1, blocks.add(ends));
-    constexpr std::uint8_t kVtkTetra = 10;
-    text +=
-        array_tag("UInt8", "types", 1, blocks.add(std::vector<std::uint8_t>(mesh.tets.size(), kVtkTetra)));
+    constexpr std::uint8_t kVtkTetra = 10, kVtkQuadraticTetra = 24;
+    text += array_tag(
+        "UInt8", "types", 1,
+        blocks.add(std::vector<std::uint8_t>(mesh.tets.size(), curved ? kVtkQuadraticTetra : kVtkTetra)));
     text += "</Cells>\n";
     for (const bool on_points : {true, false}) {
         const std::string_view tag = on_points ? "PointData" : "CellData";
