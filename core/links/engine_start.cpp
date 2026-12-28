@@ -8,7 +8,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include <algorithm>
+#include <array>
 #include <cerrno>
 #include <chrono>
 #include <cstring>
@@ -33,7 +33,7 @@ std::string setting(const char* name, const char* standard) {
     return value != nullptr && *value != '\0' ? value : standard;
 }
 
-std::string python_folder() { return setting("MATRIX_PYTHON_FOLDER", MATRIX_PYTHON_FOLDER); }
+std::string engine_program() { return setting("MATRIX_ENGINE_PROGRAM", MATRIX_ENGINE_PROGRAM); }
 
 fs::path runtime_folder() {
     if (const auto chosen = setting("MATRIX_ENGINE_FOLDER", ""); !chosen.empty()) return fs::absolute(chosen);
@@ -51,20 +51,9 @@ std::string last_line(const fs::path& log) {
 }
 
 Outcome<pid_t> start_engine(const fs::path& address, const fs::path& log) {
-    const auto program = setting("MATRIX_PYTHON", MATRIX_PYTHON);
-    std::vector<std::string> words{program, "-m", "matrix.engine.service", address.string()};
-    // A folder or package of someone else must never be loaded.
-    std::vector<std::string> environment{"PYTHONPATH=" + python_folder(), "PYTHONSAFEPATH=1",
-                                         "PYTHONNOUSERSITE=1"};
-    for (char** entry = environ; *entry != nullptr; ++entry) {
-        if (const std::string_view old(*entry); !old.starts_with("PYTHON")) environment.emplace_back(old);
-    }
-    const auto as_c_list = [](std::vector<std::string>& list) {
-        std::vector<char*> pointers;
-        for (auto& one : list) pointers.push_back(one.data());
-        pointers.push_back(nullptr);
-        return pointers;
-    };
+    auto program = engine_program();
+    auto place = address.string();
+    const std::array<char*, 3> words{program.data(), place.data(), nullptr};
 
     posix_spawn_file_actions_t files;
     posix_spawn_file_actions_init(&files);
@@ -77,8 +66,7 @@ Outcome<pid_t> start_engine(const fs::path& address, const fs::path& log) {
     posix_spawnattr_init(&options);
     posix_spawnattr_setflags(&options, POSIX_SPAWN_SETSID);  // it goes on when our window or shell closes
     pid_t process = 0;
-    const int failed = ::posix_spawn(&process, program.c_str(), &files, &options, as_c_list(words).data(),
-                                     as_c_list(environment).data());
+    const int failed = ::posix_spawn(&process, program.c_str(), &files, &options, words.data(), environ);
     posix_spawn_file_actions_destroy(&files);
     posix_spawnattr_destroy(&options);
     if (failed != 0) {
@@ -106,7 +94,7 @@ Outcome<fs::path> engine_address() {
                        "Remove it, or set MATRIX_ENGINE_FOLDER to a folder that only you can open"};
     }
     const auto address =
-        folder / std::format("{:08x}.sock", std::hash<std::string>{}(python_folder()) & 0xffffffffU);
+        folder / std::format("{:08x}.sock", std::hash<std::string>{}(engine_program()) & 0xffffffffU);
     if (address.string().size() >= sizeof(sockaddr_un::sun_path)) {
         return Problem{"E-ENGINE", std::format("The path {} is too long for a socket", address.string()),
                        "Set MATRIX_ENGINE_FOLDER to a shorter path"};
