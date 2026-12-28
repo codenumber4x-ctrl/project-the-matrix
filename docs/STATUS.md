@@ -68,14 +68,14 @@ flowchart TD
 
 | Part | Requirements | Design | Mockup | Trial | Code | Tests |
 |---|---|---|---|---|---|---|
-| Project files and commands | Written | Written | Not needed | None planned | Begun: 59 of 105 commands | Begun |
+| Project files and commands | Written | Written | Not needed | None planned | Begun: 68 of 109 commands | Begun |
 | Desktop GUI | Written | Written | Yes | T1, T9 | Begun: Build, Mesh, Physics, Study, Results | Begun |
 | Command line and Python | Written | Written | Not needed | None planned | Begun: every command that has code, also as Python objects | Begun |
 | Geometry and meshing | Written | Written | Yes | T3 | Begun: repair, fTetWild, fibres | Begun |
 | Importing | Written | Written | Yes | T11 | Begun: shapes and meshes. No scenes or robots | Begun |
 | Tool functions | Written | Written | Yes | T2 | Begun: search, settings, call, raw files | Begun |
 | Scenes | Written | Detailed | Yes | T11 | No | Planned |
-| Mechanics, muscle, contact | Written | Written | Yes | T3, T4, T5 | Begun: FEBio, one part, no contact | Begun |
+| Mechanics, muscle, contact | Written | Written | Yes | T3, T4, T5 | Begun: FEBio, several parts, steps, curves, contact | Begun |
 | Flow, heat, particles | Written | Written | Yes | T7 | No | Planned |
 | Sound | Written | Detailed | Yes | T8 | No | Planned |
 | Light and rendering | Written | Detailed | Yes | T11, T13 | No | Planned |
@@ -106,9 +106,14 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
   times the allowed distance and more than one element. Of the 899 stored meshes, 22 are beyond the limits: all 20
   damaged ones, and 2 of the 163 that changed somewhat. All 716 good ones are kept.
 - A stopped run cannot be continued. Its finished steps stay in its folder.
-- A study file reaches one part with one material: no contact, joints, or ten-point elements. The newer muscle
-  settings and results over time are in the code of the FEBio adapter only.
-- Regions are shares of the length of a part. Faces cannot be picked or named for a study.
+- A study with a list of parts takes no fibres or activation, no joints, and no ten-point elements yet. Studies with
+  one part still do the muscles.
+- Its run cannot go on after a stop. Finished moments stay in its folder.
+- Its forms offer every feature of the solver only by name, with its settings typed as a table. A list to choose from,
+  with a field for each setting, comes next. Only solids were run so far, not fluid or biphasic models.
+- Model files of FEBio cannot be imported into a study or exported from one yet.
+- In the 3D view, faces are picked one by one, up to an edge, or as a side. A brush, points, and volumes are only
+  reached with rules.
 - The pages Devices, World, and Render only say what comes later.
 - The window was tried without a graphics card only, and not on WSL2.
 - Volume muscles do not react to speed. FEBio's own setting for it does nothing, see the

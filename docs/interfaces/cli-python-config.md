@@ -162,6 +162,42 @@ container: apptainer
 
 It holds no passwords. Login uses the user's existing SSH set-up.
 
+### A study with several parts
+
+A study file with `parts` holds everything in our own words. What only one tool has stands under the name of that
+tool, so nothing of ours is lost when the solver is changed.
+
+```yaml
+format: 1
+study: press
+parts:
+  - {item: part-1}                       # with the material that it has in the project
+  - {item: part-2, rigid: true}
+curves:
+  ramp: {points: [[0 s, 0], [1 s, 1]]}   # times of the whole study
+conditions: []                           # what acts in every step
+steps:
+  - id: press
+    solver: febio
+    physics: structure
+    end_time: 1 s
+    settings: {steps: 10}
+    conditions:
+      - {kind: hold, name: foot, where: knee}
+      - {kind: load, name: weight, where: hip, value: [0 N, 0 N, -100 N], over_time: ramp}
+      - {kind: contact, name: joint, where: [knee, plate], how: tied}
+      - {kind: feature, name: own, where: hip, febio: {feature: load/pressure, pressure: 1 kPa}}
+outputs:
+  values: [movement, stress]
+  every: 0.1 s                           # or every_steps: 2, or at: [0.2 s, 1 s]
+  febio: [strain energy density]
+```
+
+`where` names regions or whole parts. A region is a file in `regions/` with its rules. It holds no numbers of a mesh,
+so it is found again after a new mesh, and a warning says what was lost. Kinds of conditions are hold, move, load,
+pressure, contact, spring, gravity, temperature, and speed, and a solver may add its own. The check names those that the
+chosen solver does not know. The end is always saved.
+
 ## Compared with other tools
 
 | Tool | Works well | Falls short | What we do |

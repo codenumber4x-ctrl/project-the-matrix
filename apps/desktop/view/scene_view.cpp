@@ -76,6 +76,8 @@ SceneView::SceneView(QWidget* parent) : QWidget(parent), widget_(new QVTKOpenGLN
     ruler_->VisibilityOff();
     renderer_->AddActor(floor_);
     renderer_->AddActor(ruler_);
+    renderer_->AddActor(faces_);
+    faces_->VisibilityOff();
 
     compass_->SetParentRenderer(renderer_);
     compass_->SetInteractor(window->GetInteractor());

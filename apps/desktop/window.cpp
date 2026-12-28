@@ -27,6 +27,7 @@
 #include "apps/desktop/panels/problems.hpp"
 #include "apps/desktop/panels/timeline.hpp"
 #include "apps/desktop/text.hpp"
+#include "apps/desktop/view/region_pick.hpp"
 #include "apps/desktop/view/results_view.hpp"
 #include "apps/desktop/view/view_bar.hpp"
 #include "apps/desktop/windows/info.hpp"
@@ -342,6 +343,8 @@ void MainWindow::connect_parts() {
         selection_.set(now);
     });
     connect(scene_, &SceneView::menu_wanted, this, &MainWindow::show_item_menu);
+    region_pick_ = new RegionPick(link_.session(), scene_, this);
+    connect(region_pick_, &RegionPick::told, scene_->notes(), &ViewNotes::set_text);
     connect(scene_, &SceneView::load_progress, this, [this](int done, int all) {
         say(done < all ? tr("Loading %1 of %2 shapes").arg(done).arg(all) : tr("Ready"));
         scene_->notes()->set_text(done < all ? tr("Loading %1 of %2 shapes").arg(done).arg(all) : QString());

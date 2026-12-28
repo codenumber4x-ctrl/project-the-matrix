@@ -33,7 +33,7 @@ struct MesherSetting {
     std::string help;
 };
 struct MesherInfo {
-    std::string name;   ///< as typed, such as ftetwild
+    std::string name;   ///< as typed, in a study
     std::string label;  ///< as shown
     std::vector<MesherSetting> settings;
     Mesher mesh;
@@ -56,7 +56,7 @@ struct MeshedShape {
 };
 
 /// Meshes a surface and checks the result. A mesh with more pieces than the shape is made again, up to three
-/// times, because fTetWild gives another mesh each time. Pieces of the shape that are smaller than one
+/// times, because some meshers give another mesh each time. Pieces of the shape that are smaller than one
 /// element do not count: scans hold invisible specks, and a speck in the mesh would be a loose body for a
 /// solver. E-MESH if the result is another body than the shape, see find_strays.
 Outcome<MeshedShape> make_mesh(const Surface& surface, const MeshOptions& options, const Mesher& mesher);
