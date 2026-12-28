@@ -28,6 +28,8 @@ flowchart LR
 [TouchSim](../tools/touchsim.md) treats skin as flat and elastic. FEBio computes the real
 shape, so its stress can replace that stage. TouchSim allows this, but we have not tried it.
 
+The hearing nerve has its own page, [hearing](hearing.md).
+
 ## Computation
 
 A rule receives spikes or rates and returns a drive from 0 to 1 for each muscle.

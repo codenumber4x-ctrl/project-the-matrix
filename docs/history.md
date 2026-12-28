@@ -49,6 +49,7 @@ reason for each choice is in `decisions/`.
 | 42 | Laptop, first computer, imports | Open questions | Owner answered | Windows with WSL2 first. Up to 200,000 elements on a laptop. STEP, meshes, and scenes each come with a test |
 | 43 | Measurements that judge the muscle model | Open since the gracilis was refused as first muscle | Owner: as test data only | [Gracilis data](references/muscle-data.md) judges the model. The work stays the whole body |
 | 44 | Base of the window | Trial T1 pending | The trial passed | [ParaView](decisions/0006-paraview-foundation.md) confirmed |
+| 45 | Hearing | The inner ear was left out, and hearing ended at a microphone | Owner: a full test case of human hearing | [Hearing](components/hearing.md): five links that can be built now, 3D links on true shapes later. [Tools proposed](decisions/0027-solving-hearing.md) |
 
 ## Lessons for later work
 
