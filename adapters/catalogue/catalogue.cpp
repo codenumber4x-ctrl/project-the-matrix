@@ -281,6 +281,23 @@ Outcome<Json> read_value(const Json& setting, const std::string& words) {
     return value;
 }
 
+Outcome<Json> read_values(const Json& feature, Json values) {
+    for (const auto& setting : feature.value("settings", Json::array())) {
+        const auto type = text_of(setting, "type");
+        const bool can_repeat = type == "number" || type == "whole";
+        for (auto& [name, value] : values.items()) {
+            if (!value.is_string() || !goes_by(setting, name)) continue;
+            const std::string words = value;
+            const Json list = Json::parse("[" + words + "]", nullptr, false);
+            const bool is_list = can_repeat && list.is_array() && list.size() > 1;
+            const auto read = is_list ? Outcome<Json>(list) : read_value(setting, words);
+            if (!read) return read;
+            value = read.value();
+        }
+    }
+    return values;
+}
+
 Label label_of(const std::string& tool, const Json& feature) {
     static const Json labels = read_labels();
     const auto of_tool = labels.find(tool);
