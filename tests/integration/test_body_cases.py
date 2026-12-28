@@ -13,6 +13,13 @@ import yaml
 import matrix as mx
 from matrix import _core
 
+
+@pytest.fixture
+def own_settings(tmp_path, monkeypatch):
+    for name in ("CONFIG", "STATE"):
+        monkeypatch.setenv(f"XDG_{name}_HOME", str(tmp_path / name.lower()))
+
+
 CASES = Path(os.environ["MATRIX_ANATOMY"]) / "body-cases"
 SOME = ["femur-r", "humerus-l", "first-rib-r", "nasal-bone-l", "patella-r", "long-head-of-biceps-brachii-r",
         "gracilis-muscle-r", "sartorius-muscle-l", "soleus-muscle-r", "crural-fascia-l"]  # fmt: skip
@@ -69,3 +76,27 @@ def test_meshing_again_stays_close_to_the_shape(name, tmp_path):
     # In 13 tries the right settings gave 0.79 to 1.14 times the stored number. Twice the size gave 0.66 or
     # less, and half the size 2.4 or more.
     assert 0.7 < made.elements / stored["result"]["elements"] < 1.5
+
+
+LOST = ["popliteal-fascia-r", "longus-colli-muscle-l", "tendon-of-extensor-digitorum-longus-l"]
+
+
+@pytest.mark.parametrize("name", LOST)
+def test_a_mesh_that_lost_the_part_is_refused(name, tmp_path, own_settings):
+    """Part of TST-MESH-131. Of the first, a thin sheet with holes, the mesher leaves one element, or loose pieces. All the stored ones of
+    this kind take many minutes, so these are three of 19."""
+    stored = case(name)
+    part, settings = stored["part"], stored["mesh"]
+    assert abs(stored["result"]["volume_change"]) > 0.3
+    sizes = {"size": settings["size"], "max_change": settings["max_change"], "limit": settings["time"]}
+    with pytest.raises(mx.MatrixError) as alone:
+        mx.mesh(place(part["file"]), tmp_path / "sheet.msh", unit=part["units"], **sizes)
+    assert alone.value.code == "E-MESH" and alone.value.fix
+    assert not (tmp_path / "sheet.msh").exists()
+
+    with mx.new(tmp_path / "leg") as leg:
+        sheet = leg.import_file(place(part["file"]), units=part["units"])[0]
+        with pytest.raises(mx.MatrixError) as inside:
+            sheet.mesh(**sizes)
+        assert inside.value.code == "E-MESH"
+        assert len(leg.meshes) == 0 and not list(leg.folder.glob("cache/meshes/*"))

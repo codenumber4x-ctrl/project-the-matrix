@@ -158,6 +158,18 @@ Outcome<Item> Session::find(const std::string& id_or_name) const {
     return find_in(*model, state_->states(), id_or_name);
 }
 
+Outcome<Item> find_run(const Session& session, const std::string& name) {
+    auto found = session.find(name);
+    if (!found || found.value().kind == "run") return found;
+    std::optional<Item> last;
+    for (auto& item : session.items()) {
+        if (item.kind == "run" && item.parent == found.value().id) last = std::move(item);
+    }
+    if (last) return *last;
+    return Problem{"E-NOTFOUND", std::format("There is no run of {}", found.value().name),
+                   "Run the study first, or give the name of a run"};
+}
+
 Outcome<std::string> Session::text(const std::string& file) const {
     const auto model = state_->model();
     if (!model) return kNoProject;
