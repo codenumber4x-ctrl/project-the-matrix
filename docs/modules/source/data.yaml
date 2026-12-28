@@ -35,7 +35,9 @@ records:
   Signal: {does: Values over time, file: runs/ID/signals.h5, fields: "id SignalId, unit Unit, rate Hz, start s, values Array"}
   Image: {does: Light at each point of a sensor, file: "runs/ID/*.exr", fields: "width int, height int, channels list[str], unit str, values Array, kind quick|picture|measurement"}
   SpikeTrains: {does: Times of nerve pulses, file: runs/ID/signals.h5, fields: "fibres list[Fibre], times list[Array]"}
-  Fibre: {does: One nerve fibre, file: devices/, fields: "kind SA1|RA|PC, place Point, length Quantity"}
+  Fibre: {does: One nerve fibre, file: devices/, fields: "kind SA1|RA|PC|low|medium|high, place Point, length Quantity"}
+  Ear: {does: "One ear: the kind of each link and all its values", file: devices/NAME.yaml, fields: "name str, side left|right, links dict[str, str], values dict[str, Quantity], species dict[str, str], tables dict[str, Curve], fibres list[Fibre], known_failures list[Comparison], private bool"}
+  EarSignal: {does: What one ear made of a sound, file: runs/ID/signals.h5, fields: "eardrum Signal, stirrup Signal, membrane Fields, voltage Signal, rate Signal, spikes SpikeTrains, brain Signal, warnings list[Problem]"}
   Senses: {does: What the rule receives, file: runs/ID/signals.h5, fields: "time s, eyes dict[str, Image], ears dict[str, Signal], touch SpikeTrains, muscles Signal, sent s, arrived s"}
   MuscleCommand: {does: What the rule gives, file: runs/ID/signals.h5, fields: "time s, values dict[MuscleId, float]"}
   WorldMoment: {does: One saved moment of the world, file: runs/ID/moments/, fields: "time s, robot Pose, senses Senses, command MuscleCommand, zones dict[ItemId, Zone], checkpoint CheckpointId"}
