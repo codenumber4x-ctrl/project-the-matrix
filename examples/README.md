@@ -81,6 +81,16 @@ bash packaging/anatomy/fetch_z_anatomy.sh
 pixi run matrix-python examples/mesh_body.py runs/body 3    # 3 cores, about an hour
 ```
 
+Three scripts are about the ear. Its shapes are for non-commercial use only and stay private. What they found is in
+[ear shapes](../docs/references/ear-shapes.md):
+
+```bash
+bash packaging/anatomy/fetch_ear.sh
+pixi run matrix-python examples/measure_ear.py right                # sizes, compared with human ears
+pixi run matrix-python examples/mesh_ear.py .anatomy/ear-cases 2    # stored test cases
+pixi run matrix-python examples/press_eardrum.py runs/eardrum       # a quiet sound on the eardrum
+```
+
 ## What these results are not
 
 Neither was compared with a measurement.
