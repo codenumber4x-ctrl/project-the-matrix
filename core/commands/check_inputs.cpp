@@ -202,7 +202,14 @@ Outcome<Json> check_inputs(const CommandInfo& command, const Json& inputs, const
             if (!input.required) continue;
             return Problem{"E-INPUT", std::format("{} needs {}", command.name, input.name), input.help};
         }
-        auto value = check_kind(input, inputs.at(input.name), project);
+        const Json& given = inputs.at(input.name);
+        auto value = check_kind(input, given, project);
+        // A command that works without a project also takes a file from anywhere in place of an item.
+        if (std::error_code ignored; !value && input.kind == "item" && !command.needs_project &&
+                                     given.is_string() &&
+                                     std::filesystem::exists(given.get<std::string>(), ignored)) {
+            value = check_path(input, given);
+        }
         if (!value) return value.problem();
         checked[input.name] = std::move(value.value());
     }

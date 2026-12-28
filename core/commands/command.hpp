@@ -37,6 +37,7 @@ struct CommandInfo {
     std::vector<InputInfo> inputs{};
     bool needs_project = true;
     bool changes_project = false;  ///< then it can be undone, and it is written in the history
+    bool is_update = false;        ///< it only notes what has happened, so Undo goes on to the action before
     bool is_long = false;          ///< the window then runs it beside itself, with progress and Cancel
     std::string command_line{};    ///< for example: matrix rename ITEM NAME
     std::string python{};          ///< for example: item.rename(name)

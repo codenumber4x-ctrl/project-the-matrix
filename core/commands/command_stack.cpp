@@ -2,6 +2,7 @@
 #include <chrono>
 #include <format>
 #include <new>
+#include <ranges>
 
 #include "core/commands/check_inputs.hpp"
 #include "core/commands/closest.hpp"
@@ -101,15 +102,16 @@ Outcome<Result> Session::execute(const Command& command, Progress* progress) {
     Progress& progress_or_none = progress != nullptr ? *progress : unwatched;
     Transaction* outer = state.transaction();
     std::vector<Problem> notes;
+    const auto project = state.project();
     if (info->needs_project) {
-        const auto project = state.project();
         if (!project) return kNoProject;
         if (info->changes_project && project->read_only) return *project->read_only;
-        if (outer == nullptr) {
-            auto found = state.prepare(*project, info->is_long);
-            if (!found) return found.problem();
-            notes = std::move(found.value());
-        }
+    }
+    // Long work may use files of the project also when it does not need one, such as a run of a study.
+    if (project && outer == nullptr && (info->needs_project || info->is_long)) {
+        auto found = state.prepare(*project, info->is_long);
+        if (!found) return found.problem();
+        notes = std::move(found.value());
     }
     // Commands of a moment wait for each other. Long ones go on beside them, and wait only to put their work
     // in.
@@ -206,9 +208,24 @@ Outcome<Result> Session::State::step(int steps, bool back) {
                                        back ? "undone" : "done again", steps),
                            "Ask for another number of steps"};
         }
+        const auto act_at = [&](long place) -> const History::Act& {
+            return project->history.acts()[static_cast<std::size_t>(*(possible.rbegin() + place) - 1)];
+        };
+        // The end of a run is noted by itself. Nobody should have to undo or redo that note on its own.
+        const auto is_update = [&](long place) {
+            const auto* info = find_command(act_at(place).command.name);
+            return info != nullptr && info->is_update;
+        };
+        const auto all = static_cast<int>(possible.size());
+        if (back) {
+            const auto wanted = std::views::iota(0, steps);
+            while (steps < all && std::ranges::all_of(wanted, is_update) && is_update(steps - 1)) ++steps;
+        } else {
+            while (steps < all && is_update(steps)) ++steps;
+        }
         auto files = project->model->files();
-        for (auto number = possible.rbegin(); number != possible.rbegin() + steps; ++number) {
-            const auto& act = project->history.acts()[static_cast<std::size_t>(*number - 1)];
+        for (long place = 0; place < steps; ++place) {
+            const auto& act = act_at(place);
             if (const auto done = apply(act.changes, back, files); !done) return done.problem();
         }
         auto next = Model::read(files);
