@@ -38,6 +38,10 @@ Outcome<std::vector<std::string>> keep_moments(const adapters::SolverResults& re
                                                const geometry::Mesh& mesh,
                                                const std::vector<geometry::Point>& fibres,
                                                const fs::path& folder, bool reached_end) {
+    if (results.cells) {  // write_vtu for them comes with the first solver that has some
+        return Problem{"E-RESULT", "Results on cells with any number of faces cannot be kept yet",
+                       "Use a solver with four-sided elements"};
+    }
     std::vector<std::pair<double, std::string>> files;
     const auto count = results.moments.size();
     std::error_code failed;
@@ -48,9 +52,7 @@ Outcome<std::vector<std::string>> keep_moments(const adapters::SolverResults& re
         const auto name = reached_end && i + 1 == count ? std::string(kResult)
                                                         : std::format("{}/{:04}.vtu", kMoments, i + 1);
         const auto fields = with_our_own(moment.fields, fibres);
-        const auto written = results.cells
-                                 ? geometry::write_vtu(folder / name, *results.cells, fields)
-                                 : geometry::write_vtu(folder / name, results.mesh.value_or(mesh), fields);
+        const auto written = geometry::write_vtu(folder / name, results.mesh.value_or(mesh), fields);
         if (!written) return written.problem();
         files.emplace_back(moment.time_s, name);
     }

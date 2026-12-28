@@ -29,6 +29,10 @@ nb::object as_python(const Json& value) {
         value.dump(-1, ' ', false, Json::error_handler_t::replace));
 }
 
+validation::Surroundings project_from(const MaybePath& folder, const std::string& items) {
+    return {folder.value_or(Path()), validation::items_from_json(Json::parse(items))};
+}
+
 nb::object as_python(const links::RunState& run) {
     return as_python(Json{{"folder", run.folder.string()},
                           {"study", run.study},
