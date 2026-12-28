@@ -10,7 +10,7 @@ import pytest
 import yaml
 from conftest import fingerprint
 from matrix import _core
-from matrix.engine.study.read import read_study
+from matrix.engine.study.file import read_study
 from matrix.engine.study.study import balance, von_mises
 
 FILES = {
