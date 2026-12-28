@@ -2,13 +2,15 @@
 
 #include <pqPythonShell.h>
 
-#include <QCoreApplication>
+#include <QApplication>
+#include <QBoxLayout>
 #include <QDir>
 #include <QLabel>
 #include <QPlainTextEdit>
+#include <QPushButton>
 #include <QRegularExpression>
 #include <QTextEdit>
-#include <QVBoxLayout>
+#include <QTimer>
 
 #include "apps/desktop/layout.hpp"
 #include "apps/desktop/text.hpp"
@@ -47,7 +49,7 @@ QString show_as_python(const CommandInfo& info) {
 }
 
 ConsolePanel::ConsolePanel(SessionLink& link, QMainWindow* window, QWidget* parent)
-    : QWidget(parent), link_(link), window_(window) {
+    : QWidget(parent), link_(link), window_(window), watch_([this] { give_turn(); }) {
     auto* column = new QVBoxLayout(this);
     column->setContentsMargins(scaled(8), scaled(8), scaled(8), scaled(8));
     auto* help =
@@ -55,18 +57,25 @@ ConsolePanel::ConsolePanel(SessionLink& link, QMainWindow* window, QWidget* pare
                       "appear as the line that does the same."));
     help->setProperty("role", "hint");
     help->setWordWrap(true);
-    column->addWidget(help);
+    stop_ = new QPushButton(tr("Stop"));
+    stop_->setObjectName("stop_script");
+    stop_->setToolTip(tr("Ends the lines that run now, as Ctrl+C does in a terminal."));
+    stop_->setEnabled(false);
+    auto* top = new QHBoxLayout;
+    top->addWidget(help, 1);
+    top->addWidget(stop_);
+    column->addLayout(top);
+    connect(stop_, &QPushButton::clicked, this, &ConsolePanel::stop);
+    // Else the program could not end while a script runs.
+    connect(qApp, &QGuiApplication::lastWindowClosed, this, &ConsolePanel::stop);
     connect(&link_, &SessionLink::acted, this, [this](const QString& python) {
         if (python.isEmpty()) return;
         // As a comment: the window has done it already.
-        if (shell_) {
-            shell_->executeScript("# " + python);
-        } else {
-            waiting_ << "# " + python;
-        }
+        waiting_ << "# " + python;
+        if (shell_) run_waiting();
     });
     connect(&link_, &SessionLink::opened, this, [this] {
-        if (shell_) meet_project();
+        if (shell_ && !busy_) meet_project();
     });
 }
 
@@ -81,11 +90,39 @@ void ConsolePanel::start() {
     shell_->setAccessibleName(tr("Python"));
     layout()->addWidget(shell_);
     static_cast<QVBoxLayout*>(layout())->setStretchFactor(shell_, 1);
+    connect(shell_, &pqPythonShell::executing, this, &ConsolePanel::set_busy);
     share_session(&link_.session());
     meet_project();
-    for (const auto& line : waiting_) shell_->executeScript(line);
-    waiting_.clear();
+    run_waiting();
 }
+
+void ConsolePanel::set_busy(bool busy) {
+    busy_ = busy;
+    watch_.set_busy(busy);
+    if (busy) return;
+    stop_->setEnabled(false);
+    if (!shell_->isEnabled()) {
+        shell_->setEnabled(true);
+        if (had_focus_) shell_->setFocus();
+    }
+    if (!waiting_.empty()) QTimer::singleShot(0, this, &ConsolePanel::run_waiting);
+}
+
+/// Only for lines that take long, so that the shell does not flicker.
+void ConsolePanel::give_turn() {
+    if (shell_->isEnabled()) {
+        had_focus_ = shell_->isAncestorOf(QApplication::focusWidget());
+        shell_->setEnabled(false);
+        stop_->setEnabled(true);
+    }
+    QCoreApplication::processEvents(QEventLoop::AllEvents, 50);
+}
+
+void ConsolePanel::run_waiting() {
+    while (!busy_ && !waiting_.empty()) shell_->executeScript(waiting_.takeFirst());
+}
+
+void ConsolePanel::stop() { watch_.stop_script(); }
 
 void ConsolePanel::meet_project() {
     // The package lies beside the program, in the build folder and when installed.
@@ -104,7 +141,8 @@ except Exception as _error:
 
 void ConsolePanel::run(const QString& lines) {
     if (!shell_) start();
-    shell_->executeScript(lines);
+    waiting_ << lines;
+    run_waiting();
 }
 
 QString ConsolePanel::text() const {
