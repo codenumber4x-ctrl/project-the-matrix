@@ -37,9 +37,10 @@ void check_material(Block& one, const SetupPart& part, const Setup& setup) {
     if (part.material.empty() && !part.rigid) {
         one.note("material", std::format("\"{}\" has no material", part.name), "Name one of materials");
     } else if (!part.material.empty() && !holds(known, part.material)) {
-        one.note("material",
-                 std::format("There is no material \"{}\"{}", part.material, did_you_mean(part.material, known)),
-                 "Add it under materials", "E-NOTFOUND");
+        one.note(
+            "material",
+            std::format("There is no material \"{}\"{}", part.material, did_you_mean(part.material, known)),
+            "Add it under materials", "E-NOTFOUND");
     }
 }
 
@@ -113,8 +114,7 @@ void read_curves(Block& top, Setup& setup) {
 }
 
 /// Each name must be a region or part of this study.
-void check_where(Block& one, const SetupCondition& condition, Setup& setup,
-                 const Surroundings& project) {
+void check_where(Block& one, const SetupCondition& condition, Setup& setup, const Surroundings& project) {
     if (!setup.model_file.empty()) return;  // its solver knows them
     auto known = names_of(setup.parts);
     known.insert(known.end(), setup.sides.begin(), setup.sides.end());

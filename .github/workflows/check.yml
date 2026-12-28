@@ -56,6 +56,8 @@ jobs:
           lookup-only: true
       - name: Test IDs exist in the plan
         run: python3 tests/check_ids.py
+      - name: The code follows the plan and its decisions
+        run: python3 tests/check_plan.py
       - name: Install the document tools
         run: |
           python3 -m venv .venv-docs

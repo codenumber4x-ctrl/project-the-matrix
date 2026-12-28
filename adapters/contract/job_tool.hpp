@@ -33,6 +33,8 @@ class JobTool {
     /// The program that it starts. E-MISSING says how to get it. Empty for a tool that is inside our own
     /// program.
     [[nodiscard]] virtual Outcome<std::filesystem::path> program() const = 0;
+    /// The command that installs it, or empty.
+    [[nodiscard]] virtual std::string how_to_get() const = 0;
 
   protected:
     JobTool() = default;
