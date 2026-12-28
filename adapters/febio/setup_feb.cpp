@@ -377,13 +377,14 @@ class Writer {
         // As for a study with one part, see write_feb.cpp. Other physics keep the limits of FEBio.
         const double smallest_N = std::max(1e-10, rounding_of(step_));
         if (module_ == "solid") {
-            control["solver"].update({{"symmetric_stiffness", has_friction() ? "non-symmetric" : "symmetric"},
-                                      {"dtol", pairs_exist() ? 1e-6 : 1e-9},
-                                      {"etol", 0},
-                                      {"rtol", 1e-9},
-                                      {"max_refs", 25},
-                                      {"min_residual", smallest_N * smallest_N},
-                                      {"qn_method", {{"type", "BFGS"}, {"max_ups", 0}}}});
+            control["solver"].update(
+                {{"symmetric_stiffness", anything_slides() ? "non-symmetric" : "symmetric"},
+                 {"dtol", pairs_exist() ? 1e-6 : 1e-9},
+                 {"etol", 0},
+                 {"rtol", 1e-9},
+                 {"max_refs", 25},
+                 {"min_residual", smallest_N * smallest_N},
+                 {"qn_method", {{"type", "BFGS"}, {"max_ups", 0}}}});
         }
         return control;
     }
@@ -394,8 +395,10 @@ class Writer {
                std::ranges::any_of(
                    setup_.steps, [&](const auto& one) { return std::ranges::any_of(one.conditions, test); });
     }
-    [[nodiscard]] bool has_friction() const {
-        return any_condition([](const SetupCondition& one) { return one.friction > 0.0; });
+    /// The stiffness of a sliding contact is not symmetric, also without friction.
+    [[nodiscard]] bool anything_slides() const {
+        return any_condition(
+            [](const SetupCondition& one) { return one.kind == "contact" && one.how != "tied"; });
     }
     /// Contacts jump between open and closed, and settle less exactly.
     [[nodiscard]] bool pairs_exist() const {
@@ -533,8 +536,13 @@ class Writer {
                   {"type", tied ? "tied-elastic" : "sliding-elastic"},
                   {"surface_pair", name},
                   {"auto_penalty", 1},
-                  {"symmetric_stiffness", condition.friction > 0.0 ? 0 : 1}};
-        if (!tied) made["fric_coeff"] = condition.friction;
+                  {"symmetric_stiffness", tied ? 1 : 0}};
+        if (!tied) {
+            made["fric_coeff"] = condition.friction;
+            // Which face each point touches is looked for in the first 6 rounds of a step only. Else a point
+            // at an edge can jump between two faces for ever, and no smaller step helps.
+            made["seg_up"] = 6;
+        }
         made = change(std::move(made));
         rename_type(made);
         put(into, kSlots.at("FESurfacePairConstraint"), std::move(made));
