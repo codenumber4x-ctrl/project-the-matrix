@@ -28,7 +28,7 @@ Every change is a command with a name, inputs, and an undo.
 | `list_commands() -> list[CommandInfo]` | Every command, with inputs and help. The CLI and forms are checked against it |  |  |
 | `subscribe(listener: Listener) -> Token` | Tells the window what changed |  |  |
 
-**Used by:** [app](desktop.md#app), [forms](desktop.md#forms), [history](core.md#history), [pages](desktop.md#pages), [project_api](python.md#project-api), [tool_window](desktop.md#tool-window), [view_tools](desktop.md#view-tools)
+**Used by:** [app](desktop.md#app), [forms](desktop.md#forms), [history](core.md#history), [pages](desktop.md#pages), [project_api](python.md#project-api), [tool_window](desktop.md#tool-window), [verbs](cli.md#verbs), [view_tools](desktop.md#view-tools)
 
 (history)=
 ## History: `history`

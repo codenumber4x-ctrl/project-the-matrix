@@ -108,7 +108,7 @@ def test_wishes_that_make_no_sense_are_refused(femur, tmp_path, wish):
 
 
 def test_more_cores_than_there_are_and_a_very_long_limit(femur, tmp_path):
-    assert mx.mesh(femur, tmp_path / "femur.msh", unit="mm", size="30 mm", max_change="3 mm", cores=10**20, limit="1e300 s").elements
+    assert mx.mesh(femur, tmp_path / "femur.msh", unit="mm", size="20 mm", max_change="2 mm", cores=10**20, limit="1e300 s").elements
 
 
 def test_a_limit_of_part_of_a_second(femur, tmp_path):
@@ -130,13 +130,13 @@ def turned_over(triangles):
 @pytest.mark.parametrize(("change", "word"), [(half, "open edges"), (turned_over, "inside out")])
 def test_a_faulty_shape_is_meshed_with_a_warning(femur, damaged, command, tmp_path, change, word):
     shape = damaged(femur, change)
-    quality = mx.mesh(shape, tmp_path / "x.msh", unit="mm", size="30 mm", max_change="3 mm")
+    quality = mx.mesh(shape, tmp_path / "x.msh", unit="mm", size="20 mm", max_change="2 mm")
     assert any(word in p.text and p.level == "warn" for p in quality.problems)
     if change is half:
         assert any("skin moved" in p.text for p in quality.problems)
     else:
         assert abs(quality.volume_change) < 0.2  # wide elements, but no change of sign
-    told = command("mesh", shape, "-o", "y.msh", "--units", "mm", "--size", "30 mm", "--max-change", "3 mm")
+    told = command("mesh", shape, "-o", "y.msh", "--units", "mm", "--size", "20 mm", "--max-change", "2 mm")
     assert told.code == 0 and "Warning" in told.out and word in told.out
 
 
