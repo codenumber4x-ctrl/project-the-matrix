@@ -22,13 +22,22 @@ struct Field {
 Outcome<files::Written> write_vtu(const std::filesystem::path& path, const Mesh& mesh,
                                   const std::vector<Field>& fields);
 
-/// Reads a text Gmsh 2.2 file, and turns inside-out numbering into ours.
+/// Reads a text Gmsh file in its own unit, and turns inside-out numbering into ours.
 Outcome<Mesh> read_msh(const std::filesystem::path& path);
 
 /// Writes a text Gmsh 2.2 file in metres, and says so in its comment. Reading it back gives the same mesh.
 Outcome<files::Written> write_msh(const std::filesystem::path& path, const Mesh& mesh);
 
-/// Like read_msh, in metres. Only files of write_msh state their unit, so others need one, else E-UNIT.
+/// Reads the solid elements of any mesh file that import_file can read, in metres. Our own files state their
+/// unit, others need one, else E-UNIT.
 Outcome<Mesh> read_mesh(const std::filesystem::path& path, const std::optional<units::Unit>& unit);
+
+/// How a mesh was made: it is the same mesh as long as this text is the same.
+struct MeshKey {
+    std::string shape;    ///< fingerprint of the file with the shape
+    std::string options;  ///< all settings of the mesher, in a fixed order
+};
+/// Where the cache keeps this mesh. fTetWild gives another mesh each time, so a stored one is used again.
+std::filesystem::path place_in_cache(const std::filesystem::path& cache, const MeshKey& key);
 
 }  // namespace matrix::geometry
