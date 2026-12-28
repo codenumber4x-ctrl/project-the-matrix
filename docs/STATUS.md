@@ -101,7 +101,7 @@ tests have passed.
 | Requirements | 62 approved |
 | Designs | 97 approved, 1 proposed: the new wording of `DES-PLAN-001` |
 | Planned tests | 245 in 39 groups. The first 68 are approved. Code for them is being written. `python3 tests/check_ids.py` counts those that have it |
-| Decisions | 23 accepted, 1 tentative, 1 rejected |
+| Decisions | 24 accepted, 1 tentative, 1 rejected |
 | Tools documented | 31 |
 | File formats documented | 43 |
 | FEBio features listed | 1,429, with 3,011 settings |

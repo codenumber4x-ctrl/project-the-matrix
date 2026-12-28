@@ -85,7 +85,9 @@ reference body.
 - **Licence:** CC BY-SA 4.0, so attribution is required and adapted models must be shared
   under the same terms. Keep the models and anything derived from them separate from the
   platform's code.
-- **Exceptions:** the inner-ear and kidney models are non-commercial. Do not use them.
+- **Exceptions:** the kidney model is non-commercial. Do not use it. The inner-ear model is
+  non-commercial too, but the owner allows it. Keep it private and apart from the rest, as in
+  `docs/decisions/0026-inner-ear-as-a-test-case.md`.
 
 ## Confidentiality
 

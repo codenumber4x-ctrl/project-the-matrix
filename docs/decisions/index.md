@@ -31,6 +31,7 @@ decided against it. The page stays, with the reason.
 | 0023 | [Adapter files and the program runner in C++](0023-adapter-files-in-cpp.md) | accepted |
 | 0024 | [Study files, checks, and results of the first version](0024-checks-in-python-first.md) | accepted |
 | 0025 | [A shape with holes stops a run](0025-holes-stop-a-run.md) | accepted |
+| 0026 | [The inner ear is used, as a test case of hearing](0026-inner-ear-as-a-test-case.md) | accepted |
 
 ```{toctree}
 :hidden:
