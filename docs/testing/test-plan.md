@@ -1,6 +1,6 @@
 # Test plan
 
-This page gives the levels, tools, and groups. [245 single tests](cases/index.md) give the
+This page gives the levels, tools, and groups. [291 single tests](cases/index.md) give the
 method, the answer to compare with, and the limit.
 
 ## Levels
