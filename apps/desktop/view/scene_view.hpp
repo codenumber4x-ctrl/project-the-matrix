@@ -52,6 +52,11 @@ class SceneView : public QWidget {
     [[nodiscard]] bool has_section() const { return section_on_; }
     void set_measure(bool on);
     void set_box_pick(bool on) { box_pick_ = on; }
+    /// A click then tells the place on the surface, and leaves the selection as it is.
+    void set_pick_places(bool on);
+    /// Marks triangles, each with nine numbers in metres.
+    void show_faces(const std::vector<std::vector<double>>& faces);
+    [[nodiscard]] long long faces_shown() const { return faces_shown_; }
     void set_unit(const QString& unit, double metres);
     /// Colours of the theme.
     void restyle();
@@ -75,6 +80,7 @@ class SceneView : public QWidget {
 
   signals:
     void picked(const QStringList& ids, bool add);
+    void place_picked(const QString& id, double x, double y, double z, bool add);
     void menu_wanted(const QPoint& place);
     void load_progress(int done, int all);
     void cannot_draw(const QString& id, const QString& why);
@@ -113,7 +119,8 @@ class SceneView : public QWidget {
     vtkNew<vtkMultiBlockDataSet> fine_, rough_;
     vtkNew<vtkCompositePolyDataMapper> mapper_;
     vtkNew<vtkCompositeDataDisplayAttributes> looks_;
-    vtkNew<vtkActor> actor_, floor_, ruler_;
+    vtkNew<vtkActor> actor_, floor_, ruler_, faces_;
+    long long faces_shown_ = 0;
     vtkNew<vtkCameraOrientationWidget> compass_;
     vtkNew<vtkPlane> cut_;
     vtkNew<vtkImplicitPlaneWidget2> cutter_;
@@ -126,6 +133,7 @@ class SceneView : public QWidget {
     bool fitted_ = false;
     bool box_pick_ = false;
     bool measure_ = false;
+    bool pick_places_ = false;
     bool section_on_ = false;
     bool solid_ = true;
     bool meshes_ = false;

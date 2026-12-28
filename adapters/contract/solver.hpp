@@ -9,6 +9,7 @@
 #include "adapters/contract/job_tool.hpp"
 #include "core/geometry/mesh/cells.hpp"
 #include "core/geometry/mesh/store.hpp"
+#include "core/geometry/selection/region.hpp"
 #include "core/results/balance.hpp"
 #include "core/validation/study.hpp"
 
@@ -32,6 +33,8 @@ struct SolverStep {
     const results::Regions& regions;             ///< points of each region of the study
     const std::vector<geometry::Point>& fibres;  ///< one direction for each element. Empty: none
     Json settings = Json::object();              ///< of the tool, changed by the project
+    /// Of a study with a list of parts. `mesh` is then the joined one.
+    const geometry::JoinedParts* parts = nullptr;
 };
 
 /// Names of fields that our own checks and pictures look for. Any other field may be there too.
@@ -95,6 +98,10 @@ class Solver : public JobTool {
                                                 const Limits& limits) const;
     /// Reads new messages, which may be cut anywhere.
     [[nodiscard]] virtual SolverProgress progress(std::string_view messages) const = 0;
+    /// All moments that are finished in `folder`, also when the solver failed, was stopped, or is still at
+    /// work. Without a word of its own, a solver has them only at the end.
+    [[nodiscard]] virtual SolverResults saved_moments(const SolverStep& step,
+                                                      const std::filesystem::path& folder) const;
     /// Never takes files that end too early for a result.
     [[nodiscard]] virtual Outcome<SolverResults> read_results(const SolverStep& step,
                                                               const std::filesystem::path& folder) const = 0;

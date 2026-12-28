@@ -55,6 +55,7 @@ Three settings of a study are not in the examples:
 |---|---|
 | `mesh: {allow_holes: true}` | Runs a shape with holes. The mesher closes them as it can |
 | `material: {valid_for: {strain: [-0.3, 0.6]}}` | The run warns where the material is shortened or stretched further than its values stand for |
+| `save:` in a step | When results are kept, beside the end: `{every_steps: 3}`, `{every: 0.1 s}`, or `{at: [0.2 s, 0.5 s]}`. A step lasts 1 s. Open `result.pvd` to see them over time. Such a run can go on after a stop |
 | `raw:` in a step | Parts in FEBio's own words, added to the file we write, such as `Control: {time_steps: 20, step_size: 0.05}` |
 
 A study that needs more memory or disk than there is gets refused before anything is written.

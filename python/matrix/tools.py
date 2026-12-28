@@ -1,4 +1,4 @@
-"""Every function and setting of the outside tools: mx.tools.febio.describe("neo-Hookean")."""
+"""Every function and setting of the outside tools: mx.tools["NAME"].describe("FEATURE")."""
 
 from collections.abc import Iterator, MutableMapping
 from pathlib import Path
@@ -71,7 +71,7 @@ class Tool(Commands):
 
 
 class Tools(Commands):
-    """All tools: tools.febio, or tools["clang-format"]."""
+    """All tools: tools.NAME, or tools["NAME"] where the name has other signs."""
 
     def search(self, words: str, **search: Any) -> list[dict]:
         """Finds features in all tools by words."""
