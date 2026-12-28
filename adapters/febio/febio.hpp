@@ -3,8 +3,10 @@
 #include <array>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
+#include "core/commands/command.hpp"
 #include "core/geometry/shapes.hpp"
 #include "engine/process/process.hpp"
 
@@ -43,6 +45,8 @@ struct Model {
     std::vector<Move> moves;
     std::vector<Load> loads;
     int steps = 10;
+    Json raw = nullptr;       ///< parts in FEBio's own words, see raw.hpp
+    Json settings = nullptr;  ///< changed settings of the project, such as {"solver/solid.dtol": 1e-6}
 };
 
 /// At the end of the run.
@@ -61,6 +65,9 @@ double rounding_N(const Model& model);
 
 /// The .feb file as text.
 Outcome<std::string> write_feb(const Model& model);
+
+/// What FEBio says in its last box that is headed ERROR, or else its last line.
+std::string message_of(std::string_view log);
 
 /// Writes, runs, and reads back. Files stay in `folder`, which must exist.
 Outcome<Results> solve(const Model& model, const std::filesystem::path& folder, engine::Seconds limit,
