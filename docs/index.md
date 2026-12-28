@@ -57,6 +57,7 @@ components/acoustics
 components/light-and-rendering
 components/devices
 components/nerves
+components/hearing
 components/equations-and-fitting
 components/visualisation
 components/world-view
