@@ -6,6 +6,7 @@
 
 #include "adapters/commands/fibre_file.hpp"
 #include "adapters/commands/part_files.hpp"
+#include "adapters/commands/region_commands.hpp"
 #include "core/files/fingerprint.hpp"
 
 namespace matrix {
@@ -32,6 +33,12 @@ std::string settings_text(const std::string& mesher, const geometry::MeshOptions
     return text.dump();
 }
 
+/// False for a stored mesh of an earlier version that would be refused today.
+bool is_close(const Json& facts) {
+    return !geometry::find_strays({facts.value("largest_move_m", 0.0), facts.value("volume_change", 0.0)},
+                                  facts.value("max_change_m", 0.0), facts.value("volume_doubt", 0.0));
+}
+
 /// Meshes one shape, or takes the stored mesh. Runs beside others, and does not touch the session.
 void run_job(Job& job, const fs::path& folder, const geometry::MesherInfo& mesher,
              const geometry::MeshOptions& options, bool again) {
@@ -50,7 +57,8 @@ void run_job(Job& job, const fs::path& folder, const geometry::MesherInfo& meshe
     // A stored mesh that somebody changed is made again.
     const auto known = files::fingerprint(folder / file);
     if (!again && known && stored.is_object() && stored.contains("warnings") &&
-        text_of(stored.value("facts", Json::object()), "fingerprint") == known.value()) {
+        text_of(stored.value("facts", Json::object()), "fingerprint") == known.value() &&
+        is_close(stored["facts"])) {
         for (const auto& w : stored["warnings"]) {
             job.warnings.push_back({text_of(w, "code"), text_of(w, "text"), text_of(w, "fix")});
         }
@@ -80,7 +88,7 @@ void run_job(Job& job, const fs::path& folder, const geometry::MesherInfo& meshe
 Outcome<Result> run_jobs(Session& session, std::vector<Job> jobs, const Json& inputs, Progress& progress) {
     const auto wishes = mesh_options(inputs, progress);
     if (!wishes) return wishes.problem();
-    const auto mesher = geometry::find_mesher(text_of(inputs, "mesher"));
+    const auto mesher = wanted_mesher(inputs);
     if (!mesher) return mesher.problem();
     const auto given = inputs.find("again");
     const bool again = given != inputs.end() && given->is_boolean() && given->get<bool>();
@@ -123,6 +131,7 @@ Outcome<Result> run_jobs(Session& session, std::vector<Job> jobs, const Json& in
         if (const auto put = session.put(job.mesh); !put) return put.problem();
         for (const auto& w : job.warnings)
             result.warnings.push_back({w.code, job.shape.name + ": " + w.text, w.fix});
+        for (auto& lost : lost_regions(session, job.mesh)) result.warnings.push_back(std::move(lost));
         result.value["meshes"].push_back({{"item", job.mesh.id},
                                           {"part", job.mesh.parent},
                                           {"elements", job.mesh.settings["elements"]},

@@ -126,6 +126,7 @@ Outcome<Json> check_whole(const InputInfo& input, const Json& value, const Input
     if (!number) return wrong(input, value, "a whole number");
     const double found = number.value().get<double>();
     if (found != std::round(found) || std::abs(found) > 9e15) return wrong(input, value, "a whole number");
+    if (found < 0) return wrong(input, value, "0 or more");  // all of them count something
     return Json(static_cast<std::int64_t>(found));
 }
 
@@ -168,6 +169,9 @@ Outcome<Json> check_quantity(const InputInfo& input, const units::Dimension& dim
     if (!found)
         return Problem{found.problem().code, input.name + ": " + found.problem().text, found.problem().fix};
     if (found.value().unit.dimension == dimension) {
+        if (dimension == units::kTime && found.value().si < 0) {
+            return wrong(input, value, "0 s or more");
+        }
         if (units::parse_quantity(text, dimension)) return Json(text);
         // Of a formula, the command gets the value, because only the project knows its parameters.
         return Json(std::format("{} {}", found.value().si, units::si_unit(dimension)));

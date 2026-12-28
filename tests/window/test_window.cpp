@@ -35,6 +35,7 @@
 #include "apps/desktop/window.hpp"
 #include "apps/desktop/windows/command_window.hpp"
 #include "apps/desktop/windows/search.hpp"
+#include "core/settings/settings.hpp"
 #include "tests/config_folder.hpp"
 #include "tests/window/helpers.hpp"
 
@@ -542,6 +543,50 @@ class WindowTest : public QObject {
         QTRY_VERIFY(session_->find("Zoë's lift").ok());
         QTRY_VERIFY(!window_->outline()->tree()->findItems("Zoë's lift", Qt::MatchRecursive).isEmpty());
         nothing_blocks();
+    }
+
+    /// TST-GUI-133. The loop would never end by itself, and the clicks come from the window while it runs.
+    void the_scripting_window_can_be_stopped() {
+        new_project();
+        window_->run_action({{}, "@panel:python"});
+        auto* console = window_->console();
+        console->run("nonsense +");
+        QTRY_VERIFY(console->text().contains("SyntaxError"));
+        auto* stop = console->findChild<QAbstractButton*>("stop_script");
+        for (const char* lines :
+             {"while True: pass", "project.execute('TestWait-study')", "for i in range(10**12): i"}) {
+            bool usable = false;
+            QTimer::singleShot(400, this, [&] {
+                usable = console->is_busy() && stop->isEnabled();
+                window_->open_page("mesh");
+                usable = usable && window_->page() == "mesh";
+                stop->click();
+            });
+            QElapsedTimer clock;
+            clock.start();
+            console->run(lines);
+            QVERIFY2(usable, lines);
+            QVERIFY(clock.elapsed() < 10'000);
+            QVERIFY(!console->is_busy() && !stop->isEnabled());
+            QVERIFY(console->text().contains("KeyboardInterrupt"));
+            window_->open_page("build");
+        }
+        console->run("print(6 * 7)");
+        QTRY_VERIFY(console->text().contains("42"));
+        nothing_blocks();
+    }
+
+    /// Part of TST-SET-130: the window starts as the settings of the user say, and writes them there.
+    void theme_and_text_size_are_settings_of_the_user() {
+        QVERIFY(!light_wanted() && text_scale_wanted() == 1.0);
+        window_->apply_theme(true, 1.5);
+        QCOMPARE(settings::value_of("appearance.theme").get<std::string>(), std::string("light"));
+        QCOMPARE(settings::value_of("appearance.text_size").get<double>(), 150.0);
+        QVERIFY(light_wanted() && text_scale_wanted() == 1.5);
+        QVERIFY(settings::reset_setting("appearance.theme") &&
+                settings::reset_setting("appearance.text_size"));
+        QVERIFY(!light_wanted() && text_scale_wanted() == 1.0);
+        set_theme(false, 1.0);
     }
 
     void long_work_can_be_cancelled() {

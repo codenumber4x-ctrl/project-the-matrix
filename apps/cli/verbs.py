@@ -1,11 +1,13 @@
-"""One short command for each task. No rules or calculations live here."""
+"""The commands that also work on single files. No rules or calculations live here."""
 
 from pathlib import Path
 
-from matrix import files, study
-from matrix.cli.output import say
+from matrix import computer, files, study
+from matrix.cli.answers import run_text
+from matrix.cli.output import ask_unit, say
+from matrix.cli.send import project_folder, send
+from matrix.cli.table import only_one, split
 from matrix.errors import Problem
-from matrix.manager import registry
 
 STUDY_ENDINGS = (".yaml", ".yml")
 
@@ -17,11 +19,17 @@ def study_file(name: str) -> str:
 
 
 def is_study(name: str) -> bool:
-    return study_file(name).lower().endswith(STUDY_ENDINGS)
+    """A name that is no file can only be a study of the project."""
+    return study_file(name).lower().endswith(STUDY_ENDINGS) or (not Path(name).exists() and project_folder() is not None)
 
 
 def do_check_study(name: str) -> tuple[list[Problem], str, int]:
-    problems = study.check(study_file(name))
+    """In a project, it may use the parts of the project."""
+    if project_folder():
+        value, _ = send("CheckStudy", {"study": name})
+        problems = [Problem(**one) for one in value["problems"]]
+    else:
+        problems = study.check(study_file(name))
     stops = [p for p in problems if p.level == "stop"]
     lines = [f"{'Mistake' if p.level == 'stop' else 'Warning'}: {p}" for p in problems]
     lines.append(f"{len(stops)} mistakes" if stops else "Ready to run")
@@ -45,10 +53,22 @@ def do_check_file(name: str, unit: str | None) -> tuple[files.Report, str, int]:
     return found, "\n".join(lines), 3 if found.problems else 0
 
 
-def do_mesh(source: str, target: str, unit: str | None, size: str | None, max_change: str | None,
-            cores: int, limit: str) -> tuple[files.Quality, str]:  # fmt: skip
-    say(f"Meshing {source} with fTetWild")
-    made = files.mesh(source, target, unit, size, max_change, cores, limit)
+def do_mesh_parts(names: list[str] | None, again: bool, settings: dict, as_json: bool) -> tuple[str, dict, list]:
+    """Parts of the project. Again: from the mesh of one part, or without a name all parts from their shapes."""
+    given = {name: value for name, value in settings.items() if value is not None}
+    if again and names and len(names) == 1:
+        return "MeshAgain", *send("MeshAgain", given | {"mesh": names[0]}, as_json)
+    return "GenerateMesh", *send("GenerateMesh", given | ({"again": True} if again else {}) | ({"parts": names} if names else {}), as_json)
+
+
+def do_mesh(sources: list[str] | None, target: str, unit: str | None, settings: dict,
+            as_json: bool) -> tuple[files.Quality, str]:  # fmt: skip
+    source = only_one(sources)
+    unit = ask_unit(unit, source, as_json)
+    say(f"Meshing {source}")
+    given = {name: value for name, value in settings.items() if value is not None and name != "options"}
+    options = dict(map(split, settings["options"].split(","))) if settings["options"] else None
+    made = files.mesh(source, target, unit, options=options, **given)
     return made, "\n".join([
         f"{made.file}: {made.elements} elements, {made.points} points, in {made.seconds:.1f} s",
         f"  wanted element size       {1e3 * made.size_m:.3g} mm",
@@ -60,27 +80,14 @@ def do_mesh(source: str, target: str, unit: str | None, size: str | None, max_ch
     ])  # fmt: skip
 
 
-def do_run(name: str, folder: str | None, cores: int | None, mesh: str | None) -> tuple[dict, str]:
-    run = study.run(study_file(name), folder, cores, mesh, say)
-    found, checks = run.summary["results"], run.summary["balance"]
-    lines = [
-        f"{run.folder}",
-        f"  largest movement        {1e3 * found['largest_movement_m']:.4g} mm",
-        f"  largest stress          {1e-6 * found['largest_von_mises_Pa']:.4g} MPa (von Mises)",
-        f"  99 % of elements below  {1e-6 * found['von_mises_of_99_percent_of_elements_below_Pa']:.4g} MPa",
-        f"  volume ratio            {found['volume_ratio_smallest']:.4f} to {found['volume_ratio_largest']:.4f}",
-    ]
-    for region, force in found["force_on_held_regions_N"].items():
-        lines.append(f"  force on {region:<14} {force[0]:.4g}, {force[1]:.4g}, {force[2]:.4g} N")
-    if checks["force_left_over"] is not None:
-        lines.append(f"  forces left over        {checks['force_left_over']:.1e} of the force through the part")
-    lines += [f"  Warning: {warning}" for warning in run.summary["warnings"]]
-    lines.append("  Open result.vtu in ParaView. All numbers are in summary.json")
-    return {"folder": str(run.folder), "summary": run.summary}, "\n".join(lines)
+def do_run(name: str, folder: str | None, cores: int | None, mesh: str | None,
+           allow_holes: bool) -> tuple[dict, str]:  # fmt: skip
+    run = study.run(study_file(name), folder, cores, mesh, say, allow_holes)
+    return {"folder": str(run.folder), "summary": run.summary}, run_text(str(run.folder), run.summary)
 
 
-def do_doctor() -> tuple[list[registry.ToolState], str, int]:
-    states = registry.check_computer()
+def do_doctor() -> tuple[list[computer.ToolState], str, int]:
+    states = computer.check_computer()
     lines = []
     for one in states:
         lines.append(f"{one.state:<10} {one.name:<12} {one.does}{f', {one.version[:9]}' if one.version else ''}")
