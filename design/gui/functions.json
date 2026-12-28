@@ -161,6 +161,9 @@
   "cfg_study": {
    "commands": [
     "SetValue",
+    "AddPart",
+    "AddStep",
+    "SetCurve",
     "NewStudy"
    ],
    "functions": [
@@ -426,12 +429,14 @@
   },
   "select_rule": {
    "commands": [
-    "NameRegion"
+    "NameRegion",
+    "MeasureRegion"
    ],
    "functions": [
     "selection.select_by_rule",
     "selection.grow",
-    "parts.name_region"
+    "parts.name_region",
+    "importers.match_regions"
    ]
   },
   "fibres": {
@@ -1836,8 +1841,12 @@
    "project.add_air(...)"
   ],
   "NameRegion": [
-   "matrix region NAME ...",
-   "part.region(name, faces)"
+   "matrix region add PART NAME RULES",
+   "part.name_region(name, rules)"
+  ],
+  "MeasureRegion": [
+   "matrix region show REGION",
+   "region.measure()"
   ],
   "SetAir": [
    "matrix set room.air.wind=1m/s",
@@ -1872,16 +1881,28 @@
    "study.refine(...)"
   ],
   "AddPhysics": [
-   "matrix physics add REGION FEATURE",
-   "part.add_physics(name)"
+   "matrix study feature STUDY FEATURE NAME=VALUE --region REGION",
+   "study.add_physics(feature, region)"
   ],
   "AddCondition": [
-   "matrix physics load REGION 20N",
-   "study.add_load(...)"
+   "matrix study condition STUDY KIND REGION --value VALUE",
+   "study.add_condition(kind, region, value)"
   ],
   "AddContact": [
-   "matrix physics contact A B",
-   "study.add_contact(...)"
+   "matrix study contact STUDY A B --kind tied",
+   "study.add_contact(a, b, kind)"
+  ],
+  "AddPart": [
+   "matrix study part STUDY PART",
+   "study.add_part(part)"
+  ],
+  "AddStep": [
+   "matrix study step STUDY NAME --end-time TIME",
+   "study.add_step(name)"
+  ],
+  "SetCurve": [
+   "matrix study curve STUDY NAME POINTS",
+   "study.set_curve(name, points)"
   ],
   "FindContacts": [
    "matrix physics contact --find 1mm",
@@ -1928,8 +1949,8 @@
    "project.add_study(name)"
   ],
   "ChooseOutputs": [
-   "matrix study outputs STUDY stress",
-   "study.outputs = [...]"
+   "matrix study outputs STUDY --values movement,stress --every 0.1s",
+   "study.choose_outputs(values)"
   ],
   "CheckStudy": [
    "matrix check STUDY",

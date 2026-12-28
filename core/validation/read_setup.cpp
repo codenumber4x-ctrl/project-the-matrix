@@ -4,6 +4,8 @@
 #include <set>
 
 #include "core/commands/closest.hpp"
+#include "core/files/atomic_write.hpp"
+#include "core/files/yaml.hpp"
 #include "core/validation/block.hpp"
 
 namespace matrix::validation {
@@ -32,6 +34,53 @@ const Item* mesh_of(const Item& part, const Surroundings& project) {
     return found;
 }
 
+/// A material of the project, by its ID or name. Its file holds the values of all kinds of physics.
+std::optional<SetupMaterial> project_material(const std::string& name, const Surroundings& project) {
+    const auto item = std::ranges::find_if(project.items, [&](const Item& one) {
+        return one.kind == "material" && (one.id == name || one.name == name);
+    });
+    if (item == project.items.end()) return std::nullopt;
+    const auto text = files::read_all(project.folder / item->file);
+    if (!text) return std::nullopt;
+    const auto content = yaml::read(text.value(), item->file);
+    if (!content || !content.value().is_object()) return std::nullopt;
+    SetupMaterial material;
+    material.name = item->name;
+    const auto take = [&](const std::string& field, const units::Dimension& unit, const yaml::Path& path) {
+        const auto* value = yaml::find(content.value(), path);
+        if (value != nullptr && value->is_object()) value = yaml::find(*value, {"value"});
+        if (value == nullptr) return;
+        const auto read =
+            units::parse_quantity(value->is_string() ? value->get<std::string>() : value->dump(), unit);
+        if (read) material.values[field] = read.value().si;
+    };
+    for (const auto& [field, unit] : setup_material_fields()) {
+        take(field, unit, {field});
+        for (const char* physics : {"mechanical", "thermal", "fluid"}) {
+            take(field, unit, {physics, "parameters", field});
+            take(field, unit, {physics, field});
+        }
+    }
+    for (const auto& [section, value] : content.value().items()) {
+        if (value.is_object() && value.contains("type")) material.tools[section] = value;
+    }
+    return material;
+}
+
+/// The part may have got its material in the project.
+void find_material(SetupPart& part, Setup& setup, const Surroundings& project) {
+    if (part.material.empty()) {
+        const auto item = std::ranges::find(project.items, part.item, &Item::id);
+        if (item == project.items.end() || !item->settings.is_object()) return;
+        part.material = item->settings.value("material", "");
+    }
+    if (part.material.empty() || holds(names_of(setup.materials), part.material)) return;
+    auto found = project_material(part.material, project);
+    if (!found) return;
+    part.material = found->name;
+    if (!holds(names_of(setup.materials), found->name)) setup.materials.push_back(std::move(*found));
+}
+
 void check_material(Block& one, const SetupPart& part, const Setup& setup) {
     const auto known = names_of(setup.materials);
     if (part.material.empty() && !part.rigid && !setup.space) {
@@ -40,7 +89,7 @@ void check_material(Block& one, const SetupPart& part, const Setup& setup) {
         one.note(
             "material",
             std::format("There is no material \"{}\"{}", part.material, did_you_mean(part.material, known)),
-            "Add it under materials", "E-NOTFOUND");
+            "Add it under materials, or to the project", "E-NOTFOUND");
     }
 }
 
@@ -71,6 +120,7 @@ void read_parts(Block& top, Setup& setup, const Surroundings& project) {
         }
         part.rigid = one.flag("rigid");
         part.material = one.text("material");
+        find_material(part, setup, project);
         check_material(one, part, setup);
         one.finish();
         setup.parts.push_back(std::move(part));
@@ -186,21 +236,24 @@ void read_curves(Block& top, Setup& setup) {
     }
 }
 
-/// Each name must be a region or part of this study.
-void check_where(Block& one, const SetupCondition& condition, Setup& setup, const Surroundings& project) {
+/// Each must be a region or part of this study, by its name or ID. Afterwards it is the name.
+void find_where(Block& one, SetupCondition& condition, Setup& setup, const Surroundings& project) {
     if (!setup.model_file.empty()) return;  // its solver knows them
     auto known = names_of(setup.parts);
     known.insert(known.end(), setup.sides.begin(), setup.sides.end());
     for (const auto& item : project.items) {
         if (item.kind == "region") known.push_back(item.name);
     }
-    for (const auto& name : condition.where) {
+    for (auto& name : condition.where) {
         if (holds(setup.sides, name)) continue;
+        const auto part = std::ranges::find(setup.parts, name, &SetupPart::item);
+        if (part != setup.parts.end()) name = part->name;
         const auto region = std::ranges::find_if(project.items, [&](const Item& item) {
             return item.kind == "region" && (item.name == name || item.id == name);
         });
         if (region != project.items.end()) {
             if (std::ranges::find(setup.parts, region->parent, &SetupPart::item) != setup.parts.end()) {
+                name = region->name;
                 if (std::ranges::find(setup.regions, region->id, &SetupRegion::item) == setup.regions.end()) {
                     setup.regions.push_back(
                         {region->name, region->id, region->parent, project.folder / region->file});
@@ -219,8 +272,12 @@ void check_where(Block& one, const SetupCondition& condition, Setup& setup, cons
 void read_contact(Block& one, SetupCondition& condition) {
     condition.how = one.text("how");
     condition.friction = one.quantity("friction");
+}
+
+void needs_two(Block& one, const SetupCondition& condition) {
     if (one.has("where") && condition.where.size() != 2) {
-        one.note("where", "A contact is between two regions", "Name two, such as [bone, cartilage]");
+        one.note("where", std::format("A {} is between two regions", condition.kind),
+                 "Name two, such as [bone, cartilage]");
     }
 }
 
@@ -241,6 +298,7 @@ SetupCondition read_condition(Block& one, Setup& setup, const Surroundings& proj
         }
     }
     if (condition.kind == "contact") read_contact(one, condition);
+    if (condition.kind == "contact" || condition.kind == "spring") needs_two(one, condition);
     condition.over_time = one.text("over_time");
     const auto curves = names_of(setup.curves);
     if (!condition.over_time.empty() && !holds(curves, condition.over_time)) {
@@ -258,7 +316,7 @@ SetupCondition read_condition(Block& one, Setup& setup, const Surroundings& proj
     if (!names.insert(condition.name).second) {
         one.note("name", std::format("There are two conditions \"{}\"", condition.name), "Rename one");
     }
-    check_where(one, condition, setup, project);
+    find_where(one, condition, setup, project);
     one.finish();
     return condition;
 }
@@ -357,6 +415,7 @@ void read_setup(Block& top, Study& study, const fs::path& folder, const Surround
         study.solver = setup.steps.front().solver;
         study.physics = {setup.steps.front().physics};
     }
+    // In the words of a study with one part, for those who only need that
     study.save = {setup.outputs.every_steps, setup.outputs.every_s, setup.outputs.at_s};
     if (setup.parts.empty() && setup.space) study.part = "the space";
     for (const auto& part : setup.parts) study.part += (study.part.empty() ? "" : ", ") + part.name;

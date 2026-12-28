@@ -1,7 +1,11 @@
 #include "adapters/febio/study.hpp"
 
+#include <charconv>
+
 #include "adapters/febio/adapter.hpp"
 #include "adapters/febio/febio.hpp"
+#include "adapters/febio/setup.hpp"
+#include "core/files/atomic_write.hpp"
 
 namespace matrix::febio {
 namespace {
@@ -70,6 +74,38 @@ SolverResults results_of(std::vector<Results> moments, double rounding) {
     return results;
 }
 
+/// What run_model needs to know of a study with a list of parts.
+Model times_of(const SolverStep& step) {
+    Model model;
+    model.seconds = step.study.setup->end_s();
+    return model;
+}
+
+Outcome<std::vector<std::string>> write_parts(const SolverStep& step, const fs::path& folder) {
+    if (auto problem = check_room(static_cast<double>(step.mesh.points.size()),
+                                  static_cast<double>(step.mesh.tets.size()), folder)) {
+        return *problem;
+    }
+    const auto catalogue = adapters::catalogue_of(*make_adapter());
+    if (!catalogue) return catalogue.problem();
+    const auto text = write_setup(step, *catalogue.value());
+    if (!text) return text.problem();
+    const auto written = files::write_safely(folder / kModelFile, text.value());
+    if (!written) return written.problem();
+    return std::vector<std::string>{kModelFile};
+}
+
+/// FEBio puts how far the whole run is into the title of its window, such as (20%).
+std::optional<double> share_in_title(std::string_view messages) {
+    const auto start = messages.rfind("\x1b]0;(");
+    if (start == std::string_view::npos) return std::nullopt;
+    double percent = 0.0;
+    const auto* from = messages.data() + start + 5;
+    const auto [end, error] = std::from_chars(from, messages.data() + messages.size(), percent);
+    const bool whole = error == std::errc{} && end != messages.data() + messages.size() && *end == '%';
+    return whole ? std::optional(percent / 100.0) : std::nullopt;
+}
+
 class FebioSolver : public adapters::Solver {
   public:
     [[nodiscard]] std::string name() const override { return make_adapter()->card().name; }
@@ -78,37 +114,61 @@ class FebioSolver : public adapters::Solver {
     [[nodiscard]] Outcome<fs::path> program() const override { return make_adapter()->program(); }
 
     [[nodiscard]] adapters::SolverAbilities abilities() const override {
-        return {.physics = {"structure"},
-                .models = {"neo-Hookean", "active fiber stress"},
-                .conditions = {"hold", "move", "load", "activation"},
-                .can_go_on = true};
+        std::vector<std::string> physics{"structure"};
+        if (const auto catalogue = adapters::catalogue_of(*make_adapter())) {  // its modules
+            for (const auto& one : catalogue.value()->features) {
+                if (one["kind"] == "analysis") physics.push_back(one["name"]);
+            }
+        }
+        return {
+            .physics = std::move(physics),
+            .models = {"neo-Hookean", "active fiber stress"},
+            .conditions = {"hold", "move", "load", "activation", "pressure", "contact", "spring", "gravity"},
+            .can_go_on = true};
     }
 
     [[nodiscard]] std::vector<validation::Mistake> check(const validation::Study& study,
                                                          const fs::path& folder) const override {
-        return check_study(study, folder);
+        if (!study.setup) return check_study(study, folder);
+        const auto catalogue = adapters::catalogue_of(*make_adapter());
+        if (!catalogue) return {{catalogue.problem(), 0, "", true}};
+        return check_setup(*study.setup, *catalogue.value());
     }
     [[nodiscard]] Outcome<std::vector<std::string>> write_input(const SolverStep& step,
                                                                 const fs::path& folder) const override {
+        if (step.parts != nullptr) return write_parts(step, folder);
         if (auto problem = write_model(model_of(step), folder)) return *problem;
         return std::vector<std::string>{kModelFile};
     }
     [[nodiscard]] Outcome<double> start(const SolverStep& step, const fs::path& folder,
                                         const Limits& limits) const override {
-        return run_model(model_of(step), folder, limits, false);
+        return run_model(step.parts != nullptr ? times_of(step) : model_of(step), folder, limits, false);
     }
     [[nodiscard]] Outcome<double> go_on(const SolverStep& step, const fs::path& folder,
                                         const Limits& limits) const override {
+        if (step.parts != nullptr) return Solver::go_on(step, folder, limits);
         return run_model(model_of(step), folder, limits, true);
     }
     [[nodiscard]] adapters::SolverProgress progress(std::string_view messages) const override {
-        return {.share = share_reached(messages), .values = {}};
+        const auto share = share_in_title(messages);
+        return {.share = share ? share : share_reached(messages), .values = {}};
     }
     [[nodiscard]] SolverResults saved_moments(const SolverStep& step, const fs::path& folder) const override {
+        if (step.parts != nullptr) {
+            const auto catalogue = adapters::catalogue_of(*make_adapter());
+            auto found = catalogue ? read_setup(step, *catalogue.value(), folder, false)
+                                   : Outcome<SolverResults>(catalogue.problem());
+            return found ? std::move(found.value()) : SolverResults{};
+        }
         return results_of(febio::saved_moments(model_of(step), folder), 0.0);
     }
     [[nodiscard]] Outcome<SolverResults> read_results(const SolverStep& step,
                                                       const fs::path& folder) const override {
+        if (step.parts != nullptr) {
+            const auto catalogue = adapters::catalogue_of(*make_adapter());
+            if (!catalogue) return catalogue.problem();
+            return read_setup(step, *catalogue.value(), folder, true);
+        }
         const auto model = model_of(step);
         auto moments = read_moments(model, folder);
         if (!moments) return moments.problem();

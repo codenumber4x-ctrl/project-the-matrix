@@ -367,6 +367,8 @@ const units::Dimension* find_dimension(std::string_view kind) {
         {"temperature", units::kTemperature},
         {"density", units::kDensity},
         {"speed", {{1, 0, -1, 0, 0, 0, 0}}},
+        {"stiffness", {{0, 1, -2, 0, 0, 0, 0}}},
+        {"acceleration", {{1, 0, -2, 0, 0, 0, 0}}},
         {"viscosity", {{-1, 1, -1, 0, 0, 0, 0}}},
         {"conductivity", {{1, 1, -3, -1, 0, 0, 0}}},
         {"heat_capacity", {{2, 0, -2, -1, 0, 0, 0}}},

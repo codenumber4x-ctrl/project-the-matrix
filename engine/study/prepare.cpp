@@ -47,7 +47,8 @@ std::optional<Problem> apply(const links::StudyOrder& order, Study& study,
 /// Decision 0025. A mesher fills a shape with holes without complaint, and the result can look right and be
 /// wrong.
 std::optional<Problem> refuse_holes(const Study& study) {
-    if (study.shape.empty()) return std::nullopt;  // a study with a list of parts. Its solver looks at them
+    // The meshes of a study with a list of parts are finished, and its solver looks at them
+    if (study.setup || study.shape.empty()) return std::nullopt;
     const auto shape = read_shape(study);
     if (!shape) return shape.problem();
     const auto holes = geometry::find_problems(shape.value()).open_edges;
@@ -105,7 +106,7 @@ Outcome<Json> versions_for(const Study& study, const adapters::Solver& solver) {
         versions[tool.name()] = version.value();
         return std::nullopt;
     };
-    if (study.mesh_file.empty() && !solver.abilities().makes_own_mesh) {
+    if (study.mesh_file.empty() && !study.setup && !solver.abilities().makes_own_mesh) {
         const auto mesher = adapters::find_mesher(study.mesher);
         if (!mesher) return mesher.problem();
         if (auto problem = add(*mesher.value())) return *problem;

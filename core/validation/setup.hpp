@@ -109,6 +109,16 @@ struct Setup {
     /// The times that must be saved, with the end. Empty when every so many steps are saved, because a
     /// solver may choose its own steps.
     [[nodiscard]] std::vector<double> wanted_times() const;
+    /// The step that this time belongs to. A step ends at its own end time.
+    [[nodiscard]] std::size_t step_at(double time_s) const;
+    [[nodiscard]] double start_s(std::size_t step) const;
+    /// How much of the value of a condition is there. Without a curve, it grows evenly during its first step,
+    /// and then stays.
+    [[nodiscard]] double share_at(const SetupCondition& condition, std::size_t first_step,
+                                  double time_s) const;
 };
+
+/// Everything that is used, in SI units, for settings.yaml of a run.
+Json as_json(const Setup& setup);
 
 }  // namespace matrix::validation

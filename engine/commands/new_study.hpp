@@ -13,6 +13,7 @@ struct NewStudy {
     bool is_muscle = false;
     std::string mesher;
     std::string solver;
+    bool for_parts = false;  ///< a list of parts, without example values
 };
 
 /// A whole study file with comments: a bone that is held and loaded, or a muscle that contracts between two

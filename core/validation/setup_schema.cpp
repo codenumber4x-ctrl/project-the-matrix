@@ -334,6 +334,15 @@ Field make_setup_fields() {
 
 }  // namespace
 
+std::vector<std::pair<std::string, units::Dimension>> setup_material_fields() {
+    std::vector<std::pair<std::string, units::Dimension>> fields;
+    const auto all = materials();
+    for (const auto& field : all.fields.front().fields) {
+        if (const auto* unit = find_dimension(field.kind)) fields.emplace_back(field.name, *unit);
+    }
+    return fields;
+}
+
 const Field& setup_fields() {
     // A solver may add kinds of conditions. Readers keep pointers into the old form, so it stays.
     static std::mutex lock;

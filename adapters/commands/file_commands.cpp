@@ -3,6 +3,7 @@
 #include "adapters/commands/inputs.hpp"
 #include "adapters/commands/mesh_commands.hpp"
 #include "adapters/commands/part_commands.hpp"
+#include "adapters/commands/region_commands.hpp"
 #include "adapters/register.hpp"
 
 namespace matrix {
@@ -143,6 +144,7 @@ void add_file_commands() {
 
     add_part_commands();
     add_mesh_commands();
+    add_region_commands();
 }
 
 }  // namespace matrix

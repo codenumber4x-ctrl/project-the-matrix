@@ -9,6 +9,7 @@
 #include "adapters/contract/job_tool.hpp"
 #include "core/geometry/mesh/cells.hpp"
 #include "core/geometry/mesh/store.hpp"
+#include "core/geometry/selection/region.hpp"
 #include "core/results/balance.hpp"
 #include "core/validation/study.hpp"
 
@@ -32,6 +33,8 @@ struct SolverStep {
     const results::Regions& regions;             ///< points of each region of the study
     const std::vector<geometry::Point>& fibres;  ///< one direction for each element. Empty: none
     Json settings = Json::object();              ///< of the tool, changed by the project
+    /// Of a study with a list of parts. `mesh` is then the joined one.
+    const geometry::JoinedParts* parts = nullptr;
 };
 
 /// Names of fields that our own checks and pictures look for. Any other field may be there too.

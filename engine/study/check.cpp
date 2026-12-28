@@ -34,7 +34,7 @@ std::vector<Mistake> check_tools(const validation::Study& study) {
         const auto missing = tool ? adapters::check_program(*tool.value()) : tool.problem();
         if (missing) problems.push_back({*missing, 0, "", true});
     };
-    check(adapters::find_mesher(study.mesher));
+    if (!study.setup) check(adapters::find_mesher(study.mesher));
     check(adapters::find_solver(study.solver));
     return problems;
 }

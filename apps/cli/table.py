@@ -101,6 +101,10 @@ def choose_material(given: dict) -> Chosen:
     return "EditMaterial", given | {"values": dict(map(split, given["values"]))}
 
 
+def choose_feature(given: dict) -> Chosen:
+    return "AddPhysics", given | ({"values": dict(map(split, given["values"]))} if "values" in given else {})
+
+
 CHANGE = {"change": ("NAME=VALUE", "What to change")}
 
 # A name of two words is a command in a group.
@@ -134,6 +138,15 @@ VERBS: dict[str, Verb] = {
     "material set": verb("SetMaterial", "region", "material"),
     "material edit": verb("EditMaterial", "material", "values...", choose=choose_material),
     "study new": verb("NewStudy", "name"),
+    "study part": verb("AddPart", "study", "part"),
+    "study condition": verb("AddCondition", "study", "kind", "region"),
+    "study contact": verb("AddContact", "study", "a", "b"),
+    "study feature": verb("AddPhysics", "study", "feature", "values...", choose=choose_feature),
+    "study step": verb("AddStep", "study", "name"),
+    "study curve": verb("SetCurve", "study", "name", "points"),
+    "study outputs": verb("ChooseOutputs", "study"),
+    "region add": verb("NameRegion", "part", "name", "faces"),
+    "region show": verb("MeasureRegion", "region"),
     "status": verb("ListRuns"),
     "watch": verb("WatchRun", "run"),
     "stop": verb("StopRun", "run"),

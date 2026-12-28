@@ -49,7 +49,10 @@ std::vector<std::string> offered_tools(ToolJob job);
 const Field& study_fields();
 
 /// The same for a study with a list of parts.
+
 const Field& setup_fields();
+/// Names and units of the values that a material can have there.
+std::vector<std::pair<std::string, units::Dimension>> setup_material_fields();
 
 /// All fields of a kind of file, for forms and the reference: study, or setup for one with a list of parts.
 Outcome<Json> make_schema(const std::string& kind);

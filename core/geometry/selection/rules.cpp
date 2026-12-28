@@ -83,17 +83,19 @@ std::vector<Numbers> neighbours_of(const std::vector<Triangle>& skin) {
     return all;
 }
 
-Numbers grow(const Selectable& shape, const Point& place, double angle_rad) {
+/// `from_first`: compared with the first face, and not from face to face.
+Numbers grow(const Selectable& shape, const Point& place, double angle_rad, bool from_first) {
     const auto start = nearest(shape, RegionKind::kFaces, place);
     if (start < 0) return {};
     const auto neighbours = neighbours_of(shape.skin);
     const double least = std::cos(angle_rad);
     std::set<std::int32_t> found{start};
     Numbers edge{start};
+    const Point first = normal_of(corners(shape, start));
     while (!edge.empty()) {
         const auto face = edge.back();
         edge.pop_back();
-        const Point here = normal_of(corners(shape, face));
+        const Point here = from_first ? first : normal_of(corners(shape, face));
         for (const auto next : neighbours[static_cast<std::size_t>(face)]) {
             if (dot(here, normal_of(corners(shape, next))) >= least && found.insert(next).second) {
                 edge.push_back(next);
@@ -126,10 +128,10 @@ Numbers chosen_by(const Selectable& shape, RegionKind kind, const SelectRule& ru
         const auto one = nearest(shape, kind, rule.place);
         return one < 0 ? Numbers{} : Numbers{one};
     }
-    if (rule.by == "side" || rule.by == "grow") {
+    if (rule.by == "side" || rule.by == "grow" || rule.by == "patch") {
         if (kind == RegionKind::kVolume) return {};
-        const auto faces =
-            rule.by == "side" ? looking_there(shape, rule) : grow(shape, rule.place, rule.angle_rad);
+        const auto faces = rule.by == "side" ? looking_there(shape, rule)
+                                             : grow(shape, rule.place, rule.angle_rad, rule.by == "patch");
         return kind == RegionKind::kFaces ? faces : points_of(shape, faces);
     }
     Numbers chosen;
@@ -150,6 +152,7 @@ const std::map<std::string, std::vector<std::string>>& fields_of_rules() {
         {"box", {"low", "high"}},
         {"ball", {"place", "distance_m"}},
         {"grow", {"place", "angle_rad"}},
+        {"patch", {"place", "angle_rad"}},
         {"place", {"place"}}};
     return all;
 }
@@ -185,7 +188,7 @@ Outcome<SelectRule> read_rule(const Json& rule) {
     const auto about = fields_of_rules().find(by);
     if (about == fields_of_rules().end()) {
         return wrong(std::format("There is no rule \"{}\"{}", by, did_you_mean(by, known)),
-                     "Use all, side, plane, along, box, ball, grow, or place");
+                     "Use all, side, plane, along, box, ball, grow, patch, or place");
     }
     SelectRule read;
     read.by = by;
@@ -227,7 +230,9 @@ Json as_json(const SelectRule& rule) {
     return out;
 }
 
-bool is_picked(const SelectRule& rule) { return rule.by == "grow" || rule.by == "place"; }
+bool is_picked(const SelectRule& rule) {
+    return rule.by == "grow" || rule.by == "patch" || rule.by == "place";
+}
 
 Outcome<RegionKind> read_region_kind(const std::string& name) {
     if (name == "faces") return RegionKind::kFaces;

@@ -21,7 +21,9 @@
 #include <vtkPVArrayInformation.h>
 #include <vtkPVDataInformation.h>
 #include <vtkPVDataSetAttributesInformation.h>
+#include <vtkPVTemporalDataInformation.h>
 #include <vtkSMColorMapEditorHelper.h>
+#include <vtkSMOutputPort.h>
 #include <vtkSMParaViewPipelineControllerWithRendering.h>
 #include <vtkSMPropertyHelper.h>
 #include <vtkSMProxyManager.h>
@@ -216,9 +218,14 @@ void ResultsView::draw_field(int number, int part) {
     if (!shown_ || !drawing_ || number < 0 || number >= static_cast<int>(fields_.size())) return;
     const ResultField& field = fields_[static_cast<std::size_t>(number)];
     const int kind = field.on_points ? vtkDataObject::POINT : vtkDataObject::CELL;
-    vtkSMSourceProxy::SafeDownCast(source_->getProxy())->UpdatePipeline(shown_time());
+    auto* reader = vtkSMSourceProxy::SafeDownCast(source_->getProxy());
+    reader->UpdatePipeline(shown_time());
     auto* facts = source_->getOutputPort(0)->getDataInformation();
     const auto* array = facts->GetArrayInformation(field.array.c_str(), kind);
+    if (times().size() > 1) {  // one range of colours for all moments, so that they can be compared
+        auto* all = reader->GetOutputPort(0u)->GetTemporalDataInformation();
+        if (const auto* found = all->GetArrayInformation(field.array.c_str(), kind)) array = found;
+    }
     if (!array) return;
     // For three numbers, part 0 is the overall size, so the others move up by one.
     const int component = field.width == 1 ? 0 : field.width == 3 ? part - 1 : part;

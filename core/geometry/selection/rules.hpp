@@ -16,6 +16,7 @@ namespace matrix::geometry {
 ///   box    inside the box from `low` to `high`
 ///   ball   within `distance_m` of `place`
 ///   grow   the face at `place`, and its neighbours while the skin bends less than `angle_rad` at each edge
+///   patch  the face at `place`, and those around it that look up to `angle_rad` away from it
 ///   place  the face, element, or point nearest to `place`
 struct SelectRule {
     std::string by = "all";

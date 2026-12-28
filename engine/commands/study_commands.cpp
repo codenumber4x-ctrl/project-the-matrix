@@ -101,7 +101,10 @@ Outcome<std::string> text_about_part(const Session& session, const Json& inputs,
     if (!solver) return solver.problem();
     NewStudy study{text_in(inputs, "name"), part.value(),   "",
                    is_muscle(part.value()), mesher.value(), solver.value()};
-    if (!kind.empty()) study.is_muscle = kind == "muscle";
+    if (!kind.empty()) {
+        study.is_muscle = kind == "muscle";
+        study.for_parts = kind == "parts";
+    }
     if (const auto wanted = text_in(inputs, "mesh"); !wanted.empty()) {
         const auto mesh = session.find(wanted);
         if (!mesh) return mesh.problem();
@@ -160,8 +163,9 @@ void add_study_commands() {
     auto kind =
         optional("kind", "choice",
                  "What the example values are for: a part, or water that flows through a plain channel "
-                 "without a part. Else the tag \"muscle\" of the part decides");
-    kind.choices = {"bone", "muscle", "channel"};
+                 "without a part. Else the tag \"muscle\" of the part decides. \"parts\" has no example "
+                 "values, and takes more parts, regions, and steps");
+    kind.choices = {"bone", "muscle", "parts", "channel"};
 
     add_command({.name = "NewStudy",
                  .group = kGroup,
@@ -186,6 +190,7 @@ void add_study_commands() {
                  .command_line = "matrix check STUDY",
                  .python = "study.check()"},
                 do_check);
+    add_setup_commands();
     add_run_commands();
 }
 
