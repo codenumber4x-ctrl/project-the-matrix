@@ -3,6 +3,7 @@
 #include <fstream>
 
 #include "adapters/commands/file_commands.hpp"
+#include "adapters/febio/study.hpp"
 #include "core/files/scratch.hpp"
 #include "core/geometry/mesh/select.hpp"
 #include "core/geometry/mesh/store.hpp"
@@ -77,19 +78,20 @@ TEST_CASE("von Mises stress of known stresses", "[engine]") {
 TEST_CASE("the messages of a solver are passed on once, without titles, and with its time", "[engine]") {
     CHECK(engine::without_titles("a\x1b]0;(10%) model\x07"
                                  "b\x1b]c") == "ab\x1b]c");
-    CHECK_FALSE(engine::time_reached("converged at time : ").has_value());
-    CHECK(engine::time_reached("converged at time : 0.2\nconverged at time : 4e-1\nmore") == 0.4);
+    const auto solver = febio::make_solver();
+    CHECK_FALSE(solver->progress("converged at time : ").share.has_value());
+    CHECK(solver->progress("converged at time : 0.2\nconverged at time : 4e-1\nmore").share == 0.4);
 
     const files::ScratchFolder place;
     const auto file = place.path() / "messages.txt";
     std::string told;
     double last = 0.0;
-    engine::SolverMessages messages(file,
-                                    [&](const std::string& step, double share, const std::string& text) {
-                                        CHECK(step == "solve");
-                                        told += text + "|";
-                                        last = share;
-                                    });
+    const auto tell = [&](const std::string& step, double share, const std::string& text) {
+        CHECK(step == "solve");
+        told += text + "|";
+        last = share;
+    };
+    engine::SolverMessages messages(file, tell, solver);
     messages.pass_on();  // there is no file yet
     std::ofstream log(file, std::ios::binary);
     log << "\nfirst\n" << std::flush;
