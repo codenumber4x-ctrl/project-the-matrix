@@ -10,7 +10,7 @@ The native window. It sends commands and shows results. It holds no physics.
 | Folder | `apps/desktop/` |
 | Written in | C++20, Qt 6, ParaView |
 | Modules | 13 |
-| Functions | 66 |
+| Functions | 67 |
 
 (app)=
 ## Start and session: `app`
@@ -126,13 +126,14 @@ Curves, sound, and the shared time.
 
 Shows each action as a Python line and runs scripts.
 
-**Files:** `panels/console.cpp`  
+**Files:** `panels/console.cpp`, `panels/python_watch.cpp`  
 **For:** {need}`REQ-START-001`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
 | `show_as_python(command: Command) -> str` | Writes the Python line for an action | [`history.as_python`](core.md#history) |  |
 | `run_script(path: Path) -> int` | Runs a script against the open project, after a trust check | [`trust.is_trusted`](core.md#trust), [`project_api.open`](python.md#project-api) |  |
+| `stop() -> None` | Ends the lines that run now. The window stays usable meanwhile |  |  |
 
 **Used by:** [macros](desktop.md#macros)
 

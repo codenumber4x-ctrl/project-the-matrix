@@ -15,5 +15,13 @@ foreach(name parts window runs speed)
     WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
   set_tests_properties("window: ${name}" PROPERTIES TIMEOUT 600 LABELS window)
 endforeach()
+# Types the lines of a file in the Python panel, for tests/integration/ways.py.
+add_executable(matrix_tests_window_console run_console.cpp)
+target_link_libraries(matrix_tests_window_console PRIVATE matrix_desktop matrix_adapters)
+add_dependencies(matrix_tests_window_console _core)
+set_property(TEST "integration: python test_same_everywhere" DIRECTORY ${PROJECT_SOURCE_DIR}/tests
+  APPEND PROPERTY ENVIRONMENT "MATRIX_CONSOLE_PROGRAM=$<TARGET_FILE:matrix_tests_window_console>")
+set_property(TEST "integration: python test_same_everywhere" DIRECTORY ${PROJECT_SOURCE_DIR}/tests
+  APPEND PROPERTY LABELS window)
 set_tests_properties("window: speed" PROPERTIES LABELS "window;performance" RUN_SERIAL TRUE)
 set_tests_properties("window: runs" PROPERTIES LABELS "window;febio;ftetwild;engine")
