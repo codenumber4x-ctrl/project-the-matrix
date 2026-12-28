@@ -1,0 +1,18 @@
+# Tests of the window, with Qt Test. They need a screen, and Xvfb gives one where there is none.
+find_package(Qt6 6.12 REQUIRED COMPONENTS Test)
+find_program(XVFB_RUN xvfb-run REQUIRED)
+set(CMAKE_AUTOMOC ON)
+
+foreach(name parts window speed)
+  set(program matrix_tests_window_${name})
+  add_executable(${program} test_${name}.cpp test_commands.cpp)
+  target_link_libraries(${program} PRIVATE matrix_desktop matrix_adapters Qt6::Test)
+  target_compile_definitions(${program} PRIVATE MATRIX_SOURCE_FOLDER="${PROJECT_SOURCE_DIR}"
+    MATRIX_WINDOW_PROGRAM="$<TARGET_FILE:matrix-window>")
+  add_dependencies(${program} matrix-window _core)
+  add_test(NAME "window: ${name}"
+    COMMAND ${XVFB_RUN} -a -s "-screen 0 2600x1500x24" $<TARGET_FILE:${program}>
+    WORKING_DIRECTORY ${PROJECT_SOURCE_DIR})
+  set_tests_properties("window: ${name}" PROPERTIES TIMEOUT 600 LABELS window)
+endforeach()
+set_tests_properties("window: speed" PROPERTIES LABELS "window;performance" RUN_SERIAL TRUE)
