@@ -151,6 +151,15 @@ class ParaviewAdapter : public adapters::Adapter {
   protected:
     [[nodiscard]] std::vector<std::string> environment() const override { return kEnvironment; }
 
+    /// Without a drawing library, ParaView only says that its last choice is missing, and crashes.
+    [[nodiscard]] Problem read_error(int exit_code, const std::string& printed) const override {
+        if (exit_code != 0 && printed.find("libOSMesa not found") != std::string::npos) {
+            return {"E-MISSING", "This computer has no library that ParaView can draw with",
+                    "On Ubuntu and WSL2, run: sudo apt install libegl-mesa0"};
+        }
+        return Adapter::read_error(exit_code, printed);
+    }
+
   private:
     [[nodiscard]] static std::string script(const char* name) {
         return (fs::path(MATRIX_ADAPTERS_FOLDER) / "paraview" / name).string();

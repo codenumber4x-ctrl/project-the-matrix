@@ -61,7 +61,8 @@ What the `matrix` command does so far is in the [examples](examples/README.md): 
 Projects can be made and changed in the window and in Python, but not on the command line yet.
 
 One test needs `strace`, and the tests of the window need Xvfb: `sudo apt install strace xvfb`. The tests of
-result files and pictures use the ParaView of the window: `pixi install -e window`.
+result files and pictures use the ParaView of the window: `pixi install -e window`. To draw, ParaView needs
+a library that a new Ubuntu or WSL2 may lack: `sudo apt install libegl-mesa0`.
 
 This is for developers. Users will later install a ready program and add FEBio with
 `matrix install febio`, without building anything. That is planned and does not exist yet. More is in

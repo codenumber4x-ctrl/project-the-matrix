@@ -218,3 +218,17 @@ TEST_CASE("the scale bar of a picture is as long as it says", "[paraview]") {
     CHECK_THAT(static_cast<double>(bar),
                Catch::Matchers::WithinAbs(answer["scale_bar_m"].get<double>() * dots_per_m, 3.0));
 }
+
+TEST_CASE("a computer that cannot draw is told what to install", "[paraview]") {
+    const tests::OwnFolders own;
+    ::setenv("__EGL_VENDOR_LIBRARY_FILENAMES", "/no/such", 1);
+    paraview::Picture picture;
+    picture.source = sample().file.string();
+    picture.target = (sample().folder.path() / "never.png").string();
+    Progress nobody;
+    const auto answer = paraview::save_picture(picture, nobody);
+    ::unsetenv("__EGL_VENDOR_LIBRARY_FILENAMES");
+    REQUIRE(!answer);
+    CHECK(answer.problem().code == "E-MISSING");
+    CHECK_THAT(answer.problem().fix, ContainsSubstring("libegl-mesa0"));
+}

@@ -24,12 +24,13 @@ runs:
 
     # The window's environment brings ParaView, which also makes pictures and files without a window.
     # strace shows every network call of a run. Xvfb is a screen for the tests of the window.
+    # ParaView draws without a screen through libegl-mesa0.
     - name: Install ParaView, strace, and Xvfb
       shell: bash
       run: |
         pixi install --locked -e window
         sudo apt-get update -qq
-        sudo apt-get install -y -qq strace xvfb
+        sudo apt-get install -y -qq strace xvfb libegl-mesa0
 
     - name: Look for BodyParts3D
       id: bodyparts
