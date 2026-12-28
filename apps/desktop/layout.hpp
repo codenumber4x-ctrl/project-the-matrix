@@ -26,6 +26,11 @@ void set_theme(bool light, double text_scale);
 /// Settings of this window for this user: theme, sizes, and places of panels.
 QSettings& window_settings();
 
+/// Theme and text size of the user's settings, which the command line and Python can change too.
+bool light_wanted();
+double text_scale_wanted();
+void keep_theme(bool light, double text_scale);
+
 /// The newest first. Every way to open a project adds to this list, not only the window.
 [[nodiscard]] QStringList recent_projects();
 /// When this window opened it last. Not valid if it never did.
