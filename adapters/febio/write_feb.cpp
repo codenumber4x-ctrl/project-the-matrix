@@ -361,6 +361,26 @@ void add_curve(Text& text, int id, const Curve& curve, double seconds) {
     text.add("</points></load_controller>\n");
 }
 
+/// FEBio stops exactly at the times of the curve that belongs to its longest step. Curves must be numbered
+/// without a gap, so this one comes after those of the user.
+Outcome<std::string> add_save_times(std::string feb, const std::vector<double>& times, double step) {
+    constexpr std::string_view mark = "<load_controller ", longest = "<dtmax>";
+    int curves = 0;
+    for (auto at = feb.find(mark); at != std::string::npos; at = feb.find(mark, at + 1)) ++curves;
+    Curve curve{{0.0, step}};
+    for (const double time : times) curve.push_back({time, step});
+    Text text;
+    add_curve(text, curves + 1, curve, times.back());
+    const auto end = feb.find("</LoadData>");
+    const auto place = feb.find(longest);
+    if (place == std::string::npos || end == std::string::npos) {
+        return Problem{"E-INPUT", "The study says when to save, and gives a curve for dtmax too",
+                       "Remove one of them"};
+    }
+    feb.insert(end, text.take());
+    return feb.replace(place, longest.size(), std::format("<dtmax lc=\"{}\">", curves + 1));
+}
+
 }  // namespace
 
 double rounding_N(const Model& model) {
@@ -391,16 +411,20 @@ Outcome<std::string> write_feb(const Model& model, bool every_step) {
     // it.
     const double step = model.seconds / model.steps;
     const double smallest_N = rounding_N(model);
+    const bool saves = !model.save_at_s.empty();  // FEBio can go on only from a run that has a plot file
     text.add(
         "<Control><analysis>STATIC</analysis><time_steps>{}</time_steps><step_size>{}</step_size>\n"
-        "<plot_level>PLOT_NEVER</plot_level><output_level>{}</output_level>\n"
+        "<plot_level>{}</plot_level><output_level>{}</output_level>\n"
         "<time_stepper type=\"default\"><max_retries>10</max_retries><opt_iter>12</opt_iter><dtmin>{}</dtmin>"
         "<dtmax>{}</dtmax><aggressiveness>1</aggressiveness><cutback>0.5</cutback></time_stepper>\n"
         "<solver type=\"solid\"><symmetric_stiffness>symmetric</symmetric_stiffness><dtol>{}</dtol>"
         "<etol>0</etol><rtol>{}</rtol><min_residual>{}</min_residual><max_refs>25</max_refs><beta>0.5</beta>"
         "<qn_method type=\"BFGS\"><max_ups>0</max_ups></qn_method></solver></Control>\n",
-        model.steps, step, every_step ? "OUTPUT_MAJOR_ITRS" : "OUTPUT_FINAL", step / 2048.0, step,
-        model.tolerance, model.tolerance, smallest_N * smallest_N);
+        model.steps, step, saves ? "PLOT_FINAL" : "PLOT_NEVER",
+        every_step ? "OUTPUT_MAJOR_ITRS"
+        : saves    ? "OUTPUT_MUST_POINTS"
+                   : "OUTPUT_FINAL",
+        step / 2048.0, step, model.tolerance, model.tolerance, smallest_N * smallest_N);
     add_material(text, model.material);
     add_mesh(text, model);
     add_mesh_data(text, model);
@@ -437,13 +461,17 @@ Outcome<std::string> write_feb(const Model& model, bool every_step) {
         "<element_data data=\"sx;sy;sz;sxy;syz;sxz;J;V\" delim=\",\" "
         "file=\"elements.txt\"/></logfile></Output>\n"
         "</febio_spec>\n");
-    if (model.raw.empty() && model.settings.empty()) return text.take();
+    const auto finished = [&](std::string feb) -> Outcome<std::string> {
+        return saves ? add_save_times(std::move(feb), model.save_at_s, step) : std::move(feb);
+    };
+    if (model.raw.empty() && model.settings.empty()) return finished(text.take());
     const auto catalogue = adapters::catalogue_of(*make_adapter());
     if (!catalogue) return catalogue.problem();
     const auto with_settings = add_settings(text.take(), model.settings, *catalogue.value());
     if (!with_settings) return with_settings;
     // The study comes last, because it wins over the project.
-    return add_raw(with_settings.value(), model.raw, *catalogue.value());
+    const auto whole = add_raw(with_settings.value(), model.raw, *catalogue.value());
+    return whole ? finished(whole.value()) : whole;
 }
 
 }  // namespace matrix::febio

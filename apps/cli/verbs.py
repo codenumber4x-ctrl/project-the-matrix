@@ -2,10 +2,9 @@
 
 from pathlib import Path
 
-from matrix import files, study
+from matrix import computer, files, study
 from matrix.cli.output import say
 from matrix.errors import Problem
-from matrix.manager import registry
 
 STUDY_ENDINGS = (".yaml", ".yml")
 
@@ -47,7 +46,7 @@ def do_check_file(name: str, unit: str | None) -> tuple[files.Report, str, int]:
 
 def do_mesh(source: str, target: str, unit: str | None, size: str | None, max_change: str | None,
             cores: int, limit: str) -> tuple[files.Quality, str]:  # fmt: skip
-    say(f"Meshing {source} with fTetWild")
+    say(f"Meshing {source}")
     made = files.mesh(source, target, unit, size, max_change, cores, limit)
     return made, "\n".join([
         f"{made.file}: {made.elements} elements, {made.points} points, in {made.seconds:.1f} s",
@@ -79,8 +78,8 @@ def do_run(name: str, folder: str | None, cores: int | None, mesh: str | None) -
     return {"folder": str(run.folder), "summary": run.summary}, "\n".join(lines)
 
 
-def do_doctor() -> tuple[list[registry.ToolState], str, int]:
-    states = registry.check_computer()
+def do_doctor() -> tuple[list[computer.ToolState], str, int]:
+    states = computer.check_computer()
     lines = []
     for one in states:
         lines.append(f"{one.state:<10} {one.name:<12} {one.does}{f', {one.version[:9]}' if one.version else ''}")
