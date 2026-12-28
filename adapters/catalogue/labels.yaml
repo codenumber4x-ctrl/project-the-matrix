@@ -1,0 +1,7 @@
+# Features that our own tests cover. All others are Available: the tool offers them, and we did not test them.
+# TOOL: {KIND/NAME: {label, proof}}. The proof is the ID of a test in docs/testing. Without one, a label does not
+# count. Tested: it runs and gives the right answer in a test. Validated: it was compared with measurements.
+febio:
+  material/neo-Hookean: {label: Tested, proof: TST-MUS-101}
+  material/active fiber stress: {label: Tested, proof: TST-MUS-102}
+  material/solid mixture: {label: Tested, proof: TST-MUS-102}
