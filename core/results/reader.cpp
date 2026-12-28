@@ -149,16 +149,33 @@ Outcome<Run> Run::open(const fs::path& path) {
             kinds = numbers<std::uint8_t>(run.data_, block);
         }
     }
-    constexpr std::uint8_t kFourSided = 10;
-    if (std::ranges::any_of(kinds, [](auto kind) { return kind != kFourSided; })) {
-        return Problem{"E-READ", std::format("{} holds elements that do not have four corners", name),
-                       "Open it with ParaView: matrix view FILE"};
+    constexpr std::uint8_t kFourSided = 10, kBlock = 12;
+    const auto kind = kinds.empty() ? kFourSided : kinds.front();
+    if ((kind != kFourSided && kind != kBlock) ||
+        std::ranges::any_of(kinds, [&](auto one) { return one != kind; })) {
+        return Problem{
+            "E-READ",
+            std::format("{} holds elements that are not all with four or all with eight corners", name),
+            "Open it with ParaView: matrix view FILE"};
     }
-    if (run.points_.empty() || kinds.empty() || corners.size() != 4 * kinds.size()) return damaged;
-    run.elements_.resize(kinds.size());
-    for (std::size_t i = 0; i < corners.size(); ++i) {
-        if (corners[i] < 0 || static_cast<std::size_t>(corners[i]) >= run.points_.size()) return damaged;
-        run.elements_[i / 4][i % 4] = static_cast<std::int32_t>(corners[i]);
+    // Six pieces around the line from corner 0 to corner 6 fill a block
+    static const std::vector<std::array<std::size_t, 4>> whole_tet{{0, 1, 2, 3}},
+        pieces_of_block{{0, 1, 2, 6}, {0, 2, 3, 6}, {0, 3, 7, 6}, {0, 7, 4, 6}, {0, 4, 5, 6}, {0, 5, 1, 6}};
+    const auto& pieces = kind == kBlock ? pieces_of_block : whole_tet;
+    const std::size_t width = kind == kBlock ? 8 : 4;
+    if (run.points_.empty() || kinds.empty() || corners.size() != width * kinds.size()) return damaged;
+    for (const auto corner : corners) {
+        if (corner < 0 || static_cast<std::size_t>(corner) >= run.points_.size()) return damaged;
+    }
+    run.pieces_ = pieces.size();
+    for (std::size_t cell = 0; cell < kinds.size(); ++cell) {
+        for (const auto& piece : pieces) {
+            Tet tet{};
+            for (std::size_t n = 0; n < 4; ++n) {
+                tet[n] = static_cast<std::int32_t>(corners[width * cell + piece[n]]);
+            }
+            run.elements_.push_back(tet);
+        }
     }
     for (const auto& block : blocks.value()) {
         const bool on_points = block.within == "PointData";
@@ -167,7 +184,7 @@ Outcome<Run> Run::open(const fs::path& path) {
                        .unit = {},
                        .on_points = on_points,
                        .width = block.width,
-                       .count = on_points ? run.points_.size() : run.elements_.size()};
+                       .count = on_points ? run.points_.size() : run.cells()};
         if (block.bytes != info.width * info.count * sizeof(double)) return damaged;
         if (const auto open = info.name.rfind(" ("); open != std::string::npos && info.name.ends_with(')')) {
             info.unit = info.name.substr(open + 2, info.name.size() - open - 3);
@@ -199,12 +216,12 @@ Outcome<Field> Run::field(const std::string& name) const {
 
 std::vector<Point> Run::places(bool of_points) const {
     if (of_points) return points_;
-    std::vector<Point> centres;
-    centres.reserve(elements_.size());
-    for (const auto& tet : elements_) {
-        Point sum{};
-        for (const auto corner : tet) sum = sum + points_[static_cast<std::size_t>(corner)];
-        centres.push_back(0.25 * sum);
+    std::vector<Point> centres(cells(), Point{});
+    const double share = 0.25 / static_cast<double>(pieces_);
+    for (std::size_t i = 0; i < elements_.size(); ++i) {
+        for (const auto corner : elements_[i]) {
+            centres[cell_of(i)] = centres[cell_of(i)] + share * points_[static_cast<std::size_t>(corner)];
+        }
     }
     return centres;
 }

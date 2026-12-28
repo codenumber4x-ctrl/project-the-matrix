@@ -48,6 +48,7 @@ Then open a new terminal, and in this folder:
 pixi install                                      # compiler, libraries, Python
 pixi run -e tools ftetwild                        # builds the mesher, once
 pixi run -e tools febio                           # builds the solver, once, takes long
+pixi run -e openfoam openfoam                    # gets the solver for flow, only if you need it
 bash packaging/anatomy/fetch_bodyparts3d.sh       # real bones and muscles for the tests, 137 MB
 bash packaging/anatomy/fetch_body_cases.sh        # optional: stored cases of the whole body, private, 540 MB
 pixi run test
@@ -214,7 +215,7 @@ mockup's pictures page, follow "Change it" in the [mockup guide](design/gui/READ
 | `docs/` | The plan |
 | `design/` | The mockup |
 | `core/` | C++: units, files, projects and their commands, shapes, meshes, results |
-| `engine/` | The program that runs studies, in Python, and the starting of tools, in C++ |
+| `engine/` | C++: the program that runs studies, and the starting of tools |
 | `adapters/` | C++: connects fTetWild, FEBio, Open CASCADE, and ParaView |
 | `devices/` | Python: activation and fatigue of a muscle over time |
 | `packaging/` | Scripts that build the tools and fetch the shapes |

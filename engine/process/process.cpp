@@ -22,6 +22,8 @@ namespace {
 
 std::atomic<unsigned> times_ended{0};  ///< a waiting call stops when this changes
 
+}  // namespace
+
 std::vector<char*> as_c_list(std::vector<std::string>& words) {
     std::vector<char*> list;
     for (auto& word : words) list.push_back(word.data());
@@ -29,31 +31,34 @@ std::vector<char*> as_c_list(std::vector<std::string>& words) {
     return list;
 }
 
-}  // namespace
+std::vector<std::string> environment_with(std::vector<std::string> ours) {
+    const std::size_t count = ours.size();
+    for (char** entry = environ; *entry != nullptr; ++entry) {
+        // With two equal names some programs use the first and others the last, so only ours is given.
+        const std::string_view old(*entry);
+        const auto name = old.substr(0, old.find('=') + 1);
+        const bool replaced = std::any_of(ours.begin(), ours.begin() + static_cast<std::ptrdiff_t>(count),
+                                          [&](const auto& one) { return one.starts_with(name); });
+        if (!replaced) ours.emplace_back(old);
+    }
+    return ours;
+}
 
 void end_programs() { ++times_ended; }
 
 Outcome<ProcessResult> run_program(const std::vector<std::string>& command,
                                    const std::filesystem::path& folder, const std::filesystem::path& log,
                                    Seconds limit, const std::vector<std::string>& extra_environment,
-                                   const std::atomic<bool>* stop) {
+                                   const std::atomic<bool>* stop, bool keep_log) {
     using Clock = std::chrono::steady_clock;
     auto words = command;
-    auto environment = extra_environment;
-    for (char** entry = environ; *entry != nullptr; ++entry) {
-        // With two equal names some programs use the first and others the last, so only ours is given.
-        const std::string_view old(*entry);
-        const auto name = old.substr(0, old.find('=') + 1);
-        if (std::ranges::none_of(extra_environment,
-                                 [&](const auto& ours) { return ours.starts_with(name); })) {
-            environment.emplace_back(old);
-        }
-    }
+    auto environment = environment_with(extra_environment);
 
     posix_spawn_file_actions_t files;
     posix_spawn_file_actions_init(&files);
     posix_spawn_file_actions_addopen(&files, 0, "/dev/null", O_RDONLY, 0);
-    posix_spawn_file_actions_addopen(&files, 1, log.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    posix_spawn_file_actions_addopen(&files, 1, log.c_str(),
+                                     O_WRONLY | O_CREAT | (keep_log ? O_APPEND : O_TRUNC), 0644);
     posix_spawn_file_actions_adddup2(&files, 1, 2);
     posix_spawn_file_actions_addchdir_np(&files, folder.c_str());
     posix_spawnattr_t options;

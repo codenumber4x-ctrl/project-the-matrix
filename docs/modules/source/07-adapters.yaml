@@ -8,7 +8,7 @@ does: One for each tool. No adapter knows another.
 modules:
   contract:
     title: Adapter contract
-    files: [contract/adapter.hpp, contract/adapter.py]
+    files: [contract/job_tool.hpp, contract/solver.hpp, contract/mesher.hpp, contract/adapter.hpp, contract/tools.cpp, register.cpp]
     does: "The same functions for every tool: solver, mesher, renderer, viewer, or analysis tool. Each call goes to the adapter of the chosen tool."
     req: [REQ-PHY-001, REQ-TOOL-001]
     serves: [febio, chrono, kratos, moose, openfoam, fenicsx, mfem, sundials, mitsuba, optiland, pffdtd, pyroom, touchsim, neuron, ftetwild, netgen, gmsh, meshio, paraview, blender, pymc]
@@ -22,6 +22,9 @@ modules:
       - "write_input(step: Step, folder: Path) -> list[Path] | The tool's own files, with units changed | units.convert | E-INPUT"
       - "render_input(step: Step) -> str | The same files as text, to read or edit"
       - "read_raw(file: Path) -> list[Change] | Finds lines changed by hand, and keeps them"
+      - "abilities() -> Abilities | Physics, models, and conditions it knows, and whether it can go on or makes its own mesh"
+      - "does_not_fit(study: StudyId) -> list[Problem] | What the study asks for and this solver cannot do | contract.abilities"
+      - "saved_moments(folder: Path) -> Fields | All finished moments, also of a run that failed or was stopped"
       - "start(step: Step, limits: Limits) -> ProcessId | Starts the program, or loads the library | process.start_process | E-MISSING, E-TOOL"
       - "stop(process: ProcessId) -> None | Ends it | process.end_process"
       - "progress(process: ProcessId) -> stream[Progress] | Time, convergence, memory | process.read_output"
@@ -46,7 +49,7 @@ modules:
       - "set_label(feature: Feature, label: Available|Tested|Validated, proof: TestId) -> None | Only with a passed test"
   febio:
     title: FEBio adapter
-    files: [febio/write_feb.cpp, febio/run.cpp, febio/room.cpp, febio/raw.cpp, febio/test_material.cpp]
+    files: [febio/write_feb.cpp, febio/run.cpp, febio/study.cpp, febio/room.cpp, febio/raw.cpp, febio/test_material.cpp]
     does: "Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later."
     req: [REQ-PHY-001, REQ-PHY-003]
     uses: [febio]
@@ -101,17 +104,21 @@ modules:
       - "read_exodus(path: Path) -> Fields | Through VTK | | E-RESULT"
   openfoam:
     title: OpenFOAM adapter
-    files: [openfoam/write_case.py, openfoam/run.py, openfoam/read_case.py]
+    files: [openfoam/solver.cpp, openfoam/flow_case.cpp, openfoam/write_case.cpp, openfoam/run.cpp, openfoam/read_case.cpp, openfoam/dictionary.cpp, openfoam/features.cpp, openfoam/adapter.cpp]
     does: Air, heat in air, wind, and dust.
     req: [REQ-PHY-001, REQ-MESH-001]
     uses: [openfoam]
     separate: true
     native: ["system/controlDict, fvSchemes, fvSolution", "blockMesh, snappyHexMesh, decomposePar, reconstructPar", "constant/, 0/"]
-    fills: {write_input: write_case_folder, start: run_case, get_values: wall_heat}
+    fills: {write_input: write_case_folder, start: solve_case, read_results: read_flow, describe: ask_features, get_values: wall_heat}
     functions:
-      - "write_case_folder(step: Step) -> Path | Air values, walls, wind, dust, turbulence model | materials.find_material, openfoam.make_air_mesh"
-      - "make_air_mesh(space: PartId, layers: Layers) -> MeshId | With layers at walls, then checkMesh | process.start_process, parts.make_fluid_space | E-MESH"
-      - "run_case(folder: Path, cores: int) -> Fields | Splits, solves, joins | process.start_process, openfoam.wall_heat | E-CONVERGE"
+      - "write_case_folder(step: Step) -> Path | Air values, walls, wind, dust, turbulence model | materials.find_material"
+      - "solve_case(folder: Path, limits: Limits) -> float | Cells, then each stage up to the end | openfoam.make_cells, openfoam.run_task, openfoam.run_shared | E-TOOL"
+      - "make_cells(folder: Path) -> float | A plain box with blockMesh. Around a part with snappyHexMesh, not tested yet | openfoam.run_task | E-MESH"
+      - "run_task(folder: Path, program: str) -> float | One program of OpenFOAM, without code from the case | process.start_process | E-TOOL"
+      - "run_shared(folder: Path, cores: int) -> float | Splits, solves, joins. Not tested yet | openfoam.run_task | E-CONVERGE"
+      - "read_flow(folder: Path) -> Fields | Finished moments, and tables of flow and residuals | | E-RESULT"
+      - "ask_features(tool: Path) -> list[Feature] | OpenFOAM lists its own conditions, models, schemes, and solvers | openfoam.run_task | E-TOOL"
       - "wall_heat(folder: Path) -> Field | Heat and force at the skin, for the other solvers"
   fenicsx:
     title: FEniCSx adapter
@@ -216,7 +223,7 @@ modules:
       - "step_network(input: SpikeTrains, dt: s) -> SpikeTrains | One step of the user's network"
   ftetwild:
     title: fTetWild adapter
-    files: [ftetwild/run.cpp]
+    files: [ftetwild/run.cpp, ftetwild/adapter.cpp]
     does: Meshes from imperfect shapes, such as an STL scan.
     req: [REQ-MESH-001, REQ-OPEN-001]
     uses: [ftetwild]
