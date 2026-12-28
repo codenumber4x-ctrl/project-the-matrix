@@ -2,8 +2,8 @@
 
 #include "adapters/commands/inputs.hpp"
 #include "adapters/commands/mesh_commands.hpp"
-#include "adapters/commands/region_commands.hpp"
 #include "adapters/commands/part_commands.hpp"
+#include "adapters/commands/region_commands.hpp"
 #include "adapters/register.hpp"
 
 namespace matrix {

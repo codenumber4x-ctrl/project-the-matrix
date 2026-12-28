@@ -191,7 +191,7 @@ def test_every_planned_word_is_there():
     """Part of TST-CORE-111: Python. Each line that the plan and the window show names something real."""
     places = {
         "mx": mx, "project": mx.Project, "item": mx.project.Item, "part": mx.project.Part, "muscle": mx.project.Part,
-        "mesh": mx.project.Mesh, "study": mx.project.Study, "run": mx.project.ProjectRun,
+        "mesh": mx.project.Mesh, "region": mx.project.Region, "study": mx.project.Study, "run": mx.project.ProjectRun,
     }  # fmt: skip
     for info in _core.list_commands():
         words = info["python"].split("(")[0].split("[")[0].split(" ")[0].split(".")

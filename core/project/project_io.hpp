@@ -10,8 +10,8 @@
 
 namespace matrix::project {
 
-/// project.yaml, and all YAML files in studies/, materials/, devices/, and regions/. `more` are other files to read.
-/// Files that are gone are left out.
+/// project.yaml, and all YAML files in studies/, materials/, devices/, and regions/. `more` are other files
+/// to read. Files that are gone are left out.
 Outcome<Texts> read_texts(const std::filesystem::path& folder, const std::set<std::string>& more = {});
 
 /// Time and size of the same files, to see quickly whether another program changed one.

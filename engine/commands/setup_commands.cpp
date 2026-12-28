@@ -373,8 +373,8 @@ void add_setup_commands() {
          optional("every", "time", "Saves at even times, such as 0.1 s"),
          optional("at", "any", "Saves at these times, such as [0.2 s, 1 s]"),
          optional("own", "any", "A list of more values, by their names in the solver")},
-        "matrix study outputs STUDY --values movement,stress --every 0.1s",
-        "study.choose_outputs(values)", choose_outputs);
+        "matrix study outputs STUDY --values movement,stress --every 0.1s", "study.choose_outputs(values)",
+        choose_outputs);
 }
 
 }  // namespace matrix

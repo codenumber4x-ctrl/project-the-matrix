@@ -49,7 +49,8 @@ void SolverMessages::pass_on() {
 }
 
 void SolverMessages::pass_on_piece(std::string text) {
-    if (const auto share = solver_->progress(text).share) share_ = *share;
+    // Never back: a solver can name 0 % once more at its end, or a number is cut between two pieces
+    if (const auto share = solver_->progress(text).share) share_ = std::max(share_, *share);
     text = without_titles(std::move(text));
     const auto start = text.find_first_not_of('\n');
     if (start == std::string::npos) return;
