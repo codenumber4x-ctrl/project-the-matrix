@@ -6,6 +6,7 @@ Links to tools are on their own pages in `tools/`.
 :hidden:
 
 muscle-data
+ear-shapes
 ```
 
 ## Models and data
@@ -15,10 +16,31 @@ muscle-data
 | Reference anatomy, CC BY-SA 4.0 | [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) |
 | Shapes for tests, CC BY 4.0, [proposed](../decisions/0021-bodyparts3d-for-tests.md) | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) |
 | Human muscle measurements, for the gracilis | [Muscle data](muscle-data.md) |
+| The ear in Z-Anatomy, compared with human ears, and a first study | [Ear shapes](ear-shapes.md) |
 | Muscle model comparison, with code and data | [Millard et al., 2013](https://pubmed.ncbi.nlm.nih.gov/23445050/), [data](https://simtk.org/projects/opensim_muscle) |
 | Muscle in crash simulation | [Extended Hill model in LS-DYNA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5581498/) |
 | 3D muscle on Z-Anatomy | [Z-Twin preprint](https://arxiv.org/abs/2612.05768) |
 | Braided-tube muscle, finite elements | [McKibben study](https://journals.sagepub.com/doi/10.1177/1045389X17698245) |
+
+## Hearing
+
+How each is used is on the [hearing page](../components/hearing.md), which also marks what was read only as an abstract or by a
+page reader.
+
+| Subject | Source |
+|---|---|
+| Outer ear, standard head | [ITU-T P.58, 2023](https://www.itu.int/rec/T-REC-P.58-202303-I), [Hammershøi and Møller, 1996](https://vbn.aau.dk/ws/files/227875888/1996_Hammersh_i_and_M_ller_JASA.pdf) |
+| Middle ear, circuit | [O'Connor and Puria, 2008](https://doi.org/10.1121/1.2817358), not read. Values from [Heslinga, 2013](https://fse.studenttheses.ub.rug.nl/11566/1/Oscar_Heslinga_2013_TWM.pdf) and [Guan, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12304123/) |
+| Middle ear, 3D | [Ebrahimian, 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10163043/) |
+| Middle ear, measured | [Koch, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9568555/), 366 ears. [Nakajima, 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2644388/). [Cho, 2023](https://doi.org/10.1016/j.heares.2023.108721), ear muscles |
+| Cochlea, line model | [Neely and Rasetshwane, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC6578578/), [Liu and Neely, 2010](https://pmc.ncbi.nlm.nih.gov/articles/PMC2865700/), [Elliott, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC5854296/) |
+| Cochlea, 3D | [Tubelli, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12411332/), with [data](https://doi.org/10.7910/DVN/NTUHYI) not opened yet. [Kersten, 2024](https://doi.org/10.5281/zenodo.13897017) |
+| Cochlea, measured | [Raufer, 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6628837/), [Raufer, 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7270316/), [Frear, 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6923800/), [Shera, 2002](https://pmc.ncbi.nlm.nih.gov/articles/PMC122516/), [Polak, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8946056/), [Avci, 2014](https://pmc.ncbi.nlm.nih.gov/articles/PMC4265794/) |
+| Hair cell, synapse, nerve, brain stem | [Verhulst, 2018](https://doi.org/10.1016/j.heares.2017.12.018), [Bruce, 2018](https://doi.org/10.1016/j.heares.2017.12.016) |
+| Nerve and brain stem, measured in people | [Huet, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8936603/), [Cargnelutti, 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC9444743/), [Stamper and Johnson, 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4374361/) |
+| Hearing threshold | ISO 389-7:2005 and ISO 28961:2012, free previews: [levels](https://cdn.standards.iteh.ai/samples/38976/a4433cb387fd4dcfa10bedde21963364/ISO-389-7-2005.pdf), [spread](https://cdn.standards.iteh.ai/samples/45104/98d077d0f9b9447990c23ee218de6080/ISO-28961-2012.pdf). Under copyright: check before storing whole tables. A 2019 edition of the first changes the lowest and highest tones |
+| Balance canals | [Squires, 2004](https://arxiv.org/abs/physics/0305100) |
+| Open shapes | See [hearing](../components/hearing.md) and the [software register](../tools/software-register.md) |
 
 ## Test problems
 
