@@ -21,6 +21,7 @@ class ConsolePanel;
 class Details;
 class HistoryPanel;
 class Outline;
+class PictureView;
 class PlotView;
 class ProblemsPanel;
 class ResultsPanel;
@@ -60,6 +61,8 @@ class MainWindow : public QMainWindow {
     [[nodiscard]] Details* details() const { return details_; }
     [[nodiscard]] QTabWidget* lower() const { return lower_; }
     [[nodiscard]] ConsolePanel* console() const { return console_; }
+    [[nodiscard]] PictureView* pictures() const { return pictures_; }
+    [[nodiscard]] Timeline* timeline() const { return timeline_; }
     [[nodiscard]] PlotView* plot() const { return plot_; }
 
   protected:
@@ -77,6 +80,9 @@ class MainWindow : public QMainWindow {
     void draw_page();
     void show_run();
     void start_results();
+    /// Draws the middle of the Render page. False if there is no picture to show.
+    bool show_pictures(const QString& page);
+    void make_picture_actions();
     void plot_answer(const PlotData& data);
     void say(const QString& text);
     void use_unit(int number);
@@ -123,6 +129,7 @@ class MainWindow : public QMainWindow {
     ResultsView* results_ = nullptr;
     ResultsPanel* results_panel_ = nullptr;
     Timeline* timeline_;
+    PictureView* pictures_;
     Details* details_;
     Outline* outline_;
     QDockWidget *left_dock_, *lower_dock_;
@@ -133,7 +140,7 @@ class MainWindow : public QMainWindow {
     PlotView* plot_;
     QStackedWidget* plot_place_;
     QLabel* status_;
-    QString shown_run_;
+    QString shown_run_, page_drawn_;
 };
 
 }  // namespace matrix::desktop

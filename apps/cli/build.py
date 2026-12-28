@@ -11,7 +11,7 @@ from matrix.cli.answers import show
 from matrix.cli.send import INFOS, inputs_of, send
 from matrix.cli.table import VERBS, Verb
 
-GROUPS = {"material": "Materials of the project and the library", "study": "Studies of the project",
+GROUPS = {"camera": "Cameras, lights, and looks for pictures", "material": "Materials of the project and the library", "study": "Studies of the project",
           "tool": "Every function and setting of the outside tools", "settings": "Your own settings"}  # fmt: skip
 
 

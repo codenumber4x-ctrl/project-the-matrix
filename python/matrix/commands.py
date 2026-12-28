@@ -97,6 +97,11 @@ def show(file: str | Path) -> dict:
     return Commands()._do("ViewFile", file=file)
 
 
+def looks() -> dict:
+    """Looks of materials, lights, views, and renderers to choose from."""
+    return Commands()._do("ListLooks")
+
+
 def doctor() -> dict:
     """The tools, shapes, and free disk space of this computer, and how to get what is missing."""
     return Commands()._do("CheckComputer")

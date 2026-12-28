@@ -171,8 +171,44 @@ class ProjectRun(Item, Run):
     __repr__ = Item.__repr__
     __getitem__ = Run.__getitem__
 
+    def render(self, camera: "Camera | str | None" = None, **settings: Any) -> "Picture":
+        """run.render("front", time="0.5 s")"""
+        return self._project._camera(camera).render(self, **settings)
 
-KINDS = {"part": Part, "mesh": Mesh, "study": Study, "run": ProjectRun}
+    def film(self, camera: "Camera | str | None" = None, **settings: Any) -> "Picture":
+        return self._project._camera(camera).film(self, **settings)
+
+
+class Camera(Item):
+    """Place, lens, lights, and looks for pictures: front["camera.focal_length"] = "85 mm"."""
+
+    def add_light(self, kind: str, **settings: Any) -> None:
+        """front.add_light("area", place=["1 m", "-1 m", "2 m"], strength=2)"""
+        self._do("AddLight", camera=self._id, kind=kind, **settings)
+
+    def check(self, run: Item | None = None) -> list[Problem]:
+        """What would stop a picture, and what its renderer cannot do."""
+        found = self._do("CheckCamera", camera=self._id, run=run and run.id)["problems"]
+        return [Problem(**one) for one in found]
+
+    def render(self, run: Item | None = None, say: Say | None = None, **settings: Any) -> "Picture":
+        """front.render(lift.run(), time="0.5 s", rays=256). Without a run, the parts as they are."""
+        return self._project[self._do("RenderImage", _say=say, camera=self._id, run=run and run.id, **settings)["item"]]
+
+    def film(self, run: Item | None = None, say: Say | None = None, **settings: Any) -> "Picture":
+        """Pictures over the time of a run, or along the path of the camera: front.film(run, every="0.1 s")."""
+        return self._project[self._do("RenderAnimation", _say=say, camera=self._id, run=run and run.id, **settings)["item"]]
+
+
+class Picture(Item):
+    """One finished picture, or a series."""
+
+    @property
+    def files(self) -> list[Path]:
+        return sorted(self.file.glob("picture*.png"))
+
+
+KINDS = {"camera": Camera, "picture": Picture, "part": Part, "mesh": Mesh, "study": Study, "run": ProjectRun}
 
 
 class Items:
@@ -270,6 +306,8 @@ class Project(Commands):
     materials = property(lambda self: Items(self, "material"))
     studies = property(lambda self: Items(self, "study"))
     runs = property(lambda self: Items(self, "run"))
+    cameras = property(lambda self: Items(self, "camera"))
+    pictures = property(lambda self: Items(self, "picture"))
     parameters = property(lambda self: Parameters(self._session))
 
     @property
@@ -336,6 +374,20 @@ class Project(Commands):
             return item.id if isinstance(item, Item) else item
 
         return self[self._do("NewStudy", name=name, part=id_of(part), mesh=id_of(mesh), kind=kind)["item"]]
+
+    def add_camera(self, name: str, view: str | None = None) -> Camera:
+        """A camera with light, which can take a picture at once: arm.add_camera("front").render()."""
+        return self[self._do("NewCamera", name=name, view=view)["item"]]
+
+    def _camera(self, camera: Camera | str | None) -> Camera:
+        """The only one if none is named."""
+        if isinstance(camera, Camera):
+            return camera
+        if camera is not None:
+            return self.cameras[camera]
+        if len(self.cameras) != 1:
+            raise MatrixError("E-INPUT", f"The project has {len(self.cameras)} cameras", "Say which one")
+        return next(iter(self.cameras))
 
     def take(self, path: str | Path, items: list[str], **choice: Any) -> dict:
         """Brings items with their materials and parameters from another project."""
