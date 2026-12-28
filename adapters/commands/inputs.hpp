@@ -19,6 +19,8 @@ Outcome<std::optional<units::Unit>> unit_in(const Json& inputs, const std::strin
 
 /// Settings that every command with a mesher has.
 std::vector<InputInfo> mesh_inputs();
+/// The given one, or that of the user's settings, or the first one we have.
+Outcome<geometry::MesherInfo> wanted_mesher(const Json& inputs);
 Outcome<geometry::MeshOptions> mesh_options(const Json& inputs, const Progress& progress);
 std::vector<InputInfo> repair_inputs();
 Outcome<geometry::RepairOptions> repair_options(const Json& inputs);
