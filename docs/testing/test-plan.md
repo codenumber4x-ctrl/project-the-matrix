@@ -1,6 +1,6 @@
 # Test plan
 
-This page gives the levels, tools, and groups. [245 single tests](cases/index.md) give the
+This page gives the levels, tools, and groups. [277 single tests](cases/index.md) give the
 method, the answer to compare with, and the limit.
 
 ## Levels
@@ -62,6 +62,7 @@ We start without it.
 | Light | White furnace test, known lamp and surface, lens focus | Exact values |
 | Devices | RC circuit, activation ODE | Exact values |
 | Nerves | Vibration, steady tendon force, motor neuron pool | TouchSim, published formulas and worked examples |
+| Hearing | Middle ear and cochlea against a second program, then against human ears | [Hearing tests](cases/hearing.md) |
 | Custom PDE | Made-up exact solution on finer and finer meshes | Expected error reduction |
 | Fitting | Recover known parameters from artificial noisy data | The known values |
 
@@ -119,6 +120,13 @@ The test reads ten cases and meshes three again. `MATRIX_ALL_CASES=1` reads all 
 program gives the same answer as before. They do not show that a mesh is right. The two solved
 studies of `examples/` are stored in the same way, in the
 [results dataset](https://huggingface.co/datasets/Numberfour/matrix-simulation-results).
+
+## Stored cases of the ear
+
+The 74 ear shapes are stored in the same way, but on this computer only. They are for
+[non-commercial use](../decisions/0026-inner-ear-as-a-test-case.md), so nothing downloads them. `fetch_ear.sh` takes the
+shapes out of Z-Anatomy, and `examples/mesh_ear.py` makes the cases. Two tests use them, and show as
+"Disabled" without them. Grades and results are in [ear shapes](../references/ear-shapes.md).
 
 ## Failure tests
 
@@ -437,6 +445,15 @@ table on the program flow page is caused on purpose, and the stated message appe
 :links: DES-NRV-001
 
 Touch fibres answer as TouchSim and published recordings say, with stress from FEBio.
+```
+
+```{test} Hearing, from sound to nerve signals
+:id: TST-HEAR-001
+:status: planned
+:links: DES-HEAR-001, DES-HEAR-002, DES-HEAR-003, DES-HEAR-004, DES-HEAR-005, DES-HEAR-006, DES-HEAR-007, DES-HEAR-008
+
+Each link of the [hearing chain](../components/hearing.md) is compared with an exact answer or a second program, then with human
+ears. Known failures are stored with their size.
 ```
 
 ```{test} Muscle and tendon senses
