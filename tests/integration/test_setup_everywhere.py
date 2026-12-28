@@ -27,6 +27,8 @@ def press(folder: Path, femur: Path, mesh: Path) -> list[Step]:
              f"project.import_file({femur!r}, **{shape})", ("ImportFile", {"path": femur, **shape})),
         Step(("import", mesh, "--part", "femur"),
              f'project["femur"].import_mesh({mesh!r})', ("ImportMesh", {"path": mesh, "part": "femur"})),
+        Step(("rename", "mesh-1", "shared mesh"), 'project["mesh-1"].name = "shared mesh"',
+             ("RenameItem", {"item": "mesh-1", "name": "shared mesh"})),
         Step(("material", "set", "femur", "compact bone"), 'project["femur"].material = "compact bone"',
              ("SetMaterial", {"region": "femur", "material": "compact bone"})),
         region("knee", KNEE),
