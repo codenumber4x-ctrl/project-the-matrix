@@ -8,21 +8,24 @@ does: A thin layer. It holds no rules or calculations.
 modules:
   cli_main:
     title: Entry and output
-    files: [main.py, output.py]
+    files: [main.py, output.py, answers.py]
     does: Reads the command, calls Python, and prints text or JSON.
     req: [REQ-START-001]
     functions:
       - "run(argv: list[str]) -> int | Finds the command, runs it, returns an exit code | verbs.do_command, tool_cmd.do_tool"
       - "print_result(value: Any, json: bool) -> None | Text for people, JSON for programs"
+      - "show(command: str, value: dict, notes: list[Problem], json: bool) -> None | Any answer as text or JSON. A run that failed and a check that was not passed end with their exit code | cli_main.print_result"
       - "exit_code(error: MatrixError) -> int | 0 good, 1 fault, 2 wrong command, 3 check failed, 4 solver failed, 5 tool missing"
       - "ask(question: str, yes: bool) -> bool | Asks before deleting, unless --yes is given | | E-DECLINED"
   verbs:
     title: Single commands
-    files: [verbs.py]
-    does: "One short command for each common task. All are listed in the command table."
+    files: [table.py, build.py, send.py, verbs.py]
+    does: "One short command for each common task. All are listed in the command table. Options and help are made from what the core says about each command."
     req: [REQ-START-001, REQ-RUN-005]
     functions:
       - "do_command(name: str, options: dict) -> Any | Turns words into one project or engine call | project_api.open, project_api.do, study_api.run"
+      - "add_commands() -> None | Makes a command from each line of the table | commands.list_commands, verbs.do_command"
+      - "open_session(command: str) -> Project | With the project of the current folder, or one above it | project_api.open | E-NOTFOUND, E-LOCKED"
       - "do_import(file: Path, kind: ImportKind, units: str) -> ImportReport | Shapes, robots, whole environments, or results | project_api.import_file"
       - "do_mesh(source: Path, target: Path, options: dict) -> Quality | matrix mesh scan.stl -o scan.msh works alone. Without a file it meshes the project | file_api.mesh, project_api.do | E-READ, E-MESH"
       - "do_convert(source: Path, target: Path) -> ExportReport | matrix convert room.fbx room.usda | file_api.convert | E-EXPORT"
@@ -30,11 +33,11 @@ modules:
       - "do_run(study: str, on: ClusterId) -> RunId | Checks, then runs here or on a cluster | study_api.check, study_api.run"
       - "do_world(action: walk, step: s, until: Condition, start: s) -> RunId | Steps the robot without a window | world_api.step, world_api.run_until, world_api.branch"
       - "do_render(study: str, camera: CameraId) -> Path | Makes pictures or a film in memory, with no screen | results_api.render"
-      - "do_logs(run: RunId, follow: bool) -> None | Prints progress and solver messages | study_api.watch"
+      - "do_logs(run: RunId, follow: bool) -> None | Prints progress and solver messages | study_api.log, study_api.watch"
       - "do_doctor() -> list[Problem] | Checks the computer, tools, and licences | registry.check_computer"
   tool_cmd:
     title: Tool commands
-    files: [tool.py]
+    files: [table.py]
     does: Every function of every tool.
     req: [REQ-TOOL-001]
     functions:
@@ -46,5 +49,6 @@ modules:
     does: Main way for repeated and large work.
     req: [REQ-START-001]
     functions:
-      - "do_python(file: Path, window: bool) -> int | Runs a script, or opens a console | trust.is_trusted, project_api.open"
+      - "do_python(file: Path, window: bool) -> int | Runs a script, or opens a console, with the project of the current folder as project | trust.is_trusted, project_api.open"
+      - "open_window(project: Path) -> None | matrix FILE. Without a screen it says so, and lists the commands"
       - "do_history(as_python: bool) -> str | Writes past actions as a script | history.as_python"
