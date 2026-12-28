@@ -17,7 +17,8 @@ Mesh cube(int n, double shift = 0.0) {
     const auto number = [n](int x, int y, int z) { return x + (n + 1) * (y + (n + 1) * z); };
     for (int z = 0; z <= n; ++z) {
         for (int y = 0; y <= n; ++y) {
-            for (int x = 0; x <= n; ++x) mesh.points.push_back({1.0 * x / n + shift, 1.0 * y / n, 1.0 * z / n});
+            for (int x = 0; x <= n; ++x)
+                mesh.points.push_back({1.0 * x / n + shift, 1.0 * y / n, 1.0 * z / n});
         }
     }
     constexpr std::array<std::array<int, 3>, 6> orders{
@@ -54,17 +55,18 @@ TEST_CASE("Rules find sides, planes, boxes, balls, and slices") {
     };
     CHECK(area_of(shape, faces({{"by", "all"}})) == Approx(6.0));
     CHECK(area_of(shape, faces(kTop)) == Approx(1.0));
-    CHECK(faces(kTop) == faces({{"by", "plane"},
-                                {"place", {0, 0, 1}},
-                                {"direction", {0, 0, 1}},
-                                {"distance_m", 1e-6}}));
-    CHECK(area_of(shape, faces({{"by", "box"}, {"low", {0, 0, 0.99}}, {"high", {0.5, 1, 1}}})) == Approx(0.5));
+    CHECK(faces(kTop) ==
+          faces({{"by", "plane"}, {"place", {0, 0, 1}}, {"direction", {0, 0, 1}}, {"distance_m", 1e-6}}));
+    CHECK(area_of(shape, faces({{"by", "box"}, {"low", {0, 0, 0.99}}, {"high", {0.5, 1, 1}}})) ==
+          Approx(0.5));
     const Json slice{{"by", "along"}, {"direction", {0, 0, 1}}, {"low_m", -1}, {"high_m", 0.25}};
     CHECK(area_of(shape, faces(slice)) == Approx(2.0));
     CHECK(select_by_rule(shape, RegionKind::kVolume, {rule(slice)}).size() == 4 * 4 * 6);
     CHECK(select_by_rule(shape, RegionKind::kPoints, {rule(slice)}).size() == 2 * 25);
     CHECK(select_by_rule(shape, RegionKind::kPoints,
-                         {rule({{"by", "ball"}, {"place", {0, 0, 0}}, {"distance_m", 0.26}}})})
+                         {rule({
+        {"by", "ball"}, {"place", {0, 0, 0}}, {"distance_m", 0.26}}})
+})
               .size() == 4);
 }
 
@@ -93,7 +95,8 @@ TEST_CASE("A region is found again on another mesh, and what is lost is told") {
         CHECK(far.share == 0.0);
         CHECK_FALSE(far.lost.empty());
     }
-    const auto faces = patch_of(old, RegionKind::kFaces, select_by_rule(old, RegionKind::kFaces, {rule(kTop)}));
+    const auto faces =
+        patch_of(old, RegionKind::kFaces, select_by_rule(old, RegionKind::kFaces, {rule(kTop)}));
     for (const int n : {2, 3, 7}) {
         const auto finer = Selectable::from(cube(n));
         const auto found = match_region(faces, finer);

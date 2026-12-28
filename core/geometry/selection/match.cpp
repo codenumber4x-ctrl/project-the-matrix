@@ -89,7 +89,8 @@ bool lies_in(const Piece& p, const std::vector<Piece>& pieces, double beside) {
 struct Box {
     Point low{1e300, 1e300, 1e300}, high{-1e300, -1e300, -1e300};
     void add(const Point& p) {
-        for (std::size_t i = 0; i < 3; ++i) low[i] = std::min(low[i], p[i]), high[i] = std::max(high[i], p[i]);
+        for (std::size_t i = 0; i < 3; ++i)
+            low[i] = std::min(low[i], p[i]), high[i] = std::max(high[i], p[i]);
     }
     [[nodiscard]] bool holds(const Point& p, double room) const {
         for (std::size_t i = 0; i < 3; ++i) {
@@ -149,7 +150,8 @@ Matched match_region(const Patch& old, const Selectable& shape) {
     for (std::size_t i = 0; i < count; ++i) {
         const auto one = patch_of(shape, old.kind, {static_cast<std::int32_t>(i)}).pieces.front();
         auto piece = piece_of(one);
-        if (!box.holds(piece.middle, std::max(widest, piece.width)) || !lies_in(piece, pieces, 0.05)) continue;
+        if (!box.holds(piece.middle, std::max(widest, piece.width)) || !lies_in(piece, pieces, 0.05))
+            continue;
         found.chosen.push_back(static_cast<std::int32_t>(i));
         taken.push_back(std::move(piece));
     }

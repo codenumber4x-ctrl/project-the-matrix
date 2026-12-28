@@ -56,9 +56,8 @@ std::int32_t nearest(const Selectable& shape, RegionKind kind, const Point& plac
     std::int32_t best = -1;
     double distance = std::numeric_limits<double>::infinity();
     for (std::int32_t i = 0; i < count_of(shape, kind); ++i) {
-        const double here = kind == RegionKind::kFaces
-                                ? length(place - nearest_on(corners(shape, i), place))
-                                : length(place - middle_of(places_of(shape, kind, i)));
+        const double here = kind == RegionKind::kFaces ? length(place - nearest_on(corners(shape, i), place))
+                                                       : length(place - middle_of(places_of(shape, kind, i)));
         if (here < distance) distance = here, best = i;
     }
     return best;
@@ -135,8 +134,8 @@ Numbers chosen_by(const Selectable& shape, RegionKind kind, const SelectRule& ru
     }
     Numbers chosen;
     for (std::int32_t i = 0; i < count_of(shape, kind); ++i) {
-        if (rule.by == "all" ||
-            std::ranges::all_of(places_of(shape, kind, i), [&](const Point& p) { return is_inside(p, rule); }))
+        if (rule.by == "all" || std::ranges::all_of(places_of(shape, kind, i),
+                                                    [&](const Point& p) { return is_inside(p, rule); }))
             chosen.push_back(i);
     }
     return chosen;
@@ -200,7 +199,8 @@ Outcome<SelectRule> read_rule(const Json& rule) {
             for (std::size_t i = 0; i < 3; ++i) (read.*slot->second)[i] = (*value)[i].get<double>();
         } else {
             if (value == rule.end() || !value->is_number()) {
-                return wrong(std::format("The rule {} needs {} as a number", by, name), "Give it in SI units");
+                return wrong(std::format("The rule {} needs {} as a number", by, name),
+                             "Give it in SI units");
             }
             read.*kSlots.numbers.at(name) = value->get<double>();
         }
@@ -241,9 +241,7 @@ std::string name_of(RegionKind kind) {
     return kind == RegionKind::kFaces ? "faces" : kind == RegionKind::kPoints ? "points" : "volume";
 }
 
-Selectable Selectable::from(const Mesh& mesh) {
-    return {mesh.points, surface_of(mesh).triangles, mesh.tets};
-}
+Selectable Selectable::from(const Mesh& mesh) { return {mesh.points, surface_of(mesh).triangles, mesh.tets}; }
 Selectable Selectable::from(const Surface& surface) { return {surface.points, surface.triangles, {}}; }
 
 std::vector<std::int32_t> select_by_rule(const Selectable& shape, RegionKind kind,
