@@ -93,12 +93,14 @@ void add_items_for_files(Model& model) {
         const std::string kind = file.starts_with("studies/")     ? "study"
                                  : file.starts_with("materials/") ? "material"
                                  : file.starts_with("devices/")   ? "device"
+                                 : file.starts_with("regions/")   ? "region"
                                                                   : "";
         if (kind.empty() || model.with_file(file) != nullptr) continue;
         Item item{.id = std::format("{}-{}", kind, model.counted(kind) + 1), .kind = kind, .file = file};
         item.name = std::filesystem::path(file).stem().string();
         if (const auto content = yaml::read(text, file)) {
-            const Json* name = yaml::find(content.value(), {kind == "study" ? "study" : "name"});
+            const Json* name =
+                yaml::find(content.value(), {kind == "study" || kind == "region" ? kind : "name"});
             if (name != nullptr && name->is_string()) item.name = name->get<std::string>();
         }
         model.put(std::move(item), "");

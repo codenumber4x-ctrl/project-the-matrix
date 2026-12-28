@@ -286,12 +286,80 @@ Json Block::table(const std::string& name) {
     return std::move(fields.value());
 }
 
+Json Block::tool_sections() {
+    Json all = Json::object();
+    std::vector<std::string> known;
+    for (const auto& field : about_->fields) known.push_back(field.name);
+    for (const auto& entry : entries_) {
+        const auto* field = about(entry.name);
+        if (field == nullptr || field->name != "*") continue;
+        const auto near = nearest(entry.name, known);
+        if (!near.empty() || !(entry.value.IsMap() || entry.value.IsSequence())) {
+            note_at_name(entry.name, "This name is not known here",
+                         near.empty() ? "Only the section of a tool has a name of its own"
+                                      : std::format("Did you mean \"{}\"?", near));
+        } else if (auto read = yaml::data_of(entry.value, entry.name)) {
+            all[entry.name] = std::move(read.value());
+        } else {
+            note(entry.name, read.problem().text, read.problem().fix);
+        }
+    }
+    return all;
+}
+
+bool Block::is_quantity(const std::string& name) const {
+    const auto* field = about(name);
+    return field != nullptr && field->name == name && find_dimension(field->kind) != nullptr;
+}
+
+std::vector<std::string> Block::free_words(const std::string& name) {
+    const auto* entry = find(name);
+    const bool alone = entry != nullptr && entry->value.IsScalar();
+    const auto node = get(*about(name), alone ? Type::Scalar : Type::Sequence);
+    if (!node) return {};
+    if (alone) return {node->Scalar()};
+    std::vector<std::string> words;
+    for (const auto& one : *node) {
+        if (one.IsScalar()) {
+            words.push_back(one.Scalar());
+        } else {
+            note(name, "This list holds more than words", kLikeExamples);
+        }
+    }
+    return words;
+}
+
+std::vector<double> Block::free_row(const std::string& name) {
+    const auto& field = *about(name);
+    const auto node = get(field, Type::Sequence);
+    std::vector<double> values;
+    if (!node) return values;
+    for (const auto& one : *node) values.push_back(number(field, one, one.Mark().line + 1).value_or(0.0));
+    return values;
+}
+
+std::vector<std::array<double, 2>> Block::pairs(const std::string& name) {
+    const auto node = get(*about(name), Type::Sequence);
+    std::vector<std::array<double, 2>> all;
+    if (!node) return all;
+    const Field time{.name = name, .kind = "time"}, value{.name = name, .kind = "number"};
+    for (const auto& one : *node) {
+        const int line = one.Mark().line + 1;
+        if (!one.IsSequence() || one.size() != 2) {
+            add(line, name, "This is not a pair of a time and a number", "Write it as [0.5 s, 1]");
+            continue;
+        }
+        all.push_back({number(time, one[0], line).value_or(0.0), number(value, one[1], line).value_or(0.0)});
+    }
+    return all;
+}
+
 std::optional<std::vector<double>> Block::row(const std::string& name) {
     const auto* field = about(name);
     if (field == nullptr) return std::nullopt;
     const auto node = get(*field, Type::Sequence);
     if (!node) return std::nullopt;
-    if (node->size() != field->count) {
+    if (field->count > 0 && node->size() != field->count) {
         note(name, std::format("This has {} values, not {}", node->size(), field->count), kLikeExamples);
         return std::nullopt;
     }

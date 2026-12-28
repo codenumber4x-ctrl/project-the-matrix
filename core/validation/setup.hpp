@@ -51,11 +51,10 @@ struct ConditionKind {
     std::string quantity;  ///< of its value, as in a schema: force, speed, ... Empty: it has no value
     int count = 1;         ///< of numbers in the value: 1, or 3 for x, y, and z
     std::string help;
-    bool operator==(const ConditionKind&) const = default;
 };
 
 std::vector<ConditionKind> condition_kinds();
-/// For an adapter, when it is registered. A kind that is there already must be the same.
+/// For an adapter, when it is registered. A kind that is there already must have the same value.
 std::optional<Problem> add_condition_kind(ConditionKind kind);
 
 /// What happens at some place.
@@ -109,5 +108,8 @@ struct Setup {
     /// solver may choose its own steps.
     [[nodiscard]] std::vector<double> wanted_times() const;
 };
+
+/// Everything that is used, in SI units, for settings.yaml of a run.
+Json as_json(const Setup& setup);
 
 }  // namespace matrix::validation
