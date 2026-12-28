@@ -33,16 +33,25 @@ struct Field {
     double low = -kEndless;                 ///< in SI units
     double high = kEndless;
     bool with_limits = false;              ///< the limits themselves are possible too
-    std::size_t count = 1;                 ///< above 1: a list of this many values
+    std::size_t count = 1;                 ///< above 1: a list of this many values. 0: of any number
     When when = {};                        ///< the field exists only then
     When needed_when = {};                 ///< the field is required only then
     std::vector<std::string> unless = {};  ///< not needed, and not allowed, beside one of these
 };
 
-/// All fields of a study file, as one block.
+/// What an outside tool can do for a study.
+enum class ToolJob { kMesher, kSolver };
+/// The core knows no tool by name, so each is added when the program starts. The first one is the standard.
+void offer_tool(ToolJob job, const std::string& name);
+std::vector<std::string> offered_tools(ToolJob job);
+
+/// All fields of a study file, as one block. An answer stays as it is, also when a tool is added later.
 const Field& study_fields();
 
-/// All fields of a kind of file, for forms and the reference. So far only "study".
+/// The same for a study with a list of parts.
+const Field& setup_fields();
+
+/// All fields of a kind of file, for forms and the reference: study, or setup for one with a list of parts.
 Outcome<Json> make_schema(const std::string& kind);
 
 /// Finds "length" or "force". Nothing when the kind is not a quantity.

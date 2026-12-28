@@ -476,7 +476,7 @@ model {
       metadata { folder 'engine' runs 'matrix-engine' }
       service = component 'Service' {
         description 'What the window and Python may ask of the engine, over gRPC on the same computer.'
-        metadata { files 'service.py, proto/engine.proto' requirements 'REQ-START-001, REQ-RUN-004' }
+        metadata { files 'service/service.cpp, service/serve.cpp, main.cpp, proto/engine.proto' requirements 'REQ-START-001, REQ-RUN-004' }
         serve = func 'serve()' { description 'Listens only on this computer' metadata { signature 'serve(address: LocalAddress) gives None' } }
         check_study = func 'check_study()' { description 'Checks, starts nothing' metadata { signature 'check_study(study: StudyId) gives list[Problem]' } }
         start_run = func 'start_run()' { description 'Checks, then starts' metadata { signature 'start_run(study: StudyId, options: RunOptions) gives RunId' errors 'E-CHECK' } }
@@ -490,7 +490,7 @@ model {
       }
       study = component 'Study manager' {
         description 'Which physics, in which order.'
-        metadata { files 'study.py, plan.py' requirements 'REQ-RUN-001, REQ-PHY-001, REQ-RUN-006' }
+        metadata { files 'study/study.cpp, study/prepare.cpp, study/mesh.cpp, study/shape.cpp, study/answer.cpp, study/summary.cpp' requirements 'REQ-RUN-001, REQ-PHY-001, REQ-RUN-006' }
         run_study = func 'run_study()' { description 'Runs all steps' metadata { signature 'run_study(study: StudyId, options: RunOptions) gives RunId' errors 'E-CHECK' } }
         make_plan = func 'make_plan()' { description 'Steps, order, and which results can be used again' metadata { signature 'make_plan(study: StudyId) gives RunPlan' } }
         sweep = func 'sweep()' { description 'One run for each set of values' metadata { signature 'sweep(study: StudyId, ranges: dict) gives list[RunId]' } }
@@ -501,7 +501,7 @@ model {
       }
       preflight = component 'Preflight' {
         description 'Stops a bad run in seconds, not hours.'
-        metadata { files 'preflight.py, estimate.py' requirements 'REQ-RUN-002, REQ-RUN-005' }
+        metadata { files 'study/check.cpp' requirements 'REQ-RUN-002, REQ-RUN-005' }
         check_all = func 'check_all()' { description 'Everything below, in order' metadata { signature 'check_all(study: StudyId, place: ClusterId) gives list[Problem]' } }
         check_tools = func 'check_tools()' { description 'Installed, right version, fits the others' metadata { signature 'check_tools(study: StudyId) gives list[Problem]' errors 'E-MISSING' } }
         estimate = func 'estimate()' { description 'Time, memory, disk, graphics memory. Measures one short step where it can' metadata { signature 'estimate(study: StudyId, place: ClusterId) gives Estimate' } }
@@ -509,7 +509,7 @@ model {
       }
       jobs = component 'Job manager' {
         description 'Runs work here or on a cluster.'
-        metadata { files 'jobs.py, local.py' requirements 'REQ-RUN-003, REQ-RUN-004, REQ-RUN-006' }
+        metadata { files 'jobs/jobs.cpp, jobs/job.cpp, jobs/worker_process.cpp, jobs/worker.cpp, jobs/lines.cpp, jobs/solver_messages.cpp' requirements 'REQ-RUN-003, REQ-RUN-004, REQ-RUN-006' }
         start_plan = func 'start_plan()' { description 'Here, or through Slurm' metadata { signature 'start_plan(plan: RunPlan, place: ClusterId) gives RunId' } }
         start_local = func 'start_local()' { description 'Starts within core and memory limits' metadata { signature 'start_local(step: Step) gives JobId' errors 'E-TOOL' } }
         watch = func 'watch()' { description 'Time, convergence, memory, messages' metadata { signature 'watch(run: RunId) gives stream[Progress]' } }
@@ -519,7 +519,7 @@ model {
       }
       process = component 'Programs' {
         description 'Starts, limits, and ends other programs safely. Written in C++, decision 0023.'
-        metadata { files 'process/process.cpp' requirements 'REQ-RUN-002, REQ-RUN-005' }
+        metadata { files 'process/process.cpp, process/end_signal.cpp' requirements 'REQ-RUN-002, REQ-RUN-005' }
         start_process = func 'start_process()' { description 'In the tool\'s own environment' metadata { signature 'start_process(command: list[str], environment: ToolEnv, limits: Limits) gives ProcessId' errors 'E-MISSING' } }
         read_output = func 'read_output()' { description 'Messages, with a size limit' metadata { signature 'read_output(process: ProcessId) gives stream[str]' } }
         end_process = func 'end_process()' { description 'Asks first, then ends it and all it started' metadata { signature 'end_process(process: ProcessId, wait: s) gives int' } }
@@ -581,7 +581,7 @@ model {
       metadata { folder 'adapters' runs 'inside the engine, geometry worker, window, and Python' }
       contract = component 'Adapter contract' {
         description 'The same functions for every tool: solver, mesher, renderer, viewer, or analysis tool. Each call goes to the adapter of the chosen tool.'
-        metadata { files 'contract/adapter.hpp, contract/adapter.py' requirements 'REQ-PHY-001, REQ-TOOL-001' }
+        metadata { files 'contract/job_tool.hpp, contract/solver.hpp, contract/mesher.hpp, contract/adapter.hpp, contract/tools.cpp, register.cpp' requirements 'REQ-PHY-001, REQ-TOOL-001' }
         describe = func 'describe()' { description 'Every function, setting, unit, and limit' metadata { signature 'describe(tool: ToolName) gives list[Feature]' } }
         call = func 'call()' { description 'Any one function of the tool' metadata { signature 'call(tool: ToolName, function: str, values: dict) gives CallResult' errors 'E-TOOL, E-MISSING' } }
         get_option = func 'get_option()' { description 'Value, default, and who changed it' metadata { signature 'get_option(tool: ToolName, name: str) gives Any' } }
@@ -591,6 +591,9 @@ model {
         write_input = func 'write_input()' { description 'The tool\'s own files, with units changed' metadata { signature 'write_input(step: Step, folder: Path) gives list[Path]' errors 'E-INPUT' } }
         render_input = func 'render_input()' { description 'The same files as text, to read or edit' metadata { signature 'render_input(step: Step) gives str' } }
         read_raw = func 'read_raw()' { description 'Finds lines changed by hand, and keeps them' metadata { signature 'read_raw(file: Path) gives list[Change]' } }
+        abilities = func 'abilities()' { description 'Physics, models, and conditions it knows, and whether it can go on or makes its own mesh' metadata { signature 'abilities() gives Abilities' } }
+        does_not_fit = func 'does_not_fit()' { description 'What the study asks for and this solver cannot do' metadata { signature 'does_not_fit(study: StudyId) gives list[Problem]' } }
+        saved_moments = func 'saved_moments()' { description 'All finished moments, also of a run that failed or was stopped' metadata { signature 'saved_moments(folder: Path) gives Fields' } }
         start = func 'start()' { description 'Starts the program, or loads the library' metadata { signature 'start(step: Step, limits: Limits) gives ProcessId' errors 'E-MISSING, E-TOOL' } }
         stop = func 'stop()' { description 'Ends it' metadata { signature 'stop(process: ProcessId) gives None' } }
         progress = func 'progress()' { description 'Time, convergence, memory' metadata { signature 'progress(process: ProcessId) gives stream[Progress]' } }
@@ -614,7 +617,7 @@ model {
       }
       febio = component 'FEBio adapter' {
         description 'Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later.'
-        metadata { files 'febio/write_feb.cpp, febio/run.cpp, febio/room.cpp, febio/raw.cpp, febio/test_material.cpp' requirements 'REQ-PHY-001, REQ-PHY-003' }
+        metadata { files 'febio/write_feb.cpp, febio/run.cpp, febio/study.cpp, febio/room.cpp, febio/raw.cpp, febio/test_material.cpp' requirements 'REQ-PHY-001, REQ-PHY-003' }
         write_feb = func 'write_feb()' { description 'Mesh, materials, fibres, contact, loads, steps' metadata { signature 'write_feb(step: Step) gives Path' } }
         solve = func 'solve()' { description 'Checks the room, writes, runs, and reads the end of the run' metadata { signature 'solve(step: Step, folder: Path) gives Fields' errors 'E-CONVERGE, E-TOOL, E-RESULT, E-DISK' } }
         solve_over_time = func 'solve_over_time()' { description 'The same, with every step' metadata { signature 'solve_over_time(step: Step, folder: Path) gives list[Fields]' } }
@@ -646,10 +649,14 @@ model {
       }
       openfoam = component 'OpenFOAM adapter' {
         description 'Air, heat in air, wind, and dust.'
-        metadata { files 'openfoam/write_case.py, openfoam/run.py, openfoam/read_case.py' requirements 'REQ-PHY-001, REQ-MESH-001' }
+        metadata { files 'openfoam/solver.cpp, openfoam/flow_case.cpp, openfoam/write_case.cpp, openfoam/run.cpp, openfoam/read_case.cpp, openfoam/dictionary.cpp, openfoam/features.cpp, openfoam/adapter.cpp' requirements 'REQ-PHY-001, REQ-MESH-001' }
         write_case_folder = func 'write_case_folder()' { description 'Air values, walls, wind, dust, turbulence model' metadata { signature 'write_case_folder(step: Step) gives Path' } }
-        make_air_mesh = func 'make_air_mesh()' { description 'With layers at walls, then checkMesh' metadata { signature 'make_air_mesh(space: PartId, layers: Layers) gives MeshId' errors 'E-MESH' } }
-        run_case = func 'run_case()' { description 'Splits, solves, joins' metadata { signature 'run_case(folder: Path, cores: int) gives Fields' errors 'E-CONVERGE' } }
+        solve_case = func 'solve_case()' { description 'Cells, then each stage up to the end' metadata { signature 'solve_case(folder: Path, limits: Limits) gives float' errors 'E-TOOL' } }
+        make_cells = func 'make_cells()' { description 'A plain box with blockMesh. Around a part with snappyHexMesh, not tested yet' metadata { signature 'make_cells(folder: Path) gives float' errors 'E-MESH' } }
+        run_task = func 'run_task()' { description 'One program of OpenFOAM, without code from the case' metadata { signature 'run_task(folder: Path, program: str) gives float' errors 'E-TOOL' } }
+        run_shared = func 'run_shared()' { description 'Splits, solves, joins. Not tested yet' metadata { signature 'run_shared(folder: Path, cores: int) gives float' errors 'E-CONVERGE' } }
+        read_flow = func 'read_flow()' { description 'Finished moments, and tables of flow and residuals' metadata { signature 'read_flow(folder: Path) gives Fields' errors 'E-RESULT' } }
+        ask_features = func 'ask_features()' { description 'OpenFOAM lists its own conditions, models, schemes, and solvers' metadata { signature 'ask_features(tool: Path) gives list[Feature]' errors 'E-TOOL' } }
         wall_heat = func 'wall_heat()' { description 'Heat and force at the skin, for the other solvers' metadata { signature 'wall_heat(folder: Path) gives Field' } }
       }
       fenicsx = component 'FEniCSx adapter' {
@@ -709,7 +716,7 @@ model {
       }
       ftetwild = component 'fTetWild adapter' {
         description 'Meshes from imperfect shapes, such as an STL scan.'
-        metadata { files 'ftetwild/run.cpp' requirements 'REQ-MESH-001, REQ-OPEN-001' }
+        metadata { files 'ftetwild/run.cpp, ftetwild/adapter.cpp' requirements 'REQ-MESH-001, REQ-OPEN-001' }
         mesh = func 'mesh()' { description 'Four-sided elements, then our element order' metadata { signature 'mesh(surface: Path, options: dict) gives Mesh' errors 'E-MESH, E-MEMORY' } }
       }
       netgen = component 'Netgen adapter' {
@@ -806,7 +813,7 @@ model {
       metadata { folder 'core/results' runs 'inside the engine, window, and Python' }
       writer = component 'Result writer' {
         description 'Saves safely while running.'
-        metadata { files 'writer.cpp, mesh_file.cpp' requirements 'REQ-RUN-004, REQ-OUT-001' }
+        metadata { files 'writer.cpp, mesh_file.cpp, ../engine/study/keep.cpp' requirements 'REQ-RUN-004, REQ-OUT-001' }
         create_run = func 'create_run()' { description 'Makes the run folder' metadata { signature 'create_run(plan: RunPlan) gives RunId' errors 'E-DISK' } }
         write_mesh = func 'write_mesh()' { description 'Points, elements, regions, fibres' metadata { signature 'write_mesh(mesh: Mesh) gives MeshId' } }
         write_step = func 'write_step()' { description 'Adds one moment, readable while running' metadata { signature 'write_step(fields: Fields, time: s) gives None' errors 'E-DISK' } }
@@ -1219,6 +1226,7 @@ model {
   matrix.engine.study.run_study -[calls]-> matrix.engine.preflight.check_all
   matrix.engine.study.run_study -[calls]-> matrix.results.origin.record_origin
   matrix.engine.study.run_study -[calls]-> matrix.engine.jobs.start_plan
+  matrix.engine.study.run_study -[calls]-> matrix.adapters.contract.saved_moments
   matrix.engine.study.make_plan -[calls]-> matrix.engine.coupling.group_coupled
   matrix.engine.study.make_plan -[calls]-> matrix.adapters.contract.describe
   matrix.engine.study.make_plan -[calls]-> matrix.engine.study.find_reusable
@@ -1234,6 +1242,7 @@ model {
   matrix.engine.study.list_outputs -[calls]-> matrix.engine.preflight.estimate
   matrix.engine.preflight.check_all -[calls]-> matrix.core.validation.validate_study
   matrix.engine.preflight.check_all -[calls]-> matrix.engine.preflight.check_tools
+  matrix.engine.preflight.check_all -[calls]-> matrix.adapters.contract.does_not_fit
   matrix.engine.preflight.check_all -[calls]-> matrix.adapters.contract.check
   matrix.engine.preflight.check_all -[calls]-> matrix.adapters.febio.check_raw
   matrix.engine.preflight.check_all -[calls]-> matrix.adapters.febio.check_room
@@ -1315,6 +1324,7 @@ model {
   matrix.adapters.contract.call -[calls]-> matrix.results.origin.record_event
   matrix.adapters.contract.set_option -[calls]-> matrix.core.settings.write_setting
   matrix.adapters.contract.write_input -[calls]-> matrix.core.units.convert
+  matrix.adapters.contract.does_not_fit -[calls]-> matrix.adapters.contract.abilities
   matrix.adapters.contract.start -[rpc]-> matrix.engine.process.start_process
   matrix.adapters.contract.stop -[rpc]-> matrix.engine.process.end_process
   matrix.adapters.contract.progress -[rpc]-> matrix.engine.process.read_output
@@ -1334,11 +1344,13 @@ model {
   matrix.adapters.chrono.build_system -[calls]-> matrix.adapters.chrono.add_line_muscle
   matrix.adapters.chrono.add_line_muscle -[rpc]-> matrix.devices.actuators.line_force
   matrix.adapters.openfoam.write_case_folder -[calls]-> matrix.core.materials.find_material
-  matrix.adapters.openfoam.write_case_folder -[calls]-> matrix.adapters.openfoam.make_air_mesh
-  matrix.adapters.openfoam.make_air_mesh -[rpc]-> matrix.engine.process.start_process
-  matrix.adapters.openfoam.make_air_mesh -[rpc]-> matrix.geometry.parts.make_fluid_space
-  matrix.adapters.openfoam.run_case -[rpc]-> matrix.engine.process.start_process
-  matrix.adapters.openfoam.run_case -[calls]-> matrix.adapters.openfoam.wall_heat
+  matrix.adapters.openfoam.solve_case -[calls]-> matrix.adapters.openfoam.make_cells
+  matrix.adapters.openfoam.solve_case -[calls]-> matrix.adapters.openfoam.run_task
+  matrix.adapters.openfoam.solve_case -[calls]-> matrix.adapters.openfoam.run_shared
+  matrix.adapters.openfoam.make_cells -[calls]-> matrix.adapters.openfoam.run_task
+  matrix.adapters.openfoam.run_task -[rpc]-> matrix.engine.process.start_process
+  matrix.adapters.openfoam.run_shared -[calls]-> matrix.adapters.openfoam.run_task
+  matrix.adapters.openfoam.ask_features -[calls]-> matrix.adapters.openfoam.run_task
   matrix.adapters.fenicsx.build_problem -[rpc]-> matrix.analysis.equations.check_equation
   matrix.adapters.fenicsx.heat_step -[rpc]-> matrix.devices.actuators.heat_made
   matrix.adapters.fenicsx.heat_step -[calls]-> matrix.adapters.fenicsx.build_problem
@@ -1497,7 +1509,9 @@ model {
   matrix.adapters.contract.read_results -[calls]-> matrix.adapters.moose.read_exodus 'for moose'
   matrix.adapters.moose -[files]-> t_solve.moose 'input.i, block format'
   matrix.adapters.contract.write_input -[calls]-> matrix.adapters.openfoam.write_case_folder 'for openfoam'
-  matrix.adapters.contract.start -[calls]-> matrix.adapters.openfoam.run_case 'for openfoam'
+  matrix.adapters.contract.start -[calls]-> matrix.adapters.openfoam.solve_case 'for openfoam'
+  matrix.adapters.contract.read_results -[calls]-> matrix.adapters.openfoam.read_flow 'for openfoam'
+  matrix.adapters.contract.describe -[calls]-> matrix.adapters.openfoam.ask_features 'for openfoam'
   matrix.adapters.contract.get_values -[calls]-> matrix.adapters.openfoam.wall_heat 'for openfoam'
   matrix.adapters.openfoam -[files]-> t_solve.openfoam 'system/controlDict, fvSchemes, fvSolution'
   matrix.adapters.contract.write_input -[calls]-> matrix.adapters.fenicsx.build_problem 'for fenicsx'

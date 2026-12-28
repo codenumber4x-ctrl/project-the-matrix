@@ -7,6 +7,8 @@ service Engine {
   rpc CheckStudy(StudyRequest) returns (CheckAnswer);
   // Checks, makes the folder of the run, and starts it or lets it wait for the others.
   rpc StartRun(StudyRequest) returns (RunAnswer);
+  // Goes on with a run that did not reach its end. Only folder, tools, and anatomy are read here.
+  rpc ResumeRun(StudyRequest) returns (RunAnswer);
   // Everything so far, and then each new step until the run ends. An empty one now and then lets a client
   // notice that the engine is there, and leave.
   rpc WatchRun(RunRequest) returns (stream Progress);

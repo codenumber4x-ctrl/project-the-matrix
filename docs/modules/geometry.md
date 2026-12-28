@@ -139,7 +139,7 @@ Simple shapes, joints, regions, and spaces for air.
 | `make_axes(item: ItemId, how: points\|long_axis\|joint\|numbers) -> Axes` | Local axes that move with the part | [`project.apply_change`](core.md#project) |  |
 | `find_contacts(gap: m, among: Selection) -> list[ContactPair]` | Surfaces close enough to touch. A suggestion, friction is not guessed | [`materials.find_material`](core.md#materials) |  |
 
-**Used by:** [fibres](geometry.md#fibres), [openfoam](adapters.md#openfoam), [repair](geometry.md#repair)
+**Used by:** [fibres](geometry.md#fibres), [repair](geometry.md#repair)
 
 (repair)=
 ## Shape repair: `repair`
