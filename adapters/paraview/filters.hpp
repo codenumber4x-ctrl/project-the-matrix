@@ -37,6 +37,18 @@ Outcome<Result> save_picture(const Picture& picture, Progress& progress);
 Outcome<Result> export_file(const std::string& source, const std::string& target, const Json& values,
                             Progress& progress);
 
+/// The skin of a result at each of these moments, as .ply files in `folder`. No times: the last one.
+struct Skins {
+    std::string source, folder;
+    std::vector<double> times;
+    std::string field, part;  ///< a value that gives the colours. Empty: none
+    std::string colours = "viridis";
+    std::optional<std::array<double, 2>> limits;
+    double moved = 1.0;
+};
+/// {moments: [{time_s, file, low, high}], field, limits, moved}
+Outcome<Result> save_skins(const Skins& skins, Progress& progress);
+
 /// Points, elements, size, moments, and fields of a file that ParaView reads.
 Outcome<Result> look(const std::string& source, Progress& progress);
 
