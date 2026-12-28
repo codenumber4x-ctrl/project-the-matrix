@@ -125,7 +125,7 @@ Held held_at(Belly& belly, double stretch) {
         model.activation_curve = {{0.0, 0.0}, {0.2, 1.0}};
     }
     const files::ScratchFolder folder;
-    const auto results = febio::solve_over_time(model, folder.path(), limit);
+    const auto results = febio::solve_over_time(model, folder.path(), limit, 2);
     INFO((results ? "" : results.problem().code + ": " + results.problem().text));
     REQUIRE(results);
     Held held;
@@ -133,33 +133,50 @@ Held held_at(Belly& belly, double stretch) {
         if (stretch >= 1.0 && moment.time_s < 1.1 + 1e-6) held.resting_N = pull_of(belly, moment);
     }
     held.active_N = pull_of(belly, results.value().back());
-    double now = 0.0, before = 0.0;
-    const auto& last = results.value().back();
-    for (std::size_t n = 0; n < last.volume_m3.size(); ++n) {
-        now += last.volume_m3[n];
-        before += geometry::volume_of(model.mesh, n);
-    }
-    const auto& earlier = results.value()[results.value().size() - 2];
-    WARN(std::format("stretch {}: whole volume {:.4f}, {:.1f} s, {} moments, before last {:.4f}", stretch,
-                     now / before, last.seconds, results.value().size(), pull_of(belly, earlier)));
     return held;
+}
+
+/// The middle half of the muscle, where BodyParts3D shows flesh from skin to skin.
+const geometry::Mesh& coarse_part() {
+    static const auto part = part_between(coarse_gracilis(), geometry::long_axis(coarse_gracilis().points), 0.42, 0.93);
+    return part;
 }
 
 }  // namespace
 
-TEST_CASE("TST-MUS-104 force at fixed lengths", "[febio][validation]") {
-    const auto& whole = coarse_gracilis();
-    const Point along = geometry::long_axis(whole.points);
-    auto belly = belly_of(part_between(whole, along, 0.42, 0.93), along);
-    std::string report = std::format("{} elements, length {:.4f} m, area {:.3e} m2\n",
-                                     belly.model.mesh.tets.size(), belly.length_m, belly.area_m2);
-    for (const double stretch : {0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3}) {
+// Peak stress and best length set the material. Measured forces at other lengths, which judge it, are not in
+// the public part of the papers. So the curve that is compared is the published one of the fibres, and the test
+// shows that a whole muscle of real shape keeps it.
+TEST_CASE("part of TST-MUS-104 force at fixed lengths", "[febio][validation][night]") {
+    const Point along = geometry::long_axis(coarse_gracilis().points);
+    auto belly = belly_of(coarse_part(), along);
+    const double published_N = peak_stress_Pa * belly.area_m2;
+    std::vector<double> forces;
+    std::string report;
+    for (int i = 0; i < 7; ++i) {
+        const double stretch = 0.7 + 0.1 * i;
         const auto [resting, active] = held_at(belly, stretch);
-        const double share = (active - resting) / (peak_stress_Pa * belly.area_m2);
-        report +=
-            std::format("{}: resting {:.3f} N, active {:.3f} N, share {:.4f}, published {:.4f}\n", stretch,
-                        resting, active, share, std::exp(-(stretch - 1) * (stretch - 1) / 0.45));
-        WARN(report);
+        forces.push_back(active - resting);
+        report += std::format("{:.1f}: active {:.3f} N, resting {:.3f} N, {:.3f} of the published peak\n", stretch, active - resting, resting, forces.back() / published_N);
     }
-    FAIL("see");
+    const auto highest = std::ranges::max_element(forces);
+    const auto at = static_cast<std::size_t>(highest - forces.begin());
+    REQUIRE(at > 0);
+    REQUIRE(at < 6);
+    // The top of the parabola through the highest force and its neighbours.
+    const double left = forces[at - 1], right = forces[at + 1];
+    const double shift = 0.5 * (right - left) / (2.0 * *highest - left - right);
+    const double best = 0.7 + 0.1 * (static_cast<double>(at) + shift);
+    const double peak = *highest + 0.25 * shift * (right - left);
+    WARN(report << "Peak " << peak / published_N << " of the published one, at " << best << " times the best length");
+    CHECK(std::abs(peak / published_N - 1.0) < 0.10);
+    CHECK(std::abs(best - 1.0) < 0.05);
+}
+
+TEST_CASE("TST-MUS-109 the peak force does not depend on the size of the elements", "[febio][verification][night]") {
+    const Point along = geometry::long_axis(coarse_gracilis().points);
+    auto coarse = belly_of(coarse_part(), along), fine = belly_of(geometry::halve_elements(coarse_part()), along);
+    const double before = held_at(coarse, 1.0).active_N, now = held_at(fine, 1.0).active_N;
+    WARN(std::format("{} elements: {:.3f} N. {} elements: {:.3f} N. Changed by {:.2f} %", coarse.model.mesh.tets.size(), before, fine.model.mesh.tets.size(), now, 100.0 * (now / before - 1.0)));
+    CHECK(std::abs(now / before - 1.0) < 0.02);
 }

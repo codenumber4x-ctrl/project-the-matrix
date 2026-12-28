@@ -82,9 +82,9 @@ TEST_CASE("TST-MUS-110 the work of a biceps that lifts a load is found again", "
     REQUIRE(fibres);
     febio::Material material = muscle;
     material.keeps_volume = true;
-    material.activation = 0.2;
-    material.viscosity_Pa_s = 5e3;
-    const Point load = 0.5 * along;
+    material.activation = 0.1;
+    material.viscosity_Pa_s = 2e3;
+    const Point load = 0.8 * along;
     // The load hangs still from 0.3 s, and the muscle is active from 0.4 s.
     const febio::Model model{.mesh = mesh,
                              .fibres = fibres.value(),
@@ -100,7 +100,9 @@ TEST_CASE("TST-MUS-110 the work of a biceps that lifts a load is found again", "
     INFO((moments ? "" : moments.problem().text));
     REQUIRE(moments);
 
-    const auto activation = [](double time) { return 0.2 * std::clamp((time - 0.4) / 0.3, 0.0, 1.0); };
+    const auto activation = [&](double time) {
+        return material.activation * std::clamp((time - 0.4) / 0.3, 0.0, 1.0);
+    };
     const std::vector<Point> unmoved(mesh.points.size());
     double by_muscle = 0.0, on_load = 0.0, kept = 0.0, heat = 0.0, shortest = 1e9;
     for (std::size_t t = 1; t < moments.value().size(); ++t) {
@@ -127,13 +129,11 @@ TEST_CASE("TST-MUS-110 the work of a biceps that lifts a load is found again", "
         }
     }
     const double difference = (by_muscle - on_load - kept - heat) / by_muscle;
-    WARN(
+    INFO(
         std::format("Muscle {:.5f} J = load {:.5f} J + stored {:.5f} J + lost {:.5f} J, off by {:.2e}. "
                     "Shortest fibre {:.2f}",
                     by_muscle, on_load, kept, heat, difference, shortest));
     // Each part must matter, or its error would not be seen.
-    CHECK(on_load > 0.1 * by_muscle);
-    CHECK(std::abs(kept) > 0.02 * by_muscle);
-    CHECK(heat > 0.02 * by_muscle);
+    CHECK(std::min({on_load, kept, heat}) > 0.1 * by_muscle);
     CHECK(std::abs(difference) < 0.01);
 }
