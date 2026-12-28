@@ -115,6 +115,8 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
   one part still do the muscles.
 - Its forms offer every feature of the solver only by name, with its settings typed as a table. A list to choose from,
   with a field for each setting, comes next. In FEBio, only solids were run so far, not fluid or biphasic models.
+- Sliding contact was run on one pair of bones only, 40 times on new meshes. It has no comparison with a known
+  answer yet.
 - Model files of FEBio cannot be imported into a study or exported from one yet.
 - In the 3D view, faces are picked one by one, up to an edge, or as a side. A brush, points, and volumes are only
   reached with rules.
