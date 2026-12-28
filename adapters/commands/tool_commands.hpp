@@ -8,5 +8,7 @@ void add_tool_commands();
 void add_result_commands();
 /// SavePicture and Plot
 void add_picture_commands();
+/// NewCamera, RenderImage, and the others for pictures with true light
+void add_render_commands();
 
 }  // namespace matrix
