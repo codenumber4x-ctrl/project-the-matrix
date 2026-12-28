@@ -17,13 +17,15 @@ set(package ${CMAKE_CURRENT_BINARY_DIR}/matrix)
 file(MAKE_DIRECTORY ${package})
 set_target_properties(_core PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${package})
 
+add_dependencies(_core matrix-engine)  # which it starts
+# Folders of earlier versions
+file(REMOVE_RECURSE ${package}/engine ${package}/manager ${package}/wire)
+
 # Links, not copies, so a changed script works at once.
 file(GLOB scripts CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/matrix/*.py)
 foreach(script ${scripts})
   get_filename_component(name ${script} NAME)
   file(CREATE_LINK ${script} ${package}/${name} SYMBOLIC)
 endforeach()
-file(CREATE_LINK ${PROJECT_SOURCE_DIR}/engine ${package}/engine SYMBOLIC)
 file(CREATE_LINK ${PROJECT_SOURCE_DIR}/devices ${package}/devices SYMBOLIC)
 file(CREATE_LINK ${PROJECT_SOURCE_DIR}/apps/cli ${package}/cli SYMBOLIC)
-file(CREATE_LINK ${PROJECT_SOURCE_DIR}/core/manager ${package}/manager SYMBOLIC)

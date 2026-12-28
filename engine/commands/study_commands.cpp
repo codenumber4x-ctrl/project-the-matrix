@@ -84,7 +84,7 @@ Outcome<Result> do_new(Session& session, const Json& inputs, Progress&) {
 Outcome<Result> do_check(Session& session, const Json& inputs, Progress&) {
     const auto study = choose_study(session, text_in(inputs, "study"));
     if (!study) return study.problem();
-    const auto problems = check_study(study.value().file, study.value().project);
+    const auto problems = check_all(study.value().file, study.value().project);
     if (!problems) return problems.problem();
     Result result;
     result.value["ready"] = std::ranges::none_of(problems.value(), &validation::Mistake::stops);

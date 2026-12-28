@@ -52,6 +52,19 @@ Json as_json(const Mistake& mistake) {
             {"field", mistake.field}, {"level", mistake.stops ? "stop" : "warn"}};
 }
 
+Mistake mistake_from_json(const Json& mistake) {
+    const auto& line = mistake.at("line");
+    return {{mistake.at("code"), mistake.at("text"), mistake.at("fix")},
+            line.is_null() ? 0 : line.get<int>(),
+            mistake.at("field"),
+            mistake.at("level") == "stop"};
+}
+
+std::string as_text(const Mistake& mistake) {
+    const auto place = mistake.line > 0 ? std::format("line {}, {}: ", mistake.line, mistake.field) : "";
+    return std::format("{}{}. {}", place, mistake.text, mistake.fix);
+}
+
 Json as_json(const Reading& reading) {
     const auto& study = reading.study;
     Json regions = Json::object(), values = Json::object(), conditions = Json::array(),
