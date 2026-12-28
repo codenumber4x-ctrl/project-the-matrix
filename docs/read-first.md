@@ -66,7 +66,7 @@ whole body in full detail needs a cluster.
 ## How we know it is right
 
 Tests are agreed before the part they check is built. Each has a method, something to compare with,
-and a limit. Of the [245 planned tests](testing/cases/index.md), the first 68 are approved. A limit
+and a limit. Of the [291 planned tests](testing/cases/index.md), the first 68 are approved. A limit
 is never loosened to make a test pass.
 
 ## Where we are
