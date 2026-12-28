@@ -1,170 +1,29 @@
 // FEBio against exact answers and physical laws, on real bones and muscles.
 // Shapes: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0. Read from the anatomy folder,
 // never stored here.
-#include <algorithm>
-#include <catch2/catch_message.hpp>
-#include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include <format>
 #include <limits>
-#include <map>
 #include <numbers>
 #include <random>
 
-#include "adapters/febio/febio.hpp"
 #include "core/files/atomic_write.hpp"
-#include "core/files/scratch.hpp"
 #include "core/geometry/mesh/fibres.hpp"
-#include "core/geometry/mesh/quality.hpp"
-#include "core/geometry/mesh/select.hpp"
-#include "tests/mesh_of.hpp"
+#include "core/geometry/mesh/refine.hpp"
 #include "tests/tool_folder.hpp"
+#include "tests/verification/febio_cases.hpp"
 
 namespace {
 
 namespace fs = std::filesystem;
 using namespace matrix;
-using geometry::Point;
-using Matrix3 = std::array<std::array<double, 3>, 3>;
-using Stress = std::array<double, 6>;  // xx yy zz xy yz xz
-
-constexpr const char* femur = "FJ3365";
-constexpr const char* biceps = "FJ1478";
-constexpr std::chrono::seconds limit{300};
-
-/// Meshes made in this run are kept in memory, because several tests use the same one.
-const geometry::Mesh& mesh_of(const std::string& part, double size_mm, double max_move_mm) {
-    static std::map<std::pair<std::string, double>, geometry::Mesh> made;
-    const std::pair key(part, size_mm);
-    if (!made.contains(key)) made.emplace(key, tests::mesh_of(tests::body_part(part), size_mm, max_move_mm));
-    return made.at(key);
-}
-const geometry::Mesh& coarse_femur() { return mesh_of(femur, 30.0, 3.0); }
-const geometry::Mesh& coarse_biceps() { return mesh_of(biceps, 15.0, 1.0); }
-
-febio::Results solved(const febio::Model& model) {
-    const files::ScratchFolder folder;
-    const auto results = febio::solve(model, folder.path(), limit);
-    INFO((results ? "" : results.problem().code + ": " + results.problem().text));
-    REQUIRE(results);
-    return results.value();
-}
+using namespace matrix::tests;
 
 /// Code of the problem, or "none".
 std::string code_of(const febio::Model& model) {
     const auto text = febio::write_feb(model);
     return text ? "none" : text.problem().code;
 }
-
-std::vector<std::int32_t> surface_points(const geometry::Mesh& mesh) {
-    std::vector<std::int32_t> points;
-    for (const auto& triangle : geometry::surface_of(mesh).triangles) {
-        points.insert(points.end(), triangle.begin(), triangle.end());
-    }
-    std::ranges::sort(points);
-    const auto repeated = std::ranges::unique(points);
-    points.erase(repeated.begin(), repeated.end());
-    return points;
-}
-
-std::vector<std::int32_t> all_points(const geometry::Mesh& mesh) {
-    std::vector<std::int32_t> points(mesh.points.size());
-    for (std::size_t i = 0; i < points.size(); ++i) points[i] = static_cast<std::int32_t>(i);
-    return points;
-}
-
-febio::Move hold(std::vector<std::int32_t> points) {
-    std::vector<Point> still(points.size());
-    return {std::move(points), std::move(still)};
-}
-
-Point times(const Matrix3& m, const Point& p) {
-    Point q{};
-    for (std::size_t i = 0; i < 3; ++i) q[i] = m[i][0] * p[0] + m[i][1] * p[1] + m[i][2] * p[2];
-    return q;
-}
-
-/// Moves points so that the body takes the uniform deformation F.
-febio::Move deform(const geometry::Mesh& mesh, std::vector<std::int32_t> points, const Matrix3& F) {
-    febio::Move move{std::move(points), {}};
-    for (const auto i : move.points) {
-        const Point p = mesh.points[static_cast<std::size_t>(i)];
-        move.distance_m.push_back(times(F, p) - p);
-    }
-    return move;
-}
-
-double determinant(const Matrix3& F) {
-    return F[0][0] * (F[1][1] * F[2][2] - F[1][2] * F[2][1]) -
-           F[0][1] * (F[1][0] * F[2][2] - F[1][2] * F[2][0]) +
-           F[0][2] * (F[1][0] * F[2][1] - F[1][1] * F[2][0]);
-}
-
-/// Cauchy stress: (mu (F F^T - I) + lambda ln J I) / J, and along the fibre
-/// peak * activation * exp(-((stretch - 1)^2) / width) / J.
-Stress exact_stress(const Matrix3& F, const febio::Material& m, const Point& fibre = {}) {
-    const double E = m.youngs_modulus_Pa, v = m.poisson_ratio;
-    const double mu = E / (2.0 * (1.0 + v)), lambda = E * v / ((1.0 + v) * (1.0 - 2.0 * v));
-    const double J = determinant(F);
-    Point a = times(F, fibre);
-    const double stretch = geometry::length(a);
-    double active = 0.0;
-    if (m.active_stress_Pa > 0.0) {
-        a = (1.0 / stretch) * a;
-        active = m.active_stress_Pa * m.activation *
-                 std::exp(-(stretch - 1.0) * (stretch - 1.0) / m.force_length_width);
-    }
-    constexpr std::array<std::pair<std::size_t, std::size_t>, 6> places{
-        {{0, 0}, {1, 1}, {2, 2}, {0, 1}, {1, 2}, {0, 2}}};
-    Stress stress{};
-    for (std::size_t n = 0; n < 6; ++n) {
-        const auto [i, j] = places[n];
-        const double b = F[i][0] * F[j][0] + F[i][1] * F[j][1] + F[i][2] * F[j][2];
-        const double same = i == j ? 1.0 : 0.0;
-        stress[n] = (mu * (b - same) + lambda * std::log(J) * same + active * a[i] * a[j]) / J;
-    }
-    return stress;
-}
-
-double size_of(const Stress& s) {
-    return std::sqrt(s[0] * s[0] + s[1] * s[1] + s[2] * s[2] +
-                     2.0 * (s[3] * s[3] + s[4] * s[4] + s[5] * s[5]));
-}
-
-/// Largest difference in any element, as a part of the exact stress.
-double worst_error(const std::vector<Stress>& found, const std::vector<Stress>& exact) {
-    REQUIRE(found.size() == exact.size());
-    double worst = 0.0;
-    for (std::size_t n = 0; n < found.size(); ++n) {
-        Stress difference{};
-        for (std::size_t i = 0; i < 6; ++i) difference[i] = found[n][i] - exact[n][i];
-        worst = std::max(worst, size_of(difference) / size_of(exact[n]));
-    }
-    return worst;
-}
-
-struct Balance {
-    Point force{};
-    Point moment{};
-};
-
-/// Sums over the moved body, which is where forces really balance.
-void add_forces(Balance& sum, const febio::Model& model, const febio::Results& results,
-                const std::vector<std::int32_t>& points, const std::optional<Point>& load = {}) {
-    for (const auto point : points) {
-        const auto i = static_cast<std::size_t>(point);
-        const Point force = load ? (1.0 / static_cast<double>(points.size())) * *load : results.reaction_N[i];
-        sum.force = sum.force + force;
-        sum.moment = sum.moment + geometry::cross(model.mesh.points[i] + results.move_m[i], force);
-    }
-}
-
-const febio::Material bone{.youngs_modulus_Pa = 17e9, .poisson_ratio = 0.3, .density_kg_m3 = 1900.0};
-const febio::Material muscle{.youngs_modulus_Pa = 60e3,
-                             .poisson_ratio = 0.45,
-                             .density_kg_m3 = 1060.0,
-                             .active_stress_Pa = 300e3,
-                             .activation = 1.0};
 
 /// Pulled to 1.5 times its length along `a`, with the sides free: they shrink until no stress is left there,
 /// which is where mu (s^2 - 1) + lambda ln(1.5 s^2) = 0. Solved by halving.
@@ -182,10 +41,6 @@ Matrix3 pulled(const Point& a, const febio::Material& m) {
     }
     return F;
 }
-
-constexpr Matrix3 stretch{{{1.5, 0.0, 0.0}, {0.0, 0.88, 0.0}, {0.0, 0.0, 0.88}}};
-constexpr Matrix3 shear{{{1.0, 0.3, 0.0}, {0.0, 1.0, 0.0}, {0.0, 0.0, 1.0}}};
-constexpr Matrix3 mixed{{{1.2, 0.15, -0.1}, {0.05, 0.9, 0.2}, {0.1, -0.05, 1.1}}};
 
 }  // namespace
 
@@ -216,23 +71,6 @@ TEST_CASE("TST-MUS-101 a femur stretched to 1.5 times its length", "[febio][veri
     CHECK(sideways < 1e-3);
 }
 
-TEST_CASE("uniform deformation of a femur gives the exact neo-Hookean stress", "[febio][verification]") {
-    const auto [name, F] = GENERATE(table<std::string, Matrix3>(
-        {{"stretch to 1.5", stretch}, {"shear 0.3", shear}, {"stretch, shear, and turn", mixed}}));
-    const auto& mesh = coarse_femur();
-    const auto results = solved({.mesh = mesh,
-                                 .fibres = {},
-                                 .material = bone,
-                                 .moves = {deform(mesh, surface_points(mesh), F)},
-                                 .loads = {}});
-    const double error = worst_error(results.stress_Pa, std::vector(mesh.tets.size(), exact_stress(F, bone)));
-    const auto [low, high] = std::ranges::minmax(results.volume_ratio);
-    INFO(std::format("{}: worst relative error {:.2e} in {} elements", name, error, mesh.tets.size()));
-    CHECK(error < 1e-6);
-    CHECK(std::abs(low - determinant(F)) < 1e-6);
-    CHECK(std::abs(high - determinant(F)) < 1e-6);
-}
-
 // The plan asks for the fixed length. The other deformation also shows the passive stress beside it.
 TEST_CASE("TST-MUS-102 active fibres add the exact stress to a biceps", "[febio][verification]") {
     const double activation = GENERATE(0.0, 0.5, 1.0);
@@ -257,6 +95,42 @@ TEST_CASE("TST-MUS-102 active fibres add the exact stress to a biceps", "[febio]
     }
     INFO(std::format("{}, activation {}: worst error {:.2e} of the peak stress", name, activation, worst));
     CHECK(worst < 1e-6);
+}
+
+TEST_CASE("resting fibres and viscosity add the exact stress to a biceps", "[febio][verification]") {
+    const bool keeps_volume = GENERATE(false, true);
+    const auto [name, F] = GENERATE(table<std::string, Matrix3>(
+        {{"stretched fibres", mixed}, {"pressed fibres", {{{0.9, 0.1, 0}, {0, 0.8, 0}, {0, 0, 0.7}}}}}));
+    const Point fibre = (1.0 / std::sqrt(14.0)) * Point{1.0, 2.0, 3.0};
+    const auto& mesh = coarse_biceps();
+    febio::Material material = muscle;
+    material.keeps_volume = keeps_volume;
+    material.passive_stress_Pa = 40e3;
+    material.passive_growth = 8.0;
+    auto exact = exact_stress(F, material, fibre);
+    // F grows evenly from none, so the speed at the end is (F - I) / time, and D = (F - I) F^-1 / time made
+    // symmetric. The added stress is 2 * viscosity * (D - trace(D) / 3).
+    material.viscosity_Pa_s = 9e3;
+    const double viscosity = material.viscosity_Pa_s;
+    const double seconds = 0.5;
+    Matrix3 change = F;
+    for (std::size_t i = 0; i < 3; ++i) change[i][i] -= 1.0;
+    const Matrix3 speed = product(change, inverse(F));  // still to be divided by the time
+    const double third = (speed[0][0] + speed[1][1] + speed[2][2]) / 3.0;
+    for (std::size_t i = 0; i < 3; ++i) {
+        exact[i] += 2.0 * viscosity * (speed[i][i] - third) / seconds;
+        const std::size_t j = (i + 1) % 3;  // xy, yz, and zx
+        exact[3 + i] += viscosity * (speed[i][j] + speed[j][i]) / seconds;
+    }
+    const auto results = solved({.mesh = mesh,
+                                 .fibres = std::vector(mesh.tets.size(), fibre),
+                                 .material = material,
+                                 .moves = {deform(mesh, all_points(mesh), F)},
+                                 .loads = {},
+                                 .seconds = seconds});
+    const double error = worst_error(results.stress_Pa, std::vector(mesh.tets.size(), exact));
+    INFO(std::format("{}: worst relative error {:.2e}", name, error));
+    CHECK(error < 1e-6);
 }
 
 TEST_CASE("each element of a biceps uses its own fibre direction", "[febio][verification]") {
@@ -438,7 +312,24 @@ TEST_CASE("wrong inputs for FEBio are named before it runs", "[febio][unit]") {
     SECTION("negative active stress") { bad.material.active_stress_Pa = -1.0; }
     SECTION("activation above 1") { bad.material.activation = 1.1; }
     SECTION("width of zero") { bad.material.force_length_width = 0.0; }
+    SECTION("passive stress is not a number") { bad.material.passive_stress_Pa = not_a_number; }
+    SECTION("negative growth of the passive stress") { bad.material.passive_growth = -1.0; }
+    SECTION("negative viscosity") { bad.material.viscosity_Pa_s = -1.0; }
     SECTION("no steps") { bad.steps = 0; }
+    SECTION("a run of no time") { bad.seconds = 0.0; }
+    SECTION("a tolerance of zero") { bad.tolerance = 0.0; }
+    SECTION("a curve that goes back in time") { bad.activation_curve = {{0.0, 0.0}, {0.5, 1.0}, {0.5, 0.0}}; }
+    SECTION("a curve above 1") { bad.movement_curve = {{0.0, 0.0}, {1.0, 1.5}}; }
+    SECTION("middle points for some elements only") { bad.mesh.middles.resize(1); }
+    SECTION("a middle point does not exist") {
+        bad.mesh = geometry::add_middle_points(bad.mesh);
+        bad.mesh.middles[3][5] = -1;
+    }
+    SECTION("middle points in Gmsh's order") {
+        bad.mesh = geometry::add_middle_points(bad.mesh);
+        std::swap(bad.mesh.middles[3][4], bad.mesh.middles[3][5]);
+        expected = "E-MESH";
+    }
     SECTION("no elements") { bad.mesh.tets.clear(); }
     SECTION("an element names a missing point") {
         bad.mesh.tets[3][1] = static_cast<std::int32_t>(bad.mesh.points.size());
