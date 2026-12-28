@@ -144,6 +144,12 @@ Json warnings_of(const Prepared& prepared, const FinishedRun& run, const RunFact
     return notes;
 }
 
+Json times_of(const adapters::SolverResults& results) {
+    Json times = Json::array();
+    for (const auto& moment : results.moments) times.push_back(moment.time_s);
+    return times;
+}
+
 }  // namespace
 
 Json summary_of(const Prepared& prepared, const FinishedRun& run, const RunFacts& facts,
@@ -159,6 +165,9 @@ Json summary_of(const Prepared& prepared, const FinishedRun& run, const RunFacts
             regions[name] = {{"points", found->second.size()}};
         }
     }
+    if (study.setup) {
+        for (const auto& [name, points] : facts.regions) regions[name] = {{"points", points.size()}};
+    }
     Json summary{{"format", 1}, {"study", study.name}};
     summary.update(results::record_origin(study, prepared.versions));
     summary.update({{"seconds", facts.seconds},
@@ -168,6 +177,7 @@ Json summary_of(const Prepared& prepared, const FinishedRun& run, const RunFacts
                     {"long_axis", facts.long_axis},
                     {"regions", regions},
                     {"results", numbers},
+                    {"saved_times_s", times_of(results)},
                     {"balance", as_json(balance)},
                     {"warnings", warnings_of(prepared, run, facts, balance, changed_volume)}});
     return summary;

@@ -11,6 +11,7 @@
 #include "core/geometry/mesh/store.hpp"
 #include "core/results/origin.hpp"
 #include "engine/study/keep.hpp"
+#include "engine/study/parts.hpp"
 #include "engine/study/shape.hpp"
 #include "engine/study/summary.hpp"
 
@@ -66,7 +67,13 @@ class StudyRun {
 
     Step keep_inputs() {
         facts_.inputs[shown(prepared_.study_file)] = files::fingerprint_of(prepared_.text);
-        for (const auto& path : {study().shape, study().mesh_file}) {
+        std::vector<fs::path> used{study().shape, study().mesh_file};
+        if (study().setup) {
+            used.push_back(study().setup->model_file);
+            for (const auto& part : study().setup->parts) used.push_back(part.mesh_file);
+            for (const auto& region : study().setup->regions) used.push_back(region.file);
+        }
+        for (const auto& path : used) {
             if (path.empty()) continue;
             const auto print = files::fingerprint(path);
             if (!print) return print.problem();
@@ -77,6 +84,7 @@ class StudyRun {
 
     Step mesh() {
         if (facts_.makes_own_mesh) return std::nullopt;
+        if (study().setup) return join();
         if (prepared_.go_on) return mesh_again();
         auto made = get_mesh(study(), run_.folder, tell_, stop_);
         if (!made) return made.problem();
@@ -85,6 +93,19 @@ class StudyRun {
         facts_.mesh_warnings = std::move(made.value().warnings);
         if (const auto seconds = made.value().seconds) facts_.seconds["mesh"] = *seconds;
         return std::nullopt;
+    }
+
+    /// The finished meshes of all parts as one, with the regions on them.
+    Step join() {
+        auto joined = load_parts(*study().setup);
+        if (!joined) return joined.problem();
+        parts_ = std::move(joined.value());
+        run_.mesh = parts_->mesh;
+        facts_.mesh = {{"points", run_.mesh.points.size()}, {"elements", run_.mesh.tets.size()}};
+        for (const auto& warning : parts_->warnings) facts_.mesh_warnings.push_back({warning, 0, "", false});
+        for (const auto& [name, place] : parts_->places) facts_.regions[name] = place.points;
+        const auto written = geometry::write_msh(run_.folder / "mesh.msh", run_.mesh);
+        return written ? std::nullopt : Step(written.problem());
     }
 
     /// The mesh of the first part of this run.
@@ -111,7 +132,7 @@ class StudyRun {
 
     /// Regions lie along the longest direction of the original shape, so the mesh does not change it.
     Step find_regions() {
-        if (facts_.makes_own_mesh) return std::nullopt;
+        if (facts_.makes_own_mesh || parts_) return std::nullopt;
         const auto shape = read_shape(study());
         if (!shape) return shape.problem();
         facts_.long_axis = geometry::long_axis(shape.value().points);
@@ -137,7 +158,12 @@ class StudyRun {
     }
 
     [[nodiscard]] adapters::SolverStep step() {
-        return {study(), run_.mesh, facts_.regions, run_.fibres, prepared_.solver_settings};
+        return {study(),
+                run_.mesh,
+                facts_.regions,
+                run_.fibres,
+                prepared_.solver_settings,
+                parts_ ? &*parts_ : nullptr};
     }
 
     Step solve() {
@@ -163,6 +189,10 @@ class StudyRun {
         if (!results) return keep_finished(results.problem());
         results_ = std::move(results.value());
         if (results_.mesh) run_.mesh = *results_.mesh;
+        if (parts_) {
+            if (auto table = forces_over_time(*study().setup, *parts_, results_))
+                results_.tables.push_back(std::move(*table));
+        }
         run_.solved = answer_of(results_);
         run_.von_mises_Pa = von_mises(run_.solved.stress_Pa);
         return std::nullopt;
@@ -207,10 +237,11 @@ class StudyRun {
 
     Step summarize() {
         const auto balance =
-            run_.solved.move_m.empty()
-                ? results::Balance{}
-                : results::force_balance(study(), facts_.regions, run_.mesh.points, run_.solved.move_m,
-                                         run_.solved.reaction_N, run_.solved.rounding_N);
+            run_.solved.move_m.empty() ? results::Balance{}
+            : parts_ ? balance_of(*study().setup, *parts_, run_.solved.move_m, run_.solved.reaction_N,
+                                  run_.solved.rounding_N)
+                     : results::force_balance(study(), facts_.regions, run_.mesh.points, run_.solved.move_m,
+                                              run_.solved.reaction_N, run_.solved.rounding_N);
         facts_.seconds["total"] = seconds_since(begin_);
         run_.summary = summary_of(prepared_, run_, facts_, balance, results_);
         if (auto problem = write("summary.json", text_of(run_.summary))) return problem;
@@ -226,6 +257,7 @@ class StudyRun {
     FinishedRun run_{};
     RunFacts facts_{};
     adapters::SolverResults results_{};
+    std::optional<geometry::JoinedParts> parts_{};  ///< of a study with a list of them
     std::vector<std::string> solver_files_{};
 };
 

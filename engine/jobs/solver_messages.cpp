@@ -49,8 +49,8 @@ void SolverMessages::pass_on() {
 }
 
 void SolverMessages::pass_on_piece(std::string text) {
-    text = without_titles(std::move(text));
     if (const auto share = solver_->progress(text).share) share_ = *share;
+    text = without_titles(std::move(text));
     const auto start = text.find_first_not_of('\n');
     if (start == std::string::npos) return;
     tell_("solve", std::min(share_, 1.0), text.substr(start, text.find_last_not_of('\n') + 1 - start));

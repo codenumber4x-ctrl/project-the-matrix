@@ -74,7 +74,10 @@ Outcome<Result> do_new(Session& session, const Json& inputs, Progress&) {
     const auto solver = tool_from<adapters::Solver>("solver.tissue", adapters::find_solver);
     if (!solver) return solver.problem();
     NewStudy study{name, part.value(), "", is_muscle(part.value()), mesher.value(), solver.value()};
-    if (const auto kind = text_in(inputs, "kind"); !kind.empty()) study.is_muscle = kind == "muscle";
+    if (const auto kind = text_in(inputs, "kind"); !kind.empty()) {
+        study.is_muscle = kind == "muscle";
+        study.for_parts = kind == "parts";
+    }
     if (const auto wanted = text_in(inputs, "mesh"); !wanted.empty()) {
         const auto mesh = session.find(wanted);
         if (!mesh) return mesh.problem();
@@ -123,8 +126,9 @@ void add_study_commands() {
     using namespace engine;
     const InputInfo study{"study", "item", "A study of the project, or a study file", true, nullptr, {}};
     auto kind = optional("kind", "choice",
-                         "What the example values are for. Else the tag \"muscle\" of the part decides");
-    kind.choices = {"bone", "muscle"};
+                         "What the example values are for. Else the tag \"muscle\" of the part decides. "
+                         "\"parts\" has no example values, and takes more parts, regions, and steps");
+    kind.choices = {"bone", "muscle", "parts"};
 
     add_command({.name = "NewStudy",
                  .group = kGroup,
@@ -149,6 +153,7 @@ void add_study_commands() {
                  .command_line = "matrix check STUDY",
                  .python = "study.check()"},
                 do_check);
+    add_setup_commands();
     add_run_commands();
 }
 
