@@ -293,12 +293,13 @@ TEST_CASE("TST-RUN-132 a run can go on, with the same end", "[engine][solver]") 
 
 TEST_CASE("TST-RUN-132 a stopped run goes on by command in the engine", "[engine][solver]") {
     const tests::EngineFolder engine;
-    ::setenv("LD_PRELOAD", MATRIX_STAND_IN, 1);  // for the engine, which knows the stand-in only by this
     const Place place;
     add_study_commands_once();
     Session session("test");
     const auto solver = GENERATE(from_range(list_solvers()));
     CAPTURE(solver->name());
+    // The engine knows the stand-in only by this. Real solvers are started without it.
+    if (solver->name() == "stand-in-solver") ::setenv("LD_PRELOAD", MATRIX_STAND_IN, 1);
     const auto folder = place.folder / "out";
     const auto study = place.study(solver->name(), kManySteps, slowly(solver->name()) + kSaveTenths);
     const auto run = [&](const std::string& name, const Json& inputs) {
