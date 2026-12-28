@@ -109,26 +109,18 @@ TEST_CASE("resting fibres and viscosity add the exact stress to a biceps", "[feb
     material.passive_growth = 8.0;
     auto exact = exact_stress(F, material, fibre);
     // F grows evenly from none, so the speed at the end is (F - I) / time, and D = (F - I) F^-1 / time made
-    // symmetric. The added stress is 2 * viscosity * (D - trace(D) / 3), which FEBio divides by J in a
-    // material that keeps its volume, where J is close to 1.
+    // symmetric. The added stress is 2 * viscosity * (D - trace(D) / 3).
     material.viscosity_Pa_s = 9e3;
-    const double viscosity = material.viscosity_Pa_s / (keeps_volume ? determinant(F) : 1.0);
+    const double viscosity = material.viscosity_Pa_s;
     const double seconds = 0.5;
-    Matrix3 speed{};
-    for (std::size_t j = 0; j < 3; ++j) {
-        // Row j of the inverse of F, from the cross products of its columns.
-        const auto column = [&](std::size_t c) { return Point{F[0][c], F[1][c], F[2][c]}; };
-        const Point row = (1.0 / determinant(F)) * geometry::cross(column((j + 1) % 3), column((j + 2) % 3));
-        for (std::size_t i = 0; i < 3; ++i) {
-            for (std::size_t k = 0; k < 3; ++k)
-                speed[i][k] += (F[i][j] - (i == j ? 1.0 : 0.0)) * row[k] / seconds;
-        }
-    }
+    Matrix3 change = F;
+    for (std::size_t i = 0; i < 3; ++i) change[i][i] -= 1.0;
+    const Matrix3 speed = product(change, inverse(F));  // still to be divided by the time
     const double third = (speed[0][0] + speed[1][1] + speed[2][2]) / 3.0;
     for (std::size_t i = 0; i < 3; ++i) {
-        exact[i] += 2.0 * viscosity * (speed[i][i] - third);
+        exact[i] += 2.0 * viscosity * (speed[i][i] - third) / seconds;
         const std::size_t j = (i + 1) % 3;  // xy, yz, and zx
-        exact[3 + i] += viscosity * (speed[i][j] + speed[j][i]);
+        exact[3 + i] += viscosity * (speed[i][j] + speed[j][i]) / seconds;
     }
     const auto results = solved({.mesh = mesh,
                                  .fibres = std::vector(mesh.tets.size(), fibre),

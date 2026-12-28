@@ -100,6 +100,26 @@ inline double determinant(const Matrix3& F) {
            F[0][2] * (F[1][0] * F[2][1] - F[1][1] * F[2][0]);
 }
 
+inline Matrix3 product(const Matrix3& a, const Matrix3& b) {
+    Matrix3 c{};
+    for (std::size_t i = 0; i < 3; ++i) {
+        for (std::size_t j = 0; j < 3; ++j) {
+            for (std::size_t k = 0; k < 3; ++k) c[i][j] += a[i][k] * b[k][j];
+        }
+    }
+    return c;
+}
+
+/// From the cross products of the columns.
+inline Matrix3 inverse(const Matrix3& m) {
+    const auto column = [&](std::size_t c) { return Point{m[0][c], m[1][c], m[2][c]}; };
+    Matrix3 rows{};
+    for (std::size_t j = 0; j < 3; ++j) {
+        rows[j] = (1.0 / determinant(m)) * geometry::cross(column((j + 1) % 3), column((j + 2) % 3));
+    }
+    return rows;
+}
+
 /// True stress of each material. T is the stress along the fibre, a its direction after the movement:
 ///   neo-Hookean     (mu (F F^T - I) + lambda ln J I) / J  +  T a a / J
 ///   keeps_volume    deviator of (mu F F^T / J^(2/3) + T a a) / J  +  K ln J / J I,  stretch without volume

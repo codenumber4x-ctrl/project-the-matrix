@@ -239,14 +239,14 @@ class Text {
     std::string text_;
 };
 
-void add_solid(Text& text, const Material& material, std::string_view tag) {
+/// The material without its fibres. `tag` is the name of its box in the file, and `bulk_Pa` its share of the
+/// resistance to a change of volume.
+void add_solid(Text& text, const Material& material, std::string_view tag, double bulk_Pa) {
     const double E = material.youngs_modulus_Pa, v = material.poisson_ratio;
     text.add("<{} type=\"{}\">", tag, material.keeps_volume ? "Mooney-Rivlin" : "neo-Hookean");
     if (material.density_kg_m3 > 0.0) text.add("<density>{}</density>", material.density_kg_m3);
     if (material.keeps_volume) {
-        // FEBio takes k only from the outermost material.
-        text.add("<c1>{}</c1><c2>0</c2>", 0.25 * E / (1.0 + v));
-        if (tag != "solid") text.add("<k>{}</k>", E / (3.0 * (1.0 - 2.0 * v)));
+        text.add("<c1>{}</c1><c2>0</c2><k>{}</k>", 0.25 * E / (1.0 + v), bulk_Pa);
     } else {
         text.add("<E>{}</E><v>{}</v>", E, v);
     }
@@ -254,42 +254,44 @@ void add_solid(Text& text, const Material& material, std::string_view tag) {
 }
 
 void add_material(Text& text, const Material& material) {
+    const bool active = material.active_stress_Pa > 0.0, passive = material.passive_stress_Pa > 0.0;
+    double bulk_Pa = material.youngs_modulus_Pa / (3.0 * (1.0 - 2.0 * material.poisson_ratio));
     text.add("<Material>\n");
-    if (has_fibres(material) || material.viscosity_Pa_s > 0.0) {
-        // The fibres come as element data. FEBio gives them to the mixture, and its parts inherit them.
+    if (active || passive || material.viscosity_Pa_s > 0.0) {
+        // Not an "uncoupled solid mixture": its viscous part tells the solver half of its true stiffness, so
+        // that runs hardly settle. FEBio wants a k above 0 in each uncoupled part, so they share it.
+        bulk_Pa /= 1.0 + active + passive;
+        std::string bulk;
+        if (material.keeps_volume) bulk = std::format("<k>{}</k>", bulk_Pa);
         const std::string_view kind = material.keeps_volume ? "uncoupled " : "";
-        text.add("<material id=\"1\" name=\"solid\" type=\"{}solid mixture\">\n", kind);
+        // The fibres come as element data. FEBio gives them to the mixture, and its parts inherit them.
+        text.add("<material id=\"1\" name=\"solid\" type=\"solid mixture\">\n");
         if (material.density_kg_m3 > 0.0) text.add("<density>{}</density>\n", material.density_kg_m3);
-        if (material.keeps_volume) {
-            text.add("<k>{}</k>\n",
-                     material.youngs_modulus_Pa / (3.0 * (1.0 - 2.0 * material.poisson_ratio)));
-        }
-        add_solid(text, material, "solid");
-        if (material.active_stress_Pa > 0.0) {
+        add_solid(text, material, "solid", bulk_Pa);
+        if (active) {
             // FEBio wants the true stress. A stretched fibre is thinner, so the force is multiplied by x.
             text.add(
-                "<solid type=\"{}active fiber stress\"><smax>{}</smax><activation lc=\"2\">{}</activation>"
+                "<solid type=\"{}active fiber stress\">{}<smax>{}</smax><activation "
+                "lc=\"2\">{}</activation>"
                 "<stl type=\"math\"><math>x*exp(-((x-1)^2)/{})</math></stl></solid>\n",
-                kind, material.active_stress_Pa, material.activation, material.force_length_width);
+                kind, bulk, material.active_stress_Pa, material.activation, material.force_length_width);
         }
-        if (material.passive_stress_Pa > 0.0) {
+        if (passive) {
             // It becomes straight at lambda, which no fibre reaches. FEBio crashes when the fibre is left
             // out.
             text.add(
-                "<solid type=\"{}fiber-exp-linear\"><c3>{}</c3><c4>{}</c4><c5>0</c5><lambda>10</lambda>"
+                "<solid type=\"{}fiber-exp-linear\">{}<c3>{}</c3><c4>{}</c4><c5>0</c5><lambda>10</lambda>"
                 "<fiber type=\"vector\">1,0,0</fiber>"
                 "</solid>\n",
-                kind, material.passive_stress_Pa, material.passive_growth);
+                kind, bulk, material.passive_stress_Pa, material.passive_growth);
         }
         if (material.viscosity_Pa_s > 0.0) {
-            // FEBio gives twice the stress in the uncoupled kind.
-            text.add("<solid type=\"Newtonian viscous solid{}\"><kappa>0</kappa><mu>{}</mu></solid>\n",
-                     material.keeps_volume ? " uncoupled" : "",
-                     material.keeps_volume ? 0.5 * material.viscosity_Pa_s : material.viscosity_Pa_s);
+            text.add("<solid type=\"Newtonian viscous solid\"><kappa>0</kappa><mu>{}</mu></solid>\n",
+                     material.viscosity_Pa_s);
         }
         text.add("</material>\n");
     } else {
-        add_solid(text, material, "material id=\"1\" name=\"solid\"");
+        add_solid(text, material, "material id=\"1\" name=\"solid\"", bulk_Pa);
     }
     text.add("</Material>\n");
 }
@@ -382,6 +384,8 @@ Outcome<std::string> write_feb(const Model& model, bool every_step) {
     // Each failed step is halved, up to 10 times.
     // No limit for the energy (etol): FEBio's product of force and movement cannot get below rounding when a
     // load is small. The limits for force and movement stay. min_residual is a squared force.
+    // beta matters here only for the stiffness of a viscous part, which is wrong by gamma / beta = 2 without
+    // it.
     const double step = model.seconds / model.steps;
     const double smallest_N = rounding_N(model);
     text.add(
@@ -390,7 +394,7 @@ Outcome<std::string> write_feb(const Model& model, bool every_step) {
         "<time_stepper type=\"default\"><max_retries>10</max_retries><opt_iter>12</opt_iter><dtmin>{}</dtmin>"
         "<dtmax>{}</dtmax><aggressiveness>1</aggressiveness><cutback>0.5</cutback></time_stepper>\n"
         "<solver type=\"solid\"><symmetric_stiffness>symmetric</symmetric_stiffness><dtol>{}</dtol>"
-        "<etol>0</etol><rtol>{}</rtol><min_residual>{}</min_residual><max_refs>25</max_refs>"
+        "<etol>0</etol><rtol>{}</rtol><min_residual>{}</min_residual><max_refs>25</max_refs><beta>0.5</beta>"
         "<qn_method type=\"BFGS\"><max_ups>0</max_ups></qn_method></solver></Control>\n",
         model.steps, step, every_step ? "OUTPUT_MAJOR_ITRS" : "OUTPUT_FINAL", step / 2048.0, step,
         model.tolerance, model.tolerance, smallest_N * smallest_N);
