@@ -104,7 +104,7 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 | Kratos | Structures, flow with structures | 10.4.4 | BSD-4 | Planned | Large pack |
 | MFEM | Large PDEs | 4.8 | BSD-3 | Planned | Large pack |
 | MOOSE | Contact on clusters | Set in T5 | LGPL-2.1 | Candidate | Large pack |
-| OpenFOAM | Air, heat, dust | v2606 | GPL-3 | Planned | GPL pack |
+| OpenFOAM | Air, heat, dust | v2412 in use, v2606 planned | GPL-3 | In use, only its own programs, see [proposal 0030](../decisions/0030-openfoam-from-conda-forge.md) | GPL pack |
 | Blender | Reads Z-Anatomy | 5.3 | GPL-3 | In use | GPL pack |
 | Steam Audio, IPC Toolkit | Sound rays, contact | 4.8.1, 1.6.2 | Apache-2.0, MIT | Candidate | Not decided |
 
