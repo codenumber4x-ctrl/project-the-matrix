@@ -392,13 +392,18 @@ std::optional<Problem> ResultsView::export_table(const QString& file) {
     if (!from)
         return Problem{"E-NOTFOUND", tr("No result is open").toStdString(),
                        tr("Open a run first").toStdString()};
+    // The moment that is shown
+    auto* scene = pqPVApplicationCore::instance()->animationManager()->getActiveScene();
+    const double time = scene ? scene->getAnimationTime() : 0.0;
+    vtkSMSourceProxy::SafeDownCast(from->getProxy())->UpdatePipeline(time);
     auto* factory = vtkSMProxyManager::GetProxyManager()->GetWriterFactory();
+    factory->UpdateAvailableWriters();  // else it may know none yet
     const auto made = vtkSmartPointer<vtkSMProxy>::Take(factory->CreateWriter(
         file.toUtf8().constData(), vtkSMSourceProxy::SafeDownCast(from->getProxy()), 0));
     auto* writer = vtkSMSourceProxy::SafeDownCast(made);
     if (writer) {
         writer->UpdateVTKObjects();
-        writer->UpdatePipeline();
+        writer->UpdatePipeline(time);
     }
     if (!QFileInfo::exists(file)) {
         return Problem{

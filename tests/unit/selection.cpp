@@ -72,6 +72,8 @@ TEST_CASE("A picked face grows up to a sharp edge, and a rule can take away") {
     const Json picked{{"by", "grow"}, {"place", {0.4, 0.6, 1.001}}, {"angle_rad", 0.5}};
     const auto top = select_by_rule(shape, RegionKind::kFaces, {rule(picked)});
     CHECK(top == select_by_rule(shape, RegionKind::kFaces, {rule(kTop)}));
+    const Json near_top{{"by", "patch"}, {"place", {0.4, 0.6, 1.001}}, {"angle_rad", 1.0}};
+    CHECK(select_by_rule(shape, RegionKind::kFaces, {rule(near_top)}) == top);
     auto minus = rule({{"by", "place"}, {"place", {0.4, 0.6, 1.0}}});
     minus.take_away = true;
     CHECK(select_by_rule(shape, RegionKind::kFaces, {rule(picked), minus}).size() == top.size() - 1);

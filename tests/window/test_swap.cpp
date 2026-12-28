@@ -54,8 +54,8 @@ class SwapTest : public QObject {
                 session.execute({"SetValue", {{"item", "moved"}, {"name", name}, {"value", value}}});
             QVERIFY2(set.ok(), set.ok() ? "" : (std::string(name) + ": " + set.problem().text).c_str());
         }
-        const auto& run = done(window, "RunStudy", {{"study", "moved"}});
-        QVERIFY2(run.state == Job::State::kFinished, run.problem.text.c_str());
+        const auto* run = &done(window, "RunStudy", {{"study", "moved"}});
+        QVERIFY2(run->state == Job::State::kFinished, run->problem.text.c_str());
         const auto summary = files::read_all(std::filesystem::path(project) / "runs/run-1/summary.json");
         QVERIFY(summary.ok());
         QVERIFY(Json::parse(summary.value())["versions"].contains("stand-in-solver"));

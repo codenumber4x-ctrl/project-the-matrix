@@ -127,28 +127,36 @@ Outcome<Item> item_for(Session& session, const std::string& name, const Item& pa
     return region;
 }
 
+/// From the inputs part, faces, and kind.
+Outcome<geometry::NamedRegion> region_from(const Session& session, const Json& inputs, const Item& part,
+                                           const Selectable& shape) {
+    if (part.kind != "part") return Problem{"E-INPUT", part.name + " is not a part", "Choose a part"};
+    const auto kind = geometry::read_region_kind(text_of(inputs, "kind"));
+    if (!kind) return kind.problem();
+    if (kind.value() == RegionKind::kVolume && shape.tets.empty()) {
+        return Problem{"E-MESH", part.name + " has no mesh, so it has no volume to choose from",
+                       "Mesh it first"};
+    }
+    const auto outline = shape_of(session, part);
+    if (!outline) return outline.problem();
+    auto rules = rules_of(inputs.at("faces"), shape, outline.value().points);
+    if (!rules) return rules.problem();
+    return geometry::make_region(text_of(inputs, "name"), kind.value(), std::move(rules.value()), shape);
+}
+
 Outcome<Result> name_region(Session& session, const Json& inputs, Progress&) {
     const auto part = session.find(text_of(inputs, "part"));
     if (!part) return part.problem();
     if (part.value().kind != "part") {
         return Problem{"E-INPUT", part.value().name + " is not a part", "Choose a part"};
     }
-    const auto kind = geometry::read_region_kind(text_of(inputs, "kind"));
-    if (!kind) return kind.problem();
     auto item = item_for(session, text_of(inputs, "name"), part.value());
     if (!item) return item.problem();
     const auto shape = shape_to_select(session, part.value());
     if (!shape) return shape.problem();
-    if (kind.value() == RegionKind::kVolume && shape.value().tets.empty()) {
-        return Problem{"E-MESH", part.value().name + " has no mesh, so it has no volume to choose from",
-                       "Mesh it first"};
-    }
-    const auto outline = shape_of(session, part.value());
-    if (!outline) return outline.problem();
-    auto rules = rules_of(inputs.at("faces"), shape.value(), outline.value().points);
-    if (!rules) return rules.problem();
-    const auto region =
-        geometry::make_region(item.value().name, kind.value(), std::move(rules.value()), shape.value());
+    const auto made = region_from(session, inputs, part.value(), shape.value());
+    if (!made) return made.problem();
+    const auto& region = made.value();
     const geometry::Matched found{
         geometry::select_by_rule(shape.value(), region.kind, region.rules), 1.0, {}};
     if (found.chosen.empty()) {
@@ -166,14 +174,20 @@ Outcome<Result> name_region(Session& session, const Json& inputs, Progress&) {
 }
 
 Outcome<Result> measure_region(Session& session, const Json& inputs, Progress&) {
-    const auto item = session.find(text_of(inputs, "region"));
+    const bool named = inputs.contains("region");
+    if (named == inputs.contains("faces") || named == inputs.contains("part")) {
+        return Problem{"E-INPUT", "Give a region, or a part and faces",
+                       "Not both, and not only one of the last two"};
+    }
+    const auto item = session.find(text_of(inputs, named ? "region" : "part"));
     if (!item) return item.problem();
-    const auto region = region_of(session, item.value());
-    if (!region) return region.problem();
-    const auto part = session.find(item.value().parent);
+    const auto part = named ? session.find(item.value().parent) : item;
     if (!part) return part.problem();
     const auto shape = shape_to_select(session, part.value());
     if (!shape) return shape.problem();
+    const auto region =
+        named ? region_of(session, item.value()) : region_from(session, inputs, part.value(), shape.value());
+    if (!region) return region.problem();
     const auto found = find_region(region.value(), shape.value());
     Result result{facts(shape.value(), region.value().kind, found), {}};
     Point low{1e300, 1e300, 1e300}, high{-1e300, -1e300, -1e300};
@@ -186,6 +200,11 @@ Outcome<Result> measure_region(Session& session, const Json& inputs, Progress&) 
         }
     }
     if (!found.chosen.empty()) result.value.update({{"low_m", low}, {"high_m", high}});
+    if (inputs.value("corners", false)) {
+        const auto patch = patch_of(shape.value(), region.value().kind, found.chosen);
+        const auto content = as_json(geometry::NamedRegion{"", patch.kind, {}, patch});
+        result.value["corners_m"] = content.value("corners_m", Json::array());
+    }
     if (auto problem = judge(item.value().name, found)) result.warnings.push_back(std::move(*problem));
     return result;
 }
@@ -271,17 +290,21 @@ void add_region_commands() {
                     {"name", "text", "A name of your own. An old one of this part is chosen again"},
                     {"faces", "any",
                      "Rules, such as {by: side, direction: [0, 0, 1], angle: 20 deg}. Others are all, plane, "
-                     "along, box, ball, grow, and place. take_away: true removes what a rule finds"},
-                    std::move(kind)},
+                     "along, box, ball, grow, patch, and place. take_away: true removes what a rule finds"},
+                    kind},
          .changes_project = true,
-         .command_line = "matrix region add PART NAME --by RULE",
+         .command_line = "matrix region add PART NAME RULES",
          .python = "part.name_region(name, rules)"},
         name_region);
     add_command({.name = "MeasureRegion",
                  .group = "Repair and mesh",
                  .label = "Measure region",
                  .help = "Finds a region on the newest mesh of its part, with its size and place.",
-                 .inputs = {{"region", "item", "The region"}},
+                 .inputs = {{"region", "item", "The region", false},
+                            {"part", "item", "Or a part, for faces without a name yet", false},
+                            {"faces", "any", "Rules, as for NameRegion", false},
+                            kind,
+                            {"corners", "flag", "Gives the corners of each piece too", false, false}},
                  .command_line = "matrix region show REGION",
                  .python = "region.measure()"},
                 measure_region);

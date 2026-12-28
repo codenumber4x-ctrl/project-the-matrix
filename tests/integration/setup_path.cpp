@@ -115,8 +115,7 @@ TEST_CASE("from a shape to saved results, with undo, save, and open again",
     CHECK(run["summary"]["balance"]["passed"] == true);
 }
 
-// covers TST-ADP-134
-TEST_CASE("three steps follow their curves", "[engine][febio][ftetwild][setup]") {
+TEST_CASE("TST-ADP-134: three steps follow their curves", "[engine][febio][ftetwild][setup]") {
     Bone bone;
     bone.run("SetCurve",
              {{"study", "press"}, {"name", "up"}, {"points", "[[0 s, 0], [1 s, 1], [2 s, 0.25]]"}});
@@ -152,8 +151,8 @@ TEST_CASE("three steps follow their curves", "[engine][febio][ftetwild][setup]")
     }
 }
 
-// covers TST-RUN-130
-TEST_CASE("results are saved at exactly the times that were asked for", "[engine][febio][ftetwild][setup]") {
+TEST_CASE("part of TST-RUN-130: results are saved at exactly the times that were asked for",
+          "[engine][febio][ftetwild][setup]") {
     Bone bone;
     bone.run("AddCondition", {{"study", "press"}, {"kind", "hold"}, {"region", "knee"}});
     bone.run("AddCondition",
@@ -240,8 +239,8 @@ struct Spine : Bone {
 
 }  // namespace
 
-// covers TST-ADP-133
-TEST_CASE("two parts of different materials, tied and sliding", "[engine][febio][ftetwild][setup]") {
+TEST_CASE("TST-ADP-133: two parts of different materials, tied and sliding",
+          "[engine][febio][ftetwild][setup]") {
     Spine spine;
     spine.run("AddPart", {{"study", "press"}, {"part", "vertebra"}});
     spine.run("AddCondition", {{"study", "press"}, {"kind", "hold"}, {"region", "under"}});
@@ -258,8 +257,7 @@ TEST_CASE("two parts of different materials, tied and sliding", "[engine][febio]
     CHECK(last[3] == Catch::Approx(-last[6]).epsilon(0.01));
 }
 
-// covers TST-ADP-132
-TEST_CASE("each kind of condition acts in the direction that is expected",
+TEST_CASE("TST-ADP-132: each kind of condition acts in the direction that is expected",
           "[engine][febio][ftetwild][setup]") {
     Spine spine;
     const auto add = [&](const char* kind, const char* region, Json value) {

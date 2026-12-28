@@ -350,7 +350,7 @@ void add_setup_commands() {
          name,
          step,
          always},
-        "matrix study feature STUDY FEATURE --region REGION NAME=VALUE", "study.add_physics(region, feature)",
+        "matrix study feature STUDY FEATURE NAME=VALUE --region REGION", "study.add_physics(feature, region)",
         add_physics);
     add("AddStep", "Add step", "Adds a step after the last one, with the same solver.",
         {study,
@@ -374,7 +374,7 @@ void add_setup_commands() {
          optional("at", "any", "Saves at these times, such as [0.2 s, 1 s]"),
          optional("own", "any", "A list of more values, by their names in the solver")},
         "matrix study outputs STUDY --values movement,stress --every 0.1s",
-        "study.choose_outputs(values, every)", choose_outputs);
+        "study.choose_outputs(values)", choose_outputs);
 }
 
 }  // namespace matrix

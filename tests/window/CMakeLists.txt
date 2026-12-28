@@ -3,7 +3,7 @@ find_package(Qt6 6.12 REQUIRED COMPONENTS Test)
 find_program(XVFB_RUN xvfb-run REQUIRED)
 set(CMAKE_AUTOMOC ON)
 
-foreach(name parts window runs swap speed)
+foreach(name parts window runs swap setup speed)
   set(program matrix_tests_window_${name})
   add_executable(${program} test_${name}.cpp test_commands.cpp)
   target_link_libraries(${program} PRIVATE matrix_desktop matrix_adapters Qt6::Test)
@@ -23,6 +23,11 @@ set_property(TEST "integration: python test_same_everywhere" DIRECTORY ${PROJECT
   APPEND PROPERTY ENVIRONMENT "MATRIX_CONSOLE_PROGRAM=$<TARGET_FILE:matrix_tests_window_console>")
 set_property(TEST "integration: python test_same_everywhere" DIRECTORY ${PROJECT_SOURCE_DIR}/tests
   APPEND PROPERTY LABELS window)
+set_property(TEST "integration: python test_setup_everywhere" DIRECTORY ${PROJECT_SOURCE_DIR}/tests
+  APPEND PROPERTY ENVIRONMENT "MATRIX_CONSOLE_PROGRAM=$<TARGET_FILE:matrix_tests_window_console>")
+set_property(TEST "integration: python test_setup_everywhere" DIRECTORY ${PROJECT_SOURCE_DIR}/tests
+  APPEND PROPERTY LABELS window)
+set_tests_properties("window: setup" PROPERTIES LABELS "window;febio;ftetwild;engine")
 set_tests_properties("window: speed" PROPERTIES LABELS "window;performance" RUN_SERIAL TRUE)
 set_tests_properties("window: runs" PROPERTIES LABELS "window;febio;ftetwild;engine")
 set_tests_properties("window: swap" PROPERTIES LABELS "window;engine")

@@ -11,7 +11,7 @@ import pytest
 import matrix as mx
 from matrix import _core
 from matrix.cli import table
-from matrix.project import Item, Mesh, Part, Project, ProjectRun, ProjectSettings, Study
+from matrix.project import Item, Mesh, Part, Project, ProjectRun, ProjectSettings, Region, Study
 from matrix.tools import Tool
 
 COMMANDS = {one["name"]: one for one in _core.list_commands()}
@@ -40,6 +40,9 @@ def leg(femur, femur_mesh, tmp_path_factory):
             study = leg.add_study("stance", thigh, mesh=mesh, kind="bone")
             study["resources.cores"] = 1
             study.run()
+            thigh.name_region("knee", {"by": "along", "share": [0, 0.1]})
+            thigh.name_region("hip", {"by": "along", "share": [0.9, 1]})
+            leg.add_study("press", thigh, kind="parts")
             mx.Material("my bone", density="1900 kg/m^3")
             leg.parameters["hand_load"] = "20 N"
             leg.import_file(original, units="mm", name="from original")
@@ -69,7 +72,7 @@ def test_TST_CORE_131_every_command_has_a_word_on_the_command_line():
     assert COMMANDS["SaveProject"]["command_line"] == "automatic after each command"
 
 
-OBJECTS = {"project": Project, "item": Item, "part": Part, "muscle": Part, "mesh": Mesh, "study": Study, "run": ProjectRun}
+OBJECTS = {"project": Project, "item": Item, "part": Part, "muscle": Part, "mesh": Mesh, "region": Region, "study": Study, "run": ProjectRun}
 OWN_VALUES = {("project", "settings"): ProjectSettings, ("item", "name"): None}
 
 
@@ -146,6 +149,15 @@ def good_inputs(leg: Project, folder: Path) -> dict[str, dict]:
         "MeshAgain": {"mesh": "mesh-1", "size": "20 mm", "max_change": "2 mm"},
         "MakeFibres": {"muscle": "part-1", "start": "0:0.2", "end": "0.8:1"},
         "NewStudy": {"name": "walk", "part": "part-1", "kind": "bone"},
+        "NameRegion": {"part": "part-1", "name": "shaft", "faces": {"by": "along", "share": [0.4, 0.6]}},
+        "MeasureRegion": {"region": "knee"},
+        "AddPart": {"study": "press", "part": "holed", "rigid": True, "mesh": "thigh mesh"},
+        "AddCondition": {"study": "press", "kind": "hold", "region": "knee"},
+        "AddContact": {"study": "press", "a": "knee", "b": "hip"},
+        "AddPhysics": {"study": "press", "feature": "load/pressure", "region": "hip", "values": {"pressure": "3 kPa"}},
+        "AddStep": {"study": "press", "name": "later"},
+        "SetCurve": {"study": "press", "name": "ramp", "points": [["0 s", 0], ["1 s", 1]]},
+        "ChooseOutputs": {"study": "press", "every": "0.5 s"},
         "CheckStudy": {"study": "study-1"},
         "RunStudy": {"study": "study-1"},
         "StopRun": run,
