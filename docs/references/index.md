@@ -6,6 +6,8 @@ Links to tools are on their own pages in `tools/`.
 :hidden:
 
 muscle-data
+ear-shapes
+hearing
 ```
 
 ## Models and data
@@ -15,6 +17,8 @@ muscle-data
 | Reference anatomy, CC BY-SA 4.0 | [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) |
 | Shapes for tests, CC BY 4.0, [proposed](../decisions/0021-bodyparts3d-for-tests.md) | [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) |
 | Human muscle measurements, for the gracilis | [Muscle data](muscle-data.md) |
+| The ear in Z-Anatomy, compared with human ears, and a first study | [Ear shapes](ear-shapes.md) |
+| Hearing, from sound to the nerve, compared with people | [Hearing](hearing.md) |
 | Muscle model comparison, with code and data | [Millard et al., 2013](https://pubmed.ncbi.nlm.nih.gov/23445050/), [data](https://simtk.org/projects/opensim_muscle) |
 | Muscle in crash simulation | [Extended Hill model in LS-DYNA](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5581498/) |
 | 3D muscle on Z-Anatomy | [Z-Twin preprint](https://arxiv.org/abs/2612.05768) |
