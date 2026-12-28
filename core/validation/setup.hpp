@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "core/commands/command.hpp"
+#include "core/validation/flow.hpp"
 
 /// The one form of a study with a list of parts, for every kind of physics: solids, flow, heat, and so on.
 /// Everything here is in our own words and in SI units, so that another solver can take over. What only one
@@ -51,11 +52,10 @@ struct ConditionKind {
     std::string quantity;  ///< of its value, as in a schema: force, speed, ... Empty: it has no value
     int count = 1;         ///< of numbers in the value: 1, or 3 for x, y, and z
     std::string help;
-    bool operator==(const ConditionKind&) const = default;
 };
 
 std::vector<ConditionKind> condition_kinds();
-/// For an adapter, when it is registered. A kind that is there already must be the same.
+/// For an adapter, when it is registered. A kind that is there already must have the same value.
 std::optional<Problem> add_condition_kind(ConditionKind kind);
 
 /// What happens at some place.
@@ -97,6 +97,7 @@ struct Setup {
     std::vector<SetupPart> parts;
     std::vector<SetupRegion> regions;  ///< those that the study uses
     std::vector<std::string> sides;    ///< named sides of the space around the parts, such as inlet or y_low
+    std::optional<FlowSpace> space;    ///< that a fluid flows through
     std::vector<SetupMaterial> materials;
     std::vector<SetupCurve> curves;
     std::vector<SetupCondition> conditions;  ///< in every step

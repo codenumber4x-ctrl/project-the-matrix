@@ -37,7 +37,7 @@ struct MeshKey {
     std::string shape;    ///< fingerprint of the file with the shape
     std::string options;  ///< all settings of the mesher, in a fixed order
 };
-/// Where the cache keeps this mesh. fTetWild gives another mesh each time, so a stored one is used again.
+/// Where the cache keeps this mesh. Some meshers give another mesh each time, so a stored one is used again.
 std::filesystem::path place_in_cache(const std::filesystem::path& cache, const MeshKey& key);
 
 }  // namespace matrix::geometry
