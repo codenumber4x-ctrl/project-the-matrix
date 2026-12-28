@@ -81,6 +81,10 @@ class Solver : public JobTool {
                                                 const Limits& limits) const;
     /// Reads new messages, which may be cut anywhere.
     [[nodiscard]] virtual SolverProgress progress(std::string_view messages) const = 0;
+    /// All moments that are finished in `folder`, also when the solver failed, was stopped, or is still at
+    /// work. Without a word of its own, a solver has them only at the end.
+    [[nodiscard]] virtual SolverResults saved_moments(const SolverStep& step,
+                                                      const std::filesystem::path& folder) const;
     /// Never takes files that end too early for a result.
     [[nodiscard]] virtual Outcome<SolverResults> read_results(const SolverStep& step,
                                                               const std::filesystem::path& folder) const = 0;
