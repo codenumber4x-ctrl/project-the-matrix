@@ -154,7 +154,11 @@ Json summary_of(const Prepared& prepared, const FinishedRun& run, const RunFacts
     const double changed_volume =
         moved ? numbers["share_of_volume_changed_by_over_10_percent"].get<double>() : 0.0;
     Json regions = Json::object();
-    for (const auto& [name, points] : facts.regions) regions[name] = {{"points", points.size()}};
+    for (const auto& [name, shares] : study.regions) {  // in the order of the study
+        if (const auto found = facts.regions.find(name); found != facts.regions.end()) {
+            regions[name] = {{"points", found->second.size()}};
+        }
+    }
     Json summary{{"format", 1}, {"study", study.name}};
     summary.update(results::record_origin(study, prepared.versions));
     summary.update({{"seconds", facts.seconds},
