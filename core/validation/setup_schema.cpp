@@ -134,8 +134,7 @@ Field conditions(std::string help) {
          .kind = "text",
          .help =
              "A curve that the value is multiplied by. Without it, the value grows evenly to its full size",
-         .required = false},
-        tool_section("What only this tool has for it")};
+         .required = false}};
     for (const auto& kind : kinds) {
         if (kind.quantity.empty()) continue;
         all.fields.push_back({.name = "value",
@@ -144,6 +143,7 @@ Field conditions(std::string help) {
                               .count = static_cast<std::size_t>(kind.count),
                               .when = of(kind.name)});
     }
+    all.fields.push_back(tool_section("What only this tool has for it"));  // last: "*" fits any name
     return all;
 }
 

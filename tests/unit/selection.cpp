@@ -63,11 +63,8 @@ TEST_CASE("Rules find sides, planes, boxes, balls, and slices") {
     CHECK(area_of(shape, faces(slice)) == Approx(2.0));
     CHECK(select_by_rule(shape, RegionKind::kVolume, {rule(slice)}).size() == 4 * 4 * 6);
     CHECK(select_by_rule(shape, RegionKind::kPoints, {rule(slice)}).size() == 2 * 25);
-    CHECK(select_by_rule(shape, RegionKind::kPoints,
-                         {rule({
-        {"by", "ball"}, {"place", {0, 0, 0}}, {"distance_m", 0.26}}})
-})
-              .size() == 4);
+    const Json ball{{"by", "ball"}, {"place", {0, 0, 0}}, {"distance_m", 0.26}};
+    CHECK(select_by_rule(shape, RegionKind::kPoints, {rule(ball)}).size() == 4);
 }
 
 TEST_CASE("A picked face grows up to a sharp edge, and a rule can take away") {

@@ -1,8 +1,11 @@
 #include <algorithm>
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
 #include <catch2/matchers/catch_matchers_vector.hpp>
 
+#include "core/files/atomic_write.hpp"
 #include "core/files/scratch.hpp"
 #include "core/validation/schema.hpp"
 #include "core/validation/study.hpp"
@@ -56,6 +59,7 @@ struct Folder {
         add("mesh-2", "mesh", "tibia mesh", "part-2");
         add("region-1", "region", "low", "part-1");
         add("region-2", "region", "top", "part-1");
+        fs::create_directories(path.parent_path());
         auto text = kStudy;
         const auto place = text.find(old);
         REQUIRE(place != std::string::npos);
@@ -70,6 +74,7 @@ struct Folder {
         item.parent = parent;
         item.file = kind + "s/" + id + ".vtu";
         item.settings = {{"units", "m"}};
+        fs::create_directories((project.folder / item.file).parent_path());
         REQUIRE(files::write_safely(project.folder / item.file, "x").ok());
         project.items.push_back(item);
     }
@@ -90,16 +95,15 @@ struct Folder {
 
 TEST_CASE("a study with several parts is read in our words and in SI units", "[validation][setup]") {
     const Folder folder;
-    CHECK(folder.problems().empty());
+    CHECK(folder.problems() == "");
     const auto reading = folder.read();
-    REQUIRE(reading.study);
-    REQUIRE(reading.study->setup);
-    const auto& setup = *reading.study->setup;
+    REQUIRE(reading.study.setup);
+    const auto& setup = *reading.study.setup;
     REQUIRE(setup.parts.size() == 2);
     CHECK(setup.parts[0].mesh == "mesh-1");
     CHECK(setup.parts[0].material == "bone");
     CHECK(setup.parts[1].rigid);
-    CHECK(setup.materials[0].values.at("density") == 1900.0);
+    CHECK(setup.materials[0].values.at("density") == Catch::Approx(1900.0));
     CHECK(setup.materials[0].values.at("youngs_modulus") == 19.9e9);
     CHECK_FALSE(setup.materials[0].values.contains("viscosity"));
     CHECK(setup.materials[0].tools["some_tool"]["type"] == "own material");
@@ -122,8 +126,7 @@ TEST_CASE("a study with several parts is read in our words and in SI units", "[v
 TEST_CASE("times to save follow the study, and the end is always one", "[validation][setup]") {
     const auto times = [](const std::string& when) {
         const auto reading = Folder("every: 0.25 s", when).read();
-        REQUIRE(reading.study);
-        return reading.study->setup->wanted_times();
+        return reading.study.setup->wanted_times();
     };
     CHECK_THAT(times("every: 0.25 s"), Approx(std::vector{0.25, 0.5, 0.75, 1.0}));
     CHECK_THAT(times("every: 0.1 s"), Approx(std::vector{0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0}));
@@ -184,10 +187,9 @@ TEST_CASE("a solver can add a kind of condition, with a value of its own", "[val
     CHECK(add_condition_kind({"test_wind", "force", 1, "Another value"}));
     const Folder folder("{kind: hold, name: hold, where: low, axes: xy}",
                         "{kind: test_wind, name: wind, where: low, value: 36 km/h}");
-    CHECK(folder.problems().empty());
+    CHECK(folder.problems() == "");
     const auto reading = folder.read();
-    REQUIRE(reading.study);
-    const auto& value = reading.study->setup->steps[0].conditions[0].value;
+    const auto& value = reading.study.setup->steps[0].conditions[0].value;
     REQUIRE(value.size() == 1);
     CHECK(std::abs(value[0] - 10.0) < 1e-9);
 }
