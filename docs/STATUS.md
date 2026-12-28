@@ -1,6 +1,6 @@
 # Status
 
-**Now:** stage 3, foundation, has begun. The trials of stage 2 are partly pending. **Last updated:** 27
+**Now:** stage 3, foundation, has begun. The trials of stage 2 are partly pending. **Last updated:** 28
 December 2026.
 
 The owner approved the plan as a starting point on 27 December 2026 and asked to begin with the
@@ -124,6 +124,9 @@ Every requirement has a design, and every design has a planned test. The
    fail. All are [stored as test cases](testing/test-plan.md).
 3. Muscles move bones, with Project Chrono.
 4. Heat, touch, and surroundings.
+   Hearing has begun: the [ear shapes](references/ear-shapes.md) are measured and meshed, and one study presses on the
+   eardrum. The cochlea of the atlas has less than one true turn, and the platform still lacks vibration,
+   joined parts, and better elements for thin sheets.
 5. Beside these: trials T3 and T5. Bring the remaining
    "Written" designs to "Detailed", starting with meshing, mechanics, and flow.
 
