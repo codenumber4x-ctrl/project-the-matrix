@@ -39,12 +39,12 @@ const Word kWords[] = {{"distance", "distance_m", units::kLength}, {"angle", "an
                        {"high", "high", units::kLength},           {"direction", "direction", units::kNone}};
 
 /// Between two shares of the length along a direction, or along the longest one.
-std::optional<Problem> put_share(Json& rule, const Selectable& shape) {
+std::optional<Problem> put_share(Json& rule, const Selectable& shape, const std::vector<Point>& outline) {
     const auto share = rule["share"];
     if (!share.is_array() || share.size() != 2 || !share[0].is_number() || !share[1].is_number()) {
         return Problem{"E-INPUT", "A share is two numbers from 0 to 1", "Such as share: [0, 0.1]"};
     }
-    if (!rule.contains("direction")) rule["direction"] = geometry::long_axis(shape.points);
+    if (!rule.contains("direction")) rule["direction"] = geometry::long_axis(outline);
     Point direction{};
     for (std::size_t i = 0; i < 3; ++i) direction[i] = rule["direction"].at(i).get<double>();
     direction = (1.0 / geometry::length(direction)) * direction;
@@ -58,7 +58,7 @@ std::optional<Problem> put_share(Json& rule, const Selectable& shape) {
     return std::nullopt;
 }
 
-Outcome<geometry::SelectRule> rule_of(Json rule, const Selectable& shape) {
+Outcome<geometry::SelectRule> rule_of(Json rule, const Selectable& shape, const std::vector<Point>& outline) {
     if (rule.is_string()) rule = {{"by", rule}};
     if (!rule.is_object()) {
         return Problem{"E-INPUT", "A rule is a table",
@@ -85,7 +85,7 @@ Outcome<geometry::SelectRule> rule_of(Json rule, const Selectable& shape) {
         return Problem{"E-INPUT", "A direction is three numbers", "Such as [0, 0, 1]"};
     }
     if (rule.contains("share")) {
-        if (auto problem = put_share(rule, shape)) return *problem;
+        if (auto problem = put_share(rule, shape, outline)) return *problem;
     }
     return geometry::read_rule(rule);
 }
@@ -143,7 +143,9 @@ Outcome<Result> name_region(Session& session, const Json& inputs, Progress&) {
         return Problem{"E-MESH", part.value().name + " has no mesh, so it has no volume to choose from",
                        "Mesh it first"};
     }
-    auto rules = rules_of(inputs.at("faces"), shape.value());
+    const auto outline = shape_of(session, part.value());
+    if (!outline) return outline.problem();
+    auto rules = rules_of(inputs.at("faces"), shape.value(), outline.value().points);
     if (!rules) return rules.problem();
     const auto region =
         geometry::make_region(item.value().name, kind.value(), std::move(rules.value()), shape.value());
@@ -212,7 +214,8 @@ Outcome<geometry::NamedRegion> region_of(const Session& session, const Item& reg
     return geometry::read_region(content.value());
 }
 
-Outcome<std::vector<geometry::SelectRule>> rules_of(const Json& rules, const Selectable& shape) {
+Outcome<std::vector<geometry::SelectRule>> rules_of(const Json& rules, const Selectable& shape,
+                                                    const std::vector<Point>& outline) {
     Json list = rules;
     if (list.is_string() && !list.get_ref<const std::string&>().empty() &&
         std::string_view("[{").find(list.get_ref<const std::string&>().front()) != std::string_view::npos) {
@@ -223,7 +226,7 @@ Outcome<std::vector<geometry::SelectRule>> rules_of(const Json& rules, const Sel
     if (!list.is_array()) list = Json::array({list});
     std::vector<geometry::SelectRule> all;
     for (const auto& one : list) {
-        auto rule = rule_of(one, shape);
+        auto rule = rule_of(one, shape, outline);
         if (!rule) return rule.problem();
         all.push_back(std::move(rule.value()));
     }

@@ -3,6 +3,8 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_vector.hpp>
+#include <fstream>
+#include <sstream>
 
 #include "adapters/commands/all_commands.hpp"
 #include "core/commands/session.hpp"
@@ -27,6 +29,8 @@ struct Bone {
 
     Bone() {
         add_all_commands();
+        ::setenv("XDG_CONFIG_HOME", (scratch.path() / "config").c_str(), 1);  // not those of the user
+        ::setenv("XDG_STATE_HOME", (scratch.path() / "state").c_str(), 1);
         run("NewProject", {{"path", folder.string()}});
         run("ImportFile",
             {{"path", tests::body_part_file("FJ3365").string()}, {"units", "mm"}, {"name", "femur"}});
@@ -54,6 +58,29 @@ struct Bone {
     }
     std::string study() { return session.text("studies/press.yaml").value(); }
 };
+
+/// One field at one saved moment of a run, three numbers for each point.
+std::vector<double> field_in(const Json& run, const std::string& file, const std::string& name) {
+    const auto read = results::Run::open(fs::path(run["folder"].get<std::string>()) / file);
+    if (!read) FAIL(read.problem().text);
+    const auto field = read.value().field(name);
+    if (!field) FAIL(field.problem().text);
+    return field.value().values;
+}
+
+/// The last row of tables/forces.csv, or any other, as numbers.
+std::vector<std::vector<double>> forces_in(const Json& run) {
+    std::ifstream file(fs::path(run["folder"].get<std::string>()) / "tables/forces.csv");
+    std::vector<std::vector<double>> rows;
+    std::string line;
+    REQUIRE(std::getline(file, line));
+    while (std::getline(file, line)) {
+        std::istringstream words(line);
+        rows.emplace_back();
+        for (std::string word; std::getline(words, word, ',');) rows.back().push_back(std::stod(word));
+    }
+    return rows;
+}
 
 std::vector<double> times_in(const Json& run) {
     REQUIRE(run["state"] == "ok");
@@ -83,4 +110,91 @@ TEST_CASE("from a shape to saved results, with undo, save, and open again",
     INFO(run.dump(1));
     CHECK_THAT(times_in(run), Approx(std::vector{0.25, 0.5, 0.75, 1.0}));
     CHECK(run["summary"]["balance"]["passed"] == true);
+}
+
+// covers TST-ADP-134
+TEST_CASE("three steps follow their curves", "[engine][febio][ftetwild][setup]") {
+    Bone bone;
+    bone.run("SetCurve",
+             {{"study", "press"}, {"name", "up"}, {"points", "[[0 s, 0], [1 s, 1], [2 s, 0.25]]"}});
+    bone.run("SetCurve", {{"study", "press"},
+                          {"name", "jump"},
+                          {"points", "[[0 s, 0], [2 s, 0.5], [3 s, 1]]"},
+                          {"shape", "steps"}});
+    bone.run("AddCondition", {{"study", "press"}, {"kind", "hold"}, {"region", "knee"}, {"always", true}});
+    const auto load = [&](const char* force, const char* curve) {
+        bone.run("AddCondition", {{"study", "press"},
+                                  {"kind", "load"},
+                                  {"region", "hip"},
+                                  {"value", std::string("[0 N, 0 N, ") + force + "]"},
+                                  {"over_time", curve}});
+    };
+    load("-100 N", "up");
+    bone.run("AddStep", {{"study", "press"}, {"name", "less"}, {"steps", 4}});
+    load("-100 N", "up");
+    bone.run("AddStep", {{"study", "press"}, {"name", "more"}, {"steps", 2}});
+    load("-60 N", "jump");
+    bone.run("ChooseOutputs", {{"study", "press"}, {"every_steps", 1}});
+    const auto run = bone.run("RunStudy", {{"study", "press"}});
+    const auto times = times_in(run);
+    CHECK_THAT(times, Approx(std::vector{0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.25, 1.5, 1.75,
+                                         2.0, 2.5, 3.0}));
+    const auto rows = forces_in(run);
+    REQUIRE(rows.size() == times.size());
+    for (std::size_t i = 0; i < times.size(); ++i) {
+        const double t = times[i];
+        const double wanted = t <= 1.0 ? 100.0 * t : t <= 2.0 ? 100.0 * (1.0 - 0.75 * (t - 1.0)) : 60.0;
+        INFO("at " << t << " s");
+        CHECK(rows[i][3] == Catch::Approx(wanted).epsilon(1e-3));
+    }
+}
+
+// covers TST-RUN-130
+TEST_CASE("results are saved at exactly the times that were asked for", "[engine][febio][ftetwild][setup]") {
+    Bone bone;
+    bone.run("AddCondition", {{"study", "press"}, {"kind", "hold"}, {"region", "knee"}});
+    bone.run("AddCondition",
+             {{"study", "press"}, {"kind", "move"}, {"region", "hip"}, {"value", "[0 mm, 0 mm, -0.1 mm]"}});
+    const auto saved = [&](Json when) {
+        when["study"] = "press";
+        bone.run("ChooseOutputs", when);
+        return times_in(bone.run("RunStudy", {{"study", "press"}}));
+    };
+    CHECK_THAT(saved({{"every_steps", 1}}),
+               Approx(std::vector{0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0}));
+    CHECK_THAT(saved({{"every_steps", 3}}), Approx(std::vector{0.3, 0.6, 0.9, 1.0}));
+    CHECK_THAT(saved({{"every", "0.1 s"}}),
+               Approx(std::vector{0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0}));
+    CHECK_THAT(saved({{"at", "[0.07 s, 0.5 s, 0.93 s]"}}), Approx(std::vector{0.07, 0.5, 0.93, 1.0}));
+}
+
+TEST_CASE("the same study with one part and with a list of parts gives the same numbers",
+          "[engine][febio][ftetwild][setup]") {
+    Bone bone;
+    const auto ends = [&](const char* name, Json share) {
+        bone.run("NameRegion", {{"part", "femur"},
+                                {"name", name},
+                                {"kind", "points"},
+                                {"faces", {{"by", "along"}, {"share", share}}}});
+    };
+    ends("low", {0, 0.1});
+    ends("high", {0.9, 1});
+    bone.run("AddCondition", {{"study", "press"}, {"kind", "hold"}, {"region", "low"}});
+    bone.run("AddCondition",
+             {{"study", "press"}, {"kind", "load"}, {"region", "high"}, {"value", "[0 N, 0 N, -100 N]"}});
+    bone.run("NewStudy", {{"name", "old"}, {"part", "femur"}, {"kind", "bone"}, {"mesh", "femur mesh"}});
+    const auto now = bone.run("RunStudy", {{"study", "press"}}),
+               old = bone.run("RunStudy", {{"study", "old"}});
+    CHECK(old["summary"]["balance"]["passed"] == true);
+    for (const char* name : {"movement", "stress", "reaction"}) {
+        INFO(name);
+        const auto a = field_in(now, "result.vtu", name), b = field_in(old, "result.vtu", name);
+        REQUIRE(a.size() == b.size());
+        double most = 0.0, apart = 0.0;
+        for (std::size_t i = 0; i < a.size(); ++i) {
+            most = std::max(most, std::abs(b[i]));
+            apart = std::max(apart, std::abs(a[i] - b[i]));
+        }
+        CHECK(apart <= 1e-5 * most);  // the plot file of the solver holds seven digits
+    }
 }
