@@ -39,3 +39,14 @@ foreach(file ${files})
   set_tests_properties("integration: python ${name}" PROPERTIES TIMEOUT 900 LABELS "python;ftetwild;febio"
     ENVIRONMENT "${environment}")
 endforeach()
+
+# The stored cases are in a private dataset, so this test shows as "Disabled" where they are missing.
+if(DEFINED ENV{MATRIX_ANATOMY})
+  set(anatomy $ENV{MATRIX_ANATOMY})
+else()
+  set(anatomy ${PROJECT_SOURCE_DIR}/.anatomy)
+endif()
+if(NOT EXISTS ${anatomy}/body-cases/complete)
+  message(STATUS "The test of the stored body cases is off. Run: bash packaging/anatomy/fetch_body_cases.sh")
+  set_tests_properties("integration: python test_body_cases" PROPERTIES DISABLED TRUE)
+endif()

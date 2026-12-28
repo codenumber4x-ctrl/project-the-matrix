@@ -120,7 +120,8 @@ Every requirement has a design, and every design has a planned test. The
 **The work,** as [issues in four steps](https://github.com/codenumber4x-ctrl/project-the-matrix/milestones):
 
 1. Any part of the body from file to mesh to FEBio, with its tests.
-2. The whole body loaded and meshed, with a list of the parts that fail.
+2. The whole body loaded and meshed. First run: 879 of 957 parts have a mesh close to the shape. The thin sheets
+   fail. All are [stored as test cases](testing/test-plan.md).
 3. Muscles move bones, with Project Chrono.
 4. Heat, touch, and surroundings.
 5. Beside these: trials T3 and T5. Bring the remaining

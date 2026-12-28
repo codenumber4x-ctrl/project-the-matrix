@@ -100,6 +100,26 @@ without muscles is tested later, under [decision 0016](../decisions/0016-human-f
 Each runs from the GUI, command line, and Python, on a laptop, and from stage 8 on a
 cluster.
 
+## Stored cases of the whole body
+
+Each of the 959 parts of Z-Anatomy is one stored case: its shape, its settings, its mesh, and the expected values.
+They are in a private [dataset](https://huggingface.co/datasets/Numberfour/z-anatomy-meshes), because anatomy is
+kept out of this repository. `packaging/anatomy/fetch_body_cases.sh` downloads them and checks a fingerprint of
+every file.
+
+| Grade | Parts | Meaning |
+|---|---|---|
+| good | 716 | Skin moved up to 1 mm, volume changed up to 1 % |
+| changed | 163 | Up to 10 mm, or up to 5 % |
+| damaged | 20 | More than that. Kept, to test that such a mesh is noticed |
+| failed | 58 | No mesh, with the reason. Nearly all are thin sheets |
+| group | 2 | Holds other parts |
+
+The test reads ten cases and meshes three again. `MATRIX_ALL_CASES=1` reads all of them. The cases show that the
+program gives the same answer as before. They do not show that a mesh is right. The two solved
+studies of `examples/` are stored in the same way, in the
+[results dataset](https://huggingface.co/datasets/Numberfour/matrix-simulation-results).
+
 ## Failure tests
 
 Full disk, too little memory, lost cluster connection, stopped job, missing tool, damaged
