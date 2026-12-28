@@ -21,8 +21,8 @@ struct Command {
 /// One input of a command. Forms, help texts, and checks are made from it.
 struct InputInfo {
     std::string name{};
-    std::string kind{};  ///< text, path, item, items, whole, number, flag, choice, table, or a dimension of
-                         ///< units/parse.hpp
+    std::string kind{};  ///< text, path, paths, item, items, whole, number, flag, choice, table, or a
+                         ///< dimension of units/parse.hpp
     std::string help{};
     bool required = true;
     Json standard = nullptr;             ///< value when it is left out

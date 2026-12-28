@@ -35,14 +35,6 @@ Outcome<Json> check_path(const InputInfo& input, const Json& value) {
     return Json(text);
 }
 
-Outcome<Json> check_item(const InputInfo& input, const Json& value, const InputContext* project) {
-    if (!value.is_string() || value == "") return wrong(input, value, "the name or ID of an item");
-    if (project == nullptr) return value;
-    const auto item = project->find(value.get<std::string>());
-    if (!item) return item.problem();
-    return Json(item.value().id);
-}
-
 /// Several values may come as a list, or as text such as "left, arm" from the command line.
 Json as_list(const Json& value) {
     if (value.is_array()) return value;
@@ -61,6 +53,29 @@ Json as_list(const Json& value) {
         begin = end + 1;
     }
     return list;
+}
+
+/// One file or folder, or a list of them. A name may hold a comma, so it is never taken as a list.
+Outcome<Json> check_paths(const InputInfo& input, const Json& value) {
+    if (value.is_string() && !value.get_ref<const std::string&>().starts_with('[')) {
+        return check_path(input, value);
+    }
+    Json paths = Json::array();
+    for (const auto& entry : as_list(value)) {
+        auto path = check_path(input, entry);
+        if (!path) return path;
+        paths.push_back(std::move(path.value()));
+    }
+    if (paths.empty()) return wrong(input, value, "a file or folder");
+    return paths;
+}
+
+Outcome<Json> check_item(const InputInfo& input, const Json& value, const InputContext* project) {
+    if (!value.is_string() || value == "") return wrong(input, value, "the name or ID of an item");
+    if (project == nullptr) return value;
+    const auto item = project->find(value.get<std::string>());
+    if (!item) return item.problem();
+    return Json(item.value().id);
 }
 
 Outcome<Json> check_items(const InputInfo& input, const Json& value, const InputContext* project) {
@@ -152,7 +167,11 @@ Outcome<Json> check_quantity(const InputInfo& input, const units::Dimension& dim
     const auto found = project::evaluate(text, project != nullptr ? project->parameters : Json::object());
     if (!found)
         return Problem{found.problem().code, input.name + ": " + found.problem().text, found.problem().fix};
-    if (found.value().unit.dimension == dimension) return Json(text);
+    if (found.value().unit.dimension == dimension) {
+        if (units::parse_quantity(text, dimension)) return Json(text);
+        // Of a formula, the command gets the value, because only the project knows its parameters.
+        return Json(std::format("{} {}", found.value().si, units::si_unit(dimension)));
+    }
     return Problem{"E-UNIT",
                    std::format("{} must be a {}, and \"{}\" is a {}", input.name, units::name_of(dimension),
                                text, units::name_of(found.value().unit.dimension)),
@@ -169,6 +188,7 @@ Outcome<Json> check_kind(const InputInfo& input, const Json& value, const InputC
         return Json(value.dump());
     }
     if (kind == "path") return check_path(input, value);
+    if (kind == "paths") return check_paths(input, value);
     if (kind == "item") return check_item(input, value, project);
     if (kind == "items") return check_items(input, value, project);
     if (kind == "whole") return check_whole(input, value, project);

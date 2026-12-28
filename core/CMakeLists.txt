@@ -19,3 +19,10 @@ target_compile_definitions(matrix_core PRIVATE MATRIX_PYTHON="${Python_EXECUTABL
 
 add_library(matrix_geometry_lib SHARED ${geometry_files})
 target_link_libraries(matrix_geometry_lib PUBLIC matrix_core PRIVATE Threads::Threads Eigen3::Eigen)
+
+# Many .vtu files are packed. Without zlib they are refused with a clear message.
+find_package(ZLIB)
+if(ZLIB_FOUND)
+  target_link_libraries(matrix_geometry_lib PRIVATE ZLIB::ZLIB)
+  target_compile_definitions(matrix_geometry_lib PRIVATE MATRIX_ZLIB)
+endif()

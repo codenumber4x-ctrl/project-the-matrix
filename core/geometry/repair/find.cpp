@@ -1,6 +1,7 @@
 #include "core/geometry/repair/find.hpp"
 
 #include <algorithm>
+#include <format>
 #include <map>
 #include <numeric>
 
@@ -85,6 +86,21 @@ SurfaceReport find_problems(const Surface& surface) {
     }
     report.pieces = piece_sizes_m(surface).size();
     return report;
+}
+
+std::vector<Problem> problems_of(const SurfaceReport& report) {
+    std::vector<Problem> problems;
+    const auto add = [&](std::size_t count, std::string_view what, std::string fix) {
+        if (count > 0) problems.push_back({"E-SHAPE", std::format("{} {}", count, what), std::move(fix)});
+    };
+    add(report.open_edges, "open edges, so the skin has holes", "Repair it, which fills small holes");
+    add(report.crowded_edges, "edges belong to more than two triangles", "Mesh it, which rebuilds the skin");
+    add(report.flipped_edges, "edges join triangles that face opposite ways", "Repair it, which turns them");
+    add(report.flat_triangles, "triangles have no area", "Repair it, or mesh it as it is");
+    if (report.closed() && report.volume_m3 < 0.0) {
+        problems.push_back({"E-SHAPE", "The skin is inside out", "Repair it, which turns it outwards"});
+    }
+    return problems;
 }
 
 }  // namespace matrix::geometry

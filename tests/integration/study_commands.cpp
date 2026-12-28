@@ -67,7 +67,7 @@ struct Project {
 
     /// The new study, but with wide elements, so that a run takes seconds.
     void make_quick(const std::string& study, const std::string& size) {
-        if (find_command("SaveProject") != nullptr) run("SaveProject", Json::object());
+        run("SaveProject", Json::object());
         const auto path = folder() / "studies" / (study + ".yaml");
         auto text = files::read_all(path).value();
         const std::string old = "  # size: 5 mm";
