@@ -79,8 +79,8 @@ flowchart TD
 | Flow, heat, particles | Written | Written | Yes | T7 | No | Planned |
 | Sound | Written | Detailed | Yes | T8 | No | Planned |
 | Light and rendering | Written | Detailed | Yes | T11, T13 | No | Planned |
-| Sensors, actuators, controllers | Written | Written | Yes | None planned | Begun: activation and fatigue of a muscle, not joined to a study | Begun |
-| Nerves and computation | Written | Written | Yes | None planned | No | Planned |
+| Sensors, actuators, controllers | Written | Written | Yes | None planned | Begun: activation and fatigue of a muscle, and the ear, not joined to a study | Begun |
+| Nerves and computation | Written | Written | Yes | None planned | Begun: hearing nerve only | Begun |
 | Custom equations and fitting | Written | Written | Yes | None planned | No | Planned |
 | Materials, fatigue, wear | Written | Written | Yes | None planned | Begun: values with source and valid range | Begun |
 | Starter library | Written | Written | Yes | None planned | No | Planned |
@@ -123,7 +123,7 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 | ParaView features listed | 242 sources, 277 filters |
 | Gmsh features listed | 370 functions, 719 settings |
 | Mitsuba features listed | 104 parts |
-| Code design | 11 programs and libraries, 101 modules, 459 functions, 93 data records, 105 commands, 35 errors |
+| Code design | 11 programs and libraries, 101 modules, 463 functions, 93 data records, 105 commands, 35 errors |
 | System map | 137 views, with every module, function, and call; 36 tools; 14 flows |
 | Mockup | 61 page views and 149 windows, in two themes, with the functions behind each |
 
@@ -140,6 +140,10 @@ Every requirement has a design, and every design has a planned test. The
    fail. All are [stored as test cases](testing/test-plan.md).
 3. Muscles move bones, with Project Chrono.
 4. Heat, touch, and surroundings.
+   Hearing has begun: the [ear shapes](references/ear-shapes.md) are measured and meshed, and one study presses on the
+   eardrum. A [chain of published models](references/hearing.md) runs from sound in the open to the hearing nerve, and
+   33 of 53 comparisons with people pass. The cochlea of the atlas has less than one true turn, and the platform still lacks vibration,
+   joined parts, and better elements for thin sheets.
 5. Beside these: trials T3 and T5. Bring the remaining
    "Written" designs to "Detailed", starting with meshing, mechanics, and flow.
 
