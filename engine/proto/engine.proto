@@ -1,0 +1,73 @@
+// What the window, the command line, and Python may ask of the engine. All on one computer.
+syntax = "proto3";
+
+package matrix.wire;
+
+service Engine {
+  rpc CheckStudy(StudyRequest) returns (CheckAnswer);
+  // Checks, makes the folder of the run, and starts it or lets it wait for the others.
+  rpc StartRun(StudyRequest) returns (RunAnswer);
+  // Everything so far, and then each new step until the run ends. An empty one now and then lets a client
+  // notice that the engine is there, and leave.
+  rpc WatchRun(RunRequest) returns (stream Progress);
+  // Answers when all programs of the run have ended.
+  rpc StopRun(RunRequest) returns (RunAnswer);
+  rpc ListRuns(ListRequest) returns (RunList);
+}
+
+message Problem {
+  string code = 1;
+  string text = 2;
+  string fix = 3;
+  int32 line = 4;    // 0: not known
+  string field = 5;
+  string level = 6;  // stop or warn
+}
+
+// All paths are full paths, because the engine has its own current folder.
+message StudyRequest {
+  string study = 1;
+  string folder = 2;       // new folder for the run
+  string project = 3;      // empty: the study stands alone
+  string items = 4;        // JSON: the items of the project that the study may name
+  int32 cores = 5;         // 0: as the study says
+  bool allow_holes = 6;    // false: as the study says
+  string mesh = 7;         // a finished .msh file. Empty: as the study says
+  string tools = 8;        // MATRIX_TOOLS of the one who asks
+  string anatomy = 9;      // folder with downloaded anatomy
+}
+
+message RunRequest {
+  string folder = 1;
+}
+
+message ListRequest {}
+
+message CheckAnswer {
+  Problem error = 1;  // the study could not be checked at all
+  repeated Problem problems = 2;
+}
+
+message RunInfo {
+  string folder = 1;
+  string study = 2;
+  string state = 3;  // waiting, running, ok, failed, stopped
+  Problem error = 4;
+}
+
+message RunAnswer {
+  Problem error = 1;
+  repeated Problem mistakes = 2;  // of the study
+  RunInfo run = 3;
+}
+
+message RunList {
+  repeated RunInfo runs = 1;
+}
+
+message Progress {
+  string step = 1;   // wait, mesh, fibres, solve, save
+  double share = 2;  // of the whole run, from 0 to 1
+  string text = 3;   // also messages of the solver, of more than one line
+  RunInfo end = 4;   // only in the last one
+}
