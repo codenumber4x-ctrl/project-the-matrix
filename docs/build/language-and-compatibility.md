@@ -4,8 +4,8 @@
 
 | Part | Language | Why |
 |---|---|---|
-| Window, core, engine, adapters | **C++20**, GNU extensions off | ParaView, Qt, FEBio, and Open CASCADE are C++. DOLFINx and Kratos already need C++20 |
-| Scripts, devices, fitting, command line | **Python 3.13** | Every main tool has a Python interface for it |
+| Window, core, geometry, engine, adapters, devices, results, tool manager | **C++20**, GNU extensions off | ParaView, Qt, FEBio, and Open CASCADE are C++. DOLFINx and Kratos already need C++20 |
+| Scripts, fitting, command line, and scripts inside other tools | **Python 3.13** | Every main tool has a Python interface for it. See [decision 0027](../decisions/0027-program-in-cpp.md) |
 | Build files | CMake | Used by nearly every tool here |
 | Data files | YAML for settings, JSON Schema for checks | Readable, takes comments, and safe to open. See [decision 0012](../decisions/0012-project-files.md) |
 

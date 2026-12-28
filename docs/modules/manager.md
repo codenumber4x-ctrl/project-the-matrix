@@ -8,7 +8,7 @@ What is installed and available.
 |---|---|
 | Runs | inside the window, command line, Python, and engine |
 | Folder | `core/manager/` |
-| Written in | Python |
+| Written in | C++20 |
 | Modules | 4 |
 | Functions | 20 |
 

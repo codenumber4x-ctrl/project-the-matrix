@@ -36,10 +36,10 @@ flowchart TD
 | Part | Folder | Language | Depends on | Must not depend on |
 |---|---|---|---|---|
 | Core | `core/` | C++ with Python access | HDF5, OpenUSD | GUI, any solver |
-| Engine | `engine/` | Python, C++ where slow | Core, preCICE | GUI |
+| Engine | `engine/` | C++ | Core, preCICE | GUI |
 | Geometry and meshing | `core/` | C++ | Open CASCADE, Manifold, Netgen, fTetWild | GUI |
-| Adapters | `adapters/` | Python or C++ | Engine contract, one tool each | Each other |
-| Devices | `devices/` | Python | Core, SUNDIALS | A particular solver |
+| Adapters | `adapters/` | C++, with scripts inside a tool in Python | Engine contract, one tool each | Each other |
+| Devices | `devices/` | C++, with the user's rules in Python | Core, SUNDIALS | A particular solver |
 | Desktop | `apps/desktop/` | C++ | Core, ParaView, Qt | A particular solver |
 | Command line | `apps/cli/` | Python | Core | Desktop |
 

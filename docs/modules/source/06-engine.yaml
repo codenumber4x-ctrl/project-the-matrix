@@ -3,7 +3,7 @@ kind: program
 title: Engine
 process: matrix-engine
 folder: engine
-language: Python, C++ where slow
+language: C++20
 does: Runs studies. Keeps going when the window closes.
 modules:
   service:

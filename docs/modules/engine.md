@@ -8,7 +8,7 @@ Runs studies. Keeps going when the window closes.
 |---|---|
 | Runs | As its own process, `matrix-engine` |
 | Folder | `engine/` |
-| Written in | Python, C++ where slow |
+| Written in | C++20 |
 | Modules | 11 |
 | Functions | 56 |
 

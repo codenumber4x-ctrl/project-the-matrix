@@ -116,7 +116,7 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 | Requirements | 62 approved |
 | Designs | 97 approved, 1 proposed: the new wording of `DES-PLAN-001` |
 | Planned tests | 245 in 39 groups. The first 68 are approved: 27 have code, and 17 more have code for a part. `python3 tests/check_ids.py` lists them |
-| Decisions | 24 accepted, 1 tentative, 1 rejected |
+| Decisions | 25 accepted, 1 tentative, 1 rejected |
 | Tools documented | 31 |
 | File formats documented | 43 |
 | FEBio features listed | 1,429, with 3,011 settings |
