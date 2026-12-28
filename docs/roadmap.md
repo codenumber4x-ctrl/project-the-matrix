@@ -10,6 +10,9 @@ before work on the window starts.
 **Whole body first:** inside these stages, work follows the four steps of the [first
 deliverable](first-deliverable.md), as in [decision 0020](decisions/0020-whole-body-first.md).
 
+**Every part first:** the platform is made to work from end to end with every tool before any simulation is made
+realistic, as in [decision 0029](decisions/0029-every-part-first.md).
+
 ```mermaid
 flowchart TD
   S0[0 Requirements] --> S1[1 Design and GUI mockup]
