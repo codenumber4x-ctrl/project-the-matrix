@@ -451,9 +451,40 @@ One nerve fibre. **Kept in:** devices/
 
 | Field | Type |
 |---|---|
-| `kind` | `SA1\|RA\|PC` |
+| `kind` | `SA1\|RA\|PC\|low\|medium\|high` |
 | `place` | `Point` |
 | `length` | `Quantity` |
+
+## EarModel
+
+One ear: the kind of each link and all its values. **Kept in:** devices/NAME.yaml
+
+| Field | Type |
+|---|---|
+| `name` | `str` |
+| `side` | `left\|right` |
+| `links` | `dict[str, str]` |
+| `values` | `dict[str, Quantity]` |
+| `species` | `dict[str, str]` |
+| `tables` | `dict[str, Curve]` |
+| `fibres` | `list[Fibre]` |
+| `known_failures` | `list[Comparison]` |
+| `private` | `bool` |
+
+## EarResult
+
+What one ear made of a sound. **Kept in:** runs/ID/signals.h5
+
+| Field | Type |
+|---|---|
+| `eardrum` | `Signal` |
+| `stirrup` | `Signal` |
+| `membrane` | `Fields` |
+| `voltage` | `Signal` |
+| `rate` | `Signal` |
+| `spikes` | `SpikeTrains` |
+| `brain` | `Signal` |
+| `warnings` | `list[Problem]` |
 
 ## Senses
 
