@@ -1,0 +1,16 @@
+# Adds a program of yours as a tool, without building anything. Copy this folder, change it, and run:
+#   matrix tool link clang-format plugins/clang-format
+# Then `matrix tool describe clang-format` lists all its options, and `matrix tool call` runs it.
+name: clang-format
+version: 1
+licence: Apache-2.0 with LLVM exception
+adds: [tool]
+tool:
+  does: lays out C++ code
+  program: clang-format         # found in $PATH. Or a full path, or ./name beside this file
+  ask_version: [--version]
+  ask_options: [--help]         # or a list: options: [{name: style, type: text, help: "..."}]
+  functions:
+    format:
+      does: Prints one file with a good layout, or writes it to the target
+      arguments: ["{settings}", "{source}"]
