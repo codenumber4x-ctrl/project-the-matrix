@@ -13,7 +13,8 @@ namespace matrix {
 
 class Session;
 
-/// What a command does. It reads through the session, and changes the project only through put, remove, and write_text.
+/// What a command does. It reads through the session, and changes the project only through put, remove, and
+/// write_text.
 using Handler = std::function<Outcome<Result>(Session&, const Json& inputs, Progress&)>;
 
 /// Adds a command. A name that exists already is a mistake in our code. Tools and plugins add theirs here.
@@ -23,7 +24,7 @@ void add_command(CommandInfo info, Handler handler);
 
 /// What changed, for the outline and the views.
 struct ChangeEvent {
-    std::string command;                 ///< its name, or undo, redo, open, close
+    std::string command;             ///< its name, or undo, redo, open, close
     std::vector<std::string> items;  ///< IDs. Empty: read everything again
 };
 
@@ -50,6 +51,9 @@ class Session {
     [[nodiscard]] std::vector<Item> items() const;
     /// By ID, or by name when only one item has it.
     [[nodiscard]] Outcome<Item> find(const std::string& id_or_name) const;
+    /// A text file of the project, such as studies/lift.yaml, with changes that are not saved yet. Handlers
+    /// read such files here and not from the disk, because the user may have chosen to save only on request.
+    [[nodiscard]] Outcome<std::string> text(const std::string& file) const;
     [[nodiscard]] std::vector<Problem> problems() const;
     [[nodiscard]] std::vector<HistoryLine> history() const;
     [[nodiscard]] bool can_undo() const;
@@ -58,14 +62,16 @@ class Session {
     int subscribe(std::function<void(const ChangeEvent&)> listener);
     void unsubscribe(int token);
 
-    // For handlers only.
+    // For handlers only, on the thread that called the handler.
     [[nodiscard]] std::string new_id(const std::string& kind);
     [[nodiscard]] Outcome<Result> put(const Item& item);  ///< adds it, or replaces the one with its ID
     [[nodiscard]] Outcome<Result> remove(const std::string& id);
-    [[nodiscard]] Outcome<Result> write_text(const std::string& file, const std::string& text);  ///< a study, for example
+    [[nodiscard]] Outcome<Result> write_text(const std::string& file,
+                                             const std::string& text);  ///< a study, for example
 
   private:
     struct State;
+    friend struct Inside;  ///< the commands of the core itself
     std::unique_ptr<State> state_;
 };
 
