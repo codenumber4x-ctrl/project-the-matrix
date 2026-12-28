@@ -27,18 +27,8 @@ GPL = ["gmsh", "openfoam", "blender"]
 NOT_CHOSEN = ["cycles", "mujoco", "unreal", "godot", "qtwebengine", "electron"]
 
 KNOWN = {
-    "language engine/jobs.py": "Moves to C++ now",
-    "language engine/service.py": "Moves to C++ now",
-    "language engine/study/file.py": "Moves to C++ now",
-    "language engine/study/study.py": "Moves to C++ now",
-    "language core/manager/registry.py": "Moves to C++ with the engine",
     "language devices/actuators/muscle.py": "Moves to C++ after the engine",
     "tool core/settings/settings.cpp": "The standard solver of new projects is a setting",
-    "tool core/manager/registry.py": "Goes with the interface for solvers and meshers",
-    "tool core/validation/schema.cpp": "Goes with the interface for solvers and meshers",
-    "tool core/validation/study.hpp": "Goes with the interface for solvers and meshers",
-    "tool engine/study/check.cpp": "Goes with the interface for solvers and meshers",
-    "tool engine/study/study.py": "Goes with the interface for solvers and meshers",
 }
 
 

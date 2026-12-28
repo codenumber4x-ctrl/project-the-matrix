@@ -33,6 +33,8 @@ class JobTool {
     /// The program that it starts. E-MISSING says how to get it. Empty for a tool that is inside our own
     /// program.
     [[nodiscard]] virtual Outcome<std::filesystem::path> program() const = 0;
+    /// The command that installs it, or empty.
+    [[nodiscard]] virtual std::string how_to_get() const = 0;
 
   protected:
     JobTool() = default;
@@ -40,7 +42,9 @@ class JobTool {
 
 /// Says what is wrong if the program of a tool is missing or does not start.
 std::optional<Problem> check_program(const JobTool& tool);
-/// The exact source that it was built from. "unknown" for a user's own copy.
+/// The exact source that a tool of ours was built from, or empty.
+std::string commit_of(const std::filesystem::path& program);
+/// The same. "unknown" for a user's own copy.
 Outcome<std::string> version_of(const JobTool& tool);
 
 }  // namespace matrix::adapters

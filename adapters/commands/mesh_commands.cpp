@@ -6,6 +6,7 @@
 
 #include "adapters/commands/fibre_file.hpp"
 #include "adapters/commands/part_files.hpp"
+#include "adapters/commands/region_commands.hpp"
 #include "core/files/fingerprint.hpp"
 
 namespace matrix {
@@ -35,7 +36,8 @@ std::string settings_text(const std::string& mesher, const geometry::MeshOptions
 /// False for a stored mesh of an earlier version that would be refused today.
 bool is_close(const Json& facts) {
     return !geometry::find_strays({facts.value("largest_move_m", 0.0), facts.value("volume_change", 0.0)},
-                                  facts.value("max_change_m", 0.0), facts.value("volume_doubt", 0.0));
+                                  facts.value("max_change_m", 0.0), facts.value("volume_doubt", 0.0),
+                                  facts.value("size_m", 0.0));
 }
 
 /// Meshes one shape, or takes the stored mesh. Runs beside others, and does not touch the session.
@@ -130,6 +132,7 @@ Outcome<Result> run_jobs(Session& session, std::vector<Job> jobs, const Json& in
         if (const auto put = session.put(job.mesh); !put) return put.problem();
         for (const auto& w : job.warnings)
             result.warnings.push_back({w.code, job.shape.name + ": " + w.text, w.fix});
+        for (auto& lost : lost_regions(session, job.mesh)) result.warnings.push_back(std::move(lost));
         result.value["meshes"].push_back({{"item", job.mesh.id},
                                           {"part", job.mesh.parent},
                                           {"elements", job.mesh.settings["elements"]},
