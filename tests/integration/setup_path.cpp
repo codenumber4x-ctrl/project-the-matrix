@@ -326,3 +326,52 @@ TEST_CASE("TST-ADP-132: each kind of condition acts in the direction that is exp
         CHECK(rises() > 1e-6);
     }
 }
+
+TEST_CASE("TST-GEO-131: names stay on their faces when the part is meshed again", "[ftetwild][setup]") {
+    Spine spine;
+    const auto measure = [&] {
+        const auto done = spine.session.execute({"MeasureRegion", {{"region", "picked"}}});
+        REQUIRE(done.ok());
+        return done.value();
+    };
+    spine.run("NameRegion", {{"part", "disk"},
+                             {"name", "picked"},
+                             {"faces", "{by: patch, place: [0 mm, -95 mm, 985 mm], angle: 50 deg}"}});
+    const auto before = measure().value;
+    const auto middle = [](const Json& facts, std::size_t axis) {
+        return 0.5 * (facts["low_m"][axis].get<double>() + facts["high_m"][axis].get<double>());
+    };
+    for (const char* size : {"4 mm", "8 mm"}) {
+        INFO(size);
+        spine.run("GenerateMesh", {{"parts", {"disk"}}, {"size", size}, {"max_change", "0.5 mm"}});
+        const auto after = measure();
+        CHECK(after.warnings.empty());
+        CHECK(after.value["area_m2"].get<double>() ==
+              Catch::Approx(before["area_m2"].get<double>()).epsilon(0.05));
+        for (std::size_t axis = 0; axis < 3; ++axis) {
+            CHECK(middle(after.value, axis) == Catch::Approx(middle(before, axis)).margin(8e-3));
+        }
+    }
+}
+
+TEST_CASE("TST-GEO-132: an empty, deleted, or wrong region is refused with its name", "[ftetwild][setup]") {
+    Bone bone;
+    const auto nothing =
+        bone.refused("NameRegion", {{"part", "femur"},
+                                    {"name", "none"},
+                                    {"faces", {{"by", "ball"}, {"place", {5, 5, 5}}, {"distance", "1 mm"}}}});
+    CHECK(nothing.text.find("choose no faces") != std::string::npos);
+    CHECK(
+        bone.refused("NameRegion", {{"part", "femur"}, {"name", "femur"}, {"faces", {{"by", "all"}}}}).code ==
+        "E-INPUT");
+    bone.run("AddCondition", {{"study", "press"}, {"kind", "hold"}, {"region", "knee"}});
+    CHECK(bone.refused("AddCondition", {{"study", "press"}, {"kind", "hold"}, {"region", "kne"}})
+              .text.find("\"knee\"") != std::string::npos);
+    bone.run("NameRegion",
+             {{"part", "femur"}, {"name", "lower"}, {"faces", {{"by", "along"}, {"share", {0, 0.2}}}}});
+    bone.run("DeleteItem", {{"item", "knee"}});
+    const auto checked = bone.run("CheckStudy", {{"study", "press"}});
+    CHECK(checked["ready"] == false);
+    CHECK(checked.dump().find("knee") != std::string::npos);
+    CHECK(bone.refused("RunStudy", {{"study", "press"}}).code == "E-CHECK");
+}

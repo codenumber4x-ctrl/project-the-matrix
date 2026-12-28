@@ -11,6 +11,7 @@
 #include <QSurfaceFormat>
 #include <QTemporaryDir>
 #include <QToolButton>
+#include <algorithm>
 #include <format>
 
 #include "adapters/commands/all_commands.hpp"
@@ -182,6 +183,13 @@ class SetupTest : public QObject {
             auto* slider = at.findChild<Timeline*>()->slider();
             QTRY_COMPARE_WITH_TIMEOUT(slider->maximum(), 3, kLong);
             QCOMPARE(at.results()->times(), QList<double>({0.25, 0.5, 0.75, 1.0}));
+            // The colours reach from the first to the last moment, where the stress is largest.
+            const auto end = results::Run::open(session.folder() / "runs/run-1");
+            const auto stress = end.value().field("von Mises stress").value().values;
+            const double highest = std::ranges::max(stress) / 1e3;
+            const auto range = at.results()->range_text().split(' ');  // 0 to 1040 kPa
+            QCOMPARE(range.back(), QString(highest < 1e3 ? "kPa" : "MPa"));
+            QVERIFY(std::abs(range[2].toDouble() * (highest < 1e3 ? 1.0 : 1e3) / highest - 1.0) < 1e-2);
             for (int moment = 0; moment < 4; ++moment) {
                 slider->setValue(moment);
                 const auto table = folder.filePath(QString("moment-%1.csv").arg(moment));

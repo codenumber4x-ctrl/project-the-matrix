@@ -216,6 +216,12 @@ class ProjectRun(Item, Run):
     __repr__ = Item.__repr__
     __getitem__ = Run.__getitem__
 
+    def resume(self, say: Say | None = None, wait: bool = True) -> "ProjectRun":
+        """Goes on with a run that was stopped, from its last saved moment."""
+        finished(self._do("ResumeRun", _say=say, run=self._id, wait=wait))
+        return self._project[self._id]
+
+
 
 KINDS = {"part": Part, "mesh": Mesh, "region": Region, "study": Study, "run": ProjectRun}
 
