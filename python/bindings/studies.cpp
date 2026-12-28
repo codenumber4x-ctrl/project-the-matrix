@@ -197,6 +197,10 @@ void bind_studies(nb::module_& m) {
         },
         "file"_a);
     m.def(
+        "cores_of_study",
+        [](const Path& file) { return value_or_raise(validation::read_study(file)).study.cores; }, "file"_a,
+        "The cores that a run of this file gets: its own number, or else that of the user");
+    m.def(
         "make_schema",
         [](const std::string& kind) { return as_python(value_or_raise(validation::make_schema(kind))); },
         "kind"_a, "All fields of a kind of file, such as study");

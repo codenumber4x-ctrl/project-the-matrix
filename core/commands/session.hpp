@@ -75,6 +75,9 @@ class Session {
     std::unique_ptr<State> state_;
 };
 
+/// A run of the open project by its ID or name. A study stands for its last run.
+[[nodiscard]] Outcome<Item> find_run(const Session& session, const std::string& name);
+
 /// The session that `import matrix` uses inside the window, so that the shell acts on the open project.
 void share_session(Session* session);
 [[nodiscard]] Session* shared_session();

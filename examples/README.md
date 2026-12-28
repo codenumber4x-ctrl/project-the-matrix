@@ -72,6 +72,42 @@ pixi run matrix check humerus.msh
 
 The mesher stops after 10 minutes. `--time "1 h"` gives it longer.
 
+A mesh is refused if its volume differs from the shape by more than 5 %, or its skin moved more than ten times the
+allowed distance. The message says what to try. For a shape with a thin tip, that is often a larger `--max-change`.
+
+## A project
+
+A project keeps shapes, meshes, studies, and runs together, with undo. With `matrix` as an
+[alias](../README.md#build-and-test), in the folder of the platform:
+
+```bash
+matrix new leg
+cd leg.matrix
+matrix import ../.anatomy/bodyparts3d/obj/FJ3365.obj --units mm --kind bone --name femur
+matrix mesh femur --size "6 mm"
+matrix study new stance --part femur --mesh "femur mesh"
+matrix check stance
+matrix run stance                                 # or with --no-wait, then: status, watch, logs, stop
+matrix results stance --find "von Mises stress" --largest 3
+matrix results stance --picture stance.png        # needs the ParaView of the window
+matrix plot stance --value "von Mises stress"
+matrix set hand_load=20N                          # a parameter
+matrix set "stance.steps[0].conditions[1].value=[0 N, 0 N, -200 N]"
+matrix history
+matrix undo 2
+```
+
+| To | Command |
+|---|---|
+| See what is in the project | `matrix info` |
+| Take the project along as a script | `matrix history --as-python > again.py`, then `matrix python again.py new-folder` |
+| Write a shape or mesh to another format | `matrix export femur femur.step` |
+| Find and use a function of a tool | `matrix tool search elevation`, `matrix tool describe paraview Elevation`, `matrix tool call paraview Elevation --source runs/run-1/result.vtu --output points.csv --LowPoint "0, 0, 0" --HighPoint "0, 0, 1"` |
+| Work in Python with the project | `matrix python` |
+
+`--json` gives every answer for other programs. What deletes or replaces something asks first, and in a script needs
+`--yes`. All commands are in `matrix --help`, and their options in `matrix COMMAND --help`.
+
 ## The same in Python
 
 ```python
@@ -86,23 +122,23 @@ print(run.von_mises_Pa.max(), run.summary["balance"])
 
 Start it with `pixi run matrix-python SCRIPT.py`.
 
-A project keeps shapes, meshes, studies, and runs together, with undo. The same commands work in the window:
+A project:
 
 ```python
-from matrix import _core
+import matrix as mx
 
-project = _core.Session("python")
-project.execute("NewProject", {"path": "leg.matrix"})
-project.execute("ImportFile", {"path": ".anatomy/bodyparts3d/obj/FJ3365.obj", "units": "mm", "kind": "bone", "name": "femur"})
-project.execute("GenerateMesh", {"parts": "femur", "size": "6 mm"})
-project.execute("NewStudy", {"name": "stance", "part": "femur", "mesh": "femur mesh"})
-project.execute("RunStudy", {"study": "stance"})
-answer, warnings = project.execute("FindValues", {"run": "run-1", "field": "von Mises stress", "largest": 1})
-project.undo()
-project.close()
+leg = mx.new("leg")
+femur = leg.import_file(".anatomy/bodyparts3d/obj/FJ3365.obj", units="mm", kind="bone", name="femur")[0]
+study = leg.add_study("stance", femur, mesh=femur.mesh(size="6 mm"))
+run = study.run(say=print)
+print(run["femur"].stress.max(), run.find("von Mises stress", largest=1))
+femur.density = "1900 kg/m^3"
+leg.undo()
+leg.close()
 ```
 
-Each command, with its inputs, is in the window under Help, Reference, and in Python in `_core.list_commands()`.
+`leg.execute(NAME, {INPUTS})` sends any command by its name, and is what the history of the window shows. Each command,
+with its inputs, is in the window under Help, Reference.
 
 `mesh_body.py` meshes every bone and muscle of Z-Anatomy, and can be stopped and continued:
 

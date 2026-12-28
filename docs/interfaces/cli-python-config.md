@@ -1,6 +1,8 @@
 # Command line, Python, and configuration
 
-All names here are proposals.
+This page is the plan. **What works now:** every command of the core that has code also has its command here, and
+its word in Python. `matrix --help` lists them, and a command without code is not listed. `examples/README.md` shows the
+most common ones.
 
 ## Command line
 
@@ -21,6 +23,11 @@ There are two ways to work without the window, and both reach every function:
 On a computer without a screen, the first two explain this, list the commands, and end with
 code 2. They never fail silently.
 
+All other commands use the project of the current folder, or of one above it. `matrix check`, `mesh -o`, `repair -o`,
+`convert`, and `view` work on single files and need no project.
+
+To go back to an automatic save of a damaged project: `matrix arm.matrix --autosave latest`.
+
 ### Scripts
 
 | Command | Does |
@@ -38,7 +45,7 @@ because they do not change the project.
 
 | Group | Commands |
 |---|---|
-| Project | `new`, `info`, `trust`, `set`, `history`, `undo`, `revert`, `package` |
+| Project | `new`, `info`, `trust`, `set`, `history`, `undo`, `redo`, `revert`, `package` |
 | Items | `rename`, `duplicate`, `delete`, `suppress`, `tag`, `comment`, `take`, `find-files` |
 | Files alone or in a project | `import`, `refresh`, `convert`, `export`, `view`, `check` |
 | Shapes and mesh | `add`, `combine`, `move`, `joint`, `axes`, `region`, `repair`, `mesh`, `fibres` |
@@ -80,8 +87,10 @@ are binary, and open in the window, in ParaView, or in Python.
 
 ### Rules for every command
 
-- `--help` explains it, and `--json` gives output for other programs.
-- A command that deletes something asks first, unless `--yes` is given.
+- `--help` explains it, and `--json` gives output for other programs: the answer, and its warnings under `notes`.
+  Numbers are in SI units.
+- Results go to the output, and progress and warnings to the error stream.
+- A command that deletes or replaces something asks first, unless `--yes` is given.
 - A file without units makes the command ask, or needs `--units mm`.
 
 | Exit code | Meaning |
@@ -100,7 +109,11 @@ have names, such as `biceps.origin`.
 
 ### How it is built
 
-The commands are a thin Python layer made with Typer. Each one sends a named command to the
+Every change is saved at once and can be undone with `matrix undo`, also in another terminal and in the window. A
+study stands for its last run, so `matrix results lift` works.
+
+The commands are a thin Python layer made with Typer. A table says which words stand for which command of the core.
+Options, help, and checks come from the core. Each one sends a named command to the
 core, exactly as a button does. No rule or calculation lives in the command line itself.
 
 ## Python
@@ -115,8 +128,22 @@ run = arm.studies["flex"].run(cores=16)
 print(run["biceps"].stress.max())
 ```
 
-Values carry units. The same functions work in the console inside the desktop application,
-in a script, and on a cluster.
+Values carry units. So far, results come as plain numbers in SI units. The same functions work in the console inside
+the desktop application, in a script, and on a cluster.
+
+| Word | Gives |
+|---|---|
+| `mx.new("arm")`, `mx.open("arm.matrix")`, `mx.current()` | A project |
+| `arm["biceps"]`, `arm.parts`, `arm.meshes`, `arm.materials`, `arm.studies`, `arm.runs` | Its items, by name or ID |
+| `item.name`, `item.tags`, `item.density = "1060 kg/m^3"`, `lift["steps[0].solver"]` | Any value of an item, to read and to change |
+| `arm.import_file(...)`, `part.mesh(...)`, `arm.add_study(...)`, `study.check()`, `study.run()` | The work, step by step |
+| `run["biceps"].stress`, `run.find(...)`, `run.picture(...)`, `run.plot(...)`, `run.checks()` | Results |
+| `arm.undo()`, `arm.redo()`, `arm.history()` | Earlier states |
+| `mx.tools.febio`, `mx.results.open_run(...)`, `mx.settings`, `mx.doctor()` | Tools, a run in any folder, your settings, and this computer |
+| `arm.execute("RenameItem", {...})` | Any command by its name. The history of the window shows this form |
+
+`matrix python` opens a console with `mx` and the project of the current folder as `project`. `matrix python study.py`
+runs a script with the same two. A script inside a project that you do not trust is refused.
 
 ## Configuration
 
