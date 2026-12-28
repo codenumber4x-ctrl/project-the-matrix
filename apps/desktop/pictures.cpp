@@ -28,7 +28,7 @@ bool MainWindow::show_pictures(const QString& page) {
     const bool rendering = std::ranges::any_of(link_.jobs(), [](const auto& job) {
         return job->state == Job::State::kRunning && job->command.name == "RenderImage";
     });
-    pictures_->watch(page == "render" && rendering);
+    pictures_->watch(page == "render" && rendering, link_.session().folder());
     if (page != "render") return false;
     const auto item = chosen_of(link_.session(), selection_.ids(), "picture");
     const bool other = (item ? qs(item->id) : QString()) != pictures_->item();

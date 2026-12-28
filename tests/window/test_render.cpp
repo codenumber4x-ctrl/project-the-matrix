@@ -7,7 +7,7 @@
 #include <QTemporaryDir>
 
 #include "adapters/commands/all_commands.hpp"
-#include "apps/desktop/themes/theme.hpp"
+#include "apps/desktop/layout.hpp"
 #include "apps/desktop/view/paraview_core.hpp"
 #include "apps/desktop/view/picture_view.hpp"
 #include "apps/desktop/window.hpp"
@@ -42,16 +42,20 @@ class RenderTest : public QObject {
                                    {"units", "mm"},
                                    {"kind", "bone"},
                                    {"name", "femur"}}));
+        // Opening a project leads to its first page, a little later.
+        QTRY_VERIFY(window.windowTitle().startsWith("leg"));
         window.open_page("render");
         QVERIFY(!window.pictures()->isVisible());
         QVERIFY(run("NewCamera", {{"name", "front"}, {"view", "corner"}}));
         QVERIFY(run("SetValue", {{"item", "front"}, {"name", "quality.rays"}, {"value", 32}}));
         window.link().run({"RenderImage", {{"camera", "front"}}});
         QTRY_VERIFY(!window.link().jobs().empty());
-        const auto job = window.link().jobs().back();
-        QTRY_VERIFY_WITH_TIMEOUT(job->state != Job::State::kRunning, 300'000);
-        QVERIFY2(job->state == Job::State::kFinished, job->problem.text.c_str());
-        QTRY_VERIFY(window.pictures()->file().endsWith("runs/picture-1/picture.png"));
+        const auto& job = *window.link().jobs().back();
+        QTRY_VERIFY_WITH_TIMEOUT(job.state != Job::State::kRunning, 300'000);
+        QVERIFY2(job.state == Job::State::kFinished, job.problem.text.c_str());
+        const auto shown = [&] { return window.pictures()->file().endsWith("runs/picture-1/picture.png"); };
+        QTRY_VERIFY2(shown(), qPrintable("Shown: " + window.pictures()->file() + ", item " +
+                                         window.pictures()->item()));
         QTRY_VERIFY(window.pictures()->isVisible());
         QCOMPARE(QPixmap(window.pictures()->file()).size(), QSize(1280, 720));
         if (const auto pictures = qEnvironmentVariable("MATRIX_PICTURES"); !pictures.isEmpty()) {
@@ -59,9 +63,12 @@ class RenderTest : public QObject {
             QVERIFY(window.grab().save(pictures + "/render-page.png"));
             QVERIFY(QFile::copy(window.pictures()->file(), pictures + "/render-page-picture.png"));
         }
+        session.close();
+        QTRY_VERIFY(!window.windowTitle().startsWith("leg"));
         QVERIFY(run("OpenProject", {{"path", project}}));
-        window.open_page("results");
+        QTRY_VERIFY(window.windowTitle().startsWith("leg"));
         window.open_page("render");
+        QTRY_VERIFY(window.pictures()->isVisible());
         QTRY_VERIFY(window.pictures()->file().endsWith("runs/picture-1/picture.png"));
     }
 };

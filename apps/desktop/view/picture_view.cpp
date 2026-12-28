@@ -56,7 +56,8 @@ void PictureView::fit() {
 
 void PictureView::resizeEvent(QResizeEvent*) { fit(); }
 
-void PictureView::watch(bool on) {
+void PictureView::watch(bool on, const fs::path& project) {
+    if (on) project_ = project;
     if (on && !clock_.isActive()) clock_.start();
     if (!on) clock_.stop();
 }

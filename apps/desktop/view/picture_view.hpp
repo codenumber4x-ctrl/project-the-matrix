@@ -20,7 +20,7 @@ class PictureView : public QWidget {
     [[nodiscard]] QString item() const { return item_; }
     [[nodiscard]] QString file() const { return file_; }  ///< of the picture that can be seen
     /// Looks for the picture so far of whatever is made in this project now.
-    void watch(bool on);
+    void watch(bool on, const std::filesystem::path& project);
 
   protected:
     void resizeEvent(QResizeEvent* event) override;
