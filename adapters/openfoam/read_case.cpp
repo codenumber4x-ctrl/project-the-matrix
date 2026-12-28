@@ -76,7 +76,11 @@ Outcome<std::string> body_of(const fs::path& path) {
     const auto head = text.value().find("FoamFile");
     const auto end = head == std::string::npos ? 0 : text.value().find('}', head);
     if (end == std::string::npos) return unreadable(path);
-    return text.value().substr(end == 0 ? 0 : end + 1);
+    // Then comes a line of stars, and only then the first number
+    const auto stars = text.value().find("// *", end);
+    const auto start = stars == std::string::npos ? end : text.value().find('\n', stars);
+    if (start == std::string::npos) return unreadable(path);
+    return text.value().substr(start == 0 ? 0 : start + 1);
 }
 
 std::size_t width_of(const std::string& kind) {
