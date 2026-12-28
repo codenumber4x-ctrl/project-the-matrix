@@ -6,7 +6,10 @@
 #include <numbers>
 #include <string_view>
 
+#include "adapters/catalogue/catalogue.hpp"
+#include "adapters/febio/adapter.hpp"
 #include "adapters/febio/febio.hpp"
+#include "adapters/febio/raw.hpp"
 #include "core/geometry/mesh/quality.hpp"
 
 namespace matrix::febio {
@@ -325,7 +328,13 @@ Outcome<std::string> write_feb(const Model& model) {
         "<element_data data=\"sx;sy;sz;sxy;syz;sxz;J\" delim=\",\" "
         "file=\"elements.txt\"/></logfile></Output>\n"
         "</febio_spec>\n");
-    return text.take();
+    if (model.raw.empty() && model.settings.empty()) return text.take();
+    const auto catalogue = adapters::catalogue_of(*make_adapter());
+    if (!catalogue) return catalogue.problem();
+    const auto with_settings = add_settings(text.take(), model.settings, *catalogue.value());
+    if (!with_settings) return with_settings;
+    // The study comes last, because it wins over the project.
+    return add_raw(with_settings.value(), model.raw, *catalogue.value());
 }
 
 }  // namespace matrix::febio
