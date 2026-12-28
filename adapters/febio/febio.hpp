@@ -43,6 +43,7 @@ struct Model {
     std::vector<Move> moves;
     std::vector<Load> loads;
     int steps = 10;
+    bool save_steps = false;  ///< every step stays on disk, for saved_moments
 };
 
 /// At the end of the run.
@@ -55,6 +56,16 @@ struct Results {
     double seconds = 0.0;
 };
 
+/// One step of a run with save_steps.
+struct Moment {
+    double time = 0.0;                             ///< 0 to 1
+    std::vector<Point> move_m;                     ///< for each point
+    std::vector<std::array<double, 6>> stress_Pa;  ///< for each element, as in Results
+};
+
+/// All moments in the folder of a run, also of one that was stopped. A last one that was cut is left out.
+std::vector<Moment> saved_moments(const std::filesystem::path& folder, const geometry::Mesh& mesh);
+
 /// Size of the forces that come from rounding alone: FEBio adds each small movement to a place far from
 /// zero, and stiffness turns the lost digits into forces. No force below this can be found.
 double rounding_N(const Model& model);
@@ -62,7 +73,15 @@ double rounding_N(const Model& model);
 /// The .feb file as text.
 Outcome<std::string> write_feb(const Model& model);
 
-/// Writes, runs, and reads back. Files stay in `folder`, which must exist.
+/// What a run needs, estimated from the size of its mesh.
+double memory_needed_bytes(double points);
+double disk_needed_bytes(double elements);
+
+/// E-MEMORY or E-DISK if this computer, or the disk of `folder`, is too small for a run of this size.
+std::optional<Problem> check_room(double points, double elements, std::filesystem::path folder);
+
+/// Writes, runs, and reads back. Files stay in `folder`, which must exist. Too little memory or disk is
+/// found before anything is written.
 Outcome<Results> solve(const Model& model, const std::filesystem::path& folder, engine::Seconds limit,
                        int threads = 1);
 
