@@ -21,9 +21,12 @@ Python:
 6. The results open in the results view, with every ParaView filter.
 7. Another tool for the same job can take its place without a change of the project.
 
-The order: FEBio with all that FEBio Studio offers; flow and heat; meshers that can be swapped; light and
-rendering; sound; ordinary and partial differential equations of the user; moving bodies; then the rest of
-the plan. Tools are bound in as they are, and their code is never changed.
+The order of work stays that of the [roadmap](../roadmap.md). Tools are bound in as they are, and their code is
+never changed.
+
+**The same everywhere:** each part has one test from end to end that is done three times: in the window, on the
+command line, and in the scripting window. All three must give the same project, the same run, and the same
+result. The parts must also work together in one project.
 
 **Reason:** Owner's decision.
 

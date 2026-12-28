@@ -1,6 +1,7 @@
 # 0027. The program is C++, and Python is for scripting
 
-**Status:** accepted on 28 December 2026.
+**Status:** accepted on 28 December 2026. Replaces the part of [0010](0010-languages.md) that gave devices to
+Python.
 
 **Problem:** The plan disagreed with itself. One page gave the engine to C++, another to "Python, C++
 where slow". The job queue, the service, and the steps of a run were written in Python.
