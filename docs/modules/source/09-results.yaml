@@ -8,7 +8,7 @@ does: One form for every solver.
 modules:
   writer:
     title: Result writer
-    files: [writer.cpp, mesh_file.cpp]
+    files: [writer.cpp, mesh_file.cpp, ../engine/study/keep.cpp]
     does: Saves safely while running.
     req: [REQ-RUN-004, REQ-OUT-001]
     uses: [hdf5, openvdb]

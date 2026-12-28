@@ -10,13 +10,10 @@
 #include "core/geometry/repair/find.hpp"
 
 namespace matrix::ftetwild {
-namespace {
 
-using Settings = std::vector<geometry::MesherSetting>;
-
-/// All that "FloatTetwild_bin --help" lists, except those in kOurs.
-const Settings& settings() {
-    static const Settings list{
+/// All that "FloatTetwild_bin --help" lists, except those in kOurs below.
+const std::vector<geometry::MesherSetting>& settings() {
+    static const std::vector<geometry::MesherSetting> list{
         {"stop-energy", "number", "", "Stops when the worst element is better than this. 3 is a regular one"},
         {"max-its", "whole", "", "Largest number of rounds"},
         {"coarsen", "flag", "false", "Makes elements as large as the allowed change permits"},
@@ -44,6 +41,8 @@ const Settings& settings() {
     };
     return list;
 }
+
+namespace {
 
 /// The platform gives these itself.
 constexpr std::pair<std::string_view, std::string_view> kOurs[] = {
@@ -162,18 +161,6 @@ Outcome<geometry::Mesh> mesh(const geometry::Surface& surface, const Options& op
             "Use a smaller element size, or another mesher"};
     }
     return result;
-}
-
-geometry::MesherInfo info() {
-    return {"ftetwild", "fTetWild", settings(),
-            [](const geometry::Surface& surface, const geometry::MeshOptions& options) {
-                return mesh(surface, {.size_m = options.size_m,
-                                      .max_move_m = options.max_change_m,
-                                      .limit = engine::Seconds(options.limit_s),
-                                      .threads = options.cores,
-                                      .own = options.own,
-                                      .stop = options.stop});
-            }};
 }
 
 }  // namespace matrix::ftetwild
