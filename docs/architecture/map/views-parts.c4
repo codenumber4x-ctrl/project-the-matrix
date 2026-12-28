@@ -566,13 +566,13 @@ views '4. Functions and what they call' {
     title 'Device runtime: Sensors'
     description 'Physics to signal.'
     include *
-    include matrix.core.project, matrix.core.project.apply_change, matrix.devices.circuits, matrix.devices.circuits.solve_circuit, matrix.devices.nerves, matrix.devices.nerves.spindle_rate, matrix.devices.nerves.tendon_rate, matrix.devices.nerves.touch_spikes, matrix.devices.runtime, matrix.devices.runtime.run_devices, matrix.engine.world, matrix.engine.world.make_senses, matrix.results.reader, matrix.results.reader.value_at
+    include matrix.core.project, matrix.core.project.apply_change, matrix.devices.circuits, matrix.devices.circuits.solve_circuit, matrix.devices.nerves, matrix.devices.nerves.pulse_rate, matrix.devices.nerves.spindle_rate, matrix.devices.nerves.tendon_rate, matrix.devices.nerves.touch_spikes, matrix.devices.runtime, matrix.devices.runtime.run_devices, matrix.engine.world, matrix.engine.world.make_senses, matrix.results.reader, matrix.results.reader.value_at
   }
   view fn_nerves of matrix.devices.nerves {
     title 'Device runtime: Nerves'
     description 'Signals as real nerves carry them.'
     include *
-    include matrix.adapters.touchsim, matrix.adapters.touchsim.spikes, matrix.devices.runtime, matrix.devices.runtime.run_devices, matrix.devices.sensors, matrix.devices.sensors.to_signal
+    include matrix.adapters.touchsim, matrix.adapters.touchsim.spikes, matrix.devices.runtime, matrix.devices.runtime.run_devices, matrix.devices.sensors, matrix.devices.sensors.ear_signal, matrix.devices.sensors.to_signal
   }
   view fn_rule of matrix.devices.rule {
     title 'Device runtime: Controller'
