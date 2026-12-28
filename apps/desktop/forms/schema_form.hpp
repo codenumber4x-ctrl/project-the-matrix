@@ -1,7 +1,7 @@
 #pragma once
 
-#include <QWidget>
 #include <QVBoxLayout>
+#include <QWidget>
 #include <functional>
 
 #include "core/validation/schema.hpp"
