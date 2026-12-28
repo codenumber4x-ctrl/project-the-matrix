@@ -105,6 +105,20 @@ results::Balance balance_of(const Setup& setup, const JoinedParts& parts, const 
         all += geometry::length(force);
     }
     add(held);
+    // Held and moved places can push against each other. Then the whole is zero, but a force goes through.
+    double between = 0.0;
+    for (const auto& [one, first] : conditions) {
+        if (one->kind != "hold" && one->kind != "move") continue;
+        for (const auto& where : one->where) {
+            const auto place = parts.places.find(where);
+            if (place == parts.places.end()) continue;
+            Point here{};
+            for (const auto point : place->second.points) {
+                here = here + reaction_N[static_cast<std::size_t>(point)];
+            }
+            between = std::max(between, geometry::length(here));
+        }
+    }
     const double end = setup.end_s();
     for (const auto& [one, first] : conditions) {
         const double share = setup.share_at(*one, first, end);
@@ -113,6 +127,7 @@ results::Balance balance_of(const Setup& setup, const JoinedParts& parts, const 
             if (one->kind == "pressure") add(pressing(parts, where, move_m, share * one->value[0]));
         }
     }
+    through = std::max(through, between);
     balance.through_N = through;
     // The numbers of a solver may be short ones, with seven digits.
     balance.rounding_N += all * std::numeric_limits<float>::epsilon();

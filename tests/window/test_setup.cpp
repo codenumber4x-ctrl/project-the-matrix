@@ -151,11 +151,13 @@ class SetupTest : public QObject {
         QTest::mouseClick(view, Qt::LeftButton, {}, view->rect().center());
         QTRY_VERIFY(window.scene()->faces_shown() > 0);
         const auto shown = window.scene()->faces_shown();
-        save_picture(window, "picked-faces");
         press(window, "Name region");
         fill(window, {{"name", "hip"}});
         QVERIFY(session.find("hip").ok());
         QCOMPARE(session.find("hip").value().settings["count"].get<long long>(), shown);
+        window.selection().set({"hip"});
+        QTRY_COMPARE(window.scene()->faces_shown(), shown);
+        save_picture(window, "picked-faces");
 
         press(window, "Hold");
         fill(window, {{"study", "press"}, {"region", "knee"}});

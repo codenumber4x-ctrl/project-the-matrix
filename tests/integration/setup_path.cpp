@@ -255,6 +255,10 @@ TEST_CASE("TST-ADP-133: two parts of different materials, tied and sliding",
     const auto last = forces_in(run).back();
     CHECK(last[3] > 1.0);
     CHECK(last[3] == Catch::Approx(-last[6]).epsilon(0.01));
+    // The two places push against each other, so the summary must not say that no force acts.
+    const auto& balance = run["summary"]["balance"];
+    CHECK(balance["force_through_the_part_N"].get<double>() >= last[3]);
+    CHECK(balance["force_left_over"].is_number());
 }
 
 TEST_CASE("TST-ADP-132: each kind of condition acts in the direction that is expected",
