@@ -27,7 +27,7 @@ def test_exit_codes(command, example, femur, femur_mesh, tmp_path):
     good = example("femur-stance", ("steps: 5", "steps: 1"))
     assert command("run", good, "--colour").code == 2
     assert command("mesh", femur, "-o", "x.msh").code == 2  # no unit
-    assert command().code == 2  # there is no window yet
+    assert command().code == 2  # there is no screen
 
     missing = command("run", good, "-o", "none", **nowhere)
     assert missing.code == 5 and "pixi run -e tools" in missing.err

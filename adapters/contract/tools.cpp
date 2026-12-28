@@ -8,6 +8,7 @@
 
 #include "adapters/contract/described.hpp"
 #include "adapters/febio/adapter.hpp"
+#include "adapters/mitsuba/adapter.hpp"
 #include "adapters/paraview/filters.hpp"
 #include "core/commands/closest.hpp"
 #include "core/files/atomic_write.hpp"
@@ -37,6 +38,7 @@ const std::vector<Tool>& bundled() {
                                        "Fills a surface with four-sided elements. Its own settings and units",
                                        {"--input={source}", "--output={target}", "{settings}"}}}}),
         paraview::make_adapter(),
+        mitsuba::make_adapter(),
     };
     return tools;
 }

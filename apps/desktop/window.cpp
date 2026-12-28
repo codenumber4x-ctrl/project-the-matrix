@@ -27,6 +27,7 @@
 #include "apps/desktop/panels/problems.hpp"
 #include "apps/desktop/panels/timeline.hpp"
 #include "apps/desktop/text.hpp"
+#include "apps/desktop/view/picture_view.hpp"
 #include "apps/desktop/view/results_view.hpp"
 #include "apps/desktop/view/view_bar.hpp"
 #include "apps/desktop/windows/info.hpp"
@@ -207,6 +208,8 @@ QWidget* MainWindow::make_page_area() {
     results_place_->layout()->setContentsMargins(0, 0, 0, 0);
     middle_->addWidget(scene_);
     middle_->addWidget(results_place_);
+    pictures_ = new PictureView;
+    middle_->addWidget(pictures_);
     rows->addWidget(middle_, 1);
     timeline_ = new Timeline;
     rows->addWidget(timeline_);
@@ -303,6 +306,7 @@ void MainWindow::connect_parts() {
                 say(job->label + ": " + (job->text.isEmpty() ? tr("running") : job->text));
         }
         if (running == 0 && !link_.jobs().empty()) say(tr("Ready"));
+        if (page() == "render") middle_->setCurrentIndex(show_pictures("render") ? 2 : 0);
     });
     connect(&link_, &SessionLink::acted, this, [this](const QString&, const QString& label) {
         say(tr("%1: done").arg(label));
@@ -332,6 +336,7 @@ void MainWindow::connect_parts() {
         scene_->highlight(drawn);
         refresh_actions();
         if (page() == "results") show_run();
+        if (page() == "render") draw_page();
     });
     connect(scene_, &SceneView::picked, this, [this](const QStringList& ids, bool add) {
         QStringList now = add ? selection_.ids() : QStringList();
@@ -378,7 +383,11 @@ void MainWindow::connect_parts() {
     connect(problems_, &ProblemsPanel::counted, this,
             [this](int count) { lower_->setTabText(0, tr("Problems (%1)").arg(count)); });
     connect(timeline_, &Timeline::moved, this, [this](double time) {
-        if (results_) results_->set_time(time);
+        if (page() == "render") {
+            pictures_->set_time(time);
+        } else if (results_) {
+            results_->set_time(time);
+        }
     });
     lower_->setTabText(0, tr("Problems (%1)").arg(problems_->count()));
     lower_->setTabText(1, tr("Jobs (0)"));
@@ -443,12 +452,15 @@ void MainWindow::draw_page() {
     const bool shows_results = now.key == "results";
     if (shows_results && isVisible()) start_results();
     const bool has_result = shows_results && results_ && !results_->file().isEmpty();
-    middle_->setCurrentIndex(shows_results && results_ ? 1 : 0);
-    timeline_->setVisible(has_result);
+    const bool has_picture = show_pictures(now.key);
+    middle_->setCurrentIndex(shows_results && results_ ? 1 : has_picture ? 2 : 0);
+    if (has_result && page_drawn_ != now.key) timeline_->set_times(results_->times());
+    page_drawn_ = now.key;
+    timeline_->setVisible(has_result || has_picture);
     right_->setCurrentIndex(has_result ? 1 : 0);
-    view_bar_->section()->setVisible(!shows_results);
-    view_bar_->measure()->setVisible(!shows_results);
-    if (shows_results || !link_.session().is_open()) return;
+    view_bar_->section()->setVisible(!shows_results && !has_picture);
+    view_bar_->measure()->setVisible(!shows_results && !has_picture);
+    if (shows_results || has_picture || !link_.session().is_open()) return;
 
     std::vector<Item> drawn;
     const auto items = link_.session().items();
