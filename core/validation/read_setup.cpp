@@ -141,9 +141,15 @@ void read_space(Block& top, Setup& setup) {
     const auto direction = block->text("direction");
     space.backwards = direction.starts_with('-');
     if (!direction.empty()) space.axis = static_cast<std::size_t>(direction.back() - 'x');
-    space.before_m = block->quantity("before");
-    space.behind_m = block->quantity("behind");
-    if (!space.inside) space.beside_m = block->quantity("beside");
+    if (block->has("box")) {
+        const auto size = block->row("box").value_or(std::vector<double>(3));
+        std::ranges::copy(size, space.size_of_box_m.emplace().begin());
+    } else {
+        space.before_m = block->quantity("before");
+        space.behind_m = block->quantity("behind");
+        if (!space.inside) space.beside_m = block->quantity("beside");
+        if (!top.has("parts")) block->note("box", "The space has no size", "Give its box, or name parts");
+    }
     read_sides(*block, space);
     if (auto cells = block->block("cells")) {
         space.size_m = cells->quantity("size");
@@ -352,6 +358,7 @@ void read_setup(Block& top, Study& study, const fs::path& folder, const Surround
         study.physics = {setup.steps.front().physics};
     }
     study.save = {setup.outputs.every_steps, setup.outputs.every_s, setup.outputs.at_s};
+    if (setup.parts.empty() && setup.space) study.part = "the space";
     for (const auto& part : setup.parts) study.part += (study.part.empty() ? "" : ", ") + part.name;
 }
 

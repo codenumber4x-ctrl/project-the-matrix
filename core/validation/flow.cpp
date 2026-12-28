@@ -4,6 +4,7 @@ namespace matrix::validation {
 
 Outcome<Box> FlowSpace::around(const Box& parts) const {
     Box space = parts;
+    if (size_of_box_m) return Box{{}, *size_of_box_m};
     const double sign = inside ? -1.0 : 1.0;
     space.low[axis] -= sign * (backwards ? behind_m : before_m);
     space.high[axis] += sign * (backwards ? before_m : behind_m);

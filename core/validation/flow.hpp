@@ -28,7 +28,8 @@ struct Box {
 
 /// The box that holds the fluid, and its cells. The solver makes them.
 struct FlowSpace {
-    std::string fluid;       ///< a material of the study
+    std::string fluid;                                     ///< a material of the study
+    std::optional<std::array<double, 3>> size_of_box_m{};  ///< a plain box from 0, 0, 0, without parts
     bool inside = false;     ///< the fluid fills the part. Else it flows around the parts
     std::size_t axis = 0;    ///< x, y, or z, along which it flows
     bool backwards = false;  ///< from high to low

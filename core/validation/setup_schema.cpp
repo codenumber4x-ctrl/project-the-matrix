@@ -30,7 +30,7 @@ Field parts() {
                         .help = "The part moves, but keeps its shape",
                         .required = false,
                         .standard = "false"}},
-            .unless = {"model_file"}};
+            .unless = {"model_file", "space"}};
 }
 
 Field materials() {
@@ -105,7 +105,8 @@ Field space() {
                      .high = 50,
                      .with_limits = true}};
     const auto room = [](const char* name, const char* help) {
-        return Field{.name = name, .kind = "length", .help = help, .low = 0, .with_limits = true};
+        return Field{
+            .name = name, .kind = "length", .help = help, .low = 0, .with_limits = true, .unless = {"box"}};
     };
     auto beside = room("beside", "From the parts to the other four sides");
     beside.when = {"flow", {"around"}};
@@ -115,6 +116,11 @@ Field space() {
                 "A box around or inside the parts that a fluid flows through. Its sides are inlet, outlet, "
                 "and those beside the flow",
             .fields = {{.name = "fluid", .kind = "text", .help = "A material of this study"},
+                       {.name = "box",
+                        .kind = "length",
+                        .help = "Length along x, y, and z of a plain box without parts",
+                        .required = false,
+                        .count = 3},
                        {.name = "flow",
                         .kind = "choice",
                         .help = "Around the parts, or inside one that the box cuts open at both ends",

@@ -199,7 +199,8 @@ std::vector<Mistake> check_flow(const Study& study) {
         found.push_back(wrong("steps", "Only one step of a flow can be solved so far", "Remove the others"));
     }
     if (setup.steps.empty()) return found;
-    if (setup.parts.empty()) found.push_back(wrong("parts", "The study has no part", "Add one"));
+    if (setup.parts.empty() && !setup.space->size_of_box_m)
+        found.push_back(wrong("parts", "The study has no part", "Add one"));
     const bool has_heat = setup.steps.front().physics == kFlowHeat;
     const auto all = all_conditions(setup);
     for (const auto& one : all) {
