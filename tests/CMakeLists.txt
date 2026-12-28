@@ -50,3 +50,7 @@ if(NOT EXISTS ${anatomy}/body-cases/complete)
   message(STATUS "The test of the stored body cases is off. Run: bash packaging/anatomy/fetch_body_cases.sh")
   set_tests_properties("integration: python test_body_cases" PROPERTIES DISABLED TRUE)
 endif()
+
+if(MATRIX_WINDOW)
+  add_subdirectory(window)
+endif()

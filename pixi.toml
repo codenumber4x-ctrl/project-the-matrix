@@ -20,6 +20,7 @@ pyyaml = "*"
 typer = "*"
 eigen = "5.*"
 yaml-cpp = "*"
+zlib = "*"
 nlohmann_json = "3.*"
 libgrpc = "*"
 grpcio = "*"
@@ -68,6 +69,10 @@ paraview = "6.2.1.*"
 qt6-main = "6.12.1.*"
 libprotobuf = "*"
 libboost-devel = "*"
+# ParaView's own build files ask for these.
+tbb-devel = "*"
+libxml2-devel = "*"
+liblzma-devel = "*"
 
 [environments]
 window = { features = ["window"] }
