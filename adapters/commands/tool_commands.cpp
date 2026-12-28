@@ -263,7 +263,7 @@ Outcome<Result> check_computer(Session& session, const Json& inputs, Progress& p
     return result;
 }
 
-const InputInfo kTool = needed("tool", "text", "Its name, such as febio");
+const InputInfo kTool = needed("tool", "text", "Its name, as in the list of tools");
 
 std::vector<InputInfo> page(std::vector<InputInfo> first) {
     first.push_back(maybe("kind", "text", "Only this kind, such as material or filter"));

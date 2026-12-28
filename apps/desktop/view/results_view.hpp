@@ -73,7 +73,8 @@ class ResultsView : public QWidget {
     void look_from(Direction direction);
     void restyle();
     bool save_picture(const QString& file, QSize size = {});
-    /// Every value on every point or element, as CSV with units in the heads.
+    /// Every value of the shown moment as CSV with units in the heads: on each point, or on each element
+    /// when it has values only there.
     std::optional<Problem> export_table(const QString& file);
 
     [[nodiscard]] pqPipelineBrowserWidget* pipeline() const { return pipeline_; }
@@ -83,6 +84,7 @@ class ResultsView : public QWidget {
     void filter_added();  ///< by the user, so its settings are wanted
 
   private:
+    static double shown_time();
     void read_fields();
     void update_legend(const QString& title);
 

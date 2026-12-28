@@ -8,7 +8,7 @@ does: One for each tool. No adapter knows another.
 modules:
   contract:
     title: Adapter contract
-    files: [contract/adapter.hpp, contract/adapter.py]
+    files: [contract/job_tool.hpp, contract/solver.hpp, contract/mesher.hpp, contract/adapter.hpp, contract/tools.cpp, register.cpp]
     does: "The same functions for every tool: solver, mesher, renderer, viewer, or analysis tool. Each call goes to the adapter of the chosen tool."
     req: [REQ-PHY-001, REQ-TOOL-001]
     serves: [febio, chrono, kratos, moose, openfoam, fenicsx, mfem, sundials, mitsuba, optiland, pffdtd, pyroom, touchsim, neuron, ftetwild, netgen, gmsh, meshio, paraview, blender, pymc]
@@ -22,6 +22,9 @@ modules:
       - "write_input(step: Step, folder: Path) -> list[Path] | The tool's own files, with units changed | units.convert | E-INPUT"
       - "render_input(step: Step) -> str | The same files as text, to read or edit"
       - "read_raw(file: Path) -> list[Change] | Finds lines changed by hand, and keeps them"
+      - "abilities() -> Abilities | Physics, models, and conditions it knows, and whether it can go on or makes its own mesh"
+      - "does_not_fit(study: StudyId) -> list[Problem] | What the study asks for and this solver cannot do | contract.abilities"
+      - "saved_moments(folder: Path) -> Fields | All finished moments, also of a run that failed or was stopped"
       - "start(step: Step, limits: Limits) -> ProcessId | Starts the program, or loads the library | process.start_process | E-MISSING, E-TOOL"
       - "stop(process: ProcessId) -> None | Ends it | process.end_process"
       - "progress(process: ProcessId) -> stream[Progress] | Time, convergence, memory | process.read_output"
@@ -46,7 +49,7 @@ modules:
       - "set_label(feature: Feature, label: Available|Tested|Validated, proof: TestId) -> None | Only with a passed test"
   febio:
     title: FEBio adapter
-    files: [febio/write_feb.cpp, febio/run.cpp, febio/room.cpp, febio/raw.cpp, febio/test_material.cpp]
+    files: [febio/write_feb.cpp, febio/run.cpp, febio/study.cpp, febio/room.cpp, febio/raw.cpp, febio/test_material.cpp]
     does: "Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later."
     req: [REQ-PHY-001, REQ-PHY-003]
     uses: [febio]
@@ -216,7 +219,7 @@ modules:
       - "step_network(input: SpikeTrains, dt: s) -> SpikeTrains | One step of the user's network"
   ftetwild:
     title: fTetWild adapter
-    files: [ftetwild/run.cpp]
+    files: [ftetwild/run.cpp, ftetwild/adapter.cpp]
     does: Meshes from imperfect shapes, such as an STL scan.
     req: [REQ-MESH-001, REQ-OPEN-001]
     uses: [ftetwild]

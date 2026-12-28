@@ -58,7 +58,7 @@ std::optional<std::vector<double>> values_at(const Run& run, const Field& field,
     std::vector<double> values(width, 0.0);
     for (std::size_t j = 0; j < width; ++j) {
         if (!field.info.on_points) {
-            values[j] = field.values[inside->element * width + j];
+            values[j] = field.values[run.cell_of(inside->element) * width + j];
             continue;
         }
         for (std::size_t corner = 0; corner < 4; ++corner) {
