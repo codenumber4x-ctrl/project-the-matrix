@@ -1,8 +1,8 @@
-"""Makes pictures from an order of the platform. Runs in Mitsuba's own Python:
+"""Makes a picture from an order of the platform. Runs in Mitsuba's own Python:
 python render.py order.json answer.json
 
-It prints one line of JSON for each step, so that others can follow. Each picture appears only when it is whole. A
-picture of many rays is made in rounds, and after each round the picture so far can be seen in preview.png.
+It prints one line of JSON for each step, so that others can follow. The picture appears only when it is whole. One
+of many rays is made in rounds, and after each round the picture so far can be seen in preview.png.
 """
 
 import json
@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 
-ROUNDS = 8  # at most, for each picture
+ROUNDS = 8  # at most
 
 
 class RenderError(Exception):
@@ -105,31 +105,21 @@ def rounds_of(rays: int, scene: dict) -> list[int]:
     return [rays // count + (i < rays % count) for i in range(count)]
 
 
-def render(mi, order: dict, picture: dict, tell_share) -> tuple:
+def render(mi, order: dict) -> tuple:
     import numpy as np
 
-    scene = mi.load_dict(native(mi, picture["scene"]))
+    scene = mi.load_dict(native(mi, order["scene"]))
     total, done = None, 0
     film = scene.sensors()[0].film()
     names = ["R", "G", "B", *scene.integrator().aov_names(film)]
-    for number, rays in enumerate(rounds_of(order["rays"], picture["scene"])):
+    for number, rays in enumerate(rounds_of(order["rays"], order["scene"])):
         image = np.array(mi.render(scene, spp=rays, seed=order["seed"] + number), dtype=np.float32)
         total = image * rays if total is None else total + image * rays
         done += rays
         if done < order["rays"]:
             save(mi, total / done, names, Path(order["folder"]) / "preview", order["exposure"], {})
-        tell_share(done / order["rays"], f"{done} of {order['rays']} rays")
+        tell(done / order["rays"], f"{done} of {order['rays']} rays")
     return total / done, names
-
-
-def write_scene(mi, scene: dict, place: Path) -> list[str]:
-    """The same scene as a file for Mitsuba itself."""
-    try:
-        config = mi.parser.ParserConfig(mi.variant())
-        mi.parser.write_file(mi.parser.parse_dict(config, native(mi, scene)), str(place))
-    except Exception as error:  # noqa: BLE001. It stands beside the picture, which does not need it
-        return [f"{place.name} could not be written: {error}"]
-    return []
 
 
 def light_of(image) -> dict:
@@ -137,26 +127,13 @@ def light_of(image) -> dict:
 
 
 def make(mi, order: dict) -> dict:
-    folder, made, count = Path(order["folder"]), [], len(order["pictures"])
-    notes = write_scene(mi, order["pictures"][0]["scene"], folder / "scene.xml")
-    for number, picture in enumerate(order["pictures"]):
-        begin = time.monotonic()
-
-        def tell_share(share: float, text: str, number: int = number) -> None:
-            tell((number + share) / count, f"Picture {number + 1} of {count}: {text}")
-
-        tell_share(0.0, "reading the scene")
-        image, names = render(mi, order, picture, tell_share)
-        if order["clean"]:
-            image, names = clean_picture(mi, image), names[:3]
-        note = order["note"] | {"time_s": picture["time_s"], "noise_removed": order["clean"], "exposure": order["exposure"]}
-        save(mi, image, names, folder / picture["name"], order["exposure"], note)
-        made.append({"name": picture["name"], "time_s": picture["time_s"], "seconds": round(time.monotonic() - begin, 2),
-                     "layers": names[: image.shape[2]]} | light_of(image))  # fmt: skip
-        (folder / "pictures.json").write_text(json.dumps(made, indent=1), "utf-8")  # a stopped series is listed too
+    folder, begin = Path(order["folder"]), time.monotonic()
+    tell(0.0, "Reading the scene")
+    image, names = render(mi, order)
+    save(mi, image, names, folder / "picture", order["exposure"], order["note"] | {"exposure": order["exposure"]})
     for ending in ("exr", "png"):
         (folder / f"preview.{ending}").unlink(missing_ok=True)
-    return {"pictures": made, "notes": notes}
+    return {"seconds": round(time.monotonic() - begin, 2), "layers": names[: image.shape[2]]} | light_of(image)
 
 
 def make_from_file(mi, order: dict) -> dict:

@@ -81,12 +81,6 @@ def choose_set(given: dict) -> Chosen:
     return "SetParameter", given | {"name": name, "value": value}
 
 
-def choose_render(given: dict) -> Chosen:
-    if given.pop("film", False):
-        return "RenderAnimation", given
-    return "RenderImage", given
-
-
 def choose_comment(given: dict) -> Chosen:
     if given["item"] == "project":
         del given["item"]
@@ -146,10 +140,9 @@ VERBS: dict[str, Verb] = {
     "study new": verb("NewStudy", "name"),
     "camera new": verb("NewCamera", "name"),
     "camera light": verb("AddLight", "kind"),
-    "camera check": verb("CheckCamera", "run"),
+    "camera check": verb("CheckCamera", "camera"),
     "camera looks": verb("ListLooks"),
-    "render": Verb(("RenderImage", "RenderAnimation"), ("run",), choose=choose_render,
-                   extra={"film": ("flag", "Makes pictures over the time of a run, or along the path of the camera")}),
+    "render": verb("RenderImage", "camera"),
     "study part": verb("AddPart", "study", "part"),
     "study condition": verb("AddCondition", "study", "kind", "region"),
     "study contact": verb("AddContact", "study", "a", "b"),

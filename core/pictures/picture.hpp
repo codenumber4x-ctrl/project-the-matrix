@@ -34,11 +34,6 @@ struct Camera {
     double f_number = 0.0;  ///< 0: everything is sharp
     double focus_m = 0.0;   ///< distance that is sharp. 0: that of look_at
     double height_m = 0.0;  ///< seen by a parallel camera. 0: all of the parts
-    struct Stop {
-        double time_s;
-        Point place, look_at;
-    };
-    std::vector<Stop> path;  ///< a movement of the camera over time
     Json own = Json::object();
 };
 
@@ -57,29 +52,13 @@ struct PartLook {
     std::string part, look;
 };
 
-/// Colours that show a value of a result.
-struct ValueColours {
-    std::string value, part, colours = "viridis";
-    std::optional<std::array<double, 2>> limits;
-    double moved = 1.0;  ///< the movement is shown this many times
-};
-
-struct Series {
-    std::optional<double> from_s, to_s;
-    double every_s = 0.0;  ///< 0: at each saved moment
-    int each = 1;          ///< only each second, third, ... saved moment
-};
-
 struct Setup {
     std::string name, renderer;  ///< the standard renderer if empty
     Camera camera;
     std::vector<Light> lights;
     std::vector<PartLook> parts;  ///< all parts of the project if empty
-    ValueColours value;
-    Series series;
     int width = 1280, height = 720, rays = 64, bounces = 8, seed = 0;
     double exposure = 0.0;  ///< in stops, only for the .png
-    bool remove_noise = false;
     Json own = Json::object();
 };
 
@@ -101,14 +80,11 @@ struct Extent {
     [[nodiscard]] Point middle() const { return 0.5 * (low + high); }
     [[nodiscard]] double radius() const { return 0.5 * geometry::length(high - low); }
 };
-/// Where the camera stands and looks at this time. Without a place of its own it sees everything.
+/// Where the camera stands and looks. Without a place of its own it sees everything.
 struct Stand {
     Point place, look_at, up;
     double height_m;
 };
-Stand stand_of(const Setup& setup, const Extent& extent, double time_s);
-
-/// Moments to show, out of those that were saved. A camera path without a result gives its own moments.
-Outcome<std::vector<double>> moments_of(const Setup& setup, const std::vector<double>& saved);
+Stand stand_of(const Setup& setup, const Extent& extent);
 
 }  // namespace matrix::pictures

@@ -153,10 +153,9 @@ Outcome<Result> set_whole_text(Session& session, const std::string& file, const 
 Outcome<Result> set_value(Session& session, const Json& inputs, Progress&) {
     const std::string address = inputs.at("item"), name = inputs.value("name", "");
     const Json given = inputs.contains("value") ? inputs.at("value") : Json();
-    const bool new_file =
-        name.empty() && address.ends_with(".yaml") && !session.text(address) &&
-        (address.starts_with("studies/") || address.starts_with("materials/") ||
-         address.starts_with("devices/") || address.starts_with("cameras/") || address.starts_with("rooms/"));
+    const bool new_file = name.empty() && address.ends_with(".yaml") && !session.text(address) &&
+                          (address.starts_with("studies/") || address.starts_with("materials/") ||
+                           address.starts_with("devices/") || address.starts_with("cameras/"));
     if (new_file) return set_whole_text(session, address, given);
     auto found = find_target(session, address, name);
     if (!found) return found.problem();

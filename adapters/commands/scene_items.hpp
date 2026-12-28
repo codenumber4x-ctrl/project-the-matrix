@@ -2,8 +2,7 @@
 
 #include "core/commands/session.hpp"
 
-/// What cameras for pictures and rooms for sound share: a text file of the project with an item, and results
-/// that belong to it.
+/// A text file of the project with an item, such as a camera, and results that belong to it.
 namespace matrix::commands {
 
 /// Adds a text file FOLDER/NAME.yaml with an item of this kind.

@@ -14,7 +14,7 @@ std::shared_ptr<const adapters::Adapter> make_adapter();
 std::shared_ptr<const adapters::Renderer> make_renderer();
 
 /// The scene of one picture in Mitsuba's words, as its load_dict wants it.
-Json convert_scene(const adapters::RenderOrder& order, const adapters::RenderMoment& moment);
+Json convert_scene(const adapters::RenderOrder& order);
 
 /// Settings under `own` that Mitsuba does not have, by its own list.
 std::vector<Problem> check_own(const pictures::Setup& setup, const std::vector<pictures::Look>& looks);

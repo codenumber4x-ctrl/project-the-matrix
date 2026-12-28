@@ -229,26 +229,21 @@ class Camera(Item):
         """front.add_light("area", place=["1 m", "-1 m", "2 m"], strength=2)"""
         self._do("AddLight", camera=self._id, kind=kind, **settings)
 
-    def check(self, run: Item | None = None) -> list[Problem]:
+    def check(self) -> list[Problem]:
         """What would stop a picture, and what its renderer cannot do."""
-        found = self._do("CheckCamera", camera=self._id, run=run and run.id)["problems"]
-        return [Problem(**one) for one in found]
+        return [Problem(**one) for one in self._do("CheckCamera", camera=self._id)["problems"]]
 
-    def render(self, run: Item | None = None, say: Say | None = None, **settings: Any) -> "Picture":
-        """front.render(lift.run(), time="0.5 s", rays=256). Without a run, the parts as they are."""
-        return self._project[self._do("RenderImage", _say=say, camera=self._id, run=run and run.id, **settings)["item"]]
-
-    def film(self, run: Item | None = None, say: Say | None = None, **settings: Any) -> "Picture":
-        """Pictures over the time of a run, or along the path of the camera: front.film(run, every="0.1 s")."""
-        return self._project[self._do("RenderAnimation", _say=say, camera=self._id, run=run and run.id, **settings)["item"]]
+    def render(self, say: Say | None = None, **settings: Any) -> "Picture":
+        """front.render(rays=256)"""
+        return self._project[self._do("RenderImage", _say=say, camera=self._id, **settings)["item"]]
 
 
 class Picture(Item):
-    """One finished picture, or a series."""
+    """A finished picture, with its settings beside it."""
 
     @property
-    def files(self) -> list[Path]:
-        return sorted(self.file.glob("picture*.png"))
+    def path(self) -> Path:
+        return self.file / "picture.png"
 
 
 KINDS = {"camera": Camera, "picture": Picture, "part": Part, "mesh": Mesh, "region": Region, "study": Study, "run": ProjectRun}
@@ -422,16 +417,6 @@ class Project(Commands):
     def add_camera(self, name: str, view: str | None = None) -> Camera:
         """A camera with light, which can take a picture at once: arm.add_camera("front").render()."""
         return self[self._do("NewCamera", name=name, view=view)["item"]]
-
-    def _camera(self, camera: Camera | str | None) -> Camera:
-        """The only one if none is named."""
-        if isinstance(camera, Camera):
-            return camera
-        if camera is not None:
-            return self.cameras[camera]
-        if len(self.cameras) != 1:
-            raise MatrixError("E-INPUT", f"The project has {len(self.cameras)} cameras", "Say which one")
-        return next(iter(self.cameras))
 
     def take(self, path: str | Path, items: list[str], **choice: Any) -> dict:
         """Brings items with their materials and parameters from another project."""

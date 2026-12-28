@@ -13,6 +13,7 @@ class PaperRenderer : public adapters::Renderer {
   public:
     [[nodiscard]] std::string name() const override { return "paper"; }
     [[nodiscard]] std::string label() const override { return "Paper"; }
+    [[nodiscard]] std::string how_to_get() const override { return {}; }
     [[nodiscard]] Outcome<std::filesystem::path> program() const override { return std::filesystem::path(); }
     [[nodiscard]] Outcome<std::string> version() const override { return std::string("1"); }
 
@@ -23,39 +24,29 @@ class PaperRenderer : public adapters::Renderer {
             found.push_back(
                 {{"E-INPUT", "Paper has no parallel camera", "Use perspective, or another renderer"}, true});
         }
-        if (setup.remove_noise)
-            found.push_back({{"NOTE", "Paper cannot remove noise", "Nothing to do"}, false});
         return found;
     }
 
-    [[nodiscard]] Outcome<std::vector<adapters::MadePicture>> render(const adapters::RenderOrder& order,
-                                                                     const std::filesystem::path& folder,
-                                                                     Progress& progress) const override {
-        std::vector<adapters::MadePicture> made;
-        for (const auto& moment : order.moments) {
-            if (progress.stop) break;
-            Json words{{"place", moment.camera.place},
-                       {"look_at", moment.camera.look_at},
-                       {"rays", order.setup.rays},
-                       {"note", order.note},
-                       {"parts", Json::array()}};
-            for (const auto& part : moment.parts) {
-                words["parts"].push_back({{"name", part.name},
-                                          {"colour", part.look.colour},
-                                          {"coloured", part.coloured_points},
-                                          {"bytes", std::filesystem::file_size(part.shape)}});
-            }
-            for (const auto* ending : {".png", ".exr"}) {
-                if (const auto done = files::write_safely(folder / (moment.name + ending), words.dump());
-                    !done)
-                    return done.problem();
-            }
-            made.push_back({moment.name, moment.time_s, 0.0, 1.0});
-            if (progress.tell)
-                progress.tell(static_cast<double>(made.size()) / static_cast<double>(order.moments.size()),
-                              moment.name);
+    [[nodiscard]] Outcome<adapters::MadePicture> render(const adapters::RenderOrder& order,
+                                                        const std::filesystem::path& folder,
+                                                        Progress& progress) const override {
+        Json words{{"place", order.camera.place},
+                   {"look_at", order.camera.look_at},
+                   {"rays", order.setup.rays},
+                   {"note", order.note},
+                   {"parts", Json::array()}};
+        for (const auto& part : order.parts) {
+            words["parts"].push_back({{"name", part.name},
+                                      {"colour", part.look.colour},
+                                      {"bytes", std::filesystem::file_size(part.shape)}});
         }
-        return made;
+        for (const auto* name : {"picture.png", "picture.exr"}) {
+            if (const auto done = files::write_safely(folder / name, words.dump()); !done)
+                return done.problem();
+            if (progress.tell) progress.tell(0.5, name);
+            if (progress.stop) return Problem{"E-TOOL", "Stopped", "Render again"};
+        }
+        return adapters::MadePicture{.seconds = 0.0, .mean_light = 1.0};
     }
 };
 

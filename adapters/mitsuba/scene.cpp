@@ -29,10 +29,9 @@ Json with_own(Json part, const Json& own) {
     return part;
 }
 
-Json material(const Look& look, bool coloured_points) {
-    const Json colour =
-        coloured_points ? Json{{"type", "mesh_attribute"}, {"name", "vertex_color"}} : rgb(look.colour);
-    if (look.clear >= 1 && look.roughness <= 0 && !coloured_points) {
+Json material(const Look& look) {
+    const Json colour = rgb(look.colour);
+    if (look.clear >= 1 && look.roughness <= 0) {
         return with_own(
             {{"type", "dielectric"}, {"int_ior", look.refraction}, {"specular_transmittance", colour}},
             look.own);
@@ -137,25 +136,25 @@ void fill_in(Json& part, const Json& settings) {
 
 }  // namespace
 
-Json convert_scene(const adapters::RenderOrder& order, const adapters::RenderMoment& moment) {
+Json convert_scene(const adapters::RenderOrder& order) {
     const auto& setup = order.setup;
     const Json own = setup.own.value(kName, Json::object());
     Json scene{{"type", "scene"}};
     scene["integrator"] =
         with_own({{"type", "path"}, {"max_depth", setup.bounces + 1}},
                  own.contains("integrator") ? Json{{kName, own["integrator"]}} : Json::object());
-    scene["camera"] = camera(setup, moment.camera, own);
+    scene["camera"] = camera(setup, order.camera, own);
     for (std::size_t i = 0; i < setup.lights.size(); ++i) {
         scene[id("light", i)] =
-            with_own(light_part(setup.lights[i], moment.camera.look_at), setup.lights[i].own);
+            with_own(light_part(setup.lights[i], order.camera.look_at), setup.lights[i].own);
     }
-    for (std::size_t i = 0; i < moment.parts.size(); ++i) {
-        const auto& part = moment.parts[i];
-        scene[id("part", i)] = {{"type", "ply"},
-                                {"filename", part.shape.string()},
-                                {"bsdf", material(part.look, part.coloured_points)}};
+    for (std::size_t i = 0; i < order.parts.size(); ++i) {
+        const auto& part = order.parts[i];
+        scene[id("part", i)] = {
+            {"type", "ply"}, {"filename", part.shape.string()}, {"bsdf", material(part.look)}};
     }
-    for (const auto& [name, extra] : own.value("scene", Json::object()).items()) scene[name] = extra;
+    const Json extra = own.value("scene", Json::object());
+    for (const auto& [name, part] : extra.items()) scene[name] = part;
     fill_in(scene, order.settings);
     return scene;
 }

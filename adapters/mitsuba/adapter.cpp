@@ -139,25 +139,13 @@ class Translated {
     decltype(Progress::tell) outer_;
 };
 
-std::vector<adapters::MadePicture> made_in(const fs::path& folder) {
-    const auto text = files::read_all(folder / "pictures.json");
-    const Json list = text ? Json::parse(text.value(), nullptr, false) : Json();
-    std::vector<adapters::MadePicture> made;
-    if (!list.is_array()) return made;
-    for (const auto& one : list) {
-        made.push_back({one["name"],
-                        one["time_s"].is_null() ? std::nullopt : std::optional(one["time_s"].get<double>()),
-                        one["seconds"], one["mean_light"]});
-    }
-    return made;
-}
-
 class MitsubaRenderer : public adapters::Renderer {
   public:
     [[nodiscard]] std::string name() const override { return "mitsuba"; }
     [[nodiscard]] std::string label() const override { return "Mitsuba 3"; }
     [[nodiscard]] Outcome<fs::path> program() const override { return adapter().program(); }
     [[nodiscard]] Outcome<std::string> version() const override { return adapter().version(); }
+    [[nodiscard]] std::string how_to_get() const override { return adapter().card().get; }
 
     [[nodiscard]] std::vector<Misfit> does_not_fit(const pictures::Setup& setup,
                                                    const std::vector<pictures::Look>& looks) const override {
@@ -166,27 +154,21 @@ class MitsubaRenderer : public adapters::Renderer {
         return found;
     }
 
-    [[nodiscard]] Outcome<std::vector<adapters::MadePicture>> render(const adapters::RenderOrder& order,
-                                                                     const fs::path& folder,
-                                                                     Progress& progress) const override {
-        const Json own = order.setup.own.value("mitsuba", Json::object());
-        Json job{{"job", "make"},
-                 {"folder", folder.string()},
-                 {"variant", kVariant},
-                 {"threads", order.cores},
-                 {"seed", order.setup.seed},
-                 {"rays", order.setup.rays},
-                 {"exposure", order.setup.exposure},
-                 {"clean", order.setup.remove_noise},
-                 {"note", order.note}};
-        for (const auto& moment : order.moments) {
-            job["pictures"].push_back({{"name", moment.name},
-                                       {"time_s", moment.time_s ? Json(*moment.time_s) : Json()},
-                                       {"scene", convert_scene(order, moment)}});
-        }
+    [[nodiscard]] Outcome<adapters::MadePicture> render(const adapters::RenderOrder& order,
+                                                        const fs::path& folder,
+                                                        Progress& progress) const override {
+        const Json job{{"job", "make"},
+                       {"folder", folder.string()},
+                       {"variant", kVariant},
+                       {"threads", order.cores},
+                       {"seed", order.setup.seed},
+                       {"rays", order.setup.rays},
+                       {"exposure", order.setup.exposure},
+                       {"note", order.note},
+                       {"scene", convert_scene(order)}};
         const auto answer = run_order(job, progress);
-        if (!answer && !progress.stop) return answer.problem();
-        return made_in(folder);
+        if (!answer) return answer.problem();
+        return adapters::MadePicture{answer.value()["seconds"], answer.value()["mean_light"]};
     }
 };
 

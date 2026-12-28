@@ -142,7 +142,7 @@ class MainWindow : public QMainWindow {
     PlotView* plot_;
     QStackedWidget* plot_place_;
     QLabel* status_;
-    QString shown_run_, page_drawn_;
+    QString shown_run_;
 };
 
 }  // namespace matrix::desktop

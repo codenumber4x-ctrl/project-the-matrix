@@ -40,17 +40,6 @@ Camera read_camera(Block& block) {
     if (camera.place && camera.look_at && geometry::length(*camera.place - *camera.look_at) == 0) {
         block.note("look_at", "The camera stands at the place that it looks at", "Move one of them");
     }
-    if (block.has("path")) {
-        for (auto& stop : block.list("path")) {
-            const double time = stop.quantity("time");
-            camera.path.push_back(
-                {time, point(stop, "place").value_or(Point{}), point(stop, "look_at").value_or(Point{})});
-            if (camera.path.size() > 1 && time <= camera.path[camera.path.size() - 2].time_s) {
-                stop.note("time", "This is not after the one before", "Order the places by time");
-            }
-            stop.finish();
-        }
-    }
     camera.own = own_of(block);
     block.finish();
     return camera;
@@ -76,21 +65,6 @@ Light read_light(Block& block) {
     return light;
 }
 
-void read_value(Block& block, ValueColours& value) {
-    value.value = block.text("field");
-    value.part = block.text("part");
-    value.colours = block.text("colours");
-    value.moved = block.quantity("moved");
-    const auto low = number(block, "smallest"), high = number(block, "largest");
-    if (low.has_value() != high.has_value()) {
-        block.note(low ? "smallest" : "largest", "Only one end of the colours is given",
-                   "Give both, or neither");
-    } else if (low) {
-        value.limits = {*low, *high};
-    }
-    block.finish();
-}
-
 void read_quality(Block& block, Setup& setup) {
     setup.width = block.whole("width");
     setup.height = block.whole("height");
@@ -98,20 +72,6 @@ void read_quality(Block& block, Setup& setup) {
     setup.bounces = block.whole("bounces");
     setup.seed = block.whole("seed");
     setup.exposure = block.quantity("exposure");
-    setup.remove_noise = block.flag("remove_noise");
-    block.finish();
-}
-
-void read_series(Block& block, Series& series) {
-    series.from_s = number(block, "from");
-    series.to_s = number(block, "to");
-    series.every_s = number(block, "every").value_or(0.0);
-    series.each = block.whole("each");
-    if (series.every_s > 0 && series.each > 1)
-        block.note("each", "This does not go together with \"every\"", "Remove one");
-    if (series.from_s && series.to_s && *series.to_s < *series.from_s) {
-        block.note("to", "The end is before the beginning", "Give a later time");
-    }
     block.finish();
 }
 
@@ -136,9 +96,7 @@ Outcome<Setup> read_setup(const std::string& text, const std::string& name) {
             part.finish();
         }
     }
-    if (auto value = top.block("value")) read_value(*value, setup.value);
     if (auto quality = top.block("quality")) read_quality(*quality, setup);
-    if (auto series = top.block("series")) read_series(*series, setup.series);
     setup.own = own_of(top);
     top.finish();
     if (auto problem = validation::first_mistake(found.problems, name)) return *problem;

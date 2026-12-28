@@ -9,7 +9,7 @@
 
 namespace matrix::desktop {
 
-/// Finished pictures in the middle of the Render page, and the picture so far while one is being made.
+/// A finished picture in the middle of the Render page, and the picture so far while one is being made.
 class PictureView : public QWidget {
     Q_OBJECT
   public:
@@ -17,8 +17,6 @@ class PictureView : public QWidget {
 
     /// Shows an item of the kind picture. Without one it shows nothing.
     void show_item(const std::optional<Item>& item, const std::filesystem::path& project);
-    void set_time(double time);
-    [[nodiscard]] QList<double> times() const { return times_; }
     [[nodiscard]] QString item() const { return item_; }
     [[nodiscard]] QString file() const { return file_; }  ///< of the picture that can be seen
     /// Looks for the picture so far of whatever is made in this project now.
@@ -35,9 +33,7 @@ class PictureView : public QWidget {
     QLabel *picture_, *caption_;
     QPixmap whole_;
     std::filesystem::path project_;
-    QString item_, file_, facts_;
-    QStringList files_;
-    QList<double> times_;
+    QString item_, file_;
     QTimer clock_;
 };
 

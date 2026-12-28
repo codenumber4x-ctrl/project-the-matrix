@@ -326,16 +326,9 @@ def files_beside(target: str) -> set[str]:
     return {os.path.join(folder, name) for name in os.listdir(folder)} if target else set()
 
 
-def do_moments(job: dict) -> dict:
-    import moments  # it needs this file too
-
-    return moments.do_moments(job)
-
-
-JOBS = {"call": do_call, "export": do_export, "look": do_look, "picture": do_picture, "moments": do_moments}
+JOBS = {"call": do_call, "export": do_export, "look": do_look, "picture": do_picture}
 
 if __name__ == "__main__":
-    sys.modules["state"] = sys.modules["__main__"]  # one JobError for both files
     with open(sys.argv[1], encoding="utf-8") as file:
         wanted = json.load(file)
     simple._DisableFirstRenderCameraReset()

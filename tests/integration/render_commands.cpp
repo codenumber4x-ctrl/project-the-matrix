@@ -1,14 +1,12 @@
 // Pictures from an empty project to an opened one again, with a renderer made for tests in place of the real
 // one.
-#include <algorithm>
-#include <catch2/catch_approx.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
+#include <cstdlib>
 
 #include "adapters/commands/all_commands.hpp"
-#include "core/geometry/mesh/store.hpp"
+#include "core/files/scratch.hpp"
 #include "tests/anatomy.hpp"
 #include "tests/project_of_test.hpp"
-#include "tests/result_series.hpp"
 #include "tests/stand_in_renderer.hpp"
 
 namespace fs = std::filesystem;
@@ -35,8 +33,8 @@ struct Studio : tests::ProjectOfTest {
     bool ready = prepare();
 
     /// What the renderer for tests was asked for.
-    [[nodiscard]] Json asked(const Json& answer, std::size_t number = 0) const {
-        return Json::parse(file(answer["pictures"][number]["picture"]));
+    [[nodiscard]] Json asked(const Json& answer) const {
+        return Json::parse(file(answer["picture"]["file"]));
     }
 };
 
@@ -51,7 +49,6 @@ TEST_CASE("A picture is made, kept with its settings, undone, and found again") 
     Ready studio;
     CHECK(studio.item("front").kind == "camera");
     const auto made = studio.run("RenderImage", {{"rays", 5}});
-    CHECK(made["state"] == "ok");
     const auto asked = studio.asked(made);
     CHECK(asked["rays"] == 5);
     CHECK(asked["parts"][0]["name"] == "femur");
@@ -117,9 +114,7 @@ TEST_CASE("Lights are added, and wrong ones are refused before anything is writt
 TEST_CASE("What stops a picture is said before the work begins") {
     Ready studio;
     CHECK(studio.refused("RenderImage", {{"camera", "back"}}).code == "E-NOTFOUND");
-    CHECK(studio.refused("RenderImage", {{"run", "nothing"}}).code == "E-NOTFOUND");
     CHECK(studio.refused("RenderImage", {{"rays", 0}}).code == "E-INPUT");
-    CHECK(studio.refused("RenderAnimation").code == "E-INPUT");  // nothing moves
     CHECK(studio.refused("NewCamera", {{"name", "front"}}).code == "E-INPUT");
     CHECK(studio.refused("NewCamera", {{"name", "../front"}}).code == "E-INPUT");
     studio.run("NewCamera", {{"name", "side"}, {"view", "left"}});
@@ -142,50 +137,38 @@ TEST_CASE("Another renderer takes the place of the first without a change of the
     studio.run("RenderImage");  // settings of the other tool do not disturb
     const auto before = studio.file("cameras/front.yaml");
     studio.run("SetValue", {{"item", "front"}, {"name", "camera.kind"}, {"value", "parallel"}});
-    studio.run("SetValue", {{"item", "front"}, {"name", "quality.remove_noise"}, {"value", true}});
     const auto check = studio.run("CheckCamera");
     CHECK(check["ready"] == false);
     CHECK_THAT(check["problems"][0]["text"].get<std::string>(), ContainsSubstring("parallel"));
     CHECK(studio.refused("RenderImage").text == "Paper has no parallel camera");
-    REQUIRE(studio.session.undo(2).ok());
+    REQUIRE(studio.session.undo(1).ok());
     CHECK(studio.file("cameras/front.yaml") == before);
     studio.run("SetValue", {{"item", "front"}, {"name", "renderer"}, {"value", "crayon"}});
     CHECK_THAT(studio.refused("RenderImage").fix, ContainsSubstring("paper"));
 }
 
-TEST_CASE("A series shows the saved moments of a run, and a stopped one keeps what is finished") {
+TEST_CASE("A stopped picture leaves nothing behind") {
     Ready studio;
-    tests::add_moving_run(studio);
-    const auto all = studio.run("RenderAnimation", {{"run", "run-1"}});
-    REQUIRE(all["pictures"].size() == 6);
-    CHECK(all["pictures"][5]["time_s"].get<double>() == Catch::Approx(0.5));
-    CHECK(studio.asked(all, 1)["place"] == studio.asked(all, 4)["place"]);  // the camera does not jump
-    const auto second = studio.run("RenderAnimation", {{"run", "run-1"}, {"each", 2}});
-    REQUIRE(second["pictures"].size() == 3);
-    CHECK(second["pictures"][1]["time_s"].get<double>() == Catch::Approx(0.2));
-    const auto every = studio.run("RenderAnimation", {{"run", "run-1"}, {"every", "0.25 s"}});
-    CHECK(every["pictures"].size() == 3);
-
     Progress progress;
     progress.tell = [&](double share, const std::string&) { progress.stop = progress.stop || share > 0.3; };
-    const auto stopped = studio.session.execute({"RenderAnimation", {{"run", "run-1"}}}, &progress);
-    REQUIRE(stopped.ok());
-    CHECK(stopped.value().value["state"] == "stopped");
-    CHECK(stopped.value().value["pictures"].size() == 2);
-    CHECK(studio.item(stopped.value().value["item"]).state == "warning");
+    const auto stopped = studio.session.execute({"RenderImage", Json::object()}, &progress);
+    REQUIRE_FALSE(stopped.ok());
+    CHECK_THAT(stopped.problem().text, ContainsSubstring("Stopped"));
+    CHECK_FALSE(studio.session.find("picture-1").ok());
+    CHECK_FALSE(fs::exists(studio.folder() / "runs/picture-1"));
 }
 
-TEST_CASE("A value of a run gives the colours, at the time that was asked for") {
+TEST_CASE("Without Mitsuba, a picture is refused with the way to get it") {
     Ready studio;
-    tests::add_moving_run(studio);
-    CHECK(studio.asked(studio.run("RenderImage", {{"run", "run-1"}}))["parts"][0]["coloured"] == false);
-    studio.run("SetValue", {{"item", "front"}, {"name", "value.field"}, {"value", "movement"}});
-    const auto asked = studio.asked(studio.run("RenderImage", {{"run", "run-1"}, {"time", "0.25 s"}}));
-    CHECK(asked["parts"][0]["coloured"] == true);
-    // Half way, the largest movement is half of 5 mm at each moment of 0.5 s.
-    CHECK(asked["note"]["value"]["limits"][1].get<double>() == Catch::Approx(0.0025).margin(1e-6));
-    CHECK(studio.refused("RenderImage", {{"run", "run-1"}, {"time", "9 s"}}).code == "E-INPUT");
-    studio.run("SetValue", {{"item", "front"}, {"name", "value.field"}, {"value", "sadness"}});
-    CHECK(studio.refused("RenderImage", {{"run", "run-1"}}).code == "E-NOTFOUND");
-    CHECK_FALSE(fs::exists(studio.folder() / "runs/picture-3"));  // nothing half made stays
+    const auto nothing = files::ScratchFolder::make();
+    REQUIRE(nothing.ok());
+    const char* before = std::getenv("MATRIX_TOOLS");
+    const std::string tools = before == nullptr ? "" : before;
+    setenv("MATRIX_TOOLS", nothing.value().path().c_str(), 1);
+    studio.run("SetValue", {{"item", "front"}, {"name", "renderer"}, {"value", "mitsuba"}});
+    const auto refused = studio.refused("RenderImage");
+    before == nullptr ? unsetenv("MATRIX_TOOLS") : setenv("MATRIX_TOOLS", tools.c_str(), 1);
+    CHECK(refused.code == "E-MISSING");
+    CHECK_THAT(refused.fix, ContainsSubstring("pixi run -e render mitsuba"));
+    CHECK_FALSE(fs::exists(studio.folder() / "runs/picture-1"));
 }

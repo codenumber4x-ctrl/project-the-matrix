@@ -386,11 +386,7 @@ void MainWindow::connect_parts() {
     connect(problems_, &ProblemsPanel::counted, this,
             [this](int count) { lower_->setTabText(0, tr("Problems (%1)").arg(count)); });
     connect(timeline_, &Timeline::moved, this, [this](double time) {
-        if (page() == "render") {
-            pictures_->set_time(time);
-        } else if (results_) {
-            results_->set_time(time);
-        }
+        if (results_) results_->set_time(time);
     });
     lower_->setTabText(0, tr("Problems (%1)").arg(problems_->count()));
     lower_->setTabText(1, tr("Jobs (0)"));
@@ -457,9 +453,7 @@ void MainWindow::draw_page() {
     const bool has_result = shows_results && results_ && !results_->file().isEmpty();
     const bool has_picture = show_pictures(now.key);
     middle_->setCurrentIndex(shows_results && results_ ? 1 : has_picture ? 2 : 0);
-    if (has_result && page_drawn_ != now.key) timeline_->set_times(results_->times());
-    page_drawn_ = now.key;
-    timeline_->setVisible(has_result || has_picture);
+    timeline_->setVisible(has_result);
     right_->setCurrentIndex(has_result ? 1 : 0);
     view_bar_->section()->setVisible(!shows_results && !has_picture);
     view_bar_->measure()->setVisible(!shows_results && !has_picture);

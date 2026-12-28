@@ -43,6 +43,9 @@ def leg(femur, femur_mesh, tmp_path_factory):
             thigh.name_region("knee", {"by": "along", "share": [0, 0.1]})
             thigh.name_region("hip", {"by": "along", "share": [0.9, 1]})
             leg.add_study("press", thigh, kind="parts")
+            camera = leg.add_camera("front")
+            for name, value in {"width": 32, "height": 32, "rays": 2}.items():
+                camera[f"quality.{name}"] = value
             mx.Material("my bone", density="1900 kg/m^3")
             leg.parameters["hand_load"] = "20 N"
             leg.import_file(original, units="mm", name="from original")
@@ -178,6 +181,10 @@ def good_inputs(leg: Project, folder: Path) -> dict[str, dict]:
         "CompareRuns": run | {"other": "run-1"},
         "ViewFile": {"file": str(leg.folder / "runs/run-1/result.vtu")},
         "SavePicture": run | {"target": str(folder / "e.png")},
+        "NewCamera": {"name": "side", "view": "left"},
+        "AddLight": {"camera": "front", "kind": "area", "place": ["1 m", "-1 m", "1 m"]},
+        "RenderImage": {"camera": "front"},
+        "CheckCamera": {"camera": "front"},
         "Plot": run | {"field": "stress"},
     }
 
@@ -215,6 +222,11 @@ def test_TST_CORE_132_every_command_refuses_bad_input(name, leg, tmp_path):
 
 # TST-CORE-133
 
+
+def mitsuba_is_here() -> bool:
+    return (Path(__file__).parents[2] / ".pixi/envs/render/bin/python").exists()
+
+
 NOT_AN_ACTION = {
     "RevertProject": "takes back all actions, and has its own test",
     "ResumeRun": "needs a run without an end, and has its own test in tests/swap",
@@ -223,7 +235,14 @@ NOT_AN_ACTION = {
 }  # fmt: skip
 
 
-@pytest.mark.parametrize("name", [name for name in CHANGING if name not in NOT_AN_ACTION])
+def changing() -> list:
+    """Mitsuba is in an environment of its own, so its command cannot run where that is missing."""
+    without = pytest.mark.skipif(not mitsuba_is_here(), reason="Run: pixi install -e render")
+    names = [name for name in CHANGING if name not in NOT_AN_ACTION]
+    return [pytest.param(name, marks=without if name == "RenderImage" else ()) for name in names]
+
+
+@pytest.mark.parametrize("name", changing())
 def test_TST_CORE_133_every_change_can_be_undone(name, leg, tmp_path):
     before, count = files(leg), len([one for one in leg._session.history() if not one["undone"]])
     leg.execute(name, good_inputs(leg, tmp_path)[name])
