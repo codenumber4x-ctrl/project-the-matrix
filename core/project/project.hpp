@@ -11,7 +11,7 @@ namespace matrix {
 
 /// Anything with its own line in the outline. Its ID never changes, its name can.
 struct Item {
-    std::string id;    ///< kind and a counted number, such as part-3. The same actions always give the same IDs
+    std::string id;  ///< kind and a counted number, such as part-3. The same actions always give the same IDs
     std::string kind;  ///< part, mesh, material, study, run, view
     std::string name;
     std::string parent;  ///< ID, or empty

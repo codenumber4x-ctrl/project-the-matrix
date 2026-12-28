@@ -9,8 +9,8 @@
 
 namespace matrix::geometry {
 
-/// Reads STL (binary or text) or OBJ. These formats hold no unit, so without one this answers
-/// E-UNIT and the user is asked. Corners at exactly the same place become one point.
+/// The skin of any shape or mesh that import_file can read, in metres. STL and the like hold no unit, so
+/// without one this answers E-UNIT and the user is asked. Corners at exactly the same place become one point.
 Outcome<Surface> read_surface(const std::filesystem::path& path, const std::optional<units::Unit>& unit);
 
 /// Writes a binary STL, in metres.
