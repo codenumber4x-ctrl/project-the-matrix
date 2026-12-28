@@ -130,16 +130,19 @@ model {
       metadata { folder 'apps/cli' runs 'matrix COMMAND' }
       cli_main = component 'Entry and output' {
         description 'Reads the command, calls Python, and prints text or JSON.'
-        metadata { files 'main.py, output.py' requirements 'REQ-START-001' }
+        metadata { files 'main.py, output.py, answers.py' requirements 'REQ-START-001' }
         run = func 'run()' { description 'Finds the command, runs it, returns an exit code' metadata { signature 'run(argv: list[str]) gives int' } }
         print_result = func 'print_result()' { description 'Text for people, JSON for programs' metadata { signature 'print_result(value: Any, json: bool) gives None' } }
+        show = func 'show()' { description 'Any answer as text or JSON. A run that failed and a check that was not passed end with their exit code' metadata { signature 'show(command: str, value: dict, notes: list[Problem], json: bool) gives None' } }
         exit_code = func 'exit_code()' { description '0 good, 1 fault, 2 wrong command, 3 check failed, 4 solver failed, 5 tool missing' metadata { signature 'exit_code(error: MatrixError) gives int' } }
         ask = func 'ask()' { description 'Asks before deleting, unless --yes is given' metadata { signature 'ask(question: str, yes: bool) gives bool' errors 'E-DECLINED' } }
       }
       verbs = component 'Single commands' {
-        description 'One short command for each common task. All are listed in the command table.'
-        metadata { files 'verbs.py' requirements 'REQ-START-001, REQ-RUN-005' }
+        description 'One short command for each common task. All are listed in the command table. Options and help are made from what the core says about each command.'
+        metadata { files 'table.py, build.py, send.py, verbs.py' requirements 'REQ-START-001, REQ-RUN-005' }
         do_command = func 'do_command()' { description 'Turns words into one project or engine call' metadata { signature 'do_command(name: str, options: dict) gives Any' } }
+        add_commands = func 'add_commands()' { description 'Makes a command from each line of the table' metadata { signature 'add_commands() gives None' } }
+        open_session = func 'open_session()' { description 'With the project of the current folder, or one above it' metadata { signature 'open_session(command: str) gives Project' errors 'E-NOTFOUND, E-LOCKED' } }
         do_import = func 'do_import()' { description 'Shapes, robots, whole environments, or results' metadata { signature 'do_import(file: Path, kind: ImportKind, units: str) gives ImportReport' } }
         do_mesh = func 'do_mesh()' { description 'matrix mesh scan.stl -o scan.msh works alone. Without a file it meshes the project' metadata { signature 'do_mesh(source: Path, target: Path, options: dict) gives Quality' errors 'E-READ, E-MESH' } }
         do_convert = func 'do_convert()' { description 'matrix convert room.fbx room.usda' metadata { signature 'do_convert(source: Path, target: Path) gives ExportReport' errors 'E-EXPORT' } }
@@ -147,19 +150,20 @@ model {
         do_run = func 'do_run()' { description 'Checks, then runs here or on a cluster' metadata { signature 'do_run(study: str, on: ClusterId) gives RunId' } }
         do_world = func 'do_world()' { description 'Steps the robot without a window' metadata { signature 'do_world(action: walk, step: s, until: Condition, start: s) gives RunId' } }
         do_render = func 'do_render()' { description 'Makes pictures or a film in memory, with no screen' metadata { signature 'do_render(study: str, camera: CameraId) gives Path' } }
-        do_logs = func 'do_logs()' { description 'Prints progress and solver messages' metadata { signature 'do_logs(run: RunId, follow: bool) gives None' } }
+        do_logs = func 'do_logs()' { description 'Prints what a run and its solver have said so far. matrix watch follows it' metadata { signature 'do_logs(run: RunId) gives None' } }
         do_doctor = func 'do_doctor()' { description 'Checks the computer, tools, and licences' metadata { signature 'do_doctor() gives list[Problem]' } }
       }
       tool_cmd = component 'Tool commands' {
         description 'Every function of every tool.'
-        metadata { files 'tool.py' requirements 'REQ-TOOL-001' }
+        metadata { files 'table.py' requirements 'REQ-TOOL-001' }
         do_tool = func 'do_tool()' { description 'The matrix tool commands' metadata { signature 'do_tool(action: list|describe|search|get|set|call|open|link, tool: ToolName, rest: list[str]) gives Any' } }
         do_exec = func 'do_exec()' { description 'Runs the tool directly with its own arguments' metadata { signature 'do_exec(tool: ToolName, args: list[str]) gives int' } }
       }
       script_cmd = component 'Script command' {
         description 'Main way for repeated and large work.'
         metadata { files 'script.py' requirements 'REQ-START-001' }
-        do_python = func 'do_python()' { description 'Runs a script, or opens a console' metadata { signature 'do_python(file: Path, window: bool) gives int' } }
+        do_python = func 'do_python()' { description 'Runs a script, or opens a console, with the project of the current folder as project' metadata { signature 'do_python(file: Path, window: bool) gives int' } }
+        open_window = func 'open_window()' { description 'matrix FILE. Without a screen it says so, and lists the commands' metadata { signature 'open_window(project: Path) gives None' } }
         do_history = func 'do_history()' { description 'Writes past actions as a script' metadata { signature 'do_history(as_python: bool) gives str' } }
       }
     }
@@ -169,12 +173,14 @@ model {
       metadata { folder 'python/matrix' runs 'inside python, the command line, Jupyter, and jobs' }
       project_api = component 'Project objects' {
         description 'The project as Python objects with units.'
-        metadata { files 'project.py' requirements 'REQ-START-001, REQ-EDIT-004' }
+        metadata { files 'project.py, commands.py' requirements 'REQ-START-001, REQ-EDIT-004' }
         open = func 'open()' { description 'mx.open("arm.matrix")' metadata { signature 'open(path: Path) gives Project' errors 'E-FORMAT, E-VERSION' } }
-        do = func 'do()' { description 'Sends any command by name' metadata { signature 'do(command: Command) gives Result' } }
+        new = func 'new()' { description 'mx.new("arm")' metadata { signature 'new(path: Path, name: str) gives Project' errors 'E-INPUT' } }
+        current = func 'current()' { description 'The project of the window, or the one opened last' metadata { signature 'current() gives Project' } }
+        do = func 'do()' { description 'Sends any command by name. project.execute in Python, as the history of the window shows it' metadata { signature 'do(command: Command) gives Result' } }
         import_file = func 'import_file()' { description 'Same importers as the window' metadata { signature 'import_file(path: Path, kind: ImportKind) gives ImportReport' } }
         export_file = func 'export_file()' { description 'Any shape, environment, mesh, result, or solver case' metadata { signature 'export_file(item: ItemId, path: Path) gives ExportReport' errors 'E-EXPORT' } }
-        part = func 'part()' { description 'arm["biceps"]' metadata { signature 'part(name: str) gives Part' } }
+        part = func 'part()' { description 'arm["biceps"], and by kind arm.parts, arm.meshes, arm.studies, arm.runs. item.NAME = VALUE changes one value' metadata { signature 'part(name: str) gives Item' } }
         undo = func 'undo()' { description 'Goes back' metadata { signature 'undo(steps: int) gives None' } }
         save = func 'save()' { description 'Only needed when automatic saving is off' metadata { signature 'save() gives None' } }
         parameters = func 'parameters()' { description 'project.parameters["hand_load"] = "20 N"' metadata { signature 'parameters() gives dict[str, Parameter]' } }
@@ -191,10 +197,11 @@ model {
       }
       study_api = component 'Study objects' {
         description 'Checks, runs, and follows studies.'
-        metadata { files 'study.py' requirements 'REQ-RUN-001' }
+        metadata { files 'study.py, project.py, results.py' requirements 'REQ-RUN-001' }
         check = func 'check()' { description 'Finds problems, starts nothing' metadata { signature 'check(study: StudyId) gives list[Problem]' } }
         run = func 'run()' { description 'Starts, and returns at once or waits' metadata { signature 'run(study: StudyId, cores: int, on: ClusterId) gives Run' errors 'E-CHECK' } }
         watch = func 'watch()' { description 'Progress as it happens' metadata { signature 'watch(run: RunId) gives Iterator[Progress]' } }
+        log = func 'log()' { description 'All that a run and its solver have said so far' metadata { signature 'log(run: RunId) gives str' } }
         stop = func 'stop()' { description 'Stops after the present step, and saves' metadata { signature 'stop(run: RunId) gives None' } }
         resume = func 'resume()' { description 'Goes on from the last saved point' metadata { signature 'resume(run: RunId) gives Run' } }
         sweep = func 'sweep()' { description 'Repeats with other values' metadata { signature 'sweep(study: StudyId, ranges: dict) gives list[Run]' } }
@@ -1002,9 +1009,13 @@ model {
   matrix.desktop.notices.open_notice -[calls]-> matrix.desktop.pages.open_page
   matrix.cli.cli_main.run -[calls]-> matrix.cli.verbs.do_command
   matrix.cli.cli_main.run -[calls]-> matrix.cli.tool_cmd.do_tool
+  matrix.cli.cli_main.show -[calls]-> matrix.cli.cli_main.print_result
   matrix.cli.verbs.do_command -[calls]-> matrix.python.project_api.open
   matrix.cli.verbs.do_command -[calls]-> matrix.python.project_api.do
   matrix.cli.verbs.do_command -[calls]-> matrix.python.study_api.run
+  matrix.cli.verbs.add_commands -[calls]-> matrix.core.commands.list_commands
+  matrix.cli.verbs.add_commands -[calls]-> matrix.cli.verbs.do_command
+  matrix.cli.verbs.open_session -[calls]-> matrix.python.project_api.open
   matrix.cli.verbs.do_import -[calls]-> matrix.python.project_api.import_file
   matrix.cli.verbs.do_mesh -[calls]-> matrix.python.file_api.mesh
   matrix.cli.verbs.do_mesh -[calls]-> matrix.python.project_api.do
@@ -1016,7 +1027,7 @@ model {
   matrix.cli.verbs.do_world -[calls]-> matrix.python.world_api.run_until
   matrix.cli.verbs.do_world -[calls]-> matrix.python.world_api.branch
   matrix.cli.verbs.do_render -[calls]-> matrix.python.results_api.render
-  matrix.cli.verbs.do_logs -[calls]-> matrix.python.study_api.watch
+  matrix.cli.verbs.do_logs -[calls]-> matrix.python.study_api.log
   matrix.cli.verbs.do_doctor -[calls]-> matrix.manager.registry.check_computer
   matrix.cli.tool_cmd.do_tool -[calls]-> matrix.python.tools_api.describe
   matrix.cli.tool_cmd.do_tool -[calls]-> matrix.python.tools_api.option
@@ -1026,10 +1037,12 @@ model {
   matrix.cli.script_cmd.do_python -[calls]-> matrix.python.project_api.open
   matrix.cli.script_cmd.do_history -[calls]-> matrix.core.history.as_python
   matrix.python.project_api.open -[calls]-> matrix.core.project.open_project
+  matrix.python.project_api.new -[calls]-> matrix.core.commands.execute
   matrix.python.project_api.do -[calls]-> matrix.core.commands.execute
   matrix.python.project_api.import_file -[calls]-> matrix.core.commands.execute
   matrix.python.project_api.export_file -[calls]-> matrix.core.commands.execute
   matrix.python.project_api.part -[calls]-> matrix.core.project.find_item
+  matrix.python.project_api.part -[calls]-> matrix.core.commands.execute
   matrix.python.project_api.undo -[calls]-> matrix.core.commands.undo
   matrix.python.project_api.save -[calls]-> matrix.core.project.save_project
   matrix.python.project_api.parameters -[calls]-> matrix.core.parameters.set_parameter
