@@ -98,6 +98,9 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 ## What does not work yet
 
 - On the command line, `matrix revert` finds nothing to take back, because each command saves. Use `matrix undo`.
+- Stop in the Python panel ends loops and waiting commands, but not a single long call, such as `time.sleep(1000)`.
+- `computing.cores` counts only for a study that says no number, and only when the user has set it. Else such a study
+  runs on one core, so that it can be repeated.
 - A parameter of the project, such as `hand_load`, cannot be used in a study file yet. Only commands understand it.
 - A mesh that is too far from its shape is refused. Of the 899 stored meshes, 57 are beyond the limits: all 20 damaged
   ones, but also 31 changed ones and 6 good ones, whose skin moved a little more than ten times an allowed 0.02 to
@@ -127,7 +130,7 @@ still needs to reach that depth. "Begun" means that code or tests exist, not tha
 | ParaView features listed | 242 sources, 277 filters |
 | Gmsh features listed | 370 functions, 719 settings |
 | Mitsuba features listed | 104 parts |
-| Code design | 11 programs and libraries, 101 modules, 466 functions, 93 data records, 105 commands, 35 errors |
+| Code design | 11 programs and libraries, 101 modules, 467 functions, 93 data records, 105 commands, 35 errors |
 | System map | 137 views, with every module, function, and call; 36 tools; 14 flows |
 | Mockup | 61 page views and 149 windows, in two themes, with the functions behind each |
 

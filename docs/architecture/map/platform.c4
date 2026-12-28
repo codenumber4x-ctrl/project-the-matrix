@@ -66,9 +66,10 @@ model {
       }
       console = component 'Python console and recorder' {
         description 'Shows each action as a Python line and runs scripts.'
-        metadata { files 'panels/console.cpp' requirements 'REQ-START-001' }
+        metadata { files 'panels/console.cpp, panels/python_watch.cpp' requirements 'REQ-START-001' }
         show_as_python = func 'show_as_python()' { description 'Writes the Python line for an action' metadata { signature 'show_as_python(command: Command) gives str' } }
         run_script = func 'run_script()' { description 'Runs a script against the open project, after a trust check' metadata { signature 'run_script(path: Path) gives int' } }
+        stop = func 'stop()' { description 'Ends the lines that run now. The window stays usable meanwhile' metadata { signature 'stop() gives None' } }
       }
       tool_window = component 'Tool windows' {
         description 'Every function of every tool, and the tool\'s own window when it has one.'

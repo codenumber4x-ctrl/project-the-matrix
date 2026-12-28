@@ -7,7 +7,7 @@ outputs, what each one calls, and what can go wrong. Names are proposals until t
 
 | Program or library | Runs | Folder | Modules | Functions |
 |---|---|---|---|---|
-| [Desktop application](desktop.md) | matrix | `apps/desktop/` | 13 | 66 |
+| [Desktop application](desktop.md) | matrix | `apps/desktop/` | 13 | 67 |
 | [Command line](cli.md) | matrix COMMAND | `apps/cli/` | 4 | 22 |
 | [Python interface](python.md) | inside python, the command line, Jupyter, and jobs | `python/matrix/` | 7 | 41 |
 | [Core](core.md) | inside the window, Python, geometry worker, and engine | `core/` | 14 | 71 |
@@ -18,7 +18,7 @@ outputs, what each one calls, and what can go wrong. Names are proposals until t
 | [Results](results.md) | inside the engine, window, and Python | `core/results/` | 4 | 21 |
 | [Compare, fit, and report](analysis.md) | matrix-analysis | `engine/analysis/` | 4 | 15 |
 | [Tools, plugins, and starter library](manager.md) | inside the window, command line, Python, and engine | `core/manager/` | 4 | 20 |
-| **Total** | | | **101** | **466** |
+| **Total** | | | **101** | **467** |
 
 | Also | Holds |
 |---|---|

@@ -2458,6 +2458,13 @@
    [],
    "apps/desktop/panels/console.cpp"
   ],
+  "console.stop": [
+   "stop() -> None",
+   "Ends the lines that run now. The window stays usable meanwhile",
+   [],
+   [],
+   "apps/desktop/panels/console.cpp"
+  ],
   "tool_window.list_functions": [
    "list_functions(tool: ToolName) -> list[Feature]",
    "All functions and settings, grouped as the tool groups them",
