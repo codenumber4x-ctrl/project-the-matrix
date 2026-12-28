@@ -17,10 +17,12 @@
 #include "adapters/commands/all_commands.hpp"
 #include "core/project/project_io.hpp"
 #include "python/bindings/bindings.hpp"
+#include "python/bindings/convert.hpp"
 
 namespace nb = nanobind;
 using namespace nb::literals;
 using namespace matrix;
+using python::value_or_raise;
 
 namespace {
 
@@ -32,15 +34,6 @@ nb::list python_problems(const std::vector<Problem>& problems) {
     nb::list list;
     for (const auto& problem : problems) list.append(python_problem(problem));
     return list;
-}
-
-template <class T>
-T value_or_raise(Outcome<T> outcome) {
-    if (outcome) return std::move(outcome.value());
-    const auto& [code, text, fix] = outcome.problem();
-    const nb::object kind = nb::module_::import_("matrix.errors").attr("MatrixError");
-    PyErr_SetObject(kind.ptr(), kind(code, text, fix).ptr());
-    throw nb::python_error();
 }
 
 nb::object to_python(const Json& value) {

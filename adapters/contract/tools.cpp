@@ -7,8 +7,7 @@
 #include <mutex>
 
 #include "adapters/contract/described.hpp"
-#include "adapters/febio/adapter.hpp"
-#include "adapters/paraview/filters.hpp"
+#include "adapters/register.hpp"
 #include "core/commands/closest.hpp"
 #include "core/files/atomic_write.hpp"
 #include "core/files/scratch.hpp"
@@ -18,28 +17,6 @@ namespace matrix::adapters {
 namespace {
 
 namespace fs = std::filesystem;
-
-/// A new bundled tool is one more line here.
-const std::vector<Tool>& bundled() {
-    static const std::vector<Tool> tools{
-        febio::make_adapter(),
-        std::make_shared<DescribedTool>(
-            Description{.card = {.name = "ftetwild",
-                                 .does = "makes meshes",
-                                 .program = "FloatTetwild_bin",
-                                 .get = "pixi run -e tools ftetwild",
-                                 .window = {},
-                                 .needed = true},
-                        .ask_version = {},
-                        .ask_options = {"--help"},
-                        .options = {},
-                        .functions = {{"mesh",
-                                       "Fills a surface with four-sided elements. Its own settings and units",
-                                       {"--input={source}", "--output={target}", "{settings}"}}}}),
-        paraview::make_adapter(),
-    };
-    return tools;
-}
 
 fs::path folder_from(const char* variable, const char* in_home) {
     if (const char* set = std::getenv(variable); set != nullptr && *set == '/')
@@ -77,7 +54,7 @@ fs::path linked_program(const std::string& name) {
 }
 
 std::vector<Tool> list_tools(std::vector<Problem>* problems) {
-    auto tools = bundled();
+    auto tools = bundled_tools();
     const auto links = read_links();
     if (!links) {
         if (problems != nullptr) problems->push_back(links.problem());
@@ -131,7 +108,7 @@ Outcome<Result> link_tool(const std::string& name, const fs::path& path) {
     auto links = read_links();
     if (!links) return links.problem();
     const bool is_bundled =
-        std::ranges::any_of(bundled(), [&](const Tool& tool) { return tool->card().name == name; });
+        std::ranges::any_of(bundled_tools(), [&](const Tool& tool) { return tool->card().name == name; });
     const auto save = [&]() -> Outcome<files::Written> {
         std::error_code failed;
         fs::create_directories(user_folder(), failed);
@@ -175,24 +152,6 @@ Outcome<Result> link_tool(const std::string& name, const fs::path& path) {
     return Result{
         .value = {{"tool", name}, {"state", state.state}, {"version", state.version}, {"path", state.path}},
         .warnings = {}};
-}
-
-Outcome<Json> read_tool_settings(const fs::path& project_folder) {
-    const auto file = project_folder / kToolSettings;
-    if (!fs::exists(file)) return Json::object();
-    const auto text = files::read_all(file);
-    if (!text) return text.problem();
-    return tool_settings_in(text.value());
-}
-
-Outcome<Json> tool_settings_in(const std::string& text) {
-    auto settings = yaml::read(text, kToolSettings);
-    if (settings && settings.value().is_null()) return Json::object();
-    if (settings && !settings.value().is_object()) {
-        return Problem{"E-CONFIG", std::format("{} does not list tools", kToolSettings),
-                       "Set a value again with: matrix tool set"};
-    }
-    return settings;
 }
 
 }  // namespace matrix::adapters

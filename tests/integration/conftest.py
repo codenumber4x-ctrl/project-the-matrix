@@ -114,7 +114,7 @@ def engines(folder: Path) -> list[int]:
             words = (process / "cmdline").read_text().split("\0")
         except OSError:
             continue  # ended meanwhile
-        if "matrix.engine.service" in words and any(word.startswith(str(folder)) for word in words):
+        if words[0].endswith("matrix-engine") and any(word.startswith(str(folder)) for word in words):
             found.append(int(process.name))
     return found
 
