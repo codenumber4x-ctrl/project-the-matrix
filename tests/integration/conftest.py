@@ -3,8 +3,10 @@
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
+import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -103,3 +105,34 @@ def command(tmp_path):
         return SimpleNamespace(code=done.returncode, out=done.stdout, err=done.stderr, json=answer)
 
     return run
+
+
+def engines(folder: Path) -> list[int]:
+    found = []
+    for process in Path("/proc").glob("[0-9]*"):
+        try:
+            words = (process / "cmdline").read_text().split("\0")
+        except OSError:
+            continue  # ended meanwhile
+        if "matrix.engine.service" in words and any(word.startswith(str(folder)) for word in words):
+            found.append(int(process.name))
+    return found
+
+
+def wait_until(done, seconds: float = 30):
+    until = time.monotonic() + seconds
+    while not done():
+        assert time.monotonic() < until, "too slow"
+        time.sleep(0.05)
+
+
+@pytest.fixture
+def place(tmp_path_factory, monkeypatch):
+    """The folder of an engine that only this test uses."""
+    folder = tmp_path_factory.mktemp("e")
+    monkeypatch.setenv("MATRIX_ENGINE_FOLDER", str(folder))
+    monkeypatch.setenv("MATRIX_ENGINE_IDLE_S", "60")
+    yield folder
+    for process in engines(folder):
+        os.kill(process, signal.SIGTERM)
+    wait_until(lambda: not engines(folder))

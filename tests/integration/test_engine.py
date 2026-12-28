@@ -11,31 +11,13 @@ from pathlib import Path
 import matrix as mx
 import pytest
 
+from conftest import engines, wait_until
 from matrix import _core
 from matrix.study import check
 
 engine = _core.engine
 QUICK = (("size: 6 mm", "size: 20 mm"), ("max_change: 0.5 mm", "max_change: 2 mm"))
 LONG = (("steps: 5", "steps: 150"),)
-
-
-def engines(folder: Path) -> list[int]:
-    found = []
-    for process in Path("/proc").glob("[0-9]*"):
-        try:
-            words = (process / "cmdline").read_text().split("\0")
-        except OSError:
-            continue  # ended meanwhile
-        if "matrix.engine.service" in words and any(word.startswith(str(folder)) for word in words):
-            found.append(int(process.name))
-    return found
-
-
-def wait_until(done, seconds: float = 30):
-    until = time.monotonic() + seconds
-    while not done():
-        assert time.monotonic() < until, "too slow"
-        time.sleep(0.05)
 
 
 def programs_in(folder: Path) -> int:
@@ -46,18 +28,6 @@ def programs_in(folder: Path) -> int:
         except OSError:
             continue
     return count
-
-
-@pytest.fixture
-def place(tmp_path_factory, monkeypatch):
-    """The folder of an engine that only this test uses."""
-    folder = tmp_path_factory.mktemp("e")
-    monkeypatch.setenv("MATRIX_ENGINE_FOLDER", str(folder))
-    monkeypatch.setenv("MATRIX_ENGINE_IDLE_S", "60")
-    yield folder
-    for process in engines(folder):
-        os.kill(process, signal.SIGTERM)
-    wait_until(lambda: not engines(folder))
 
 
 @pytest.fixture
