@@ -33,7 +33,7 @@ modules:
       - "make_plan(study: StudyId) -> RunPlan | Steps, order, and which results can be used again | coupling.group_coupled, contract.describe, study.find_reusable, study.list_outputs"
       - "sweep(study: StudyId, ranges: dict) -> list[RunId] | One run for each set of values | jobs.start_plan"
       - "refine_study(study: StudyId, sizes: list[m]) -> Convergence | Same study on three or more meshes | meshing.make_mesh, study.run_study, balance.estimate_error"
-      - "test_material(material: Material, test: pull|shear|twitch) -> Curve | One element, solved in seconds | study.run_study, materials.find_material"
+      - "test_material(material: Material, test: pull|shear|twitch) -> Curve | One element, solved in seconds | febio.test_material, materials.find_material"
       - "find_reusable(step: Step) -> RunId | An earlier result with the same fingerprints | files.fingerprint"
       - 'list_outputs(study: StudyId) -> list[Output] | Values each solver can store, with their size. Needed ones are chosen already | contract.describe, preflight.estimate'
   preflight:
@@ -42,7 +42,7 @@ modules:
     does: Stops a bad run in seconds, not hours.
     req: [REQ-RUN-002, REQ-RUN-005]
     functions:
-      - "check_all(study: StudyId, place: ClusterId) -> list[Problem] | Everything below, in order | validation.validate_study, preflight.check_tools, contract.check, preflight.estimate"
+      - "check_all(study: StudyId, place: ClusterId) -> list[Problem] | Everything below, in order | validation.validate_study, preflight.check_tools, contract.check, febio.check_raw, febio.check_room, preflight.estimate"
       - "check_tools(study: StudyId) -> list[Problem] | Installed, right version, fits the others | registry.list_tools, registry.compare_lock | E-MISSING"
       - "estimate(study: StudyId, place: ClusterId) -> Estimate | Time, memory, disk, graphics memory. Measures one short step where it can | contract.estimate, preflight.read_computer"
       - "read_computer(place: ClusterId) -> Computer | Cores, memory, disk, graphics cards | ssh.run_command"

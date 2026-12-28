@@ -11,6 +11,7 @@
 #include <QVBoxLayout>
 
 #include "apps/desktop/layout.hpp"
+#include "apps/desktop/session.hpp"
 #include "apps/desktop/text.hpp"
 #include "core/commands/session.hpp"
 
@@ -142,15 +143,12 @@ QDialog* show_answer(QWidget* parent, const QString& title, const Json& value) {
 QDialog* show_reference(QWidget* parent) {
     QList<QStringList> rows;
     for (const auto& info : list_commands()) {
-        rows.append({qs(info.label), qs(info.command_line), qs(info.python), qs(info.help), qs(info.group)});
+        rows.append({qs(info.label), show_as_python(info), qs(info.help), qs(info.group)});
     }
     return show_table(
         parent, QDialog::tr("Reference"),
-        QDialog::tr(
-            "Every action has the same name and does the same in the window, on the command line, and "
-            "in Python."),
-        {QDialog::tr("Action"), QDialog::tr("Command line"), QDialog::tr("Python"),
-         QDialog::tr("What it does"), QDialog::tr("Group")},
+        QDialog::tr("Every action has the same name and does the same in the window and in Python."),
+        {QDialog::tr("Action"), QDialog::tr("Python"), QDialog::tr("What it does"), QDialog::tr("Group")},
         rows);
 }
 

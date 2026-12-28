@@ -1,7 +1,7 @@
 # Software register
 
 Every piece of software we use or plan to use, for any purpose. A tool is added here in the
-same commit that first uses it. Checked on 27 December 2026.
+same commit that first uses it. Checked on 28 December 2026.
 
 Code has begun, so some tools are now in use. Most entries are still plans.
 
@@ -39,7 +39,7 @@ Code has begun, so some tools are now in use. Most entries are still plans.
 | PySide6 | Turns `.ui` files into pictures | 6.12.1 | LGPL-3 | In use | Maybe, for Python panels |
 | VTK, from ParaView | Sample 3D pictures | 9.7.2 | BSD-3 | In use | Yes |
 | Pillow | Saves the pictures | 13.0.0 | MIT-CMU | In use | No |
-| Xvfb | A screen for computers without one | System package | MIT | In use | No |
+| Xvfb | A screen for computers without one, also for the tests of the window | System package | MIT | In use | No |
 | Inter | Font | System package | OFL-1.1 | In use | Yes |
 | Penpot, Figma | Drawing only; cannot become the real GUI | Not used | MPL-2.0, paid | Not chosen | No |
 
@@ -73,9 +73,11 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 
 | Software | Used for | Version | Licence | State | To the user? |
 |---|---|---|---|---|---|
-| Qt | Windows, menus, forms | 6.12.1 | LGPL-3 | Planned | Core |
-| ParaView, VTK | 3D view, plots, filters | 6.2.1, 9.7 | BSD-3 | Planned | Core |
-| Open CASCADE, Manifold | CAD, joining and cutting | 8.0.2, 4.0.0 | LGPL-2.1, Apache-2.0 | Planned | Core |
+| Qt | Windows, menus, forms | 6.12.1 | LGPL-3 | In use | Core |
+| ParaView, VTK | 3D view, plots, filters, result files | 6.2.1, 9.7 | BSD-3 | In use | Core |
+| Open CASCADE | Reads and writes STEP, IGES, and BREP, in a program of its own | 8.0.2 | LGPL-2.1 | In use | Core |
+| Manifold | Joining and cutting | 4.0.0 | Apache-2.0 | Planned | Core |
+| zlib | Compressed parts of VTK files | 1.3 | zlib | In use | Core |
 | Eigen | Vectors, matrices, and systems of equations in our C++ | 5.0.1 | MPL-2.0 | In use | Core |
 | fTetWild | Meshes from imperfect surfaces | Commit `8118f810478e` | MPL-2.0 | In use | Core |
 | Netgen | Meshes from clean shapes | 6.2 | LGPL-2.1 | Planned | Core |
@@ -112,9 +114,11 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 |---|---|---|---|---|---|
 | Catch2, CTest | C++ tests | 3.16.1, with CMake | BSL-1.0, BSD-3 | In use | No |
 | pytest | Python tests | 9.2.0 | MIT | In use | No |
+| Qt Test | Tests of the window | With Qt | LGPL-3 | In use | No |
+| strace | Shows every network call of a run | System package | LGPL-2.1 | In use | No |
 | FLIP | Comparing renders with photographs | 1.7 | BSD-3 | Planned | Optional |
 | Sanitizers | Memory errors | With GCC | GPL-3 with exception | In use for checks | No |
-| Others: Hypothesis, Qt Test, ReFrame, Ruff, and more | See the [test plan](../testing/test-plan.md) | Listed there | Listed there | Planned | No |
+| Others: Hypothesis, ReFrame, Ruff, and more | See the [test plan](../testing/test-plan.md) | Listed there | Listed there | Planned | No |
 | OpenSim | Reference arm and muscle values | 4.6 | Apache-2.0 | Planned | No |
 
 ## Data and models
@@ -131,6 +135,6 @@ Links, commits, and files are in [links and releases](links-and-releases.md).
 
 | Software | Why it is needed |
 |---|---|
-| `libxml2-devel` | ParaView's build files ask for it, but its package does not bring it |
+| `libxml2-devel`, `tbb-devel`, `liblzma-devel`, `libboost-devel`, `libprotobuf` | ParaView's build files ask for them, but its package does not bring them. Only for building the window |
 | `libegl1` | PySide6 will not start without it on Ubuntu |
 | glibc 2.34 or newer | Lowest system our packages run on |

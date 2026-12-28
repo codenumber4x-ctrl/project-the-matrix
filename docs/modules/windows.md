@@ -70,7 +70,7 @@ All 149 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Coupling | NewStudy | [`study.make_plan`](engine.md#study), [`coupling.group_coupled`](engine.md#coupling) |
 | Parameter sweep | Sweep | [`study.sweep`](engine.md#study) |
 | Run monitor | RunStudy, StopRun, ResumeRun, WatchRun | [`study.run_study`](engine.md#study), [`jobs.start_plan`](engine.md#jobs), [`coupling.run_coupled`](engine.md#coupling), [`jobs.stop`](engine.md#jobs), [`jobs.resume`](engine.md#jobs), [`jobs.watch`](engine.md#jobs), [`failures.explain`](engine.md#failures) |
-| Jobs and clusters | WatchRun, FetchResults | [`jobs.watch`](engine.md#jobs), [`failures.explain`](engine.md#failures), [`slurm.fetch`](engine.md#slurm) |
+| Jobs and clusters | ListRuns, WatchRun, FetchResults | [`jobs.watch`](engine.md#jobs), [`failures.explain`](engine.md#failures), [`slurm.fetch`](engine.md#slurm) |
 | Cluster settings | AddCluster, TestCluster | [`slurm.test_cluster`](engine.md#slurm) |
 | Job details | StopRun, ResumeRun, FetchResults | [`jobs.stop`](engine.md#jobs), [`jobs.resume`](engine.md#jobs), [`slurm.fetch`](engine.md#slurm) |
 | Results to store | ChooseOutputs | [`study.list_outputs`](engine.md#study), [`project.apply_change`](core.md#project) |
@@ -124,7 +124,7 @@ All 149 windows of the [mockup](../interfaces/mockup-map.md), and what runs behi
 | Saved views | SaveView | [`view_tools.save_view`](desktop.md#view-tools), [`view_tools.go_to_view`](desktop.md#view-tools), [`view_tools.link_views`](desktop.md#view-tools), [`view_tools.open_window`](desktop.md#view-tools), [`view_tools.take_apart`](desktop.md#view-tools) |
 | Tool functions: Gmsh | CallTool, OpenTool | [`contract.call`](adapters.md#contract), [`contract.open_window`](adapters.md#contract), [`blender.return_scene`](adapters.md#blender) |
 | Tool functions: Mitsuba 3 | CallTool, OpenTool | [`contract.call`](adapters.md#contract), [`contract.open_window`](adapters.md#contract), [`blender.return_scene`](adapters.md#blender) |
-| Tool manager | InstallTool, RemoveTool, UpdateTool, LinkTool | [`registry.install`](manager.md#registry), [`registry.remove`](manager.md#registry), [`registry.update`](manager.md#registry), [`registry.link_own`](manager.md#registry) |
+| Tool manager | InstallTool, RemoveTool, UpdateTool, LinkTool, ListTools, DescribeTool, SearchTools, GetOption, RunTool | [`registry.install`](manager.md#registry), [`registry.remove`](manager.md#registry), [`registry.update`](manager.md#registry), [`registry.link_own`](manager.md#registry), [`registry.list_tools`](manager.md#registry), [`catalogue.list_features`](adapters.md#catalogue), [`contract.get_option`](adapters.md#contract), [`process.start_process`](engine.md#process) |
 | Installing | InstallTool, RemoveTool | [`registry.install`](manager.md#registry), [`registry.remove`](manager.md#registry) |
 | Plugins | AddPlugin, TurnOffPlugin | [`plugins.load_plugin`](manager.md#plugins), [`plugins.make_plugin`](manager.md#plugins), [`plugins.turn_off`](manager.md#plugins) |
 | Macros | RunMacro | [`macros.record`](desktop.md#macros), [`macros.run_macro`](desktop.md#macros), [`macros.add_button`](desktop.md#macros) |

@@ -11,7 +11,7 @@
     { "name": "debug", "inherits": "base",
       "cacheVariables": { "CMAKE_CXX_FLAGS_DEBUG": "-O0 -g", "CMAKE_BUILD_TYPE": "Debug" } },
     { "name": "sanitize", "inherits": "base",
-      "cacheVariables": { "CMAKE_CXX_FLAGS": "-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined", "CMAKE_BUILD_TYPE": "None" } }
+      "cacheVariables": { "CMAKE_CXX_FLAGS": "-O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -Wno-maybe-uninitialized", "CMAKE_BUILD_TYPE": "None" } }
   ],
   "buildPresets": [
     { "name": "release", "configurePreset": "release" },

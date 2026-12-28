@@ -1,11 +1,12 @@
 # Status
 
-**Now:** stage 3, foundation, has begun. The trials of stage 2 are partly pending. **Last updated:** 27
+**Now:** stage 3, foundation, has begun. The trials of stage 2 are partly pending. **Last updated:** 28
 December 2026.
 
 The owner approved the plan as a starting point on 27 December 2026 and asked to begin with the
-[whole Z-Anatomy body](decisions/0020-whole-body-first.md). The first code exists. No part is
-finished.
+[whole Z-Anatomy body](decisions/0020-whole-body-first.md). One bone or muscle now goes the whole way: new
+project, import, check, mesh, study, run, result, export, undo, redo, and open again. A test does this with a
+real bone. No part is finished.
 
 The automatic checks on GitHub pass. Results of runs, with a script that loads them, are in a private
 [dataset](https://huggingface.co/datasets/Numberfour/matrix-simulation-results).
@@ -60,39 +61,53 @@ flowchart TD
 | 5 | Full designs for Slurm and GPU, OpenUSD, sound, and rendering. New pages for materials, security, file formats, links, and status | `11aa313` |
 | 6 | Human-like body and muscles only for now. First deliverable defined. Whole program flow in charts and a stepped map. C++20 and compiler tried on a real window. Every FEBio and ParaView feature listed. First GUI mockup | `e6e2c28` |
 | 7 | [245 planned tests](testing/cases/index.md) with limits, and the first 68 to agree on. Small runs of every tool, in [tool checks](tool-checks/index.md). Touch and motor nerves added. [Complete mockup](interfaces/mockup-map.md): every page in every state, solver settings, settings files, clusters, errors, settings, and help. [Command line](interfaces/cli-python-config.md) extended with recorded scripts and a command for each task. Mockup results replaced with [small real 3D runs](tool-checks/small-3d-runs.md). [World view](components/world-view.md) added: the robot steps through a room or street and reacts to what it senses. [Starter library](components/starter-library.md) and a [realism test](components/light-and-rendering.md) against photographs added. [System map](architecture/system-map.md) redrawn down to single functions, [arc42](architecture/arc42.md) overview, [whole environments](components/importing.md) from common formats, and [every function of every tool](components/tool-control.md) in window, command line, and Python. [Code design](modules/index.md) down to each function, and [no lock-in](components/importing.md): any step alone, back at any time, every item exported. [Menus and settings compared](interfaces/compared-menus.md) with other programs, and 31 missing items added | `1f5a7e0` to `937258f` |
-| 8 | Plan approved as a starting point. [Whole body first](decisions/0020-whole-body-first.md), [dependencies used as they are](decisions/0022-dependencies-unchanged.md). First C++ for units, files, reading and checking surfaces, mesh quality, and starting programs, with adapters for fTetWild and FEBio. A study file goes from a real shape to a result with one command, in the command line or Python, with two examples in `examples/`. Scripts build both tools and fetch real shapes | This update |
+| 8 | Plan approved as a starting point. [Whole body first](decisions/0020-whole-body-first.md), [dependencies used as they are](decisions/0022-dependencies-unchanged.md). First C++ for units, files, reading and checking surfaces, mesh quality, and starting programs, with adapters for fTetWild and FEBio. A study file goes from a real shape to a result with one command, in the command line or Python, with two examples in `examples/`. Scripts build both tools and fetch real shapes | `fcf83a9` to `051430b` |
+| 9 | The first parts joined into one program. Projects with 59 commands, history, undo, and safe saving. A first window for shapes, meshes, studies, and results, with ParaView inside. An engine that goes on when the window closes, and queues runs. Files: STEP, IGES, BREP, STL, OBJ, PLY, VTK, Gmsh, Abaqus, and Nastran, with repair. Every function of FEBio, fTetWild, and ParaView can be searched, and most can be used. Better elements, muscle that keeps its volume, and results over time. Tests for full disks, damaged files, and stopped runs | This update |
 
 ## What each part has
 
 | Part | Requirements | Design | Mockup | Trial | Code | Tests |
 |---|---|---|---|---|---|---|
-| Project files and commands | Written | Written | Not needed | None planned | Begun: units, safe saving | Planned |
-| Desktop GUI | Written | Written | Yes | T1, T9 | No | Planned |
-| Command line and Python | Written | Written | Not needed | None planned | Begun: `check`, `mesh`, `run`, `doctor` | Planned |
-| Geometry and meshing | Written | Written | Yes | T3 | Begun | Planned |
-| Importing | Written | Written | Yes | T11 | Begun: STL and OBJ | Planned |
-| Tool functions | Written | Written | Yes | T2 | No | Planned |
+| Project files and commands | Written | Written | Not needed | None planned | Begun: 59 of 105 commands | Begun |
+| Desktop GUI | Written | Written | Yes | T1, T9 | Begun: Build, Mesh, Physics, Study, Results | Begun |
+| Command line and Python | Written | Written | Not needed | None planned | Begun: command line `check`, `mesh`, `run`, `doctor`; Python has every command | Begun |
+| Geometry and meshing | Written | Written | Yes | T3 | Begun: repair, fTetWild, fibres | Begun |
+| Importing | Written | Written | Yes | T11 | Begun: shapes and meshes. No scenes or robots | Begun |
+| Tool functions | Written | Written | Yes | T2 | Begun: search, settings, call, raw files | Begun |
 | Scenes | Written | Detailed | Yes | T11 | No | Planned |
-| Mechanics, muscle, contact | Written | Written | Yes | T3, T4, T5 | Begun: FEBio, one part | Planned |
+| Mechanics, muscle, contact | Written | Written | Yes | T3, T4, T5 | Begun: FEBio, one part, no contact | Begun |
 | Flow, heat, particles | Written | Written | Yes | T7 | No | Planned |
 | Sound | Written | Detailed | Yes | T8 | No | Planned |
 | Light and rendering | Written | Detailed | Yes | T11, T13 | No | Planned |
-| Sensors, actuators, controllers | Written | Written | Yes | None planned | No | Planned |
+| Sensors, actuators, controllers | Written | Written | Yes | None planned | Begun: activation and fatigue of a muscle, not joined to a study | Begun |
 | Nerves and computation | Written | Written | Yes | None planned | No | Planned |
 | Custom equations and fitting | Written | Written | Yes | None planned | No | Planned |
-| Materials, fatigue, wear | Written | Written | Yes | None planned | No | Planned |
+| Materials, fatigue, wear | Written | Written | Yes | None planned | Begun: values with source and valid range | Begun |
 | Starter library | Written | Written | Yes | None planned | No | Planned |
 | World view | Written | Detailed | Yes | T12 | No | Planned |
-| Results | Written | Written | Yes | T1 | Begun: `.vtu` file and summary | Planned |
-| Adapters and plugins | Written | Written | Yes | T2 | Begun: fTetWild, FEBio | Planned |
+| Results | Written | Written | Yes | T1 | Begun: values, pictures, tables, plots, comparison | Begun |
+| Adapters and plugins | Written | Written | Yes | T2 | Begun: fTetWild, FEBio, ParaView, Open CASCADE. No plugins | Begun |
 | Slurm and GPU | Written | Detailed | Yes | T10 | No | Planned |
 | Coupling | Written | Written | Yes | T6, T7 | No | Planned |
-| Security | Written | Written | Yes | None planned | No | Planned |
-| Build and release | None yet | Written | Not needed | T10 | Begun: developer build | Planned |
+| Security | Written | Written | Yes | None planned | Begun: limits for files, no network use | Begun |
+| Build and release | None yet | Written | Not needed | T10 | Begun: developer build, also of the window | Begun |
 
 "Detailed" has equations or file examples, settings, limits, failures, and tests. "Written"
-still needs to reach that depth. "Begun" means that code exists, not that it is finished or that its
-tests have passed.
+still needs to reach that depth. "Begun" means that code or tests exist, not that they are finished.
+
+## What does not work yet
+
+- The command line has no commands for projects. Use the window, or Python.
+- A stopped run cannot be continued. Its finished steps stay in its folder.
+- A study file reaches one part with one material: no contact, joints, or ten-point elements. The newer muscle
+  settings and results over time are in the code of the FEBio adapter only.
+- Regions are shares of the length of a part. Faces cannot be picked or named for a study.
+- The pages Devices, World, and Render only say what comes later.
+- The window was tried without a graphics card only, and not on WSL2.
+- Volume muscles do not react to speed. FEBio's own setting for it does nothing, see the
+  [tool check](tool-checks/febio.md).
+- The mesher makes another mesh each time. In one of six runs, the skin of the long head of the biceps moved
+  1.10 mm where 1 mm is allowed, so the test of the stored body cases can fail now and then.
 
 ## Numbers
 
@@ -100,7 +115,7 @@ tests have passed.
 |---|---|
 | Requirements | 62 approved |
 | Designs | 97 approved, 1 proposed: the new wording of `DES-PLAN-001` |
-| Planned tests | 245 in 39 groups. The first 68 are approved. Code for them is being written. `python3 tests/check_ids.py` counts those that have it |
+| Planned tests | 245 in 39 groups. The first 68 are approved: 27 have code, and 17 more have code for a part. `python3 tests/check_ids.py` lists them |
 | Decisions | 24 accepted, 1 tentative, 1 rejected |
 | Tools documented | 31 |
 | File formats documented | 43 |
@@ -108,7 +123,7 @@ tests have passed.
 | ParaView features listed | 242 sources, 277 filters |
 | Gmsh features listed | 370 functions, 719 settings |
 | Mitsuba features listed | 104 parts |
-| Code design | 11 programs and libraries, 101 modules, 454 functions, 93 data records, 99 commands, 35 errors |
+| Code design | 11 programs and libraries, 101 modules, 459 functions, 93 data records, 105 commands, 35 errors |
 | System map | 137 views, with every module, function, and call; 36 tools; 14 flows |
 | Mockup | 61 page views and 149 windows, in two themes, with the functions behind each |
 
@@ -119,7 +134,8 @@ Every requirement has a design, and every design has a planned test. The
 
 **The work,** as [issues in four steps](https://github.com/codenumber4x-ctrl/project-the-matrix/milestones):
 
-1. Any part of the body from file to mesh to FEBio, with its tests.
+1. Any part of the body from file to mesh to FEBio, with its tests. Works in window and Python; 24 approved tests still
+   have no code.
 2. The whole body loaded and meshed. First run: 879 of 957 parts have a mesh close to the shape. The thin sheets
    fail. All are [stored as test cases](testing/test-plan.md).
 3. Muscles move bones, with Project Chrono.

@@ -22,6 +22,7 @@ jobs:
     outputs:
       code: ${{ steps.code.outputs.hash }}
       built: ${{ steps.built.outputs.cache-hit }}
+      window: ${{ steps.window.outputs.cache-hit }}
       sanitized: ${{ steps.sanitized.outputs.cache-hit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,6 +39,13 @@ jobs:
         with:
           path: .passed
           key: passed-build-${{ steps.code.outputs.hash }}
+          lookup-only: true
+      - name: Has the window of this code passed before?
+        id: window
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .passed
+          key: passed-window-${{ steps.code.outputs.hash }}
           lookup-only: true
       - name: Has this code passed the memory checks before?
         id: sanitized
@@ -104,6 +112,42 @@ jobs:
           path: build/release/Testing/Temporary/*.log
           if-no-files-found: ignore
           retention-days: 7
+
+  window:
+    name: Window
+    needs: documents
+    if: >-
+      !cancelled() && needs.documents.outputs.code != '' && needs.documents.outputs.window != 'true' &&
+      (github.event_name == 'push' || github.event.pull_request.head.repo.fork)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 300M
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-window-${{ needs.documents.outputs.code }}
+          restore-keys: ccache-window-
+      # The limit for speed is for a computer of ours, not for a shared one without a graphics card.
+      - name: Build and test the window
+        timeout-minutes: 45
+        run: pixi run --locked -e window test-window -LE performance
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: ccache-window-${{ needs.documents.outputs.code }}
+      - name: Remember that this code passed
+        run: mkdir -p .passed && date --utc > .passed/window
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .passed
+          key: passed-window-${{ needs.documents.outputs.code }}
 
   sanitize:
     name: Memory and undefined behaviour

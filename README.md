@@ -4,9 +4,10 @@ An open-source desktop platform for simulating any robot in any environment: sha
 flexible bodies, air, heat, sound, light, sensors, and muscles. It will run on a laptop or a
 cluster, with a window, a command line, and Python.
 
-**Current stage: the foundation has begun.** The plan was approved on 27 December 2026. The first
-code reads bones and muscles, meshes them, and connects to the solver FEBio. No part is
-finished, and there is no window yet. To try the code, see [build and test](#build-and-test).
+**Current stage: the foundation has begun.** The plan was approved on 27 December 2026. A bone or
+muscle now goes from its file to a mesh, a study, a run, and a result, in a first
+[window](#the-window), in Python, and from a study file on the command line. No part is finished. To try
+it, see [build and test](#build-and-test).
 
 ![Mockup of the World page: a sample arm in an office, with its eye view and muscle stress](design/gui/screens/world-normal-dark.webp)
 
@@ -53,10 +54,31 @@ pixi run test
 pixi run matrix run examples/femur-stance.yaml    # a first study, about a minute
 ```
 
-What the `matrix` command does so far is in the [examples](examples/README.md). This is for
-developers. Users will later install a ready program and add FEBio with
+For a copy of the files, see the [commands below](#four-ways-to-look-at-the-plan). After a `git pull`, run
+`pixi run build` again, and the two builds of tools only if a script in `packaging/` has changed.
+
+What the `matrix` command does so far is in the [examples](examples/README.md): it checks, meshes, and runs.
+Projects can be made and changed in the window and in Python, but not on the command line yet.
+
+One test needs `strace`, and the tests of the window need Xvfb: `sudo apt install strace xvfb`. The tests of
+result files and pictures use the ParaView of the window: `pixi install -e window`.
+
+This is for developers. Users will later install a ready program and add FEBio with
 `matrix install febio`, without building anything. That is planned and does not exist yet. More is in
 [build and release](docs/build/build-and-release.md).
+
+### The window
+
+It needs a Linux desktop. Its libraries, with Qt and ParaView, take 4 GB:
+
+```bash
+pixi run -e window build-window
+pixi run -e window window                         # or with the folder of a project at the end
+pixi run -e window test-window                    # its tests, without a screen
+```
+
+It imports, repairs, meshes, checks, runs, and shows results, with undo for each step. What belongs to
+a later version is grey, or says so. It was tried without a graphics card only, and not yet on WSL2.
 
 ## Four ways to look at the plan
 
@@ -190,13 +212,15 @@ mockup's pictures page, follow "Change it" in the [mockup guide](design/gui/READ
 |---|---|
 | `docs/` | The plan |
 | `design/` | The mockup |
-| `core/` | C++: units, files, shapes, meshes |
-| `engine/`, `adapters/` | C++: starts outside programs, and connects fTetWild and FEBio |
+| `core/` | C++: units, files, projects and their commands, shapes, meshes, results |
+| `engine/` | The program that runs studies, in Python, and the starting of tools, in C++ |
+| `adapters/` | C++: connects fTetWild, FEBio, Open CASCADE, and ParaView |
+| `devices/` | Python: activation and fatigue of a muscle over time |
 | `packaging/` | Scripts that build the tools and fetch the shapes |
 | `tests/` | Tests, one folder per kind |
-| `apps/`, `python/` | The `matrix` command, and `import matrix` in Python |
+| `apps/`, `python/` | The window, the `matrix` command, and `import matrix` in Python |
 | `examples/` | Two studies, and how to run them |
-| `devices/`, `plugins/` | Empty so far |
+| `plugins/` | Empty so far |
 | `.tools/`, `.anatomy/`, `build/` | Made on your computer, never in Git |
 
 ## Licence

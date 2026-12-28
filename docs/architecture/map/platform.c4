@@ -614,8 +614,13 @@ model {
       }
       febio = component 'FEBio adapter' {
         description 'Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later.'
-        metadata { files 'febio/write_feb.cpp, febio/run.cpp' requirements 'REQ-PHY-001, REQ-PHY-003' }
+        metadata { files 'febio/write_feb.cpp, febio/run.cpp, febio/room.cpp, febio/raw.cpp, febio/test_material.cpp' requirements 'REQ-PHY-001, REQ-PHY-003' }
         write_feb = func 'write_feb()' { description 'Mesh, materials, fibres, contact, loads, steps' metadata { signature 'write_feb(step: Step) gives Path' } }
+        solve = func 'solve()' { description 'Checks the room, writes, runs, and reads the end of the run' metadata { signature 'solve(step: Step, folder: Path) gives Fields' errors 'E-CONVERGE, E-TOOL, E-RESULT, E-DISK' } }
+        solve_over_time = func 'solve_over_time()' { description 'The same, with every step' metadata { signature 'solve_over_time(step: Step, folder: Path) gives list[Fields]' } }
+        check_room = func 'check_room()' { description 'Memory and disk that the mesh needs, before anything is written' metadata { signature 'check_room(study: StudyId, folder: Path) gives list[Problem]' errors 'E-MEMORY, E-DISK' } }
+        check_raw = func 'check_raw()' { description 'Parts of a study in FEBio\'s own words, against its list of features' metadata { signature 'check_raw(raw: dict) gives list[Problem]' errors 'E-INPUT, E-NOTFOUND' } }
+        test_material = func 'test_material()' { description 'One element is pulled, pressed, and sheared. Names ranges where the force falls' metadata { signature 'test_material(material: Material, stretches: Range) gives Curve' } }
         add_muscle = func 'add_muscle()' { description 'Active stress along the fibres, with force and speed curves' metadata { signature 'add_muscle(muscle: MuscleId) gives XmlNode' } }
         read_xplt = func 'read_xplt()' { description 'Movement, stress, contact pressure, fluid pressure' metadata { signature 'read_xplt(path: Path) gives Fields' errors 'E-RESULT' } }
         step_library = func 'step_library()' { description 'Keeps FEBio in memory, for coupling' metadata { signature 'step_library(dt: s) gives StepResult' errors 'E-CONVERGE' } }
@@ -1222,7 +1227,7 @@ model {
   matrix.engine.study.refine_study -[rpc]-> matrix.geometry.meshing.make_mesh
   matrix.engine.study.refine_study -[calls]-> matrix.engine.study.run_study
   matrix.engine.study.refine_study -[calls]-> matrix.results.balance.estimate_error
-  matrix.engine.study.test_material -[calls]-> matrix.engine.study.run_study
+  matrix.engine.study.test_material -[calls]-> matrix.adapters.febio.test_material
   matrix.engine.study.test_material -[calls]-> matrix.core.materials.find_material
   matrix.engine.study.find_reusable -[calls]-> matrix.core.files.fingerprint
   matrix.engine.study.list_outputs -[calls]-> matrix.adapters.contract.describe
@@ -1230,6 +1235,8 @@ model {
   matrix.engine.preflight.check_all -[calls]-> matrix.core.validation.validate_study
   matrix.engine.preflight.check_all -[calls]-> matrix.engine.preflight.check_tools
   matrix.engine.preflight.check_all -[calls]-> matrix.adapters.contract.check
+  matrix.engine.preflight.check_all -[calls]-> matrix.adapters.febio.check_raw
+  matrix.engine.preflight.check_all -[calls]-> matrix.adapters.febio.check_room
   matrix.engine.preflight.check_all -[calls]-> matrix.engine.preflight.estimate
   matrix.engine.preflight.check_tools -[calls]-> matrix.manager.registry.list_tools
   matrix.engine.preflight.check_tools -[calls]-> matrix.manager.registry.compare_lock
@@ -1317,6 +1324,12 @@ model {
   matrix.adapters.catalogue.compare_with_tool -[calls]-> matrix.adapters.contract.describe
   matrix.adapters.febio.write_feb -[calls]-> matrix.core.materials.find_material
   matrix.adapters.febio.write_feb -[calls]-> matrix.adapters.febio.add_muscle
+  matrix.adapters.febio.solve -[calls]-> matrix.adapters.febio.check_room
+  matrix.adapters.febio.solve -[calls]-> matrix.adapters.febio.write_feb
+  matrix.adapters.febio.solve -[rpc]-> matrix.engine.process.start_process
+  matrix.adapters.febio.solve_over_time -[calls]-> matrix.adapters.febio.solve
+  matrix.adapters.febio.check_raw -[calls]-> matrix.adapters.catalogue.find_feature
+  matrix.adapters.febio.test_material -[calls]-> matrix.adapters.febio.solve_over_time
   matrix.adapters.febio.add_muscle -[rpc]-> matrix.devices.actuators.active_stress
   matrix.adapters.chrono.build_system -[calls]-> matrix.adapters.chrono.add_line_muscle
   matrix.adapters.chrono.add_line_muscle -[rpc]-> matrix.devices.actuators.line_force

@@ -23,3 +23,5 @@ add_library(matrix_wire OBJECT ${out}/matrix/wire/engine.pb.cc ${out}/matrix/wir
 set_target_properties(matrix_wire PROPERTIES POSITION_INDEPENDENT_CODE ON)
 target_include_directories(matrix_wire SYSTEM PUBLIC ${out})
 target_link_libraries(matrix_wire PUBLIC gRPC::grpc++)
+# The packaged libraries of gRPC lack the functions that its headers call without this.
+target_compile_definitions(matrix_wire PUBLIC NDEBUG)

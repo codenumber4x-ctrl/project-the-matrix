@@ -64,7 +64,9 @@ Install Git and [Pixi](https://pixi.prefix.dev/), get the source, then run in it
   from someone else could hold a harmful program.
 - `.tools/`, `.anatomy/`, `build/`, and results in `runs/` never enter Git.
 - The steps are the same on Linux and WSL2. Only Linux has been tried.
-- There is no window yet.
+- The window needs `pixi run -e window build-window`, and starts with `pixi run -e window window`. Qt and
+  ParaView take 4 GB. All commands work without them, except pictures and files that ParaView writes.
+- The tests also need `strace`, `xvfb`, and `pixi install -e window`.
 
 ## What users do
 
@@ -84,9 +86,11 @@ The desktop application is not run from a container.
 
 ## Automatic checks
 
+The first two run now, and the night runs the long tests and the memory checks. The rest is planned.
+
 | Trigger | Runs |
 |---|---|
-| Push | Format, style, build, unit tests, documents |
+| Push | Format, build, all tests except the long ones, the window without its speed limit, documents |
 | Pull request | Contract, small reference problems, GUI, licence and secret scan |
 | Night | All reference problems, coupling, containers, GPU |
 | Week | Cluster, speed, failure, validation |

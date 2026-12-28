@@ -10,7 +10,7 @@ One for each tool. No adapter knows another.
 | Folder | `adapters/` |
 | Written in | Python or C++ |
 | Modules | 23 |
-| Functions | 70 |
+| Functions | 75 |
 
 (contract)=
 ## Adapter contract: `contract`
@@ -61,27 +61,32 @@ What every installed tool can do. Forms, commands, checks, and reference pages c
 | `compare_with_tool(tool: ToolName) -> list[str]` | Names missing on either side | [`contract.describe`](adapters.md#contract) |  |
 | `set_label(feature: Feature, label: Available\|Tested\|Validated, proof: TestId) -> None` | Only with a passed test |  |  |
 
-**Used by:** [forms](desktop.md#forms), [layout](desktop.md#layout), [registry](manager.md#registry), [tool_window](desktop.md#tool-window), [tools_api](python.md#tools-api)
+**Used by:** [febio](adapters.md#febio), [forms](desktop.md#forms), [layout](desktop.md#layout), [registry](manager.md#registry), [tool_window](desktop.md#tool-window), [tools_api](python.md#tools-api)
 
 (febio)=
 ## FEBio adapter: `febio`
 
 Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later.
 
-**Files:** `febio/write_feb.cpp`, `febio/run.cpp`  
+**Files:** `febio/write_feb.cpp`, `febio/run.cpp`, `febio/room.cpp`, `febio/raw.cpp`, `febio/test_material.cpp`  
 **Uses these parts of the tool:** .feb input, XML; febio4 -i lift.feb; .xplt results, .log messages; FECoreKernel, to list features  
 **For:** {need}`REQ-PHY-001`, {need}`REQ-PHY-003`
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
 | `write_feb(step: Step) -> Path` | Mesh, materials, fibres, contact, loads, steps | [`materials.find_material`](core.md#materials), [`febio.add_muscle`](adapters.md#febio) |  |
+| `solve(step: Step, folder: Path) -> Fields` | Checks the room, writes, runs, and reads the end of the run | [`febio.check_room`](adapters.md#febio), [`febio.write_feb`](adapters.md#febio), [`process.start_process`](engine.md#process) | E-CONVERGE, E-TOOL, E-RESULT, E-DISK |
+| `solve_over_time(step: Step, folder: Path) -> list[Fields]` | The same, with every step | [`febio.solve`](adapters.md#febio) |  |
+| `check_room(study: StudyId, folder: Path) -> list[Problem]` | Memory and disk that the mesh needs, before anything is written |  | E-MEMORY, E-DISK |
+| `check_raw(raw: dict) -> list[Problem]` | Parts of a study in FEBio's own words, against its list of features | [`catalogue.find_feature`](adapters.md#catalogue) | E-INPUT, E-NOTFOUND |
+| `test_material(material: Material, stretches: Range) -> Curve` | One element is pulled, pressed, and sheared. Names ranges where the force falls | [`febio.solve_over_time`](adapters.md#febio) |  |
 | `add_muscle(muscle: MuscleId) -> XmlNode` | Active stress along the fibres, with force and speed curves | [`actuators.active_stress`](devices.md#actuators) |  |
 | `read_xplt(path: Path) -> Fields` | Movement, stress, contact pressure, fluid pressure |  | E-RESULT |
 | `step_library(dt: s) -> StepResult` | Keeps FEBio in memory, for coupling |  | E-CONVERGE |
 
 **Carries out these calls of the [contract](adapters.md#contract):** `write_input` with `write_feb`, `read_results` with `read_xplt`, `advance` with `step_library`
 
-**Used by:** [contract](adapters.md#contract)
+**Used by:** [contract](adapters.md#contract), [preflight](engine.md#preflight), [study](engine.md#study)
 
 (chrono)=
 ## Project Chrono adapter: `chrono`

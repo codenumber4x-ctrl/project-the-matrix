@@ -39,8 +39,8 @@ struct CommandInfo {
     bool changes_project = false;  ///< then it can be undone, and it is written in the history
     bool is_update = false;        ///< it only notes what has happened, so Undo goes on to the action before
     bool is_long = false;          ///< the window then runs it beside itself, with progress and Cancel
-    std::string command_line{};    ///< for example: matrix rename ITEM NAME
-    std::string python{};          ///< for example: item.rename(name)
+    std::string command_line{};    ///< as planned, for example: matrix rename ITEM NAME
+    std::string python{};          ///< as planned, for example: item.rename(name)
 };
 
 /// How a long command reports, and how it is asked to end. Safe to use from another thread.

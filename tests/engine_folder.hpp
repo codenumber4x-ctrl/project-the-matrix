@@ -17,6 +17,10 @@ class EngineFolder {
     explicit EngineFolder(const char* idle_s = "60") {
         ::setenv("MATRIX_ENGINE_FOLDER", folder_.path().c_str(), 1);
         ::setenv("MATRIX_ENGINE_IDLE_S", idle_s, 1);
+#ifdef MATRIX_PRELOAD  // the same as for the Python tests, see tests/CMakeLists.txt
+        ::setenv("LD_PRELOAD", MATRIX_PRELOAD, 1);
+        ::setenv("ASAN_OPTIONS", "detect_leaks=0", 1);
+#endif
     }
     ~EngineFolder() {
         // The engine holds its lock until it is gone. Then its folder can be removed.

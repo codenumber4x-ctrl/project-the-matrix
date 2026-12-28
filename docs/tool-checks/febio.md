@@ -181,6 +181,8 @@ FEBio marks these scripts as experimental, and its user manual does not mention 
 - **Speed dependence is a gap.** Volume muscles in FEBio 4.13 have correct length dependence
   but no working speed dependence. `Hill` line muscles have both. The volume muscle needs a
   C++ plugin or a fix sent to FEBio, and a test that fails if speed is ignored.
+- **`Newtonian viscous solid` in an `uncoupled solid mixture`** gives the solver half of its true stiffness, so
+  runs hardly settle. In a `solid mixture` with `beta` 0.5 it is right.
 - **A normal finish is not proof.** Three wrong answers finished normally, so each material
   offered in the platform needs its own one-brick check.
 - **File in:** `.feb` text. **Files out:** `.xplt`, VTK, and text logs.

@@ -49,6 +49,16 @@ pixi run matrix run examples/femur-stance.yaml --mesh runs/FOLDER/mesh.msh --cor
 Read the warnings at the end of a run, which also stand in `summary.json`. They name holes in the shape,
 places where the skin moved further than allowed, and studies in which nothing acts.
 
+Three settings of a study are not in the examples:
+
+| Setting | Does |
+|---|---|
+| `mesh: {allow_holes: true}` | Runs a shape with holes. The mesher closes them as it can |
+| `material: {valid_for: {strain: [-0.3, 0.6]}}` | The run warns where the material is shortened or stretched further than its values stand for |
+| `raw:` in a step | Parts in FEBio's own words, added to the file we write, such as `Control: {time_steps: 20, step_size: 0.05}` |
+
+A study that needs more memory or disk than there is gets refused before anything is written.
+
 A run folder may not lie in the folder of the original shape, and old results are never replaced.
 
 ## One file, without a study
@@ -74,6 +84,24 @@ print(run.von_mises_Pa.max(), run.summary["balance"])
 ```
 
 Start it with `pixi run matrix-python SCRIPT.py`.
+
+A project keeps shapes, meshes, studies, and runs together, with undo. The same commands work in the window:
+
+```python
+from matrix import _core
+
+project = _core.Session("python")
+project.execute("NewProject", {"path": "leg.matrix"})
+project.execute("ImportFile", {"path": ".anatomy/bodyparts3d/obj/FJ3365.obj", "units": "mm", "kind": "bone", "name": "femur"})
+project.execute("GenerateMesh", {"parts": "femur", "size": "6 mm"})
+project.execute("NewStudy", {"name": "stance", "part": "femur", "mesh": "femur mesh"})
+project.execute("RunStudy", {"study": "stance"})
+answer, warnings = project.execute("FindValues", {"run": "run-1", "field": "von Mises stress", "largest": 1})
+project.undo()
+project.close()
+```
+
+Each command, with its inputs, is in the window under Help, Reference, and in Python in `_core.list_commands()`.
 
 `mesh_body.py` meshes every bone and muscle of Z-Anatomy, and can be stopped and continued:
 

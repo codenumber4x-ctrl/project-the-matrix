@@ -74,6 +74,11 @@ tbb-devel = "*"
 libxml2-devel = "*"
 liblzma-devel = "*"
 
+[feature.window.tasks]
+build-window = "cmake --preset window && cmake --build --preset window"
+test-window = "cmake --preset window && cmake --build --preset window && ctest --preset window -L window"
+window = "build/window/apps/desktop/matrix-window"
+
 [environments]
 window = { features = ["window"] }
 tools = { features = ["tools"], no-default-feature = true }

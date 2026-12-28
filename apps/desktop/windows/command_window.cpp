@@ -41,7 +41,7 @@ CommandWindow::CommandWindow(const CommandInfo& info, SessionLink& link, Selecti
     mistake_->setWordWrap(true);
     mistake_->hide();
     column->addWidget(mistake_);
-    auto* same = new QLabel(tr("Command line: %1\nPython: %2").arg(qs(info.command_line), qs(info.python)));
+    auto* same = new QLabel(tr("Python: %1").arg(show_as_python(info)));
     same->setProperty("role", "hint");
     same->setWordWrap(true);
     same->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);

@@ -362,13 +362,13 @@ views '4. Functions and what they call' {
     title 'Engine: Study manager'
     description 'Which physics, in which order.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.analysis.fit, matrix.analysis.fit.fit, matrix.analysis.fit.screen, matrix.core.files, matrix.core.files.fingerprint, matrix.core.materials, matrix.core.materials.find_material, matrix.engine.coupling, matrix.engine.coupling.group_coupled, matrix.engine.jobs, matrix.engine.jobs.start_plan, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.preflight.estimate, matrix.engine.service, matrix.engine.service.start_run, matrix.geometry.meshing, matrix.geometry.meshing.make_mesh, matrix.results.balance, matrix.results.balance.estimate_error, matrix.results.origin, matrix.results.origin.record_origin
+    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.adapters.febio, matrix.adapters.febio.test_material, matrix.analysis.fit, matrix.analysis.fit.fit, matrix.analysis.fit.screen, matrix.core.files, matrix.core.files.fingerprint, matrix.core.materials, matrix.core.materials.find_material, matrix.engine.coupling, matrix.engine.coupling.group_coupled, matrix.engine.jobs, matrix.engine.jobs.start_plan, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.preflight.estimate, matrix.engine.service, matrix.engine.service.start_run, matrix.geometry.meshing, matrix.geometry.meshing.make_mesh, matrix.results.balance, matrix.results.balance.estimate_error, matrix.results.origin, matrix.results.origin.record_origin
   }
   view fn_preflight of matrix.engine.preflight {
     title 'Engine: Preflight'
     description 'Stops a bad run in seconds, not hours.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.check, matrix.adapters.contract.estimate, matrix.core.validation, matrix.core.validation.validate_study, matrix.engine.service, matrix.engine.service.check_study, matrix.engine.ssh, matrix.engine.ssh.run_command, matrix.engine.study, matrix.engine.study.list_outputs, matrix.engine.study.run_study, matrix.manager.registry, matrix.manager.registry.compare_lock, matrix.manager.registry.list_tools
+    include matrix.adapters.contract, matrix.adapters.contract.check, matrix.adapters.contract.estimate, matrix.adapters.febio, matrix.adapters.febio.check_raw, matrix.adapters.febio.check_room, matrix.core.validation, matrix.core.validation.validate_study, matrix.engine.service, matrix.engine.service.check_study, matrix.engine.ssh, matrix.engine.ssh.run_command, matrix.engine.study, matrix.engine.study.list_outputs, matrix.engine.study.run_study, matrix.manager.registry, matrix.manager.registry.compare_lock, matrix.manager.registry.list_tools
   }
   view fn_jobs of matrix.engine.jobs {
     title 'Engine: Job manager'
@@ -380,7 +380,7 @@ views '4. Functions and what they call' {
     title 'Engine: Programs'
     description 'Starts, limits, and ends other programs safely. Written in C++, decision 0023.'
     include *
-    include matrix.adapters.blender, matrix.adapters.blender.convert, matrix.adapters.contract, matrix.adapters.contract.open_window, matrix.adapters.contract.progress, matrix.adapters.contract.start, matrix.adapters.contract.stop, matrix.adapters.ftetwild, matrix.adapters.ftetwild.mesh, matrix.adapters.gmsh, matrix.adapters.gmsh.mesh, matrix.adapters.gmsh.mesh_io, matrix.adapters.openfoam, matrix.adapters.openfoam.make_air_mesh, matrix.adapters.openfoam.run_case, matrix.adapters.pffdtd, matrix.adapters.pffdtd.solve, matrix.manager.plugins, matrix.manager.plugins.load_plugin, matrix.manager.registry, matrix.manager.registry.find_environment, matrix.manager.registry.test_tool, matrix.python.tools_api, matrix.python.tools_api.run_native
+    include matrix.adapters.blender, matrix.adapters.contract, matrix.adapters.febio, matrix.adapters.ftetwild, matrix.adapters.gmsh, matrix.adapters.openfoam, matrix.adapters.pffdtd, matrix.manager.plugins, matrix.manager.registry, matrix.manager.registry.find_environment, matrix.python.tools_api
   }
   view fn_slurm of matrix.engine.slurm {
     title 'Engine: Cluster jobs'
@@ -428,13 +428,13 @@ views '4. Functions and what they call' {
     title 'Adapters: Capability catalogue'
     description 'What every installed tool can do. Forms, commands, checks, and reference pages come from it.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.desktop.forms, matrix.desktop.forms.build_form, matrix.desktop.forms.explain_setting, matrix.desktop.layout, matrix.desktop.layout.search_settings, matrix.desktop.tool_window, matrix.desktop.tool_window.list_functions, matrix.manager.registry, matrix.manager.registry.install, matrix.manager.registry.test_tool, matrix.python.tools_api, matrix.python.tools_api.describe
+    include matrix.adapters.contract, matrix.adapters.contract.describe, matrix.adapters.febio, matrix.adapters.febio.check_raw, matrix.desktop.forms, matrix.desktop.forms.build_form, matrix.desktop.forms.explain_setting, matrix.desktop.layout, matrix.desktop.layout.search_settings, matrix.desktop.tool_window, matrix.desktop.tool_window.list_functions, matrix.manager.registry, matrix.manager.registry.install, matrix.manager.registry.test_tool, matrix.python.tools_api, matrix.python.tools_api.describe
   }
   view fn_febio of matrix.adapters.febio {
     title 'Adapters: FEBio adapter'
     description 'Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later.'
     include *
-    include matrix.adapters.contract, matrix.adapters.contract.advance, matrix.adapters.contract.read_results, matrix.adapters.contract.write_input, matrix.core.materials, matrix.core.materials.find_material, matrix.devices.actuators, matrix.devices.actuators.active_stress
+    include matrix.adapters.catalogue, matrix.adapters.catalogue.find_feature, matrix.adapters.contract, matrix.adapters.contract.advance, matrix.adapters.contract.read_results, matrix.adapters.contract.write_input, matrix.core.materials, matrix.core.materials.find_material, matrix.devices.actuators, matrix.devices.actuators.active_stress, matrix.engine.preflight, matrix.engine.preflight.check_all, matrix.engine.process, matrix.engine.process.start_process, matrix.engine.study, matrix.engine.study.test_material
   }
   view fn_chrono of matrix.adapters.chrono {
     title 'Adapters: Project Chrono adapter'

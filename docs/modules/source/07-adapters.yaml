@@ -46,7 +46,7 @@ modules:
       - "set_label(feature: Feature, label: Available|Tested|Validated, proof: TestId) -> None | Only with a passed test"
   febio:
     title: FEBio adapter
-    files: [febio/write_feb.cpp, febio/run.cpp]
+    files: [febio/write_feb.cpp, febio/run.cpp, febio/room.cpp, febio/raw.cpp, febio/test_material.cpp]
     does: "Muscle, tendon, skin, contact, and fluid inside tissue. Written in C++, decision 0023. Results come from the text logs first, and from .xplt later."
     req: [REQ-PHY-001, REQ-PHY-003]
     uses: [febio]
@@ -55,6 +55,11 @@ modules:
     fills: {write_input: write_feb, read_results: read_xplt, advance: step_library}
     functions:
       - "write_feb(step: Step) -> Path | Mesh, materials, fibres, contact, loads, steps | materials.find_material, febio.add_muscle"
+      - "solve(step: Step, folder: Path) -> Fields | Checks the room, writes, runs, and reads the end of the run | febio.check_room, febio.write_feb, process.start_process | E-CONVERGE, E-TOOL, E-RESULT, E-DISK"
+      - "solve_over_time(step: Step, folder: Path) -> list[Fields] | The same, with every step | febio.solve"
+      - "check_room(study: StudyId, folder: Path) -> list[Problem] | Memory and disk that the mesh needs, before anything is written | | E-MEMORY, E-DISK"
+      - "check_raw(raw: dict) -> list[Problem] | Parts of a study in FEBio's own words, against its list of features | catalogue.find_feature | E-INPUT, E-NOTFOUND"
+      - "test_material(material: Material, stretches: Range) -> Curve | One element is pulled, pressed, and sheared. Names ranges where the force falls | febio.solve_over_time"
       - "add_muscle(muscle: MuscleId) -> XmlNode | Active stress along the fibres, with force and speed curves | actuators.active_stress"
       - "read_xplt(path: Path) -> Fields | Movement, stress, contact pressure, fluid pressure | | E-RESULT"
       - "step_library(dt: s) -> StepResult | Keeps FEBio in memory, for coupling | | E-CONVERGE"

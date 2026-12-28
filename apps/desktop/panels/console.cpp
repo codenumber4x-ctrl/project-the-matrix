@@ -38,6 +38,14 @@ QString show_as_python(const Command& command) {
     return "project.execute(" + as_python(command.name) + inputs + ")";
 }
 
+QString show_as_python(const CommandInfo& info) {
+    Command command{info.name, Json::object()};
+    for (const auto& input : info.inputs) {
+        if (input.required) command.inputs[input.name] = "...";
+    }
+    return show_as_python(command);
+}
+
 ConsolePanel::ConsolePanel(SessionLink& link, QMainWindow* window, QWidget* parent)
     : QWidget(parent), link_(link), window_(window) {
     auto* column = new QVBoxLayout(this);

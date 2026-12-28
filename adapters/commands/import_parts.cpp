@@ -53,7 +53,8 @@ Outcome<std::vector<Source>> sources_in(const fs::path& folder, const Source& gi
             for (const auto* fact : {"source", "licence"}) {
                 if (data.contains(fact)) source.facts[fact] = data[fact];
             }
-            if (part.contains("credit")) source.facts["source"] = part["credit"];  // some have makers of their own
+            if (part.contains("credit"))
+                source.facts["source"] = part["credit"];  // some have makers of their own
             list.push_back(std::move(source));
         }
         return list;

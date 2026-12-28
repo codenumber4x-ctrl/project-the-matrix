@@ -9,26 +9,26 @@ Every action, and how to reach it in all three ways. The names of commands are p
 
 | Command | Inputs | Way back | Command line | Python | Windows | Functions |
 |---|---|---|---|---|---|---|
-| `NewProject` | path, name, start from | delete folder, asked first | `matrix new NAME` | `mx.new(path)` | New project, First start | [`project.create_project`](core.md#project) |
-| `OpenProject` | path | not needed | `matrix FILE` | `mx.open(path)` | Open project, Start screen, While starting, Unsaved work found | [`app.open_project_window`](desktop.md#app), [`project.open_project`](core.md#project) |
-| `TrustProject` | path, yes or no | yes | `matrix trust PATH` | `project.trust()` | Do you trust this project? | [`trust.trust_project`](core.md#trust) |
+| `NewProject` | path, name, start_from | delete folder, asked first | `matrix new NAME` | `mx.new(path)` | New project, First start | [`project.create_project`](core.md#project) |
+| `OpenProject` | path, autosave | not needed | `matrix FILE` | `mx.open(path)` | Open project, Start screen, While starting, Unsaved work found | [`app.open_project_window`](desktop.md#app), [`project.open_project`](core.md#project) |
+| `TrustProject` | path, trusted | yes | `matrix trust PATH` | `project.trust()` | Do you trust this project? | [`trust.trust_project`](core.md#trust) |
 | `SaveProject` | none | not needed | `automatic after each command` | `project.save()` | Files and saving, Main window | [`project.save_project`](core.md#project) |
 | `RevertProject` | none | yes, from the history | `matrix revert` | `project.revert()` | Main window | [`project.revert`](core.md#project) |
 | `DuplicateItem` | item, name | yes | `matrix duplicate lift lift-heavy` | `item.duplicate(name)` | Main window | [`project.duplicate`](core.md#project) |
-| `SuppressItem` | item, on or off | yes | `matrix suppress ITEM` | `item.suppressed = True` | Main window | [`project.suppress`](core.md#project) |
+| `SuppressItem` | item, on | yes | `matrix suppress ITEM` | `item.suppressed = True` | Main window | [`project.suppress`](core.md#project) |
 | `TagItem` | item, tags | yes | `matrix tag ITEM left` | `item.tags = [...]` | Main window | [`project.set_tags`](core.md#project), [`pages.filter_outline`](desktop.md#pages) |
-| `AddComment` | item or moment, text | yes | `matrix comment ITEM TEXT` | `item.comment(text)` | Comments and labels | [`project.add_comment`](core.md#project), [`view3d.show_label`](desktop.md#view3d) |
-| `TakeItems` | project, items, copy or link | yes | `matrix take one-muscle.matrix biceps` | `project.take(path, items)` | Take from another project | [`project.take_from`](core.md#project) |
+| `AddComment` | item, text, time, show | yes | `matrix comment ITEM TEXT` | `item.comment(text)` | Comments and labels | [`project.add_comment`](core.md#project), [`view3d.show_label`](desktop.md#view3d) |
+| `TakeItems` | project, items, how, if_exists | yes | `matrix take one-muscle.matrix biceps` | `project.take(path, items)` | Take from another project | [`project.take_from`](core.md#project) |
 | `FindMissingFiles` | folder | yes | `matrix find-files FOLDER` | `project.find_files(folder)` | Find missing files | [`files.find_missing`](core.md#files), [`files.find_again`](core.md#files) |
-| `SetParameter` | name, value or formula, meaning | yes | `matrix set hand_load=20N` | `project.parameters[name] = value` | Parameters | [`parameters.set_parameter`](core.md#parameters), [`parameters.where_used`](core.md#parameters), [`parameters.load_table`](core.md#parameters) |
-| `SetProjectSettings` | description, author, licence, units, solver | yes | `matrix set project.author=NAME` | `project.settings.author = ...` | Project settings | [`project.apply_change`](core.md#project), [`registry.compare_lock`](manager.md#registry), [`trust.trust_project`](core.md#trust) |
+| `SetParameter` | name, value, meaning, table | yes | `matrix set hand_load=20N` | `project.parameters[name] = value` | Parameters | [`parameters.set_parameter`](core.md#parameters), [`parameters.where_used`](core.md#parameters), [`parameters.load_table`](core.md#parameters) |
+| `SetProjectSettings` | name, description, author, licence, private, units, solver, settings | yes | `matrix set project.author=NAME` | `project.settings.author = ...` | Project settings | [`project.apply_change`](core.md#project), [`registry.compare_lock`](manager.md#registry), [`trust.trust_project`](core.md#trust) |
 | `ShowInfo` | none | not needed | `matrix info` | `project.info()` | Project files | [`project.list_items`](core.md#project) |
 | `SetValue` | item, name, value | yes | `matrix set ITEM.NAME=VALUE` | `item.name = value` | project.yaml, studies/lift.yaml, materials/muscle.yaml | [`commands.execute`](core.md#commands), [`project.apply_change`](core.md#project) |
 | `RenameItem` | item, name | yes | `matrix rename ITEM NAME` | `item.rename(name)` | Main window | [`project.apply_change`](core.md#project) |
 | `DeleteItem` | item | yes | `matrix delete ITEM` | `item.delete()` | Main window | [`project.apply_change`](core.md#project) |
 | `Undo, Redo` | steps | yes | `matrix undo 3` | `project.undo(3)` | History | [`commands.undo`](core.md#commands), [`commands.redo`](core.md#commands) |
 | `RepeatAction` | item, or other values | yes | `matrix history --repeat` | `project.repeat(...)` | Main window | [`history.repeat`](core.md#history) |
-| `ShowHistory` | range, as Python | not needed | `matrix history --as-python` | `project.history()` | History | [`history.as_python`](core.md#history), [`history.compare`](core.md#history) |
+| `ShowHistory` | first, last, as_python, compare | not needed | `matrix history --as-python` | `project.history()` | History | [`history.as_python`](core.md#history), [`history.compare`](core.md#history) |
 | `PackageProject` | target, what to include | delete file | `matrix package` | `project.package()` | Package project | [`report.make_package`](analysis.md#report), [`report.test_package`](analysis.md#report) |
 | `OpenExample` | name | delete folder | `matrix new NAME --example lift` | `mx.example(name)` | Examples | [`project.create_project`](core.md#project) |
 
@@ -36,10 +36,10 @@ Every action, and how to reach it in all three ways. The names of commands are p
 
 | Command | Inputs | Way back | Command line | Python | Windows | Functions |
 |---|---|---|---|---|---|---|
-| `MeshFile` | source, target, options | delete file | `matrix mesh scan.stl -o scan.msh` | `mx.mesh(source, target)` | Work on one file, Import, Meshers | [`single_file.mesh_file`](geometry.md#single-file) |
-| `RepairFile` | source, target, options | delete file | `matrix repair scan.stl -o clean.stl` | `mx.repair(source, target)` | Work on one file, Repair geometry | [`single_file.repair_file`](geometry.md#single-file) |
-| `ConvertFile` | source, target | delete file | `matrix convert room.fbx room.usda` | `mx.convert(source, target)` | Work on one file, Export | [`single_file.convert_file`](geometry.md#single-file) |
-| `CheckFile` | source | not needed | `matrix check part.msh` | `mx.check(source)` | Work on one file, Mesh quality | [`single_file.check_file`](geometry.md#single-file) |
+| `MeshFile` | source, target, units, size, max_change, mesher, options, cores, limit | delete file | `matrix mesh scan.stl -o scan.msh` | `mx.mesh(source, target)` | Work on one file, Import, Meshers | [`single_file.mesh_file`](geometry.md#single-file) |
+| `RepairFile` | source, target, units, join, largest_hole, smallest_piece, max_change | delete file | `matrix repair scan.stl -o clean.stl` | `mx.repair(source, target)` | Work on one file, Repair geometry | [`single_file.repair_file`](geometry.md#single-file) |
+| `ConvertFile` | source, target, units, to_units, version, fineness | delete file | `matrix convert room.fbx room.usda` | `mx.convert(source, target)` | Work on one file, Export | [`single_file.convert_file`](geometry.md#single-file) |
+| `CheckFile` | source, units | not needed | `matrix check part.msh` | `mx.check(source)` | Work on one file, Mesh quality | [`single_file.check_file`](geometry.md#single-file) |
 | `SolveFile` | file, tool | delete run | `matrix exec febio -- -i lift.feb` | `mx.solve(file, tool)` | Work on one file, FEBio: lift.feb, OpenFOAM: controlDict, Kratos: parameters, MOOSE: input.i | [`file_api.solve`](python.md#file-api) |
 | `ViewFile` | file | not needed | `matrix view flow.vtu` | `mx.show(file)` | Work on one file, Import | [`file_api.show`](python.md#file-api) |
 
@@ -47,7 +47,7 @@ Every action, and how to reach it in all three ways. The names of commands are p
 
 | Command | Inputs | Way back | Command line | Python | Windows | Functions |
 |---|---|---|---|---|---|---|
-| `ImportFile` | path, kind, units, up | yes | `matrix import FILE` | `project.import_file(path)` | Import, Import report | [`importers.import_file`](geometry.md#importers), [`importers.report_import`](geometry.md#importers), [`repair.find_problems`](geometry.md#repair) |
+| `ImportFile` | path, units, kind, name, fineness | yes | `matrix import FILE` | `project.import_file(path)` | Import, Import report | [`importers.import_file`](geometry.md#importers), [`importers.report_import`](geometry.md#importers), [`repair.find_problems`](geometry.md#repair) |
 | `ImportEnvironment` | path, units, what to load | yes | `matrix import FILE --as environment` | `project.import_file(path, kind="environment")` | Import environment, Environment | [`importers.read_scene`](geometry.md#importers), [`environment.find_gaps`](geometry.md#environment), [`environment.suggest_material`](geometry.md#environment) |
 | `AddLibraryItem` | item, place | yes | `matrix library add ITEM` | `project.library.add(item)` | Starter library | [`starter.search`](manager.md#starter), [`starter.place_item`](manager.md#starter), [`starter.check_card`](manager.md#starter) |
 | `RefreshFile` | item | yes | `matrix refresh ITEM` | `part.refresh()` | Refresh from file | [`importers.refresh_file`](geometry.md#importers), [`importers.match_regions`](geometry.md#importers) |
@@ -59,16 +59,16 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `MakeAirSpace` | parts, box | yes | `matrix add air ROOM` | `project.add_air(...)` | Add part | [`parts.make_fluid_space`](geometry.md#parts) |
 | `NameRegion` | faces, name | yes | `matrix region NAME ...` | `part.region(name, faces)` | Load or boundary condition, Select by rule | [`selection.select_by_rule`](geometry.md#selection), [`selection.grow`](geometry.md#selection), [`parts.name_region`](geometry.md#parts) |
 | `SetAir` | temperature, humidity, wind, dust | yes | `matrix set room.air.wind=1m/s` | `project.air.wind = ...` | Environment | [`project.apply_change`](core.md#project) |
-| `ExportItem` | item, target, options | delete file | `matrix export ITEM FILE` | `project.export_file(item, path)` | Export | [`exporters.export_file`](geometry.md#exporters), [`exporters.export_scene`](geometry.md#exporters), [`exporters.export_mesh`](geometry.md#exporters), [`exporters.export_results`](geometry.md#exporters), [`exporters.export_solver_case`](geometry.md#exporters) |
+| `ExportItem` | item, target, units, version | delete file | `matrix export ITEM FILE` | `project.export_file(item, path)` | Export | [`exporters.export_file`](geometry.md#exporters), [`exporters.export_scene`](geometry.md#exporters), [`exporters.export_mesh`](geometry.md#exporters), [`exporters.export_results`](geometry.md#exporters), [`exporters.export_solver_case`](geometry.md#exporters) |
 
 ## Repair and mesh
 
 | Command | Inputs | Way back | Command line | Python | Windows | Functions |
 |---|---|---|---|---|---|---|
-| `RepairGeometry` | part, limits | yes | `matrix repair --max-change 1mm` | `part.repair(...)` | Repair geometry | [`repair.repair_shape`](geometry.md#repair), [`repair.measure_change`](geometry.md#repair) |
-| `GenerateMesh` | part, physics, mesher, options | yes | `matrix mesh` | `part.mesh(...)` | Meshers, Mesh quality | [`meshing.make_mesh`](geometry.md#meshing), [`meshing.check_quality`](geometry.md#meshing) |
-| `ImportMesh` | path, part | yes | `matrix import part.msh` | `project.import_file(path)` | Import | [`mesh_input.read_mesh`](geometry.md#mesh-input) |
-| `MeshAgain` | mesh, options | yes | `matrix mesh PART --again` | `mesh.again(...)` | Meshers | [`mesh_input.surface_of`](geometry.md#mesh-input), [`meshing.make_mesh`](geometry.md#meshing) |
+| `RepairGeometry` | parts, join, largest_hole, smallest_piece, max_change | yes | `matrix repair --max-change 1mm` | `part.repair(...)` | Repair geometry | [`repair.repair_shape`](geometry.md#repair), [`repair.measure_change`](geometry.md#repair) |
+| `GenerateMesh` | parts, again, size, max_change, mesher, options, cores, limit | yes | `matrix mesh` | `part.mesh(...)` | Meshers, Mesh quality | [`meshing.make_mesh`](geometry.md#meshing), [`meshing.check_quality`](geometry.md#meshing) |
+| `ImportMesh` | path, part, units | yes | `matrix import part.msh` | `project.import_file(path)` | Import | [`mesh_input.read_mesh`](geometry.md#mesh-input) |
+| `MeshAgain` | mesh, size, max_change, mesher, options, cores, limit | yes | `matrix mesh PART --again` | `mesh.again(...)` | Meshers | [`mesh_input.surface_of`](geometry.md#mesh-input), [`meshing.make_mesh`](geometry.md#meshing) |
 | `MakeFibres` | muscle, start, end | yes | `matrix fibres biceps` | `muscle.make_fibres()` | Fibre directions | [`fibres.make_fibres`](geometry.md#fibres), [`fibres.measure_fibres`](geometry.md#fibres) |
 | `MeshConvergence` | study, sizes | delete runs | `matrix sweep STUDY --mesh 4mm,3mm,2mm` | `study.refine(...)` | Refinement study | [`study.refine_study`](engine.md#study), [`balance.estimate_error`](results.md#balance) |
 
@@ -99,12 +99,13 @@ Every action, and how to reach it in all three ways. The names of commands are p
 
 | Command | Inputs | Way back | Command line | Python | Windows | Functions |
 |---|---|---|---|---|---|---|
-| `NewStudy` | name, steps | yes | `matrix study new NAME` | `project.add_study(name)` | studies/lift.yaml, Coupling | [`study.make_plan`](engine.md#study), [`coupling.group_coupled`](engine.md#coupling) |
+| `NewStudy` | name, part, kind, mesh | yes | `matrix study new NAME` | `project.add_study(name)` | studies/lift.yaml, Coupling | [`study.make_plan`](engine.md#study), [`coupling.group_coupled`](engine.md#coupling) |
 | `ChooseOutputs` | study, values, places, times | yes | `matrix study outputs STUDY stress` | `study.outputs = [...]` | Results to store | [`study.list_outputs`](engine.md#study), [`project.apply_change`](core.md#project) |
 | `CheckStudy` | study | not needed | `matrix check STUDY` | `study.check()` | Check before running | [`preflight.check_all`](engine.md#preflight), [`preflight.estimate`](engine.md#preflight) |
-| `RunStudy` | study, place, limits | delete run | `matrix run STUDY` | `study.run()` | Run monitor | [`study.run_study`](engine.md#study), [`jobs.start_plan`](engine.md#jobs), [`coupling.run_coupled`](engine.md#coupling) |
+| `RunStudy` | study, cores, allow_holes, wait, mesh, folder | delete run | `matrix run STUDY` | `study.run()` | Run monitor | [`study.run_study`](engine.md#study), [`jobs.start_plan`](engine.md#jobs), [`coupling.run_coupled`](engine.md#coupling) |
 | `Sweep` | study, ranges | delete runs | `matrix sweep STUDY ...` | `study.sweep(...)` | Parameter sweep | [`study.sweep`](engine.md#study) |
 | `StopRun, ResumeRun` | run | not needed | `matrix stop, matrix continue` | `run.stop(), run.resume()` | Run monitor, Job details | [`jobs.stop`](engine.md#jobs), [`jobs.resume`](engine.md#jobs) |
+| `ListRuns` | none | not needed | `matrix status` | `project.runs()` | Jobs and clusters | [`jobs.watch`](engine.md#jobs) |
 | `WatchRun` | run | not needed | `matrix status, matrix watch, matrix logs` | `run.watch()` | Run monitor, Jobs and clusters | [`jobs.watch`](engine.md#jobs), [`failures.explain`](engine.md#failures) |
 | `FollowValues` | run, values, limits | not needed | `matrix watch RUN --value force` | `run.live(...)` | Live values | [`service.watch_values`](engine.md#service), [`jobs.live_values`](engine.md#jobs) |
 | `StepWorld` | time or condition | go back to a saved moment | `matrix world walk --step 0.04` | `world.step(dt)` | Main window | [`world.step_world`](engine.md#world), [`world.run_until`](engine.md#world) |
@@ -114,13 +115,13 @@ Every action, and how to reach it in all three ways. The names of commands are p
 
 | Command | Inputs | Way back | Command line | Python | Windows | Functions |
 |---|---|---|---|---|---|---|
-| `ReadResult` | run, field, place, time | not needed | `matrix results STUDY` | `run.field(name)` | Add filter | [`reader.read_field`](results.md#reader), [`reader.value_at`](results.md#reader), [`paraview.call`](adapters.md#paraview) |
-| `FindValues` | run, field, limit | not needed | `matrix results RUN --find stress --largest 10` | `run.find(name, ...)` | Find by value | [`reader.find_values`](results.md#reader), [`selection.select_by_result`](geometry.md#selection) |
+| `ReadResult` | run, field, part, place, number, target, yes | not needed | `matrix results STUDY` | `run.field(name)` | Add filter | [`reader.read_field`](results.md#reader), [`reader.value_at`](results.md#reader), [`paraview.call`](adapters.md#paraview) |
+| `FindValues` | run, field, part, above, below, largest | not needed | `matrix results RUN --find stress --largest 10` | `run.find(name, ...)` | Find by value | [`reader.find_values`](results.md#reader), [`selection.select_by_result`](geometry.md#selection) |
 | `SaveView` | name | yes | `matrix views save NAME` | `project.views[name]` | Saved views | [`view_tools.save_view`](desktop.md#view-tools), [`view_tools.go_to_view`](desktop.md#view-tools), [`view_tools.link_views`](desktop.md#view-tools), [`view_tools.open_window`](desktop.md#view-tools), [`view_tools.take_apart`](desktop.md#view-tools) |
-| `SavePicture` | run, view, time, size | delete file | `matrix results RUN --picture FILE` | `run.picture(view, path)` | Save picture | [`view3d.save_picture`](desktop.md#view3d), [`plots.export_table`](desktop.md#plots) |
-| `Plot` | signals | not needed | `matrix plot STUDY --value force` | `run.plot(...)` | Plot | [`plots.plot`](desktop.md#plots) |
+| `SavePicture` | run, target, field, part, view, size, background, colours, smallest, largest, moved, time, state, display, camera, yes | delete file | `matrix results RUN --picture FILE` | `run.picture(view, path)` | Save picture | [`view3d.save_picture`](desktop.md#view3d), [`plots.export_table`](desktop.md#plots) |
+| `Plot` | run, field, part, from, to, count, target, yes | not needed | `matrix plot STUDY --value force` | `run.plot(...)` | Plot | [`plots.plot`](desktop.md#plots) |
 | `CheckResult` | run | not needed | `matrix results STUDY --checks` | `run.checks()` | Result checks | [`balance.force_balance`](results.md#balance), [`balance.energy_balance`](results.md#balance), [`balance.mass_balance`](results.md#balance) |
-| `CompareRuns` | runs or data | not needed | `matrix compare RUN DATA` | `run.compare(data)` | Compare runs | [`compare.compare_run`](analysis.md#compare), [`compare.compare_runs`](analysis.md#compare) |
+| `CompareRuns` | run, other | not needed | `matrix compare RUN DATA` | `run.compare(data)` | Compare runs | [`compare.compare_run`](analysis.md#compare), [`compare.compare_runs`](analysis.md#compare) |
 | `FitParameters` | study, parameters, data | delete runs | `matrix fit STUDY` | `study.fit(...)` | Fit to measurement | [`fit.screen`](analysis.md#fit), [`fit.fit`](analysis.md#fit), [`fit.judge`](analysis.md#fit) |
 | `HearSound` | run, ear | not needed | `matrix render STUDY --sound` | `run.sound(ear)` | Sound at the ears | [`pyroom.join_low_and_high`](adapters.md#pyroom), [`sensors.ear_signal`](devices.md#sensors), [`plots.play_sound`](desktop.md#plots) |
 | `RenderImage` | run, camera, time, rays | delete file | `matrix render STUDY --camera front` | `run.render(camera)` | Mitsuba: scene.xml | [`mitsuba.convert_scene`](adapters.md#mitsuba), [`mitsuba.render`](adapters.md#mitsuba) |
@@ -135,7 +136,12 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `InstallTool, RemoveTool` | tool | install again | `matrix install TOOL, matrix remove TOOL` | `mx.tools.install(name)` | Tool manager, Installing | [`registry.install`](manager.md#registry), [`registry.remove`](manager.md#registry) |
 | `UpdateTool` | tool | earlier version is kept | `matrix update TOOL` | `mx.tools.update(name)` | Tool manager, Updates | [`registry.update`](manager.md#registry) |
 | `LinkTool` | tool, path | yes | `matrix tool link TOOL PATH` | `mx.tools.link(name, path)` | Tool manager | [`registry.link_own`](manager.md#registry) |
-| `CallTool` | tool, function, values | depends on the function, said beforehand | `matrix tool call TOOL FUNCTION` | `mx.tools.TOOL.call(...)` | Tool functions: Gmsh, Tool functions: Mitsuba 3 | [`contract.call`](adapters.md#contract) |
+| `ListTools` | none | not needed | `matrix tool list` | `mx.tools.list()` | Tool manager | [`registry.list_tools`](manager.md#registry) |
+| `DescribeTool` | tool, feature, kind, label, from, count | not needed | `matrix tool describe TOOL` | `mx.tools.TOOL.describe(name)` | Tool manager | [`catalogue.list_features`](adapters.md#catalogue) |
+| `SearchTools` | words, tool, kind, label, from, count | not needed | `matrix tool search WORDS` | `mx.tools.TOOL.search(words)` | Tool manager | [`catalogue.list_features`](adapters.md#catalogue) |
+| `GetOption` | tool, name | not needed | `matrix tool get TOOL NAME` | `mx.tools.TOOL.options[name]` | Tool manager | [`contract.get_option`](adapters.md#contract) |
+| `RunTool` | tool, arguments, folder | delete the new files | `matrix exec TOOL -- ARGUMENTS` | `mx.tools.TOOL.run(...)` | Tool manager | [`process.start_process`](engine.md#process) |
+| `CallTool` | tool, function, values, source, target, yes | depends on the function, said beforehand | `matrix tool call TOOL FUNCTION` | `mx.tools.TOOL.call(...)` | Tool functions: Gmsh, Tool functions: Mitsuba 3 | [`contract.call`](adapters.md#contract) |
 | `OpenTool` | tool, file | changes are listed first | `matrix tool open TOOL` | `mx.tools.TOOL.open()` | Tool functions: Gmsh, Tool functions: Mitsuba 3 | [`contract.open_window`](adapters.md#contract), [`blender.return_scene`](adapters.md#blender) |
 | `AddCluster, TestCluster` | name, host, limits | yes | `matrix cluster add NAME` | `mx.clusters.add(...)` | Cluster settings, lab-cluster.yaml | [`slurm.test_cluster`](engine.md#slurm) |
 | `FetchResults` | run, what | delete copy | `matrix fetch RUN` | `run.fetch()` | Jobs and clusters, Job details | [`slurm.fetch`](engine.md#slurm) |
@@ -145,6 +151,6 @@ Every action, and how to reach it in all three ways. The names of commands are p
 | `FindFaultyPlugin` | answer each round | turns all on again | `matrix --no-plugins` | `mx.plugins.find_faulty()` | Find a faulty plugin | [`app.start_without_plugins`](desktop.md#app), [`plugins.find_faulty`](manager.md#plugins) |
 | `TurnOffPlugin` | name | yes | `matrix plugin off NAME` | `mx.plugins[name].off()` | Plugins | [`plugins.turn_off`](manager.md#plugins) |
 | `ConvertUnit` | value, unit | not needed | `matrix unit 30N/cm2 MPa` | `mx.Q("30 N/cm²").to("MPa")` | Unit converter | [`units.parse_quantity`](core.md#units), [`units.convert`](core.md#units) |
-| `UserSettings` | search, reset, import, export | yes | `matrix settings export FILE` | `mx.settings.export(path)` | Appearance | [`layout.search_settings`](desktop.md#layout), [`settings.changed_settings`](core.md#settings), [`settings.reset_setting`](core.md#settings), [`settings.export_settings`](core.md#settings), [`settings.import_settings`](core.md#settings) |
+| `UserSettings` | name, value, reset, search, changed, export, import | yes | `matrix settings export FILE` | `mx.settings.export(path)` | Appearance | [`layout.search_settings`](desktop.md#layout), [`settings.changed_settings`](core.md#settings), [`settings.reset_setting`](core.md#settings), [`settings.export_settings`](core.md#settings), [`settings.import_settings`](core.md#settings) |
 | `TestNetwork` | none | not needed | `matrix doctor --network` | `mx.doctor(network=True)` | Network | [`network.test_connection`](manager.md#network) |
 | `CheckComputer` | none | not needed | `matrix doctor` | `mx.doctor()` | System check | [`registry.check_computer`](manager.md#registry) |

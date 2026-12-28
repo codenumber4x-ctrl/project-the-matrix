@@ -108,5 +108,7 @@ class Selection : public QObject {
 
 /// The Python line that does the same as this action.
 QString show_as_python(const Command& command);
+/// The same with "..." for each input that must be given.
+QString show_as_python(const CommandInfo& info);
 
 }  // namespace matrix::desktop

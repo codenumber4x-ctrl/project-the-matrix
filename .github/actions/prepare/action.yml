@@ -1,7 +1,7 @@
-# What every C++ job needs: Pixi, the anatomy, and the built tools. Anatomy and tools are kept in
+# What every C++ job needs: Pixi, ParaView, the anatomy, and the built tools. Anatomy and tools are kept in
 # GitHub's cache of this private repository and are downloaded or built only when their script changes.
 name: Prepare
-description: Pixi, anatomy, fTetWild, and FEBio
+description: Pixi, ParaView, anatomy, fTetWild, and FEBio
 inputs:
   z-anatomy:
     description: Also take the whole body out of Z-Anatomy ("true" or "false")
@@ -21,6 +21,15 @@ runs:
         mkdir -p "$RUNNER_TEMP/bin"
         tar -xzf "$file" -C "$RUNNER_TEMP/bin" pixi
         echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+    # The window's environment brings ParaView, which also makes pictures and files without a window.
+    # strace shows every network call of a run. Xvfb is a screen for the tests of the window.
+    - name: Install ParaView, strace, and Xvfb
+      shell: bash
+      run: |
+        pixi install --locked -e window
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq strace xvfb
 
     - name: Look for BodyParts3D
       id: bodyparts

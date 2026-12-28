@@ -49,7 +49,7 @@ Which physics, in which order.
 | `make_plan(study: StudyId) -> RunPlan` | Steps, order, and which results can be used again | [`coupling.group_coupled`](engine.md#coupling), [`contract.describe`](adapters.md#contract), [`study.find_reusable`](engine.md#study), [`study.list_outputs`](engine.md#study) |  |
 | `sweep(study: StudyId, ranges: dict) -> list[RunId]` | One run for each set of values | [`jobs.start_plan`](engine.md#jobs) |  |
 | `refine_study(study: StudyId, sizes: list[m]) -> Convergence` | Same study on three or more meshes | [`meshing.make_mesh`](geometry.md#meshing), [`study.run_study`](engine.md#study), [`balance.estimate_error`](results.md#balance) |  |
-| `test_material(material: Material, test: pull\|shear\|twitch) -> Curve` | One element, solved in seconds | [`study.run_study`](engine.md#study), [`materials.find_material`](core.md#materials) |  |
+| `test_material(material: Material, test: pull\|shear\|twitch) -> Curve` | One element, solved in seconds | [`febio.test_material`](adapters.md#febio), [`materials.find_material`](core.md#materials) |  |
 | `find_reusable(step: Step) -> RunId` | An earlier result with the same fingerprints | [`files.fingerprint`](core.md#files) |  |
 | `list_outputs(study: StudyId) -> list[Output]` | Values each solver can store, with their size. Needed ones are chosen already | [`contract.describe`](adapters.md#contract), [`preflight.estimate`](engine.md#preflight) |  |
 
@@ -65,7 +65,7 @@ Stops a bad run in seconds, not hours.
 
 | Function | Does | Calls | Errors |
 |---|---|---|---|
-| `check_all(study: StudyId, place: ClusterId) -> list[Problem]` | Everything below, in order | [`validation.validate_study`](core.md#validation), [`preflight.check_tools`](engine.md#preflight), [`contract.check`](adapters.md#contract), [`preflight.estimate`](engine.md#preflight) |  |
+| `check_all(study: StudyId, place: ClusterId) -> list[Problem]` | Everything below, in order | [`validation.validate_study`](core.md#validation), [`preflight.check_tools`](engine.md#preflight), [`contract.check`](adapters.md#contract), [`febio.check_raw`](adapters.md#febio), [`febio.check_room`](adapters.md#febio), [`preflight.estimate`](engine.md#preflight) |  |
 | `check_tools(study: StudyId) -> list[Problem]` | Installed, right version, fits the others | [`registry.list_tools`](manager.md#registry), [`registry.compare_lock`](manager.md#registry) | E-MISSING |
 | `estimate(study: StudyId, place: ClusterId) -> Estimate` | Time, memory, disk, graphics memory. Measures one short step where it can | [`contract.estimate`](adapters.md#contract), [`preflight.read_computer`](engine.md#preflight) |  |
 | `read_computer(place: ClusterId) -> Computer` | Cores, memory, disk, graphics cards | [`ssh.run_command`](engine.md#ssh) |  |
@@ -105,7 +105,7 @@ Starts, limits, and ends other programs safely. Written in C++, decision 0023.
 | `read_output(process: ProcessId) -> stream[str]` | Messages, with a size limit |  |  |
 | `end_process(process: ProcessId, wait: s) -> int` | Asks first, then ends it and all it started |  |  |
 
-**Used by:** [blender](adapters.md#blender), [contract](adapters.md#contract), [ftetwild](adapters.md#ftetwild), [gmsh](adapters.md#gmsh), [openfoam](adapters.md#openfoam), [pffdtd](adapters.md#pffdtd), [plugins](manager.md#plugins), [registry](manager.md#registry), [tools_api](python.md#tools-api)
+**Used by:** [blender](adapters.md#blender), [contract](adapters.md#contract), [febio](adapters.md#febio), [ftetwild](adapters.md#ftetwild), [gmsh](adapters.md#gmsh), [openfoam](adapters.md#openfoam), [pffdtd](adapters.md#pffdtd), [plugins](manager.md#plugins), [registry](manager.md#registry), [tools_api](python.md#tools-api)
 
 (slurm)=
 ## Cluster jobs: `slurm`

@@ -735,6 +735,7 @@
   },
   "jobs": {
    "commands": [
+    "ListRuns",
     "WatchRun",
     "FetchResults"
    ],
@@ -877,13 +878,22 @@
    "commands": [
     "InstallTool, RemoveTool",
     "UpdateTool",
-    "LinkTool"
+    "LinkTool",
+    "ListTools",
+    "DescribeTool",
+    "SearchTools",
+    "GetOption",
+    "RunTool"
    ],
    "functions": [
     "registry.install",
     "registry.remove",
     "registry.update",
-    "registry.link_own"
+    "registry.link_own",
+    "registry.list_tools",
+    "catalogue.list_features",
+    "contract.get_option",
+    "process.start_process"
    ]
   },
   "installing": {
@@ -1937,6 +1947,10 @@
    "matrix stop, matrix continue",
    "run.stop(), run.resume()"
   ],
+  "ListRuns": [
+   "matrix status",
+   "project.runs()"
+  ],
   "WatchRun": [
    "matrix status, matrix watch, matrix logs",
    "run.watch()"
@@ -2016,6 +2030,26 @@
   "LinkTool": [
    "matrix tool link TOOL PATH",
    "mx.tools.link(name, path)"
+  ],
+  "ListTools": [
+   "matrix tool list",
+   "mx.tools.list()"
+  ],
+  "DescribeTool": [
+   "matrix tool describe TOOL",
+   "mx.tools.TOOL.describe(name)"
+  ],
+  "SearchTools": [
+   "matrix tool search WORDS",
+   "mx.tools.TOOL.search(words)"
+  ],
+  "GetOption": [
+   "matrix tool get TOOL NAME",
+   "mx.tools.TOOL.options[name]"
+  ],
+  "RunTool": [
+   "matrix exec TOOL -- ARGUMENTS",
+   "mx.tools.TOOL.run(...)"
   ],
   "CallTool": [
    "matrix tool call TOOL FUNCTION",
@@ -4554,7 +4588,7 @@
    "test_material(material: Material, test: pull|shear|twitch) -> Curve",
    "One element, solved in seconds",
    [
-    "study.run_study",
+    "febio.test_material",
     "materials.find_material"
    ],
    [],
@@ -4586,6 +4620,8 @@
     "validation.validate_study",
     "preflight.check_tools",
     "contract.check",
+    "febio.check_raw",
+    "febio.check_room",
     "preflight.estimate"
    ],
    [],
@@ -5203,6 +5239,62 @@
    [
     "materials.find_material",
     "febio.add_muscle"
+   ],
+   [],
+   "adapters/febio/write_feb.cpp"
+  ],
+  "febio.solve": [
+   "solve(step: Step, folder: Path) -> Fields",
+   "Checks the room, writes, runs, and reads the end of the run",
+   [
+    "febio.check_room",
+    "febio.write_feb",
+    "process.start_process"
+   ],
+   [
+    "E-CONVERGE",
+    "E-TOOL",
+    "E-RESULT",
+    "E-DISK"
+   ],
+   "adapters/febio/write_feb.cpp"
+  ],
+  "febio.solve_over_time": [
+   "solve_over_time(step: Step, folder: Path) -> list[Fields]",
+   "The same, with every step",
+   [
+    "febio.solve"
+   ],
+   [],
+   "adapters/febio/write_feb.cpp"
+  ],
+  "febio.check_room": [
+   "check_room(study: StudyId, folder: Path) -> list[Problem]",
+   "Memory and disk that the mesh needs, before anything is written",
+   [],
+   [
+    "E-MEMORY",
+    "E-DISK"
+   ],
+   "adapters/febio/write_feb.cpp"
+  ],
+  "febio.check_raw": [
+   "check_raw(raw: dict) -> list[Problem]",
+   "Parts of a study in FEBio's own words, against its list of features",
+   [
+    "catalogue.find_feature"
+   ],
+   [
+    "E-INPUT",
+    "E-NOTFOUND"
+   ],
+   "adapters/febio/write_feb.cpp"
+  ],
+  "febio.test_material": [
+   "test_material(material: Material, stretches: Range) -> Curve",
+   "One element is pulled, pressed, and sheared. Names ranges where the force falls",
+   [
+    "febio.solve_over_time"
    ],
    [],
    "adapters/febio/write_feb.cpp"
