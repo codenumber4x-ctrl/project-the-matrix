@@ -6,10 +6,12 @@ Short meanings of words used in the plan.
 |---|---|
 | Activation | How strongly a muscle is switched on, from 0 to 1 |
 | Adapter | Our small part that connects one outside tool to the platform |
+| Basilar membrane | Thin strip along the cochlea. Each place moves most for its own tone |
 | Boundary condition | What is held, moved, or loaded at the edge of a body |
 | Branch | A run continued differently from a saved moment. The first run stays |
 | C4 | A way to draw software at four depths: surroundings, programs, parts, code |
 | Capability catalogue | List of everything the installed tools can do |
+| Cochlea | Coiled part of the inner ear that turns movement of fluid into nerve signals |
 | Contact | Two surfaces that touch, press, or slide |
 | Coupling | Solving kinds of physics that change each other |
 | Detail level | How exactly an object is solved: fixed, rigid, flexible, full tissue |
@@ -18,7 +20,10 @@ Short meanings of words used in the plan.
 | Fibre direction | The way muscle fibres run, and so the way they pull |
 | Flexible multibody | Several bodies that move against each other and also bend |
 | gRPC | A way for two programs to talk |
+| Hair cell | Cell of the inner ear. It turns bending of its hair bundle into voltage |
+| Harmonic analysis | Solves a steady vibration for one frequency at a time |
 | Jacobian | Shows if an element is turned inside out. It must be positive |
+| Known failure | A comparison that does not reach its limit yet, stored with its size |
 | Live value | A value followed while a run goes on |
 | Local axes | Directions that belong to a part and move with it |
 | Macro | Recorded steps that can be run again |
